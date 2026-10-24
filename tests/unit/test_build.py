@@ -116,3 +116,33 @@ def test_lost_occ2010_same_wave_identity_and_unknown():
     assert out.lost_occ2010.tolist()[:2] == [20, 8420]
     assert out.lost_occ2010_source.tolist()[:2] == ["same_wave_occ", "identity_2010_scheme"]
     assert out.lost_occ2010[2:].isna().all()
+
+
+def test_patch_dwweekl_fills_one_wave_from_census():
+    df = pd.DataFrame({"YEAR": [2024, 2024, 2024, 2018], "HRHHID": [1, 2, 3, 1],
+                       "HRHHID2": [10, 10, 10, 10], "LINENO": [1, 1, 1, 1],
+                       "DWWEEKL": [np.nan, np.nan, np.nan, 500.0],
+                       "DWWEEKL_topcoded": pd.array([pd.NA, pd.NA, pd.NA, False], dtype="boolean")})
+    census = pd.DataFrame({"HRHHID": [1, 2], "HRHHID2": [10, 10], "PULINENO": [1, 1],
+                           "PTSD25": [4, -1], "PRSLWKLY": [123456, -9], "PTSLWKLY": [1, -1],
+                           "PRSCWKLY": [-1, -1]})
+    out = pn.patch_dwweekl(df, census)
+    assert out.DWWEEKL.tolist()[0] == pytest.approx(1234.56)
+    assert out.DWWEEKL[1:3].isna().all() and out.DWWEEKL[3] == 500.0      # -9 and unlinked
+    assert out.DWWEEKL_source.tolist()[0] == "census_pub" and out.DWWEEKL_source[3] == "ipums"
+    assert out.DWWEEKL_topcoded[0] and not out.DWWEEKL_topcoded[3]
+
+
+def test_unchanged_since_and_task_scores():
+    labels = pd.DataFrame({"O*NET-SOC Code": ["11-1011.00"] * 3 + ["11-1011.03"],
+                           "Task ID": [1, 2, 3, 4],
+                           "Task": ["Do A.", "Do  b.", "New task.", "Do D."],
+                           "gpt4_exposure": ["E1", "E2", "E0", "E1"],
+                           "human_exposure_agg": ["E0", "E2", "E2", "E1"]})
+    old = pd.DataFrame({"Task ID": [1, 2, 3, 4], "Task": ["do a.", "Do b.", "Old task.", "Do D."]})
+    same = ex.unchanged_since(labels, old)
+    assert same.tolist() == [True, True, False, True]
+    sc = ex.task_scores(labels, same, "t").set_index("soc")
+    # 11-1011.00 keeps tasks 1, 2: gpt4 beta = (1 + 0.5) / 2; 11-1011.03: 1. SOC mean = 0.875.
+    assert sc.loc["11-1011", "t_gpt4_beta"] == pytest.approx(0.875)
+    assert sc.loc["11-1011", "t_human_gamma"] == pytest.approx((0.5 + 1.0) / 2)
