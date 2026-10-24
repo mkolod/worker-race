@@ -146,3 +146,31 @@ def test_unchanged_since_and_task_scores():
     # 11-1011.00 keeps tasks 1, 2: gpt4 beta = (1 + 0.5) / 2; 11-1011.03: 1. SOC mean = 0.875.
     assert sc.loc["11-1011", "t_gpt4_beta"] == pytest.approx(0.875)
     assert sc.loc["11-1011", "t_human_gamma"] == pytest.approx((0.5 + 1.0) / 2)
+
+
+def test_sml_dwa_filters_and_reverses():
+    q = {f"q{i}": [3.0, 4.0, 2.0, 5.0] for i in range(1, 22)}
+    r = pd.DataFrame({"dwa_id": ["A", "A", "A", "A"], "understand": [5, 5, 2, 4], **q})
+    r.loc[0, "q1"] = 1.0                                  # rows 0, 1 vary; row 2 misunderstands
+    r.loc[1, "q15"] = 5.0
+    ph = pd.DataFrame({"dwa_id": ["A", "A"], "understand": [3, 1], "q22": [1, 5], "q23": [2, 5]})
+    d = ex.sml_dwa(r, ph).set_index("dwa_id")
+    # row 3 (all 5s) has zero variance and is dropped: medians of rows 0 and 1
+    assert d.loc["A", "q1"] == pytest.approx(2.5) and d.loc["A", "q3"] == pytest.approx(3.5)
+    assert d.loc["A", "qD"] == pytest.approx(4.0)        # max of medians q15 (4.0) .. q18 (3.5)
+    assert d.loc["A", "q22"] == 5.0 and d.loc["A", "q23"] == 4.0
+
+
+def test_sml_onet_weights_and_soc():
+    dwa = pd.DataFrame({"dwa_id": ["A", "B"], **{c: [2.0, 4.0] for c in ex.SML_ITEMS}})
+    t2d = pd.DataFrame({"Task ID": [1, 1, 2, 3], "DWA ID": ["A", "B", "B", "Z"]})
+    tr = pd.DataFrame({"O*NET-SOC Code": ["11-1011.00"] * 3 + ["11-1011.03"],
+                       "Task ID": [1, 2, 3, 2], "Scale ID": ["IM"] * 4,
+                       "Data Value": [3.0, 1.0, 5.0, 4.0]})
+    o = ex.sml_onet(dwa, t2d, tr).set_index("O*NET-SOC Code")
+    # task 1 = 3, task 2 = 4, task 3 unrated (dropped): weights 3/4 and 1/4
+    assert o.loc["11-1011.00", "sml"] == pytest.approx(3.25)
+    assert o.loc["11-1011.00", "sml_vm"] == pytest.approx(0.75 * 0.25 ** 2 + 0.25 * 0.75 ** 2)
+    assert o.loc["11-1011.00", "sml_n_tasks"] == 2 and o.loc["11-1011.03", "sml_vm"] == 0
+    s = ex.sml_soc(o.reset_index())
+    assert s.sml[0] == pytest.approx(3.625) and s.sml_sd[0] == pytest.approx(np.sqrt(0.1875 / 2))
