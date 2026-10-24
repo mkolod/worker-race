@@ -174,3 +174,19 @@ def test_sml_onet_weights_and_soc():
     assert o.loc["11-1011.00", "sml_n_tasks"] == 2 and o.loc["11-1011.03", "sml_vm"] == 0
     s = ex.sml_soc(o.reset_index())
     assert s.sml[0] == pytest.approx(3.625) and s.sml_sd[0] == pytest.approx(np.sqrt(0.1875 / 2))
+
+
+def test_webb_occ1990dd_to_occ2010_and_soc():
+    v2 = pd.DataFrame({"occ1990dd": [4, 7, 8], "lswt2010": [1.0, 3.0, 5.0],
+                       "pct_ai": [10.0, 50.0, np.nan], "pct_software": [1.0, 2.0, 3.0],
+                       "pct_robot": [5.0, 5.0, 5.0]})
+    xw = pd.DataFrame({"occ": ["10", "20", "30", "40"], "occ1990dd": [4, 4, 7, 8]})
+    c2o = pd.DataFrame({"census": ["0010", "0020", "0030", "0040"], "occ2010": [10, 10, 10, 20]})
+    o = ex.webb_occ1990dd_to_occ2010(v2, xw, c2o).set_index("occ2010")
+    # cell 10: occ1990dd 4 once (not twice) and 7, weights 1 and 3
+    assert o.loc[10, "webb_pct_ai"] == pytest.approx(40.0) and o.loc[10, "webb_n_occ1990dd"] == 2
+    assert np.isnan(o.loc[20, "webb_pct_ai"]) and o.loc[20, "webb_pct_software"] == 3.0
+    v1 = pd.DataFrame({"onetsoccode": ["11-1011.00", "11-1011.03"], "ai_score": [0.2, 0.4],
+                       "software_score": [0.1, 0.1], "robot_score": [0.0, 0.2]})
+    s = ex.webb_soc(v1)
+    assert s.soc.tolist() == ["11-1011"] and s.webb_ai[0] == pytest.approx(0.3)
