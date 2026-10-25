@@ -136,7 +136,7 @@ bad controls).
 ## 5. Identification and estimating equation
 
 ```math
-Y_i = \beta \,\bigl(E_{o(i)} \times \text{Post}_{\ell(i)}\bigr) + \alpha_{o(i)} + \gamma_{k(i)\,\ell(i)} + \delta_{s(i)} + \eta_{r(i)} + X_i'\theta + \varepsilon_i \tag{1}
+Y_i = \beta \,\bigl(E_{o(i)} \times \text{Post}_{\ell(i)}\bigr) + \alpha_{o(i)} + \gamma_{k(i)\,\ell(i)} + \delta_{s(i)} + \eta_{r(i)} + X_i'\theta + \varepsilon_i \qquad (1)
 ```
 
 $`o`$ = lost OCC2010, $`\ell`$ = loss year, $`k`$ = lost major industry, $`s`$ = years since loss
