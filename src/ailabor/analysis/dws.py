@@ -302,8 +302,9 @@ def by_measure(d: pd.DataFrame, y: str, cols: list[str]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def robustness(df: pd.DataFrame, d: pd.DataFrame, y: str, c: dict) -> pd.DataFrame:
-    """Section 10, items 1-10."""
+def robustness(df: pd.DataFrame, d: pd.DataFrame, y: str, c: dict,
+               s: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Section 10, items 1-11. d: rows with y observed; s: the whole sample (item 11 fills y)."""
     out = {}
     cv = add_terciles(prepare(df, c, "covid"), c)
     cv["EC"] = cv.E * cv.loss_year.isin(c["sample"]["covid_years"])
@@ -330,7 +331,8 @@ def robustness(df: pd.DataFrame, d: pd.DataFrame, y: str, c: dict) -> pd.DataFra
     out["9 terciles (top vs bottom)"] = tidy(m, "T3P")
     out["10 no 2022 wave"] = tidy(fit(d[d.YEAR != 2022], [y]))
     if y == "rho":  # D2: missing pre-shock wage -> not keeping pace / keeping pace if employed
-        b = d.assign(rho_lo=d.rho.fillna(0.0), rho_hi=d.rho.fillna(d.employed))
+        s = d if s is None else s  # deviation 1: missing rho rows must be in the sample
+        b = s.assign(rho_lo=s.rho.fillna(0.0), rho_hi=s.rho.fillna(s.employed))
         out["11 missing wage, lower bound"] = tidy(fit(b, ["rho_lo"]))
         out["11 missing wage, upper bound"] = tidy(fit(b, ["rho_hi"]))
     return pd.DataFrame([{"check": k, **v} for k, v in out.items()])
@@ -624,7 +626,7 @@ def run_all(full: pd.DataFrame, c: dict, workdir, lee_draws: int = 999) -> dict:
     res["by_measure"] = {y: by_measure(s[s[y].notna()], y, cols).to_dict("records") for y in ys}
     res["placebo_treatments"] = {y: by_measure(s[s[y].notna()], y, ex["placebo"]).to_dict("records")
                                  for y in ys}
-    res["robustness"] = {y: robustness(full, s[s[y].notna()], y, c).to_dict("records") for y in ys}
+    res["robustness"] = {y: robustness(full, s[s[y].notna()], y, c, s).to_dict("records") for y in ys}
     sec = {"balance": balance(s).to_dict("records"),
            "level_effects": pd.concat([level_effects(s, y) for y in ys]).to_dict("records"),
            "heterogeneity": {y: heterogeneity(s, y).to_dict("records") for y in ys},
