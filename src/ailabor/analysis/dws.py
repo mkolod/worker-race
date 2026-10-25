@@ -538,3 +538,25 @@ def rif_quantiles(d: pd.DataFrame, y: str = "log_repl", taus=(0.25, 0.5, 0.75)) 
         s["rif"] = q + (tau - (v <= q)) / f
         rows.append({"tau": tau, "quantile": float(q), **tidy(fit(s, ["rif"]))})
     return pd.DataFrame(rows)
+
+
+def lee_bounds(d: pd.DataFrame, workdir, draws: int = 999) -> dict:
+    """Section 11: Lee-type bounds on log replacement for top vs bottom exposure tercile, by period,
+    with selection = employed and cells age (20-34/35-54/55-64) x college (R/p3_leebounds.R)."""
+    import json
+    workdir.mkdir(parents=True, exist_ok=True)
+    t = d[d.E_tercile.isin([1, 3])]
+    age3 = pd.cut(t.AGE, [20, 35, 55, 65], right=False).astype(str)
+    lee = pd.DataFrame({"post": t.post, "treat": (t.E_tercile == 3).astype(int),
+                        "selection": t.employed.astype(int), "outcome": t.log_repl.fillna(0.0),
+                        "weights": t.DWSUPPWT.astype(float),
+                        "cell": age3 + "_" + (t.EDUC >= 111).astype(int).astype(str),
+                        "occ": t.lost_occ2010.astype(int)})
+    lee = lee[~((lee.selection == 1) & t.log_repl.isna())]  # employed without earnings: dropped
+    lee.to_parquet(workdir / "lee.parquet")
+    r = subprocess.run(["Rscript", "R/p3_leebounds.R", str(workdir / "lee.parquet"),
+                        str(workdir / "lee_out.json"), str(draws)],
+                       check=False, cwd=io.ROOT, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"Lee bounds failed:\n{r.stderr[-3000:]}")
+    return json.loads((workdir / "lee_out.json").read_text())

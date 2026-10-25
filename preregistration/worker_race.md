@@ -207,8 +207,19 @@ across measures is a finding in itself (literature report).
   construct.
 - **Terciles:** misclassification is non-classical; report Kane–Rouse–Staiger-type bounds
   (ES: errors in variables).
-- Blinded human-coded validation subsample of exposure (program_plan.md): designed and run before
-  freezing; its agreement statistics are reported.
+- **Blinded human-coded validation subsample** (program_plan.md), designed here before any rating:
+  25 OCC2010 occupations drawn at random from each primary-exposure tercile among the lost
+  occupations in the primary sample, 2 Core tasks drawn at random from each occupation's tasks in
+  Eloundou et al.'s labelled set, 150 tasks in random order (seed 20261024;
+  `ailabor.analysis.p3_validation`). The author rates each task E0–E3 on a page that shows only
+  the occupation title and task text, with the rubric of arXiv 2303.10130 v5 Appendix A.1 verbatim
+  and one added instruction: rate the model the rubric describes (2023, about 2,000 words of input),
+  not today's models. E3 is folded into E2, as in the paper. Reported, whatever they show: Cohen's κ
+  and raw agreement with the GPT-4 labels and with the human labels (three categories, and E1 vs
+  not), and the Spearman correlation across the 75 occupations between the author's
+  beta-equivalent (E1 + ½ E2, two tasks each) and `eloundou_human_beta`. No threshold makes the
+  primary measure change: the statistics describe its reliability and feed the ORIV reliability
+  discussion. Items flagged unsure are kept and also reported separately.
 
 ## 9. Pre-trends and placebo tests
 
@@ -253,9 +264,16 @@ across measures is a finding in itself (literature report).
   year: censoring is set at the lower end (January of the survey year minus December of the loss
   year), with the upper end as a sensitivity check;
   competing risks re-employed in same vs different occupation (Fine–Gray, R survival).
-- **Conditional earnings:** log replacement among the re-employed, with Lee-type bounds
-  (Semenova generalized Lee bounds on exposure terciles, vendored and tested) and Manski bounds;
-  stated to cover only the always-re-employed (ES: selection).
+- **Conditional earnings:** log replacement among the re-employed, with Lee-type bounds and Manski
+  bounds; the Lee bounds cover only the always-re-employed (ES: selection). Implementation:
+  Semenova's `basic_lee_bound` (github.com/vsemenova/leebounds, commit 8c79595; no licence, so
+  downloaded at run time and never committed) for top vs bottom exposure tercile, within cells of
+  age (20–34, 35–54, 55–64) × college, with the direction of selection free in each cell
+  (conditional monotonicity on a discrete X), aggregated by always-taker mass; per period, and the
+  change [L<sub>post</sub> − U<sub>pre</sub>, U<sub>post</sub> − L<sub>pre</sub>]. Confidence
+  regions from 999 cluster-bootstrap draws over lost occupations (the same draw for both periods)
+  and Semenova's `compute_confidence_region`. Her general routines are not used: they drop the
+  weights in the first stage and stop on a failed draw (R/p3_leebounds.R).
 - **Heterogeneity (pre-specified):** age (20–34, 35–54, 55–64), college degree vs not, sex, tenure
   ≥ 3 years. RIF / unconditional quantile regression for the replacement ratio at the 25th, 50th
   and 75th percentiles.

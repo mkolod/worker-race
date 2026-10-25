@@ -113,6 +113,7 @@ def report(seed: int = 1) -> None:
     sec["rif_log_repl"] = a.rif_quantiles(s).to_dict("records")
     sec["secondary_outcomes"] = [{"outcome": y, **a.tidy(a.fit(s[s[y].notna()], [y]))}
                                  for y in ("log_repl", "fulltime", "same_occ", "weeks_reemp")]
+    sec["lee_bounds"] = a.lee_bounds(s, io.paths()["interim"] / "p3" / "dryrun" / "r", draws=199)
     sec["r_reference"] = a.r_reference(s, io.paths()["interim"] / "p3" / "dryrun" / "r")
     res["secondary"] = sec
     res["seconds"] = round(time.time() - t0, 1)
