@@ -1,0 +1,11 @@
+{
+ "n_items": 150,
+ "kappa_gpt4_exposure": 0.2681828417023192,
+ "kappa_e1_gpt4_exposure": 0.005891016200294419,
+ "agree_gpt4_exposure": 0.5666666666666667,
+ "kappa_human_exposure_agg": 0.35505028421512896,
+ "kappa_e1_human_exposure_agg": 0.16158536585365857,
+ "agree_human_exposure_agg": 0.6066666666666667,
+ "occ_spearman_author_vs_human_beta": 0.5643488250538643,
+ "n_occ": 75
+}

@@ -105,6 +105,7 @@ def outcomes(d: pd.DataFrame, cpi_m: pd.Series, c: dict) -> pd.DataFrame:
     d["fulltime"] = ((d.employed == 1) & (d.DWHRSWKC >= c["outcomes"]["fulltime_hours"])).astype(float)
     d["same_occ"] = ((d.employed == 1) & (d.OCC2010 == d.lost_occ2010)).astype(float)
     d["weeks_reemp"] = weeks.clip(upper=o["weeks_cap"])
+    d["never_reemp"] = never.astype(float)
     return d
 
 
@@ -229,8 +230,10 @@ def confirmatory(d: pd.DataFrame, c: dict, rw_reps: int = 999, seed: int = 20261
     """H1-H3 with Romano-Wolf adjusted p-values (section 7)."""
     ms = models_list(fit(d, list(CONFIRMATORY)))
     rows = []
-    for y, m in zip(CONFIRMATORY, ms, strict=True):
-        rows.append({"outcome": y, "hypothesis": CONFIRMATORY[y], **tidy(m)})
+    cr1 = models_list(fit(d, list(CONFIRMATORY), vcov="CRV1"))
+    for y, m, m1 in zip(CONFIRMATORY, ms, cr1, strict=True):
+        rows.append({"outcome": y, "hypothesis": CONFIRMATORY[y], **tidy(m),
+                     "se_cr1": float(m1.se()["EP"])})
     out = pd.DataFrame(rows)
     # Romano-Wolf by wild cluster bootstrap on the weighted FWL transform (rwolf rejects WLS).
     tm = [pf.feols(f"{y} ~ EP - 1", fwl_weighted(d[d[y].notna()], [y, "EP"]),
@@ -311,8 +314,11 @@ def robustness(df: pd.DataFrame, d: pd.DataFrame, y: str, c: dict) -> pd.DataFra
                                                  fe=FE.replace("sector^loss_year",
                                                                "ind^post + loss_year")))
     e = d.copy()
-    e["E_ys2"], e["E_ys3"] = e.E * (e.years_since == 2), e.E * (e.years_since == 3)
-    out["5 E x years since"] = tidy(fit(e, [y], extra="E_ys2 + E_ys3"))
+    ys_terms = []
+    for k in sorted(e.years_since.unique())[1:]:  # lowest level is the reference (H3 starts at 2)
+        e[f"E_ys{k}"] = e.E * (e.years_since == k)
+        ys_terms.append(f"E_ys{k}")
+    out["5 E x years since"] = tidy(fit(e, [y], extra=" + ".join(ys_terms)))
     out["6 unweighted"] = tidy(fit(d, [y], weights=None))
     if y in ("rho",):
         out["7 drop top-coded pairs"] = tidy(fit(d[~d.pair_topcoded.astype(bool)], [y]))
@@ -330,18 +336,20 @@ def robustness(df: pd.DataFrame, d: pd.DataFrame, y: str, c: dict) -> pd.DataFra
     return pd.DataFrame([{"check": k, **v} for k, v in out.items()])
 
 
-def add_terciles(d: pd.DataFrame, c: dict) -> pd.DataFrame:
+def add_terciles(d: pd.DataFrame, c: dict, measure: str | None = None,
+                 name: str = "E_tercile") -> pd.DataFrame:
     """Exposure terciles from the employment-weighted cell distribution (fixed outside the sample)."""
     e = pd.read_parquet(io.paths()["interim"] / "p3" / "exposure_occ2010.parquet")
-    col, w = c["exposure"]["primary"].removeprefix("exp_"), c["exposure"]["weight"].removeprefix("exp_")
+    measure = measure or c["exposure"]["primary"]
+    col, w = measure.removeprefix("exp_"), c["exposure"]["weight"].removeprefix("exp_")
     ok = e[col].notna() & e[w].notna()
     order = np.argsort(e.loc[ok, col].values)
     cum = np.cumsum(e.loc[ok, w].values[order]) / e.loc[ok, w].sum()
     vals = e.loc[ok, col].values[order]
     cuts = [vals[np.searchsorted(cum, q)] for q in (1 / 3, 2 / 3)]
     d = d.copy()
-    raw = d[c["exposure"]["primary"]]
-    d["E_tercile"] = 1 + (raw > cuts[0]).astype(int) + (raw > cuts[1]).astype(int)
+    raw = d[measure]
+    d[name] = (1 + (raw > cuts[0]).astype(int) + (raw > cuts[1]).astype(int)).where(raw.notna())
     return d
 
 
@@ -538,3 +546,98 @@ def rif_quantiles(d: pd.DataFrame, y: str = "log_repl", taus=(0.25, 0.5, 0.75)) 
         s["rif"] = q + (tau - (v <= q)) / f
         rows.append({"tau": tau, "quantile": float(q), **tidy(fit(s, ["rif"]))})
     return pd.DataFrame(rows)
+
+
+def lee_bounds(d: pd.DataFrame, workdir, draws: int = 999, outcome: str = "log_repl",
+               selected: str = "employed") -> dict:
+    """Section 11: Lee-type bounds on an outcome observed only for the selected (log replacement
+    for the employed; weeks without work for the re-employed), top vs bottom exposure tercile, by
+    period, cells age (20-34/35-54/55-64) x college (R/p3_leebounds.R)."""
+    import json
+    workdir = workdir / outcome
+    workdir.mkdir(parents=True, exist_ok=True)
+    t = d[d.E_tercile.isin([1, 3]) & d[selected].notna()]
+    age3 = pd.cut(t.AGE, [20, 35, 55, 65], right=False).astype(str)
+    lee = pd.DataFrame({"post": t.post, "treat": (t.E_tercile == 3).astype(int),
+                        "selection": t[selected].astype(int), "outcome": t[outcome].fillna(0.0),
+                        "weights": t.DWSUPPWT.astype(float),
+                        "cell": age3 + "_" + (t.EDUC >= 111).astype(int).astype(str),
+                        "occ": t.lost_occ2010.astype(int)})
+    lee = lee[~((lee.selection == 1) & t[outcome].isna())]  # selected without the outcome: dropped
+    lee.to_parquet(workdir / "lee.parquet")
+    r = subprocess.run(["Rscript", "R/p3_leebounds.R", str(workdir / "lee.parquet"),
+                        str(workdir / "lee_out.json"), str(draws)],
+                       check=False, cwd=io.ROOT, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"Lee bounds failed:\n{r.stderr[-3000:]}")
+    return json.loads((workdir / "lee_out.json").read_text())
+
+
+def misclassification_bounds(d: pd.DataFrame, y: str, c: dict) -> dict:
+    """Section 8: bounds for the top-vs-bottom tercile x post contrast when tercile membership is
+    misclassified (Kane-Rouse-Staiger 1999; Black-Berger-Scott 2000). With a binary regressor,
+    OLS on one report is biased toward zero and IV using a second, independently mismeasured report
+    is biased away from zero, so (if the two reports' errors are independent of each other and of the
+    outcome, and the misclassification rates sum to less than one) the effect lies between them.
+    OLS on the subsample where both reports agree tightens the side nearer zero.
+    Reports: the primary measure's terciles and SML's (A7 pair), both employment-weighted."""
+    from linearmodels.iv import IV2SLS
+    other = c["exposure"]["oriv_pair"][1]
+    t = add_terciles(d, c, other, "T_other")
+    t = t[t.E_tercile.isin([1, 3]) & t[y].notna() & t.T_other.notna()].copy()
+    t["T3P"] = (t.E_tercile == 3) * t.post
+    t["Z3P"] = (t.T_other == 3) * t.post
+    ols = tidy(fit(t, [y], treat="T3P"), "T3P")
+    agree = t[((t.E_tercile == 3) & (t.T_other == 3)) | ((t.E_tercile == 1) & (t.T_other == 1))]
+    ols_agree = tidy(fit(agree, [y], treat="T3P"), "T3P")
+    f = fwl_weighted(t, [y, "T3P", "Z3P"])
+    iv = IV2SLS(f[y], None, f[["T3P"]], f[["Z3P"]]).fit(cov_type="clustered",
+                                                       clusters=f.lost_occ2010.to_numpy())
+    b_iv = float(iv.params["T3P"])
+    near = ols_agree["beta"] if abs(ols_agree["beta"]) > abs(ols["beta"]) else ols["beta"]
+    return {"outcome": y, "ols_one_report": ols["beta"], "ols_se": ols["se"],
+            "ols_agreeing_reports": ols_agree["beta"], "ols_agree_n": ols_agree["n"],
+            "iv_second_report": b_iv, "iv_se": float(iv.std_errors["T3P"]),
+            "first_stage_F": float(iv.first_stage.diagnostics["f.stat"].iloc[0]),
+            "share_reports_agree": float(len(agree) / len(t)),
+            "bounds": sorted([near, b_iv]) if np.sign(near) == np.sign(b_iv) or b_iv == 0
+            else None}
+
+
+def run_all(full: pd.DataFrame, c: dict, workdir, lee_draws: int = 999) -> dict:
+    """Every pre-specified estimate (sections 2-11) on a panel that carries outcome columns: the
+    simulated ones in the dry run, the real ones (outcomes()) only after the freeze."""
+    s = add_terciles(prepare(full, c), c)
+    s["reemployed"] = 1.0 - s.never_reemp
+    ys = list(CONFIRMATORY)
+    ex = c["exposure"]
+    res = {"n": len(s), "clusters": int(s.lost_occ2010.nunique()),
+           "pre": int((s.post == 0).sum()), "post": int(s.post.sum())}
+    res["confirmatory"] = confirmatory(s, c).to_dict("records")
+    res["event_study"] = {}
+    for y in ys:
+        es, pre = event_study(s, y)
+        res["event_study"][y] = {"coefs": es.to_dict("records"), "pretest": pre}
+    res["acceleration"] = {y: acceleration(s, y) for y in ys}
+    res["placebo_date"] = {y: placebo_date(s[s[y].notna()], y, c) for y in ys}
+    cols = ex["same_rubric"] + ex["other_onet"] + ex["independent"]
+    res["by_measure"] = {y: by_measure(s[s[y].notna()], y, cols).to_dict("records") for y in ys}
+    res["placebo_treatments"] = {y: by_measure(s[s[y].notna()], y, ex["placebo"]).to_dict("records")
+                                 for y in ys}
+    res["robustness"] = {y: robustness(full, s[s[y].notna()], y, c).to_dict("records") for y in ys}
+    sec = {"balance": balance(s).to_dict("records"),
+           "level_effects": pd.concat([level_effects(s, y) for y in ys]).to_dict("records"),
+           "heterogeneity": {y: heterogeneity(s, y).to_dict("records") for y in ys},
+           "oriv": [oriv(s, y, c) for y in ys],
+           "manski_rho": manski_rho(s),
+           "misclassification": [misclassification_bounds(s, y, c) for y in ys],
+           "duration": duration_cloglog(s),
+           "rif_log_repl": rif_quantiles(s).to_dict("records"),
+           "secondary_outcomes": [{"outcome": y, **tidy(fit(s[s[y].notna()], [y]))}
+                                  for y in ("log_repl", "fulltime", "same_occ", "weeks_reemp")],
+           "lee_bounds": {"log_repl": lee_bounds(s, workdir, lee_draws),
+                          "weeks_reemp": lee_bounds(s, workdir, lee_draws, "weeks_reemp",
+                                                    "reemployed")},
+           "r_reference": r_reference(s, workdir)}
+    res["secondary"] = sec
+    return res

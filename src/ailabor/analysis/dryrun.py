@@ -82,49 +82,23 @@ def simulate(d: pd.DataFrame, mult: float, delta: dict, rng: np.random.Generator
 
 
 def report(seed: int = 1) -> None:
+    """Run every pre-specified estimate once on simulated outcomes (beta = 0): the same
+    p3_dws.run_all that p3_run applies to the real outcomes after the freeze."""
     c = a.cfg()
     df = a.load()
     rng = np.random.default_rng(seed)
-    # Simulate once on every row any specification uses (beta = 0), then build samples from it.
     wide = simulate(a.prepare(df, c, "all"), 0.0, c["outcomes"]["delta"], rng)
     sim = df.join(wide[[*a.CONFIRMATORY, "pair_topcoded", "never_reemp", "weeks_reemp", "log_repl",
                         "fulltime", "same_occ"]])
-    s = a.add_terciles(a.prepare(sim, c), c)
     t0 = time.time()
-    res = {"seed": seed, "n": len(s), "clusters": int(s.lost_occ2010.nunique()),
-           "pre": int((s.post == 0).sum()), "post": int(s.post.sum())}
-    res["confirmatory"] = a.confirmatory(s, c).to_dict("records")
-    es, pre = a.event_study(s, "employed")
-    res["event_study_employed"] = {"coefs": es.to_dict("records"), "pretest": pre}
-    res["acceleration"] = {y: a.acceleration(s, y) for y in a.CONFIRMATORY}
-    res["placebo_date_employed"] = a.placebo_date(s, "employed", c)
-    ex = c["exposure"]
-    cols = ex["same_rubric"] + ex["other_onet"] + ex["independent"]
-    res["by_measure_employed"] = a.by_measure(s, "employed", cols).to_dict("records")
-    res["placebo_treatments_employed"] = a.by_measure(s, "employed", ex["placebo"]).to_dict("records")
-    res["robustness_rho"] = a.robustness(sim, s, "rho", c).to_dict("records")
-    sec = {}
-    sec["balance"] = a.balance(s).to_dict("records")
-    sec["level_effects"] = pd.concat([a.level_effects(s, y) for y in a.CONFIRMATORY]).to_dict("records")
-    sec["heterogeneity_employed"] = a.heterogeneity(s, "employed").to_dict("records")
-    sec["oriv"] = [a.oriv(s, y, c) for y in a.CONFIRMATORY]
-    sec["manski_rho"] = a.manski_rho(s)
-    sec["duration"] = a.duration_cloglog(s)
-    sec["rif_log_repl"] = a.rif_quantiles(s).to_dict("records")
-    sec["secondary_outcomes"] = [{"outcome": y, **a.tidy(a.fit(s[s[y].notna()], [y]))}
-                                 for y in ("log_repl", "fulltime", "same_occ", "weeks_reemp")]
-    sec["r_reference"] = a.r_reference(s, io.paths()["interim"] / "p3" / "dryrun" / "r")
-    res["secondary"] = sec
+    res = {"seed": seed, **a.run_all(sim, c, io.paths()["interim"] / "p3" / "dryrun" / "r",
+                                      lee_draws=199)}
     res["seconds"] = round(time.time() - t0, 1)
     REPORT.mkdir(parents=True, exist_ok=True)
     (REPORT / "report_simulated.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
     print(json.dumps({k: res[k] for k in ("n", "clusters", "pre", "post", "seconds")}))
-    print(pd.DataFrame(res["confirmatory"])[["outcome", "beta", "se", "p", "p_rw", "decision"]])
-    print("pretest", pre)
-    for y, r in res["acceleration"].items():
-        print(f"acceleration {y}: kappa {r['kappa']['beta']:.4f} (se {r['kappa']['se']:.4f}), "
-              f"kappa-lambda {r['kappa_minus_lambda']['beta']:.4f} (se {r['kappa_minus_lambda']['se']:.4f})")
-    print(pd.DataFrame(res["robustness_rho"])[["check", "beta", "se", "n"]].to_string())
+    print(pd.DataFrame(res["confirmatory"])[["outcome", "beta", "se", "se_cr1", "p", "p_rw",
+                                             "decision"]])
 
 
 def mc(scenario: str, reps: int, seed: int, outcomes: list[str] | None = None) -> None:
