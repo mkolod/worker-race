@@ -48,3 +48,20 @@ def test_outcomes_definitions():
     assert pd.isna(o.long_spell[3]) and pd.isna(o.long_spell[5])  # don't know
     assert pd.isna(o.long_spell[6])                           # loss under two years before survey
     assert o.fulltime.tolist()[:2] == [1.0, 0.0] and o.same_occ.tolist()[:2] == [1.0, 0.0]
+
+
+def test_robustness_item11_fills_missing_rho(monkeypatch):
+    """Deviation 1: the Manski fills must use the rows where rho is missing."""
+    seen = {}
+    monkeypatch.setattr(a, "prepare", lambda df, c, period: df)
+    monkeypatch.setattr(a, "add_terciles", lambda d, c, *k, **kw: d)
+    monkeypatch.setattr(a, "fit", lambda d, ys, **kw: (ys[0], d))
+    monkeypatch.setattr(a, "tidy", lambda m, term="EP": seen.setdefault(m[0], m[1]) is None or {})
+    s = pd.DataFrame({"rho": [1.0, 0.0, None, None], "employed": [1, 0, 1, 0],
+                      "E": 0.0, "loss_year": 2023, "tech": 0, "DWIND1990": 1, "years_since": 1,
+                      "E_tercile": 1, "post": 1, "pair_topcoded": False, "DWYEARS": 5,
+                      "YEAR": 2024})
+    c = {"sample": {"covid_years": [2020, 2021]}}
+    a.robustness(s, s[s.rho.notna()], "rho", c, s)
+    assert seen["rho_lo"].rho_lo.tolist() == [1.0, 0.0, 0.0, 0.0]
+    assert seen["rho_hi"].rho_hi.tolist() == [1.0, 0.0, 1.0, 0.0]
