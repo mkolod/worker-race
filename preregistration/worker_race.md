@@ -235,6 +235,11 @@ across measures is a finding in itself (literature report).
 8. Long-tenured displaced only (tenure ≥ 3 years, the BLS headline definition).
 9. Exposure terciles instead of continuous.
 10. Drop the 2022 wave entirely (ES: repeated cross-sections).
+11. Bounds for the missing pre-shock wage (H2 only; D2). About 21% of the sample have no lost-job
+    earnings, so ρ is undefined for them (17–26% across exposure terciles × period, examined
+    before freezing; lost-job earnings are pre-determined, not an outcome). H2 is re-estimated with
+    the missing ρ set to 0 (not keeping pace; lower bound) and to the employed indicator (keeping
+    pace if employed; upper bound), on the full sample.
 
 ## 11. Secondary analyses
 
@@ -323,5 +328,7 @@ their own pre-registration before their outcome data are examined (A10).
 | A7 | ORIV pair | Eloundou human beta with SML; Webb reported separately | Include Webb; no ORIV |
 | A8 | Placebo treatments | Webb robots and RTI added to AIOE | AIOE only (the 2026-10-24 decision, now extended) |
 | A9 | Augmentation vs automation | Exploratory only | Pre-specified secondary using the T-rubric |
+| D1 | Δ for H1 and H2, given MDEs of 5–6 pp | Keep 3 pp; low power stated in section 12 | Raise Δ to the MDE |
+| D2 | Missing pre-shock wage (21%) | Bounds as robustness check 11 | No adjustment |
 | A11 | Acceleration test | Added 2026-10-24 by the author, as a secondary test (section 11) | Not tested; exploratory only |
 | A10 | Scope | DWS strand only; switch distance and long horizon later | One document for all strands |

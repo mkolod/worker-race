@@ -271,6 +271,10 @@ def robustness(df: pd.DataFrame, d: pd.DataFrame, y: str, c: dict) -> pd.DataFra
     m = fit(t, [y], treat="T2P + T3P")
     out["9 terciles (top vs bottom)"] = tidy(m, "T3P")
     out["10 no 2022 wave"] = tidy(fit(d[d.YEAR != 2022], [y]))
+    if y == "rho":  # D2: missing pre-shock wage -> not keeping pace / keeping pace if employed
+        b = d.assign(rho_lo=d.rho.fillna(0.0), rho_hi=d.rho.fillna(d.employed))
+        out["11 missing wage, lower bound"] = tidy(fit(b, ["rho_lo"]))
+        out["11 missing wage, upper bound"] = tidy(fit(b, ["rho_hi"]))
     return pd.DataFrame([{"check": k, **v} for k, v in out.items()])
 
 
