@@ -1,7 +1,7 @@
 # Pre-registration: Paper 3, the worker race (CPS Displaced Worker Supplement strand)
 
-**Status: DRAFT, not frozen.** Items marked **[A#]** are proposals awaiting the author's decision
-(listed in the appendix with alternatives). Nothing in this document was chosen after looking at
+**Status: approved text, not yet frozen.** The author decided A1–A10 on 2026-10-24, all as proposed
+(appendix). Freezing follows the dry run (section 0). Nothing in this document was chosen after looking at
 outcomes: before freezing, only row counts by wave and loss year, code coverage, and correlations
 among exposure measures have been examined (docs/data_sources.md).
 
@@ -38,7 +38,7 @@ not the effect of being displaced, and not the effect of AI on displacement itse
 
 **The race in worker units.** The headline outcome is the program's ρ: re-employed at or above the
 pre-shock wage. Following HANDOFF decision 2, the pre-shock wage is the worker's own real weekly
-earnings at the lost job **[A1]**.
+earnings at the lost job (A1).
 
 ## 2. Hypotheses and how each can fail
 
@@ -47,7 +47,7 @@ change are equally reportable findings. For each confirmatory outcome Y, β is t
 exposure × post in equation (1); exposure is standardized (section 4.1), so β is the post-2022
 change in the outcome per one standard deviation of exposure.
 
-| | Outcome | Null | Smallest effect of interest Δ **[A2]** |
+| | Outcome | Null | Smallest effect of interest Δ (A2) |
 |---|---|---|---|
 | H1 | Employed at survey | β = 0 | 3 percentage points |
 | H2 | Re-employed at ≥ pre-shock real weekly earnings (ρ) | β = 0 | 3 percentage points |
@@ -72,12 +72,12 @@ data/processed/p3/dws_person.parquet; built by `make data-p3`, provenance in dat
 Jan 2024 lost-job earnings come from the Census public-use file (docs/decisions.md 2026-10-24).
 Repeated cross-sections, not a panel.
 
-**Sample (primary)** **[A3]**:
+**Sample (primary)** (A3):
 - Displaced workers as defined by BLS: `DWSTAT == 1` (lost a job in the three prior calendar years
   because of plant closing or moving, insufficient work, or position or shift abolished).
 - Age 20–64 at survey.
 - Loss year known (`DWLASTWRK` 1–3) and in the pre-period 2015–2019 or the post-period 2023–2025
-  **[A4]**:
+  (A4):
   - 2020–2021 losses (COVID) are excluded from the primary sample and enter a robustness check.
   - 2022 losses are excluded: the ChatGPT release (30 Nov 2022) falls inside the year and the
     survey does not give the month. Robustness assigns them to the pre-period.
@@ -96,7 +96,7 @@ come from the 2024 wave (2023) and the 2026 wave (2023–2025).
 ### 4.1 Treatment: exposure of the lost occupation
 
 - **Primary:** Eloundou et al. human-rated β (`eloundou_human_beta`), frozen at commit 0471612, on
-  OCC2010 **[A5]**.
+  OCC2010 (A5).
 - **Standardization:** mean 0, sd 1 across OCC2010 cells weighted by OEWS May 2021 employment. Fixed
   outside the estimation sample, so it does not depend on who is displaced.
 - **Continuous** in the confirmatory model; **terciles** (same weights) for level effects by bin
@@ -162,7 +162,7 @@ outcomes). Nonlinear models only as secondary checks with average marginal effec
   exposure terciles (ES: Moulton).
 - SEs: CR3 (pyfixest `CRV3`) primary; CR1 reported. The wild cluster bootstrap is required only if a
   specification has fewer than 50 clusters (e.g. heterogeneity cells).
-- Weights: DWS supplement weight `DWSUPPWT` primary **[A6]**; unweighted reported alongside. DWS
+- Weights: DWS supplement weight `DWSUPPWT` primary (A6); unweighted reported alongside. DWS
   replicate weights are not used (not verified to exist for the supplement).
 - R reference reproduces each headline estimate (fixest; ES rule R6).
 
@@ -181,10 +181,10 @@ across measures is a finding in itself (literature report).
 - **Same rubric:** Eloundou GPT-4 β; human and GPT-4 α and γ; the pre-2022-task recomputation
   (`elotask_pre2022_human_beta`).
 - **Other O*NET-based:** Felten AIOE (also the pre-generative-AI placebo, per docs/decisions.md;
-  but note it correlates 0.88 with Eloundou, which weakens it as a placebo; see [A8]).
+  but note it correlates 0.88 with Eloundou, which weakens it as a placebo; so Webb robot exposure and RTI are added as placebo treatments (A8)).
 - **Independent sources:** Brynjolfsson–Mitchell–Rock SML (crowd rubric, 2016–17); Webb AI
   (patents to 2019), v0.2 percentiles primary for Webb, v0.1 reported.
-- **ORIV (secondary)** **[A7]**: Eloundou human β instrumented by SML and vice versa (obviously
+- **ORIV (secondary)** (A7): Eloundou human β instrumented by SML and vice versa (obviously
   related IV, stacked; linearmodels), with effective F, LIML and Anderson–Rubin intervals (ES:
   weak IV). Pre-specified diagnostics: correlation and implied reliability ratio. Webb is not used
   as an instrument: its AI score is almost uncorrelated with the others on OCC2010 (Spearman 0.08
@@ -235,7 +235,7 @@ across measures is a finding in itself (literature report).
   ≥ 3 years. RIF / unconditional quantile regression for the replacement ratio at the 25th, 50th
   and 75th percentiles.
 - **Augmentation vs automation:** no pre-2022 measure separates them. A split by Eloundou's GPT-4
-  automation rubric (T0–T4, rated 2023) is **exploratory** only **[A9]**.
+  automation rubric (T0–T4, rated 2023) is **exploratory** only (A9).
 
 ## 12. Power
 
@@ -265,11 +265,11 @@ cross-checks in tests/crosscheck (CLAUDE.md).
 
 The task distance of actual switches (matched CPS monthly panels, SIPP; Gathmann–Schönberg
 distance; destination exposure from Paper 2) and the long-horizon earnings path (PSID, SIPP) get
-their own pre-registration before their outcome data are examined **[A10]**.
+their own pre-registration before their outcome data are examined (A10).
 
 ## Appendix: decisions for the author
 
-| # | Choice | Proposed | Alternatives |
+| # | Choice | Decision (2026-10-24 unless open) | Alternatives considered |
 |---|---|---|---|
 | A1 | Pre-shock wage in ρ | Worker's own real lost-job weekly earnings | Occupation's pre-2022 median wage (OEWS 2021) |
 | A2 | Smallest effects of interest | 3 pp (H1, H2), 2 weeks (H3), per sd of exposure | Other values; or no equivalence test, only "detected / not detected" |
@@ -278,6 +278,6 @@ their own pre-registration before their outcome data are examined **[A10]**.
 | A5 | Primary exposure variant | Eloundou human β | GPT-4 β; pre-2022-task recomputation |
 | A6 | Weights | `DWSUPPWT` primary, unweighted alongside | Unweighted primary |
 | A7 | ORIV pair | Eloundou human β with SML; Webb reported separately | Include Webb; no ORIV |
-| A8 | Placebo treatments | Webb robots and RTI added to AIOE | AIOE only, as decided 2026-10-24 |
+| A8 | Placebo treatments | Webb robots and RTI added to AIOE | AIOE only (the 2026-10-24 decision, now extended) |
 | A9 | Augmentation vs automation | Exploratory only | Pre-specified secondary using the T-rubric |
 | A10 | Scope | DWS strand only; switch distance and long horizon later | One document for all strands |
