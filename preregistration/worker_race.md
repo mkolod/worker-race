@@ -205,8 +205,14 @@ across measures is a finding in itself (literature report).
   as an instrument: its AI score is almost uncorrelated with the others on OCC2010 (Spearman 0.08
   with Eloundou), so it does not measure the same latent exposure; it is reported as a separate
   construct.
-- **Terciles:** misclassification is non-classical; report Kane–Rouse–Staiger-type bounds
-  (ES: errors in variables).
+- **Terciles:** misclassification of a binary regressor is non-classical, so for the top vs
+  bottom tercile × post contrast report (Kane–Rouse–Staiger 1999; Black–Berger–Scott 2000): OLS on
+  the primary terciles (biased toward zero), OLS on the people whose primary and SML terciles agree
+  (less so), and IV using SML-tercile × post as the second report (biased away from zero), with the
+  first-stage F and the share of agreeing reports. The effect lies between the larger-magnitude OLS
+  and the IV estimate if the two reports' errors are independent of each other and of the outcome
+  and the misclassification rates sum to less than one; if the OLS and IV signs differ, no bound is
+  reported (ES: errors in variables).
 - **Blinded human-coded validation subsample** (program_plan.md), designed here before any rating:
   25 OCC2010 occupations drawn at random from each primary-exposure tercile among the lost
   occupations in the primary sample, 2 Core tasks drawn at random from each occupation's tasks in

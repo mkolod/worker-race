@@ -30,7 +30,7 @@ dependence that is not.
 | 95% coverage within 93–97% | 95.0–97.4% in all 15 standard scenario × outcome cells; 95.2–97.6% under the stress scenarios (CR3 is slightly conservative). |
 | Permuted exposure rejects at about the nominal rate | 4.4–5.0%. |
 | β = 0 rejects at about 5% | 2.6–4.6% (standard), 3.0–4.8% (stress). |
-| Secondary analyses run end to end | Balance, level effects by tercile, heterogeneity (BH), ORIV (stacked IV, LIML, first-stage F), Manski bounds, duration (cloglog; R frailty agrees), RIF quantiles, secondary outcomes, HonestDiD, DRDID, fixest cross-check (β equal to 6 decimals). Lee-type bounds pending (licence question). |
+| Every pre-specified estimate runs end to end | `p3_dws.run_all`, the same function `p3_run` applies to the real outcomes after the freeze, for all three confirmatory outcomes: H1–H3 with CR3 and CR1 and Romano–Wolf, event studies and pretests, acceleration, placebo date and treatments, every exposure measure, robustness 1–11, balance, tercile level effects, heterogeneity (BH), ORIV, Manski, misclassification bounds, duration (cloglog; R frailty agrees), RIF quantiles, secondary outcomes, Lee-type bounds (log replacement and weeks among the re-employed), HonestDiD, DRDID, fixest cross-check (β equal to 6 decimals). About 13 minutes per pass. |
 
 Runtime: about 40 s per replication under full load (CR3 refits leave-one-cluster-out), 1 h 25 min on
 15 processes for the first run. A closed-form CR3 with the fixed effects partialled out once was
