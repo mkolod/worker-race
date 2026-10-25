@@ -1,0 +1,283 @@
+# Pre-registration: Paper 3, the worker race (CPS Displaced Worker Supplement strand)
+
+**Status: DRAFT, not frozen.** Items marked **[A#]** are proposals awaiting the author's decision
+(listed in the appendix with alternatives). Nothing in this document was chosen after looking at
+outcomes: before freezing, only row counts by wave and loss year, code coverage, and correlations
+among exposure measures have been examined (docs/data_sources.md).
+
+Sources of design rules: docs/program_plan.md (Paper 3, the race in worker units),
+docs/econometrics_standards.md (ES), docs/decisions.md, docs/HANDOFF.md.
+
+## 0. Procedure and freezing
+
+1. The author approves this document (PR review); open [A#] items are resolved in the text.
+2. Analysis code for every pre-specified estimate is written and run end to end on **simulated
+   outcomes** (known effects, section 13) and on **permuted outcomes** (exposure shuffled across
+   occupations). Real outcome columns are not read by the analysis code before step 4.
+3. The minimum detectable effects (section 12) are computed from the sample's size and exposure
+   distribution, with no outcome data, and added here.
+4. Freeze: the approved document, the analysis code and `config/p3_prereg.yaml` (codes and cut-offs
+   referenced below) are merged to main and tagged `prereg-p3-v1`; the tag, commit and the
+   document's sha256 are logged in docs/decisions.md. Only then are real outcomes used.
+5. Any later change is a deviation: logged in docs/decisions.md with date and reason, and results
+   are reported both ways. Analyses not listed here are labelled exploratory.
+
+An external registry (OSF, AEA) would add a public timestamp but publishes the design; that is the
+author's call and is not part of this procedure unless decided.
+
+## 1. Question and estimand
+
+**Question (program_plan.md, Paper 3).** Do workers displaced from AI-exposed occupations recover
+their earning power as well as other displaced workers, and did that change after generative AI
+(ChatGPT, 30 Nov 2022)?
+
+**Estimand.** The change, from pre-2022 to post-2022 job losses, in the gradient of displaced
+workers' outcomes with respect to the AI exposure of the lost occupation, within lost occupation
+and within industry-by-loss-year. It is a difference in exposure gradients among displaced workers,
+not the effect of being displaced, and not the effect of AI on displacement itself.
+
+**The race in worker units.** The headline outcome is the program's ρ: re-employed at or above the
+pre-shock wage. Following HANDOFF decision 2, the pre-shock wage is the worker's own real weekly
+earnings at the lost job **[A1]**.
+
+## 2. Hypotheses and how each can fail
+
+All tests are two-sided. No direction is presumed: a gradient that worsens, improves or does not
+change are equally reportable findings. For each confirmatory outcome Y, β is the coefficient on
+exposure × post in equation (1); exposure is standardized (section 4.1), so β is the post-2022
+change in the outcome per one standard deviation of exposure.
+
+| | Outcome | Null | Smallest effect of interest Δ **[A2]** |
+|---|---|---|---|
+| H1 | Employed at survey | β = 0 | 3 percentage points |
+| H2 | Re-employed at ≥ pre-shock real weekly earnings (ρ) | β = 0 | 3 percentage points |
+| H3 | Weeks without work since the loss (harmonized, section 4.2) | β = 0 | 2 weeks |
+
+**Decision rule, fixed in advance, for each H (with Romano–Wolf adjusted p-values, section 7):**
+- *Change detected:* adjusted p < 0.05; reported with its sign, whichever it is.
+- *No change of practical size:* the 90% confidence interval lies inside (−Δ, +Δ)
+  (two one-sided tests at 5%).
+- *Inconclusive:* neither. Reported as such, not as "no effect".
+
+**How the paper's central claim can fail.** If H1–H3 all fall in "no change of practical size",
+the conclusion is that, through 2025 losses, displaced workers from AI-exposed occupations did no
+worse and no better, relative to other displaced workers, than before 2022. If pre-trends or
+placebo tests fail (section 9), the design cannot separate AI from other forces and the post-2022
+estimates are reported as descriptive only.
+
+## 3. Data and sample
+
+**Data.** IPUMS CPS January supplements 2018, 2020, 2022, 2024, 2026 (extract 2,
+data/processed/p3/dws_person.parquet; built by `make data-p3`, provenance in data/provenance.jsonl).
+Jan 2024 lost-job earnings come from the Census public-use file (docs/decisions.md 2026-10-24).
+Repeated cross-sections, not a panel.
+
+**Sample (primary)** **[A3]**:
+- Displaced workers as defined by BLS: `DWSTAT == 1` (lost a job in the three prior calendar years
+  because of plant closing or moving, insufficient work, or position or shift abolished).
+- Age 20–64 at survey.
+- Loss year known (`DWLASTWRK` 1–3) and in the pre-period 2015–2019 or the post-period 2023–2025
+  **[A4]**:
+  - 2020–2021 losses (COVID) are excluded from the primary sample and enter a robustness check.
+  - 2022 losses are excluded: the ChatGPT release (30 Nov 2022) falls inside the year and the
+    survey does not give the month. Robustness assigns them to the pre-period.
+- Lost occupation mapped to OCC2010 and scored by the primary exposure measure (unknown occupation,
+  code 9990, is excluded; 342 people across all job losers).
+- Lost job a wage or salary job: `DWCLASS` 1–3 (government, private for-profit, private
+  non-profit). This drops unpaid family work (code 5) and unknown class (96–99), about 2% of
+  displaced workers; no displaced worker has a self-employed lost job (code 4).
+
+Counts in the pipeline before the age and class restrictions (DWREAS 1–3, any DWSTAT): 4,838
+losses in 2015–2019 and 2,505 in 2023–2025; 417 distinct lost OCC2010 codes. Post-period losses
+come from the 2024 wave (2023) and the 2026 wave (2023–2025).
+
+## 4. Variables
+
+### 4.1 Treatment: exposure of the lost occupation
+
+- **Primary:** Eloundou et al. human-rated β (`eloundou_human_beta`), frozen at commit 0471612, on
+  OCC2010 **[A5]**.
+- **Standardization:** mean 0, sd 1 across OCC2010 cells weighted by OEWS May 2021 employment. Fixed
+  outside the estimation sample, so it does not depend on who is displaced.
+- **Continuous** in the confirmatory model; **terciles** (same weights) for level effects by bin
+  (ES: continuous intensity) and for the selection bounds.
+
+### 4.2 Outcomes
+
+Earnings are deflated by CPI-U (all items, not seasonally adjusted, FRED CPIAUCNS): lost-job
+earnings by the loss year's annual average, current earnings by January of the survey year.
+
+| Outcome | Definition |
+|---|---|
+| Employed at survey (H1) | `EMPSTAT` in {10, 12} |
+| ρ (H2) | Employed at survey and real `DWWEEKC` ≥ real `DWWEEKL`; 0 if not employed; missing if `DWWEEKL` is missing |
+| Weeks without work (H3) | `DWWKSUN`, capped at 52 in every wave (the lowest top-code across waves: 52, 52, 77, 54, 54) |
+| Log earnings replacement (secondary) | log real `DWWEEKC` − log real `DWWEEKL`, re-employed only |
+| Re-employed full time (secondary) | Employed at survey and `DWHRSWKC` ≥ 35 |
+| Same occupation (secondary) | Re-employed and current OCC2010 = lost OCC2010 |
+
+**Top-codes.** Weekly earnings top-codes differ by wave (lost and current 2884.61 through 2022;
+in 2024 lost 11317.25 (Census file) and current 6675.12; in 2026 lost 5280 and current 6675.12). For ρ and the
+replacement ratio, both earnings are capped at 2884.61 nominal in every wave before deflating, and
+pairs with either side at that cap are flagged; robustness drops flagged pairs (ES: censoring).
+
+### 4.3 Controls
+
+Pre-determined or measured at the lost job only. Never re-employment industry or occupation (ES:
+bad controls).
+- Fixed effects: lost OCC2010 (absorbs the exposure main effect); lost major industry (DWIND1990
+  grouped to about 13 sectors) × loss year (absorbs industry shocks, including the 2022–23 rate
+  shock, so β uses within-industry variation as program_plan.md requires); years since loss (1, 2, 3);
+  state.
+- Covariates: age (5-year bins), sex, race and Hispanic origin, education (4 groups), marital status,
+  tenure at the lost job (`DWYEARS`, bins 0–2, 3–5, 6–10, 11+), full-time at the lost job
+  (`DWFULLTIME`).
+
+## 5. Identification and estimating equation
+
+(1)  Y_i = β · (E_o(i) × Post_ℓ(i)) + α_o(i) + γ_ind(i)×ℓ(i) + δ_s(i) + η_state(i) + X_i′θ + ε_i
+
+o = lost OCC2010, ℓ = loss year, s = years since loss. Post = 1 for ℓ ≥ 2023.
+
+**Identifying assumption.** Absent generative AI, the exposure gradient of displaced workers'
+outcomes, within occupation and industry-by-year, would have followed its pre-2022 path
+(parallel trends in exposure intensity). Continuous-treatment DiD also needs that the gradient
+compares like with like across exposure levels; ES requires level effects by exposure bin and a
+test for selection on gains, reported with the main estimate.
+
+**Threats and what answers each:**
+- Rate shock and tech layoffs: industry × loss-year FE; tech-exclusion robustness.
+- Composition of who is displaced changing with exposure: balance of pre-determined covariates by
+  exposure tercile × period; doubly robust DiD (Sant'Anna–Zhao) on tercile contrasts as secondary.
+- Post-period loss years observed at different horizons: years-since-loss FE; robustness
+  interacts them with exposure.
+- Non-AI forces with a 2022 break by exposure: placebo treatments (section 9).
+
+**Linear probability models** for binary outcomes (coefficients are the estimand; ES: binary
+outcomes). Nonlinear models only as secondary checks with average marginal effects.
+
+## 6. Inference
+
+- Clusters: lost OCC2010 (treatment varies at occupation level; about 400 clusters). Never on
+  exposure terciles (ES: Moulton).
+- SEs: CR3 (pyfixest `CRV3`) primary; CR1 reported. The wild cluster bootstrap is required only if a
+  specification has fewer than 50 clusters (e.g. heterogeneity cells).
+- Weights: DWS supplement weight `DWSUPPWT` primary **[A6]**; unweighted reported alongside. DWS
+  replicate weights are not used (not verified to exist for the supplement).
+- R reference reproduces each headline estimate (fixest; ES rule R6).
+
+## 7. Multiple testing
+
+- **Confirmatory family:** H1, H2, H3 (three OLS estimates of β in equation 1). Romano–Wolf
+  step-down adjusted p-values (pyfixest `rwolf`).
+- **Secondary families** (each Benjamini–Hochberg at 10%): secondary outcomes; heterogeneity
+  (section 11); exposure-measure comparison (section 8).
+
+## 8. Measurement error and the other exposure measures
+
+All coefficients below are reported in one table and one figure, whatever they show; the spread
+across measures is a finding in itself (literature report).
+
+- **Same rubric:** Eloundou GPT-4 β; human and GPT-4 α and γ; the pre-2022-task recomputation
+  (`elotask_pre2022_human_beta`).
+- **Other O*NET-based:** Felten AIOE (also the pre-generative-AI placebo, per docs/decisions.md;
+  but note it correlates 0.88 with Eloundou, which weakens it as a placebo; see [A8]).
+- **Independent sources:** Brynjolfsson–Mitchell–Rock SML (crowd rubric, 2016–17); Webb AI
+  (patents to 2019), v0.2 percentiles primary for Webb, v0.1 reported.
+- **ORIV (secondary)** **[A7]**: Eloundou human β instrumented by SML and vice versa (obviously
+  related IV, stacked; linearmodels), with effective F, LIML and Anderson–Rubin intervals (ES:
+  weak IV). Pre-specified diagnostics: correlation and implied reliability ratio. Webb is not used
+  as an instrument: its AI score is almost uncorrelated with the others on OCC2010 (Spearman 0.08
+  with Eloundou), so it does not measure the same latent exposure; it is reported as a separate
+  construct.
+- **Terciles:** misclassification is non-classical; report Kane–Rouse–Staiger-type bounds
+  (ES: errors in variables).
+- Blinded human-coded validation subsample of exposure (program_plan.md): designed and run before
+  freezing; its agreement statistics are reported.
+
+## 9. Pre-trends and placebo tests
+
+- **Event study.** Replace E × Post by E × loss-year indicators, reference 2019, for
+  ℓ ∈ {2015, …, 2018, 2023, 2024, 2025}. Pre-period coefficients are shown; Rambachan–Roth
+  relative-magnitude sensitivity with M̄ = 1 primary, also 0.5 and 2 (HonestDiD; ES: pre-trends).
+  Pretesting does not select the specification (ES: pretest bias).
+- **Placebo date.** Within 2015–2019 only, a fake break at ℓ ≥ 2018 using equation (1).
+- **Placebo treatments** (no reason for a 2022 break in their gradient): Webb robot exposure; the
+  Autor–Dorn routine task intensity; AIOE (per docs/decisions.md, with the caveat in section 8).
+- **Consequence, fixed now:** if the joint test of pre-period coefficients rejects at 5% and the
+  Rambachan–Roth interval at M̄ = 1 includes zero, H1–H3 results are reported as descriptive, not
+  causal.
+
+## 10. Robustness (all reported)
+
+1. Include 2020–2021 losses (COVID years with their own E × year terms).
+2. Assign 2022 losses to the pre-period.
+3. Exclude lost jobs in tech (DWIND1990 codes for communications and computer and data processing
+   services; code list in config/p3_prereg.yaml).
+4. Detailed lost-industry × post FE instead of major industry × loss year.
+5. Exposure × years-since-loss interactions.
+6. Unweighted.
+7. Drop earnings pairs at the top-code cap.
+8. Long-tenured displaced only (tenure ≥ 3 years, the BLS headline definition).
+9. Exposure terciles instead of continuous.
+10. Drop the 2022 wave entirely (ES: repeated cross-sections).
+
+## 11. Secondary analyses
+
+- **Level effects by exposure bin** (terciles × post), for each confirmatory outcome.
+- **Duration:** weeks without work as a grouped duration, complementary log-log with frailty
+  (statsmodels GLM; R coxme reference), heaping at 4-week multiples treated as interval-censored;
+  competing risks re-employed in same vs different occupation (Fine–Gray, R survival).
+- **Conditional earnings:** log replacement among the re-employed, with Lee-type bounds
+  (Semenova generalized Lee bounds on exposure terciles, vendored and tested) and Manski bounds;
+  stated to cover only the always-re-employed (ES: selection).
+- **Heterogeneity (pre-specified):** age (20–34, 35–54, 55–64), college degree vs not, sex, tenure
+  ≥ 3 years. RIF / unconditional quantile regression for the replacement ratio at the 25th, 50th
+  and 75th percentiles.
+- **Augmentation vs automation:** no pre-2022 measure separates them. A split by Eloundou's GPT-4
+  automation rubric (T0–T4, rated 2023) is **exploratory** only **[A9]**.
+
+## 12. Power
+
+Before freezing, minimum detectable effects (80% power, 5% two-sided) for β in H1–H3 are computed
+from the sample sizes, the exposure distribution, the fixed effects and the clustering, with outcome
+variances taken from published BLS DWS aggregates, not from the microdata. If an MDE exceeds Δ,
+that hypothesis is stated in advance as unlikely to reach a "no change of practical size"
+conclusion.
+
+## 13. Dry run on simulated outcomes
+
+The full analysis runs on outcomes simulated on the real covariates and exposure with known β
+(zero, ±Δ, ±2Δ), and on permuted exposure. Pass criteria: estimates recover the known β within
+simulation error; nominal coverage of 95% intervals within 93–97% over at least 500 replications;
+permuted runs reject at about the nominal rate. Estimator tests go in tests/estimators, Python–R
+cross-checks in tests/crosscheck (CLAUDE.md).
+
+## 14. Reporting
+
+- Every estimate listed here goes to papers/p3_worker_race/analysis/findings.yaml, whatever its
+  sign or significance, with its SE, CI, N and clusters.
+- Findings that displaced workers from exposed occupations fared worse, better or no differently
+  get equal prominence (HANDOFF decision 1).
+- Exploratory analyses are reported in their own section and never relabelled as confirmatory.
+
+## 15. Out of scope for this document
+
+The task distance of actual switches (matched CPS monthly panels, SIPP; Gathmann–Schönberg
+distance; destination exposure from Paper 2) and the long-horizon earnings path (PSID, SIPP) get
+their own pre-registration before their outcome data are examined **[A10]**.
+
+## Appendix: decisions for the author
+
+| # | Choice | Proposed | Alternatives |
+|---|---|---|---|
+| A1 | Pre-shock wage in ρ | Worker's own real lost-job weekly earnings | Occupation's pre-2022 median wage (OEWS 2021) |
+| A2 | Smallest effects of interest | 3 pp (H1, H2), 2 weeks (H3), per sd of exposure | Other values; or no equivalence test, only "detected / not detected" |
+| A3 | Sample | BLS displaced (`DWSTAT` 1), age 20–64, any tenure | All job losers (DWREAS 1–6); long-tenured only; age 25–64 |
+| A4 | Periods | Pre 2015–2019, post 2023–2025; 2020–21 and 2022 out (in robustness) | 2022 losses in the pre-period; COVID years dummied in the primary |
+| A5 | Primary exposure variant | Eloundou human β | GPT-4 β; pre-2022-task recomputation |
+| A6 | Weights | `DWSUPPWT` primary, unweighted alongside | Unweighted primary |
+| A7 | ORIV pair | Eloundou human β with SML; Webb reported separately | Include Webb; no ORIV |
+| A8 | Placebo treatments | Webb robots and RTI added to AIOE | AIOE only, as decided 2026-10-24 |
+| A9 | Augmentation vs automation | Exploratory only | Pre-specified secondary using the T-rubric |
+| A10 | Scope | DWS strand only; switch distance and long horizon later | One document for all strands |
