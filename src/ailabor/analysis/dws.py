@@ -30,11 +30,12 @@ PREDETERMINED = ["YEAR", "DWSTAT", "DWREAS", "AGE", "SEX", "RACE", "HISPAN", "ED
                  "STATEFIP", "DWCLASS", "DWIND1990", "DWYEARS", "DWFULLTIME", "DWWEEKL",
                  "DWWEEKL_topcoded", "DWSUPPWT", "WTFINL", "loss_year", "lost_occ2010"]
 # Outcomes: never read before the freeze.
-OUTCOMES = ["EMPSTAT", "DWWEEKC", "DWWKSUN", "DWHRSWKC", "OCC2010"]
+OUTCOMES = ["EMPSTAT", "DWWEEKC", "DWWEEKC_topcoded", "DWWKSUN", "DWWKSUN_special", "DWHRSWKC",
+            "OCC2010"]
 
 COVARIATE_FE = ["age_bin", "sex", "eth", "educ_g", "married", "tenure_bin", "ft_lost"]
 FE = "lost_occ2010 + sector^loss_year + years_since + STATEFIP + " + " + ".join(COVARIATE_FE)
-CONFIRMATORY = {"employed": "H1", "rho": "H2", "weeks": "H3"}
+CONFIRMATORY = {"employed": "H1", "rho": "H2", "long_spell": "H3"}
 
 
 def cfg() -> dict:
@@ -59,6 +60,53 @@ def load(real_outcomes: bool = False) -> pd.DataFrame:
 
 
 # --- sample and variables (sections 3, 4) ---------------------------------------------------------
+
+def cpi() -> pd.Series:
+    """CPI-U NSA (FRED CPIAUCNS), monthly, indexed by Timestamp."""
+    f = io.latest_pull("fred_cpi") / "CPIAUCNS.csv"
+    c = pd.read_csv(f, parse_dates=["observation_date"])
+    return c.set_index("observation_date").CPIAUCNS.astype(float)
+
+
+def outcomes(d: pd.DataFrame, cpi_m: pd.Series, c: dict) -> pd.DataFrame:
+    """Section 4.2 outcomes from the real outcome columns (used only after the freeze).
+
+    employed: EMPSTAT 10/12. rho: employed and real current weekly earnings >= real lost-job weekly
+    earnings, 0 if not employed, missing without lost-job earnings (or an employed person's current
+    earnings). Both earnings are capped at the nominal cap before deflating (lost: loss-year annual
+    CPI; current: January of the survey year); pair_topcoded flags either side at the cap.
+    long_spell (H3): 1 if not employed and never asked the weeks question (has not worked since the
+    loss), or re-employed after more than 26 weeks; 0 if re-employed within 26 weeks; missing if the
+    weeks answer is don't know / refused / no response, or the loss is under two calendar years
+    before the survey. Secondary: log_repl, fulltime, same_occ, weeks_reemp.
+    """
+    o = c["outcomes"]
+    d = d.copy()
+    d["employed"] = d.EMPSTAT.isin(o["employed_empstat"]).astype(float)
+    annual = cpi_m.groupby(cpi_m.index.year).mean()
+    january = cpi_m[cpi_m.index.month == 1]
+    january.index = january.index.year
+    cap = o["earnings_cap_nominal"]
+    lost = d.DWWEEKL.clip(upper=cap) / d.loss_year.map(annual)
+    cur = d.DWWEEKC.clip(upper=cap) / d.YEAR.map(january)
+    d["pair_topcoded"] = ((d.DWWEEKL >= cap) | (d.DWWEEKC >= cap)).fillna(False).astype(bool)
+    rho = pd.Series(np.where(d.employed == 1, (cur >= lost).astype(float), 0.0), index=d.index)
+    rho[d.DWWEEKL.isna() | ((d.employed == 1) & d.DWWEEKC.isna())] = np.nan
+    d["rho"] = rho
+    weeks = d.DWWKSUN
+    never = (d.employed == 0) & (d.DWWKSUN_special == o["dwwksun_niu"])
+    spell = pd.Series(np.nan, index=d.index)
+    spell[weeks.notna()] = (weeks[weeks.notna()] > o["long_spell_weeks"]).astype(float)
+    spell[never] = 1.0
+    spell[d.years_since < o["long_spell_min_years_since"]] = np.nan
+    d["long_spell"] = spell
+    ok = (d.employed == 1) & (cur > 0) & (lost > 0)
+    d["log_repl"] = np.log(cur.where(ok)) - np.log(lost.where(ok))
+    d["fulltime"] = ((d.employed == 1) & (d.DWHRSWKC >= c["outcomes"]["fulltime_hours"])).astype(float)
+    d["same_occ"] = ((d.employed == 1) & (d.OCC2010 == d.lost_occ2010)).astype(float)
+    d["weeks_reemp"] = weeks.clip(upper=o["weeks_cap"])
+    return d
+
 
 def sector(dwind1990: pd.Series, groups: dict) -> pd.Series:
     out = pd.Series("unknown_or_other", index=dwind1990.index, dtype=object)
@@ -97,6 +145,7 @@ def prepare(df: pd.DataFrame, c: dict, period: str = "primary") -> pd.DataFrame:
     d = df[(df.DWSTAT == s["dwstat"]) & df.AGE.between(*s["age"]) & df.DWCLASS.isin(s["dwclass"])
            & df.loss_year.isin(years) & df.lost_occ2010.notna()
            & df[c["exposure"]["primary"]].notna()].copy()
+    d["loss_year"] = d.loss_year.astype(int)
     d["post"] = (d.loss_year >= s["post_from"]).astype(int)
     d["years_since"] = (d.YEAR - d.loss_year).astype(int)
     d["sector"] = sector(d.DWIND1990, c["industry_groups"])
@@ -195,7 +244,7 @@ def confirmatory(d: pd.DataFrame, c: dict, rw_reps: int = 999, seed: int = 20261
 
 def event_study(d: pd.DataFrame, y: str, ref: int = 2019) -> tuple[pd.DataFrame, dict]:
     """Section 9: E x loss-year terms (reference 2019) and the joint pre-period test."""
-    d = d.copy()
+    d = d[d[y].notna()].copy()  # H3 has no 2025 cohort: use the loss years the outcome covers
     years = sorted(set(d.loss_year) - {ref})
     terms = []
     for j in years:
@@ -215,11 +264,14 @@ def event_study(d: pd.DataFrame, y: str, ref: int = 2019) -> tuple[pd.DataFrame,
 def acceleration(d: pd.DataFrame, y: str) -> dict:
     """Section 11 (A11): kappa, the change in the exposure gap per post-2022 loss year, with lambda,
     the same slope within 2015-2019, and kappa - lambda. Exposure x years-since-loss terms included."""
-    d = d.copy()
+    d = d[d[y].notna()].copy()
     d["EP_trend"] = d.EP * (d.loss_year - 2024)
     d["Epre_trend"] = d.E * (1 - d.post) * (d.loss_year - 2017)
-    d["E_ys2"], d["E_ys3"] = d.E * (d.years_since == 2), d.E * (d.years_since == 3)
-    m = fit(d, [y], extra="EP_trend + Epre_trend + E_ys2 + E_ys3")
+    ys_terms = []
+    for k in sorted(d.years_since.unique())[1:]:  # lowest years-since level is the reference
+        d[f"E_ys{k}"] = d.E * (d.years_since == k)
+        ys_terms.append(f"E_ys{k}")
+    m = fit(d, [y], extra=" + ".join(["EP_trend", "Epre_trend", *ys_terms]))
     names = list(m.coef().index)
     i, j = names.index("EP_trend"), names.index("Epre_trend")
     diff = float(m.coef()["EP_trend"] - m.coef()["Epre_trend"])
@@ -291,3 +343,198 @@ def add_terciles(d: pd.DataFrame, c: dict) -> pd.DataFrame:
     raw = d[c["exposure"]["primary"]]
     d["E_tercile"] = 1 + (raw > cuts[0]).astype(int) + (raw > cuts[1]).astype(int)
     return d
+
+
+# --- secondary analyses (sections 5, 8, 11) ------------------------------------------------------
+
+BALANCE = {"age": "AGE", "female": "SEX", "college": "EDUC", "married": "MARST",
+           "tenure": "DWYEARS", "fulltime_lost": "DWFULLTIME", "lost_wage_missing": "DWWEEKL"}
+
+
+def balance(d: pd.DataFrame) -> pd.DataFrame:
+    """Section 5: pre-determined covariates regressed on E x Post with the design's FE (without the
+    covariate FE). A non-zero coefficient means the composition of displaced workers by exposure
+    changed after 2022."""
+    b = d.assign(age=d.AGE.astype(float), female=(d.SEX == 2).astype(float),
+                 college=(d.EDUC >= 111).astype(float), married=d.married.astype(float),
+                 tenure=d.DWYEARS.astype(float), fulltime_lost=(d.DWFULLTIME == 2).astype(float),
+                 lost_wage_missing=d.DWWEEKL.isna().astype(float))
+    fe = "lost_occ2010 + sector^loss_year + years_since + STATEFIP"
+    rows = []
+    for name in BALANCE:
+        s = b[b[name].notna()]
+        rows.append({"covariate": name, **tidy(fit(s, [name], fe=fe))})
+    return pd.DataFrame(rows)
+
+
+def level_effects(d: pd.DataFrame, y: str) -> pd.DataFrame:
+    """Section 11: tercile x post contrasts (middle and top vs bottom tercile)."""
+    t = d.assign(T2P=(d.E_tercile == 2) * d.post, T3P=(d.E_tercile == 3) * d.post)
+    m = fit(t[t[y].notna()], [y], treat="T2P + T3P")
+    return pd.DataFrame([{"outcome": y, "contrast": k, **tidy(m, k)} for k in ("T2P", "T3P")])
+
+
+HETEROGENEITY = {
+    "age_20_34": lambda d: d.AGE < 35, "age_35_54": lambda d: d.AGE.between(35, 54),
+    "age_55_64": lambda d: d.AGE >= 55, "college": lambda d: d.EDUC >= 111,
+    "no_college": lambda d: d.EDUC < 111, "female": lambda d: d.SEX == 2,
+    "male": lambda d: d.SEX == 1, "tenure_3plus": lambda d: d.DWYEARS >= 3,
+    "tenure_under3": lambda d: d.DWYEARS < 3}
+
+
+def heterogeneity(d: pd.DataFrame, y: str) -> pd.DataFrame:
+    """Section 11: equation (1) within each pre-specified group; BH q-values across the family."""
+    rows = []
+    for name, f in HETEROGENEITY.items():
+        s = d[f(d).fillna(False) & d[y].notna()]
+        rows.append({"outcome": y, "group": name, **tidy(fit(s, [y]))})
+    out = pd.DataFrame(rows)
+    out["q_bh"] = bh(out.p.to_numpy())
+    return out
+
+
+def bh(p: np.ndarray) -> np.ndarray:
+    """Benjamini-Hochberg adjusted p-values (q-values)."""
+    n = len(p)
+    order = np.argsort(p)
+    q = p[order] * n / np.arange(1, n + 1)
+    q = np.minimum.accumulate(q[::-1])[::-1]
+    out = np.empty(n)
+    out[order] = np.minimum(q, 1.0)
+    return out
+
+
+def oriv(d: pd.DataFrame, y: str, c: dict) -> dict:
+    """Section 8 (A7): obviously related IV (Gillen-Snowberg-Yariv 2019) for two exposure measures.
+
+    Stacked data: each person appears twice; in copy 1 measure A x Post is instrumented by B x Post,
+    in copy 2 the reverse; the coefficient is constrained equal and FE are interacted with the copy.
+    The weighted FWL transform absorbs the FE (per copy), then linearmodels IV2SLS / IVLIML with
+    clustering by lost occupation. Reports the stacked IV estimate, LIML, first-stage F, the
+    correlation of the two measures across people and the implied reliability ratios.
+    """
+    from linearmodels.iv import IV2SLS, IVLIML
+    za, zb = (f"z_{x.removeprefix('exp_')}" for x in c["exposure"]["oriv_pair"])
+    s = d[d[y].notna() & d[za].notna() & d[zb].notna()].copy()
+    s["XA"], s["XB"] = s[za] * s.post, s[zb] * s.post
+    parts = []
+    for k, (x, z) in enumerate((("XA", "XB"), ("XB", "XA"))):
+        t = fwl_weighted(s, [y, x, z])
+        t = t.rename(columns={x: "X", z: "Z"})
+        t["copy"] = k
+        parts.append(t)
+    st = pd.concat(parts, ignore_index=True)
+    clusters = st.lost_occ2010.to_numpy()
+    iv = IV2SLS(st[y], None, st[["X"]], st[["Z"]]).fit(cov_type="clustered", clusters=clusters)
+    liml = IVLIML(st[y], None, st[["X"]], st[["Z"]]).fit(cov_type="clustered", clusters=clusters)
+    r = np.corrcoef(s.XA, s.XB)[0, 1]
+    ols_a = tidy(fit(s.assign(EP=s.XA), [y]))
+    ols_b = tidy(fit(s.assign(EP=s.XB), [y]))
+    return {"outcome": y, "oriv_beta": float(iv.params["X"]), "oriv_se": float(iv.std_errors["X"]),
+            "liml_beta": float(liml.params["X"]), "liml_se": float(liml.std_errors["X"]),
+            "first_stage_F": float(iv.first_stage.diagnostics["f.stat"].iloc[0]),
+            "corr_measures": float(r), "ols_a": ols_a["beta"], "ols_b": ols_b["beta"],
+            "reliability_a_implied": float(ols_a["beta"] / iv.params["X"]) if iv.params["X"] else None}
+
+
+def manski_rho(d: pd.DataFrame) -> dict:
+    """Worst/best-case bounds on the share keeping pace where rho is missing, by tercile x period."""
+    g = d.groupby(["E_tercile", "post"])
+    lo = g.apply(lambda x: x.rho.fillna(0).mean(), include_groups=False)
+    hi = g.apply(lambda x: x.rho.fillna(1).mean(), include_groups=False)
+    return pd.DataFrame({"lower": lo, "upper": hi}).reset_index().to_dict("records")
+
+
+def event_study_vcov(d: pd.DataFrame, y: str, ref: int = 2019) -> dict:
+    """Event-study coefficients and their CR3 covariance, ordered by loss year, for HonestDiD."""
+    d = d[d[y].notna()].copy()  # H3 has no 2025 cohort: use the loss years the outcome covers
+    years = sorted(set(d.loss_year) - {ref})
+    terms = []
+    for j in years:
+        d[f"E_{j}"] = d.E * (d.loss_year == j)
+        terms.append(f"E_{j}")
+    m = fit(d, [y], treat=" + ".join(terms))
+    idx = [list(m.coef().index).index(t) for t in terms]
+    return {"years": years, "beta": [float(m.coef()[t]) for t in terms],
+            "vcov": m._vcov[np.ix_(idx, idx)].tolist(),
+            "n_pre": sum(j < ref for j in years), "n_post": sum(j > ref for j in years)}
+
+
+def r_reference(d: pd.DataFrame, workdir) -> dict:
+    """Run R/p3_reference.R (fixest cross-check, HonestDiD, DRDID) on the analysis sample."""
+    import json
+    workdir.mkdir(parents=True, exist_ok=True)
+    cols = ["lost_occ2010", "sector", "loss_year", "years_since", "STATEFIP", *COVARIATE_FE,
+            "EP", "E_tercile", "post", "DWSUPPWT", "AGE", "SEX", "EDUC", *CONFIRMATORY]
+    d[cols].to_parquet(workdir / "sample.parquet")
+    pp = person_period(d)
+    pp[["exit", "interval", "EP", "E", "sector", "loss_year", "years_since", "lost_occ2010",
+        "DWSUPPWT"]].to_parquet(workdir / "person_period.parquet")
+    es = {"outcomes": list(CONFIRMATORY),
+          "event_study": {y: event_study_vcov(d, y) for y in CONFIRMATORY}}
+    (workdir / "event_study.json").write_text(json.dumps(es, default=int))
+    r = subprocess.run(["Rscript", "R/p3_reference.R", str(workdir / "sample.parquet"),
+                        str(workdir / "event_study.json"), str(workdir / "r_out.json")],
+                       check=False, cwd=io.ROOT, capture_output=True, text=True)
+    if r.returncode:
+        raise RuntimeError(f"R reference failed:\n{r.stderr[-3000:]}")
+    return json.loads((workdir / "r_out.json").read_text())
+
+
+def person_period(d: pd.DataFrame, width: int = 4, horizon: int = 52) -> pd.DataFrame:
+    """Section 11 duration data: one row per person and 4-week interval until re-employment or
+    censoring. Re-employed after w weeks: event in interval floor(w / width) (w >= horizon is
+    censored at the horizon). Not re-employed since the loss: censored at the lower bound of the time
+    since the loss (loss in December of the loss year, survey in January: (years_since - 1) * 52 + 2
+    weeks), capped at the horizon. Needs columns weeks_reemp, never_reemp."""
+    k_max = horizon // width
+    rows = []
+    for i, r in d[["weeks_reemp", "never_reemp", "years_since"]].iterrows():
+        if r.never_reemp == 1:
+            last, event = min(((r.years_since - 1) * 52 + 2) // width, k_max), 0
+        elif pd.notna(r.weeks_reemp):
+            w = r.weeks_reemp
+            last, event = (min(int(w // width), k_max - 1), 1) if w < horizon else (k_max, 0)
+        else:
+            continue
+        for k in range(int(last) + (1 if event else 0)):
+            rows.append((i, k, int(event and k == last)))
+    pp = pd.DataFrame(rows, columns=["row", "interval", "exit"]).set_index("row")
+    return pp.join(d, how="left")
+
+
+def duration_cloglog(d: pd.DataFrame) -> dict:
+    """Grouped-duration hazard of re-employment: cloglog GLM with interval dummies, E x Post, E,
+    and sector, loss-year and years-since dummies; SEs clustered by lost occupation. Occupation
+    dummies and sector x loss-year cells are not used: cells with no exit in the window send their
+    coefficients to infinity (separation; 2 of 120 sector x loss-year cells in the dry run). The occupation enters as a frailty (random effect) in the R lme4
+    reference (R/p3_reference.R)."""
+    import statsmodels.api as sm
+    import statsmodels.formula.api as smf
+    pp = person_period(d)
+    m = smf.glm("exit ~ EP + E + C(interval) + C(sector) + C(loss_year) + C(years_since)",
+                data=pp, family=sm.families.Binomial(sm.families.links.CLogLog()),
+                freq_weights=pp.DWSUPPWT / pp.DWSUPPWT.mean())
+    r = m.fit(cov_type="cluster", cov_kwds={"groups": pp.lost_occ2010.to_numpy()})
+    return {"coef_EP": float(r.params["EP"]), "se": float(r.bse["EP"]),
+            "hazard_ratio": float(np.exp(r.params["EP"])), "person_periods": len(pp),
+            "people": int(pp.index.nunique())}
+
+
+def rif_quantiles(d: pd.DataFrame, y: str = "log_repl", taus=(0.25, 0.5, 0.75)) -> pd.DataFrame:
+    """Section 11: recentered influence function (unconditional quantile) regressions of y on
+    E x Post with the design's FE, among people with y observed (the re-employed)."""
+    s = d[d[y].notna()].copy()
+    w = s.DWSUPPWT.to_numpy(float)
+    v = s[y].to_numpy(float)
+    order = np.argsort(v)
+    cw = np.cumsum(w[order]) / w.sum()
+    sd = np.sqrt(np.average((v - np.average(v, weights=w)) ** 2, weights=w))
+    bw = 1.06 * sd * len(v) ** (-0.2)
+    rows = []
+    for tau in taus:
+        q = v[order][np.searchsorted(cw, tau)]
+        f = np.average(stats.norm.pdf((v - q) / bw), weights=w) / bw
+        s["rif"] = q + (tau - (v <= q)) / f
+        rows.append({"tau": tau, "quantile": float(q), **tidy(fit(s, ["rif"]))})
+    return pd.DataFrame(rows)

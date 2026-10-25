@@ -8,21 +8,31 @@ outcomes **simulated** on the real sample's covariates and exposure; no real out
   placebo date and treatments, every exposure measure, the acceleration test (A11), the ten
   robustness checks. Numbers in it are simulation noise, not findings.
 - `mc_summary.csv`: 501 replications for each of five scenarios (true β = 0, +Δ, −Δ, +2Δ, and
-  exposure permuted across occupations). `bias_over_mcse` is bias divided by its Monte Carlo SE.
+  exposure permuted across occupations), and 504 for two stress scenarios (β = 0 and +Δ) that add
+  occupation × post (sd 0.05) and occupation × loss-year (sd 0.03) shocks the fixed effects do not
+  absorb. `bias_over_mcse` is bias divided by its Monte Carlo SE. H3 is the long-jobless-spell
+  indicator (D3); its replications were re-run after the redefinition.
 - `mde.csv`: minimum detectable effects at the simulated and at the worst-case outcome sd.
 
 Commands: `python -m ailabor.analysis.p3_dryrun report | mc --scenario S --seed K --reps N | summarize`.
-The simulation's base rates (employed 0.65, ρ 0.35, weeks 20 ± 15) are assumptions that only set the
-noise scale.
+**Assumed distribution.** Sample, exposure, weights, clusters and missingness are real. Each binary
+outcome is Bernoulli with probability base + β·E·Post + occupation effect (N(0, 0.05²)) +
+sector × loss-year effect (N(0, 0.03²)), clipped to [0.01, 0.99]; base rates employed 0.65, ρ 0.35,
+long spell 0.30 are assumptions that only set the noise scale (MDEs are also given at the
+worst-case sd 0.5). The normal effects are absorbed by the fixed effects; the stress scenarios add
+dependence that is not.
 
 ## Pass criteria (section 13) and results
 
 | Criterion | Result |
 |---|---|
-| Estimates recover the known β | Mean β̂ within 0.001 (binary) and 0.01 weeks of the truth in all scenarios. ρ shows a bias of about −0.001 (1.1–2.0 Monte Carlo SEs), 4% of Δ; it comes from clipping simulated probabilities to [0.01, 0.99]. |
-| 95% coverage within 93–97% | 95.4–96.6% in all 15 scenario × outcome cells (CR3 is slightly conservative). |
-| Permuted exposure rejects at about the nominal rate | 4.2–4.6%. |
-| β = 0 rejects at about 5% | 3.4–4.6%. |
+| Estimates recover the known β | Mean β̂ within 0.0015 of the truth in all 21 scenario × outcome cells; absolute bias ≤ 2.0 Monte Carlo SEs. The largest (ρ, about −0.001, 4% of Δ) comes from clipping simulated probabilities to [0.01, 0.99]. |
+| 95% coverage within 93–97% | 95.0–97.4% in all 15 standard scenario × outcome cells; 95.2–97.6% under the stress scenarios (CR3 is slightly conservative). |
+| Permuted exposure rejects at about the nominal rate | 4.4–5.0%. |
+| β = 0 rejects at about 5% | 2.6–4.6% (standard), 3.0–4.8% (stress). |
+| Secondary analyses run end to end | Balance, level effects by tercile, heterogeneity (BH), ORIV (stacked IV, LIML, first-stage F), Manski bounds, duration (cloglog; R frailty agrees), RIF quantiles, secondary outcomes, HonestDiD, DRDID, fixest cross-check (β equal to 6 decimals). Lee-type bounds pending (licence question). |
 
 Runtime: about 40 s per replication under full load (CR3 refits leave-one-cluster-out), 1 h 25 min on
-15 processes. Later Monte Carlos will demean once and use a closed-form CR3.
+15 processes for the first run. A closed-form CR3 with the fixed effects partialled out once was
+tried and rejected: its SEs were 12–17% below pyfixest's CR3, which re-absorbs the other fixed
+effects in each leave-one-out fit. Later runs re-ran only what changed (H3: 20 min; stress: 33 min).
