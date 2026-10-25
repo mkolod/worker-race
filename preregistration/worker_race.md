@@ -36,26 +36,26 @@ workers' outcomes with respect to the AI exposure of the lost occupation, within
 and within industry-by-loss-year. It is a difference in exposure gradients among displaced workers,
 not the effect of being displaced, and not the effect of AI on displacement itself.
 
-**The race in worker units.** The headline outcome is the program's $`\rho`$: re-employed at or above the
+**The race in worker units.** The headline outcome is the program's ρ: re-employed at or above the
 pre-shock wage. Following HANDOFF decision 2, the pre-shock wage is the worker's own real weekly
 earnings at the lost job (A1).
 
 ## 2. Hypotheses and how each can fail
 
 All tests are two-sided. No direction is presumed: a gradient that worsens, improves or does not
-change are equally reportable findings. For each confirmatory outcome $`Y`$, $`\beta`$ is the coefficient on
-$`E_o \times \text{Post}_\ell`$ in equation (1); exposure is standardized (section 4.1), so $`\beta`$ is the post-2022
+change are equally reportable findings. For each confirmatory outcome <i>Y</i>, β is the coefficient on
+<i>E<sub>o</sub></i> × Post<sub>ℓ</sub> in equation (1); exposure is standardized (section 4.1), so β is the post-2022
 change in the outcome per one standard deviation of exposure.
 
-| | Outcome | Null | Smallest effect of interest $`\Delta`$ (A2) |
+| | Outcome | Null | Smallest effect of interest Δ (A2) |
 |---|---|---|---|
-| H1 | Employed at survey | $`\beta = 0`$ | 3 percentage points |
-| H2 | Re-employed at ≥ pre-shock real weekly earnings ($`\rho`$) | $`\beta = 0`$ | 3 percentage points |
-| H3 | Weeks without work since the loss (harmonized, section 4.2) | $`\beta = 0`$ | 2 weeks |
+| H1 | Employed at survey | β = 0 | 3 percentage points |
+| H2 | Re-employed at ≥ pre-shock real weekly earnings (ρ) | β = 0 | 3 percentage points |
+| H3 | Weeks without work since the loss (harmonized, section 4.2) | β = 0 | 2 weeks |
 
 **Decision rule, fixed in advance, for each H (with Romano–Wolf adjusted p-values, section 7):**
 - *Change detected:* adjusted p < 0.05; reported with its sign, whichever it is.
-- *No change of practical size:* the 90% confidence interval lies inside $`(-\Delta, +\Delta)`$
+- *No change of practical size:* the 90% confidence interval lies inside (−Δ, +Δ)
   (two one-sided tests at 5%).
 - *Inconclusive:* neither. Reported as such, not as "no effect".
 
@@ -110,14 +110,14 @@ earnings by the loss year's annual average, current earnings by January of the s
 | Outcome | Definition |
 |---|---|
 | Employed at survey (H1) | `EMPSTAT` in {10, 12} |
-| $`\rho`$ (H2) | Employed at survey and real `DWWEEKC` ≥ real `DWWEEKL`; 0 if not employed; missing if `DWWEEKL` is missing |
+| ρ (H2) | Employed at survey and real `DWWEEKC` ≥ real `DWWEEKL`; 0 if not employed; missing if `DWWEEKL` is missing |
 | Weeks without work (H3) | `DWWKSUN`, capped at 52 in every wave (the lowest top-code across waves: 52, 52, 77, 54, 54) |
 | Log earnings replacement (secondary) | log real `DWWEEKC` − log real `DWWEEKL`, re-employed only |
 | Re-employed full time (secondary) | Employed at survey and `DWHRSWKC` ≥ 35 |
 | Same occupation (secondary) | Re-employed and current OCC2010 = lost OCC2010 |
 
 **Top-codes.** Weekly earnings top-codes differ by wave (lost and current 2884.61 through 2022;
-in 2024 lost 11317.25 (Census file) and current 6675.12; in 2026 lost 5280 and current 6675.12). For $`\rho`$ and the
+in 2024 lost 11317.25 (Census file) and current 6675.12; in 2026 lost 5280 and current 6675.12). For ρ and the
 replacement ratio, both earnings are capped at 2884.61 nominal in every wave before deflating, and
 pairs with either side at that cap are flagged; robustness drops flagged pairs (ES: censoring).
 
@@ -127,7 +127,7 @@ Pre-determined or measured at the lost job only. Never re-employment industry or
 bad controls).
 - Fixed effects: lost OCC2010 (absorbs the exposure main effect); lost major industry (DWIND1990
   grouped to about 13 sectors) × loss year (absorbs industry shocks, including the 2022–23 rate
-  shock, so $`\beta`$ uses within-industry variation as program_plan.md requires); years since loss (1, 2, 3);
+  shock, so β uses within-industry variation as program_plan.md requires); years since loss (1, 2, 3);
   state.
 - Covariates: age (5-year bins), sex, race and Hispanic origin, education (4 groups), marital status,
   tenure at the lost job (`DWYEARS`, bins 0–2, 3–5, 6–10, 11+), full-time at the lost job
@@ -139,12 +139,12 @@ bad controls).
 Y_i = \beta \,\bigl(E_{o(i)} \times \text{Post}_{\ell(i)}\bigr) + \alpha_{o(i)} + \gamma_{k(i)\,\ell(i)} + \delta_{s(i)} + \eta_{r(i)} + X_i'\theta + \varepsilon_i \qquad (1)
 ```
 
-$`o`$ = lost OCC2010, $`\ell`$ = loss year, $`k`$ = lost major industry, $`s`$ = years since loss
-(1, 2, 3), $`r`$ = state, $`X_i`$ = covariates (section 4.3); $`\text{Post}_\ell = \mathbf{1}[\ell \ge 2023]`$.
-$`E_o`$ is standardized exposure of the lost occupation.
+<i>o</i> = lost OCC2010, ℓ = loss year, <i>k</i> = lost major industry, <i>s</i> = years since loss
+(1, 2, 3), <i>r</i> = state, <i>X<sub>i</sub></i> = covariates (section 4.3); Post<sub>ℓ</sub> = 1[ℓ ≥ 2023].
+<i>E<sub>o</sub></i> is standardized exposure of the lost occupation.
 
-The race outcome (H2) for worker $`i`$, with real weekly earnings $`w_i^{\text{now}}`$ now and
-$`\bar w_i`$ at the lost job:
+The race outcome (H2) for worker <i>i</i>, with real weekly earnings <i>w<sub>i</sub></i><sup>now</sup> now and
+<i>w̄<sub>i</sub></i> at the lost job:
 
 ```math
 \rho_i = \mathbf{1}[\text{employed}_i] \cdot \mathbf{1}\bigl[w_i^{\text{now}} \ge \bar w_i\bigr]
@@ -179,7 +179,7 @@ outcomes). Nonlinear models only as secondary checks with average marginal effec
 
 ## 7. Multiple testing
 
-- **Confirmatory family:** H1, H2, H3 (three OLS estimates of $`\beta`$ in equation 1). Romano–Wolf
+- **Confirmatory family:** H1, H2, H3 (three OLS estimates of β in equation 1). Romano–Wolf
   step-down adjusted p-values (pyfixest `rwolf`).
 - **Secondary families** (each Benjamini–Hochberg at 10%): secondary outcomes; heterogeneity
   (section 11); exposure-measure comparison (section 8).
@@ -208,15 +208,15 @@ across measures is a finding in itself (literature report).
 
 ## 9. Pre-trends and placebo tests
 
-- **Event study.** Replace $`E_o \times \text{Post}_\ell`$ by $`\sum_{j \ne 2019} \beta_j \, E_o \, \mathbf{1}[\ell = j]`$
-  for $`j \in \{2015, \dots, 2018, 2023, 2024, 2025\}`$. Pre-period coefficients are shown; Rambachan–Roth
-  relative-magnitude sensitivity with $`\bar M = 1`$ primary, also 0.5 and 2 (HonestDiD; ES: pre-trends).
+- **Event study.** Replace <i>E<sub>o</sub></i> × Post<sub>ℓ</sub> by Σ<sub><i>j</i> ≠ 2019</sub> β<sub><i>j</i></sub> <i>E<sub>o</sub></i> 1[ℓ = <i>j</i>]
+  for <i>j</i> ∈ {2015, …, 2018, 2023, 2024, 2025}. Pre-period coefficients are shown; Rambachan–Roth
+  relative-magnitude sensitivity with M̄ = 1 primary, also 0.5 and 2 (HonestDiD; ES: pre-trends).
   Pretesting does not select the specification (ES: pretest bias).
-- **Placebo date.** Within 2015–2019 only, a fake break at $`\ell \ge 2018`$ using equation (1).
+- **Placebo date.** Within 2015–2019 only, a fake break at ℓ ≥ 2018 using equation (1).
 - **Placebo treatments** (no reason for a 2022 break in their gradient): Webb robot exposure; the
   Autor–Dorn routine task intensity; AIOE (per docs/decisions.md, with the caveat in section 8).
 - **Consequence, fixed now:** if the joint test of pre-period coefficients rejects at 5% and the
-  Rambachan–Roth interval at $`\bar M = 1`$ includes zero, H1–H3 results are reported as descriptive, not
+  Rambachan–Roth interval at M̄ = 1 includes zero, H1–H3 results are reported as descriptive, not
   causal.
 
 ## 10. Robustness (all reported)
@@ -250,16 +250,16 @@ across measures is a finding in itself (literature report).
 
 ## 12. Power
 
-Before freezing, minimum detectable effects (80% power, 5% two-sided) for $`\beta`$ in H1–H3 are computed
+Before freezing, minimum detectable effects (80% power, 5% two-sided) for β in H1–H3 are computed
 from the sample sizes, the exposure distribution, the fixed effects and the clustering, with outcome
-variances taken from published BLS DWS aggregates, not from the microdata. If an MDE exceeds $`\Delta`$,
+variances taken from published BLS DWS aggregates, not from the microdata. If an MDE exceeds Δ,
 that hypothesis is stated in advance as unlikely to reach a "no change of practical size"
 conclusion.
 
 ## 13. Dry run on simulated outcomes
 
-The full analysis runs on outcomes simulated on the real covariates and exposure with known $`\beta`$
-($`0, \pm\Delta, \pm 2\Delta`$), and on permuted exposure. Pass criteria: estimates recover the known $`\beta`$ within
+The full analysis runs on outcomes simulated on the real covariates and exposure with known β
+(0, ±Δ, ±2Δ), and on permuted exposure. Pass criteria: estimates recover the known β within
 simulation error; nominal coverage of 95% intervals within 93–97% over at least 500 replications;
 permuted runs reject at about the nominal rate. Estimator tests go in tests/estimators, Python–R
 cross-checks in tests/crosscheck (CLAUDE.md).
@@ -282,7 +282,7 @@ their own pre-registration before their outcome data are examined (A10).
 
 | # | Choice | Decision (2026-10-24 unless open) | Alternatives considered |
 |---|---|---|---|
-| A1 | Pre-shock wage in $`\rho`$ | Worker's own real lost-job weekly earnings | Occupation's pre-2022 median wage (OEWS 2021) |
+| A1 | Pre-shock wage in ρ | Worker's own real lost-job weekly earnings | Occupation's pre-2022 median wage (OEWS 2021) |
 | A2 | Smallest effects of interest | 3 pp (H1, H2), 2 weeks (H3), per sd of exposure | Other values; or no equivalence test, only "detected / not detected" |
 | A3 | Sample | BLS displaced (`DWSTAT` 1), age 20–64, any tenure | All job losers (DWREAS 1–6); long-tenured only; age 25–64 |
 | A4 | Periods | Pre 2015–2019, post 2023–2025; 2020–21 and 2022 out (in robustness) | 2022 losses in the pre-period; COVID years dummied in the primary |
