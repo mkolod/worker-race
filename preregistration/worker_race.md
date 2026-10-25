@@ -180,9 +180,12 @@ outcomes). Nonlinear models only as secondary checks with average marginal effec
 ## 7. Multiple testing
 
 - **Confirmatory family:** H1, H2, H3 (three OLS estimates of β in equation 1). Romano–Wolf
-  step-down adjusted p-values (pyfixest `rwolf`).
+  step-down adjusted p-values, wild cluster bootstrap with 999 draws (pyfixest `rwolf`). pyfixest's
+  wild bootstrap does not take weights, so it runs on the weighted Frisch–Waugh–Lovell transform
+  (outcome and E × Post demeaned by the fixed effects with the weights, times √w), which reproduces
+  the weighted β exactly (tests/estimators/test_p3_fwl_weighted.py).
 - **Secondary families** (each Benjamini–Hochberg at 10%): secondary outcomes; heterogeneity
-  (section 11); exposure-measure comparison (section 8).
+  (section 11); exposure-measure comparison (section 8); acceleration (section 11, three outcomes).
 
 ## 8. Measurement error and the other exposure measures
 
@@ -245,16 +248,45 @@ across measures is a finding in itself (literature report).
 - **Heterogeneity (pre-specified):** age (20–34, 35–54, 55–64), college degree vs not, sex, tenure
   ≥ 3 years. RIF / unconditional quantile regression for the replacement ratio at the 25th, 50th
   and 75th percentiles.
+- **Acceleration (A11).** If capability compounds faster than workers adjust, the exposure gap
+  should widen from one post-2022 loss cohort to the next; if adjustment keeps pace, it should not;
+  it may also narrow. Equation (1) is augmented with an exposure × post × loss-year trend:
+
+```math
+Y_i = \beta\, E_o \text{Post}_\ell + \kappa\, E_o \text{Post}_\ell\,(\ell - 2024) + \lambda\, E_o (1-\text{Post}_\ell)(\ell - 2017) + \textstyle\sum_{s} \phi_s E_o \mathbf{1}[s_i = s] + \dots
+```
+
+  κ (change in the gap per loss year after 2022) is the parameter of interest, tested two-sided for
+  H1–H3 outcomes as one secondary family. λ is the same slope within 2015–2019 and serves as its
+  placebo: κ is read as acceleration only relative to λ, and κ − λ is reported. Because the 2025
+  cohort is observed only one year after the loss and the 2023 cohort at one and three years,
+  exposure × years-since-loss terms (φ<sub>s</sub>, identified mainly from the pre-period) are
+  included. With three post-period cohorts the power is low; the dry run reports its MDE, and an
+  insignificant κ is not read as evidence of no acceleration unless its interval lies inside ±Δ
+  per year.
 - **Augmentation vs automation:** no pre-2022 measure separates them. A split by Eloundou's GPT-4
   automation rubric (T0–T4, rated 2023) is **exploratory** only (A9).
 
 ## 12. Power
 
-Before freezing, minimum detectable effects (80% power, 5% two-sided) for β in H1–H3 are computed
-from the sample sizes, the exposure distribution, the fixed effects and the clustering, with outcome
-variances taken from published BLS DWS aggregates, not from the microdata. If an MDE exceeds Δ,
-that hypothesis is stated in advance as unlikely to reach a "no change of practical size"
-conclusion.
+Minimum detectable effects (80% power, 5% two-sided, CR3, the primary sample of 5,961 displaced
+workers in 398 occupation clusters) come from the dry run (section 13): the standard error of β over
+501 simulated replications, scaled to the largest possible outcome standard deviation (0.5 for a
+binary outcome, 26 weeks for weeks capped at 52), so they use no outcome data. Published BLS
+aggregates were the planned source of outcome variances; the worst-case bound replaces them because
+it needs no outside number and can only overstate the MDE.
+
+| Outcome | Δ | MDE (simulated sd) | MDE (worst-case sd) | Power at Δ | Power at 2Δ |
+|---|---|---|---|---|---|
+| H1 employed | 3 pp | 5.1 pp | 5.4 pp | 36–38% | 93% |
+| H2 ρ | 3 pp | 5.9 pp | 6.2 pp | 25–31% | 81% |
+| H3 weeks | 2 weeks | 1.6 weeks | 2.8 weeks | 93–94% | 100% |
+| A11 κ, per loss year | Δ per year | 5.0 pp / 7.0 pp / 1.5 weeks (simulated sd; one replication) | | | |
+
+**Stated in advance:** H1 and H2 are powered to detect changes of about 5–6 percentage points per
+sd of exposure, not 3. When the true change is zero, the "no change of practical size" verdict was
+reached in 6% (H1) and 0% (H2) of simulated samples, so for H1 and H2 an "inconclusive" result is
+the expected outcome of a true null and will be reported as such. H3 can reach either verdict.
 
 ## 13. Dry run on simulated outcomes
 
@@ -291,4 +323,5 @@ their own pre-registration before their outcome data are examined (A10).
 | A7 | ORIV pair | Eloundou human beta with SML; Webb reported separately | Include Webb; no ORIV |
 | A8 | Placebo treatments | Webb robots and RTI added to AIOE | AIOE only (the 2026-10-24 decision, now extended) |
 | A9 | Augmentation vs automation | Exploratory only | Pre-specified secondary using the T-rubric |
+| A11 | Acceleration test | Added 2026-10-24 by the author, as a secondary test (section 11) | Not tested; exploratory only |
 | A10 | Scope | DWS strand only; switch distance and long horizon later | One document for all strands |
