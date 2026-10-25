@@ -51,7 +51,7 @@ change in the outcome per one standard deviation of exposure.
 |---|---|---|---|
 | H1 | Employed at survey | β = 0 | 3 percentage points |
 | H2 | Re-employed at ≥ pre-shock real weekly earnings (ρ) | β = 0 | 3 percentage points |
-| H3 | Weeks without work since the loss (harmonized, section 4.2) | β = 0 | 2 weeks |
+| H3 | Long jobless spell: not re-employed, or re-employed only after more than 26 weeks (section 4.2; D3) | β = 0 | 3 percentage points |
 
 **Decision rule, fixed in advance, for each H (with Romano–Wolf adjusted p-values, section 7):**
 - *Change detected:* adjusted p < 0.05; reported with its sign, whichever it is.
@@ -111,7 +111,8 @@ earnings by the loss year's annual average, current earnings by January of the s
 |---|---|
 | Employed at survey (H1) | `EMPSTAT` in {10, 12} |
 | ρ (H2) | Employed at survey and real `DWWEEKC` ≥ real `DWWEEKL`; 0 if not employed; missing if `DWWEEKL` is missing |
-| Weeks without work (H3) | `DWWKSUN`, capped at 52 in every wave (the lowest top-code across waves: 52, 52, 77, 54, 54) |
+| Long jobless spell (H3) | 1 if not employed at survey and never asked the weeks question (`DWWKSUN` code 999: the Census universe asks it only of people who have worked since the loss), or `DWWKSUN` > 26; 0 if `DWWKSUN` ≤ 26; missing for don't know / refused / no response, and for losses under two calendar years before the survey (so every loss has at least 13 months in which a 26-week spell can be observed). 27+ weeks is BLS's long-term unemployment. |
+| Weeks without work (secondary) | `DWWKSUN`, capped at 52 (the lowest top-code across waves: 52, 52, 77, 54, 54); defined only for people who worked again, so selected; reported with Lee-type bounds |
 | Log earnings replacement (secondary) | log real `DWWEEKC` − log real `DWWEEKL`, re-employed only |
 | Re-employed full time (secondary) | Employed at survey and `DWHRSWKC` ≥ 35 |
 | Same occupation (secondary) | Re-employed and current OCC2010 = lost OCC2010 |
@@ -235,12 +236,22 @@ across measures is a finding in itself (literature report).
 8. Long-tenured displaced only (tenure ≥ 3 years, the BLS headline definition).
 9. Exposure terciles instead of continuous.
 10. Drop the 2022 wave entirely (ES: repeated cross-sections).
+11. Bounds for the missing pre-shock wage (H2 only; D2). About 21% of the sample have no lost-job
+    earnings, so ρ is undefined for them (17–26% across exposure terciles × period, examined
+    before freezing; lost-job earnings are pre-determined, not an outcome). H2 is re-estimated with
+    the missing ρ set to 0 (not keeping pace; lower bound) and to the employed indicator (keeping
+    pace if employed; upper bound), on the full sample.
 
 ## 11. Secondary analyses
 
 - **Level effects by exposure bin** (terciles × post), for each confirmatory outcome.
-- **Duration:** weeks without work as a grouped duration, complementary log-log with frailty
-  (statsmodels GLM; R coxme reference), heaping at 4-week multiples treated as interval-censored;
+- **Duration:** time to re-employment as a grouped duration (4-week intervals), complementary
+  log-log with interval, sector, loss-year and years-since dummies, E and E × Post; SEs clustered
+  by lost occupation (statsmodels GLM), and an occupation frailty in the R lme4 reference. Sector ×
+  loss-year cells and occupation dummies are not used: cells with no exit cause separation. People not yet
+  re-employed are right-censored at the time since the loss, which is known only to the calendar
+  year: censoring is set at the lower end (January of the survey year minus December of the loss
+  year), with the upper end as a sensitivity check;
   competing risks re-employed in same vs different occupation (Fine–Gray, R survival).
 - **Conditional earnings:** log replacement among the re-employed, with Lee-type bounds
   (Semenova generalized Lee bounds on exposure terciles, vendored and tested) and Manski bounds;
@@ -280,13 +291,15 @@ it needs no outside number and can only overstate the MDE.
 |---|---|---|---|---|---|
 | H1 employed | 3 pp | 5.1 pp | 5.4 pp | 36–38% | 93% |
 | H2 ρ | 3 pp | 5.9 pp | 6.2 pp | 25–31% | 81% |
-| H3 weeks | 2 weeks | 1.6 weeks | 2.8 weeks | 93–94% | 100% |
-| A11 κ, per loss year | Δ per year | 5.0 pp / 7.0 pp / 1.5 weeks (simulated sd; one replication) | | | |
+| H3 long jobless spell (D3) | 3 pp | 8.2 pp | 8.9 pp | 17% | 56% |
+| A11 κ, per loss year | Δ per year | 5.0 pp (H1), 6.9 pp (H2), 15.6 pp (H3; only the 2023 and 2024 cohorts) (simulated sd; one replication) | | | |
 
-**Stated in advance:** H1 and H2 are powered to detect changes of about 5–6 percentage points per
-sd of exposure, not 3. When the true change is zero, the "no change of practical size" verdict was
+**Stated in advance:** H1 and H2 are powered to detect changes of about 5–6 percentage points, and
+H3 about 8–9 points, per sd of exposure, not 3. When the true change is zero, the "no change of practical size" verdict was
 reached in 6% (H1) and 0% (H2) of simulated samples, so for H1 and H2 an "inconclusive" result is
-the expected outcome of a true null and will be reported as such. H3 can reach either verdict.
+the expected outcome of a true null and will be reported as such; the same holds for H3 (0% of
+simulated nulls reached it). The acceleration test (A11) can detect only large changes per cohort,
+and for H3 rests on two post-2022 cohorts.
 
 ## 13. Dry run on simulated outcomes
 
@@ -315,7 +328,7 @@ their own pre-registration before their outcome data are examined (A10).
 | # | Choice | Decision (2026-10-24 unless open) | Alternatives considered |
 |---|---|---|---|
 | A1 | Pre-shock wage in ρ | Worker's own real lost-job weekly earnings | Occupation's pre-2022 median wage (OEWS 2021) |
-| A2 | Smallest effects of interest | 3 pp (H1, H2), 2 weeks (H3), per sd of exposure | Other values; or no equivalence test, only "detected / not detected" |
+| A2 | Smallest effects of interest | 3 pp (H1, H2, and H3 after D3), per sd of exposure | Other values; or no equivalence test, only "detected / not detected" |
 | A3 | Sample | BLS displaced (`DWSTAT` 1), age 20–64, any tenure | All job losers (DWREAS 1–6); long-tenured only; age 25–64 |
 | A4 | Periods | Pre 2015–2019, post 2023–2025; 2020–21 and 2022 out (in robustness) | 2022 losses in the pre-period; COVID years dummied in the primary |
 | A5 | Primary exposure variant | Eloundou human beta | GPT-4 beta; pre-2022-task recomputation |
@@ -323,5 +336,8 @@ their own pre-registration before their outcome data are examined (A10).
 | A7 | ORIV pair | Eloundou human beta with SML; Webb reported separately | Include Webb; no ORIV |
 | A8 | Placebo treatments | Webb robots and RTI added to AIOE | AIOE only (the 2026-10-24 decision, now extended) |
 | A9 | Augmentation vs automation | Exploratory only | Pre-specified secondary using the T-rubric |
+| D1 | Δ for H1 and H2, given MDEs of 5–6 pp | Keep 3 pp; low power stated in section 12 | Raise Δ to the MDE |
+| D2 | Missing pre-shock wage (21%) | Bounds as robustness check 11 | No adjustment |
+| D3 | H3 definition (weeks are asked only of people who worked again) | Long jobless spell indicator, losses ≥ 2 years before survey | Weeks among the re-employed with Lee bounds; censored duration model as H3 |
 | A11 | Acceleration test | Added 2026-10-24 by the author, as a secondary test (section 11) | Not tested; exploratory only |
 | A10 | Scope | DWS strand only; switch distance and long horizon later | One document for all strands |
