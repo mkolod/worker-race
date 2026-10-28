@@ -647,3 +647,17 @@ agreement (64%, κ 0.41), all reproduced in `validation/agreement.json`.
 
 `RUN.FROZEN_PATHS` adds `src/ailabor/build`, `src/ailabor/ingest`, `config/dws_coding.yaml` and
 `R/p3_corrections.R`. The ingest directory also holds other papers' code, so the guard is coarse.
+
+## 19. Exploratory: DRDID vs fixed-effects tercile contrasts (author decision 2026-10-28)
+
+Not preregistered. `analysis/p3_explore_drdid.py` ("XD") reads the corrections run's R exchange
+file `data/interim/p3/corrected/r/sample.parquet`, the exact DRDID input. For k ∈ {2, 3} and each
+confirmatory outcome, `XD.design` keeps terciles 1 and k with the outcome observed (treat =
+1[tercile = k], TP = treat × post); `XD.run` fits, weighted by DWSUPPWT with CR3 by lost occupation
+and `D.tidy` (t(G − 1), G after singletons), the specifications `XD.SPECS`: S0 TP + treat + post;
+S1 adds age, female, college, married (linear, DRDID's covariates); S2 adds occupation FE; S3 adds
+sector × loss-year FE instead; S4 both; S5 TP with equation (1)'s FE. Output
+`analysis/exploratory_drdid_fe.yaml` and `_meta.json` (code commit, sample sha256, threads, run
+time). It refuses with uncommitted changes in its own file. Tests:
+`tests/estimators/test_p3_explore_drdid.py` (composition and sector shocks of known size: S1 biased,
+S4 recovers τ; without confounding all recover τ). Not yet run on real outcomes.

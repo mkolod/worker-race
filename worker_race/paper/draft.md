@@ -2,11 +2,13 @@
 
 *Paper 3 of the AI labor program. First full draft, 2026-10-28. Working paper; not peer reviewed.*
 
-> **Not for publication until Michael Webb's permission.** Sections 5.2 (other exposure
-> measures), 5.3 (placebo treatments; Webb robot exposure), Table A3 and Figure 4 use Webb's
-> patent-based exposure scores, which carry no licence (docs/permissions.md). Those results may be
-> shared for review but must not be published, or the draft published with them, until Webb has
-> given permission. Every Webb-based passage carries the marker **[Webb: not for publication]**.
+> **Not for publication until Michael Webb's permission.** Section 5.2 (other exposure
+> measures), the Webb-robots row of the placebo treatments (section 4.1), the Webb sentences of the
+> abstract and discussion, Table A3 and Figure 4 use Webb's patent-based exposure scores, which carry
+> no licence (docs/permissions.md). The author is asking Webb for permission (decision of
+> 2026-10-28). Until then those results may be shared for review but must not be published, nor
+> the draft published with them. Every Webb-based passage carries the marker
+> **[Webb: not for publication until permission]**.
 
 Every number below is read from the committed outputs of the preregistered analysis
 (`papers/p3_worker_race/analysis/`: `findings.yaml` for the frozen run, `findings_corrected.yaml`
@@ -33,11 +35,8 @@ out large changes in either direction but cannot tell a 3 pp worsening from none
 acceleration test (does the gap widen from one post-2022 loss cohort to the next?) is likewise
 uninformative relative to ±3 pp per year. Robustness checks, alternative O\*NET-based exposure
 measures, heterogeneity by age, education, sex and tenure, earnings quantiles and hazard models
-point the same way. Two secondary results stand out: displaced workers from more exposed
-occupations who return to work are more likely to return to the same occupation (Fine–Gray
-subdistribution hazard ratio 1.20 per sd, 95% CI 1.05–1.38) and less likely to switch (0.88,
-0.80–0.97); and a patent-based exposure measure gives larger, negative estimates for employment
-than the primary measure **[Webb: not for publication]**. The causal reading rests on parallel
+point the same way. A patent-based exposure measure gives larger, negative estimates for
+re-employment than the primary measure **[Webb: not for publication until permission]**. The causal reading rests on parallel
 trends; allowing post-period departures as large as the largest pre-period one, the intervals
 widen to about ±17–28 pp.
 
@@ -76,10 +75,10 @@ and none lies inside ±3 pp. The minimum detectable effects at 80% power were 5.
 8.2–8.9 pp, stated before the run, so this was the expected outcome if the true change is small.
 The pre-trend tests (p 0.89, 0.65, 0.48), placebo date and placebo treatments give no sign of a
 differential trend, but the honest (Rambachan–Roth) intervals at the preregistered sensitivity
-M̄ = 1 are wide (about −17 to +16 pp for re-employment). Secondary analyses add one pattern the
-confirmatory outcomes do not show: among those re-employed, workers from more exposed occupations
-return more often to the same occupation and less often to a different one (subdistribution
-hazard ratios 1.20 and 0.88 per sd).
+M̄ = 1 are wide (about −17 to +16 pp for re-employment). Among the secondary analyses, a
+competing-risks model added in the corrections run, with no multiplicity family, suggests that
+re-employed workers from more exposed occupations returned more often to their own occupation
+(section 5.9).
 
 **Contribution and relation to the literature.** The job-loss literature established that
 displacement is costly and lasting: high-tenure workers separated in mass layoffs lose earnings
@@ -138,7 +137,7 @@ and the score recomputed on those tasks alone ranks occupations the same (Spearm
 Ten measures are compared (section 5.2): five other Eloundou variants and the pre-2022-task
 recomputation; Felten–Raj–Seamans AIOE; the Brynjolfsson–Mitchell–Rock suitability for machine
 learning (SML); and Webb's patent-based AI scores (v0.2 percentiles and v0.1)
-**[Webb: not for publication]**. Webb robot exposure, Autor–Dorn routine task intensity (RTI) and
+**[Webb: not for publication until permission]**. Webb robot exposure, Autor–Dorn routine task intensity (RTI) and
 AIOE serve as placebo treatments.
 
 **Outcomes.** Earnings are deflated by CPI-U (NSA): lost-job earnings by the loss year's average,
@@ -348,7 +347,7 @@ publication]** for the Webb robot rows.
 
 | Placebo exposure | employed | ρ | long spell |
 |---|---|---|---|
-| Webb robots (v0.2 percentiles) **[Webb]** | +0.1 [−3.7, 4.0], p 0.94 | +1.4 [−2.5, 5.4], p 0.48 | −0.1 [−5.4, 5.2], p 0.97 |
+| Webb robots (v0.2 percentiles) **[Webb: until permission]** | +0.1 [−3.7, 4.0], p 0.94 | +1.4 [−2.5, 5.4], p 0.48 | −0.1 [−5.4, 5.2], p 0.97 |
 | Autor–Dorn RTI | −1.0 [−4.8, 2.8], p 0.60 | −0.0 [−3.8, 3.8], p 0.99 | −1.7 [−9.5, 6.1], p 0.67 |
 | Felten AIOE | −2.6 [−5.6, 0.5], p 0.11 | −2.0 [−6.0, 1.9], p 0.31 | +2.4 [−2.8, 7.6], p 0.37 |
 
@@ -389,7 +388,7 @@ spells runs the other way (−7.2 pp per year: the gap in long spells narrowing)
 from −16.0 to +1.7. The frozen record's text "no acceleration detected" was not a preregistered
 label and is withdrawn.
 
-### 5.2 Other exposure measures (BH family of 10 measures × 3 outcomes) — **[Webb: not for publication]**
+### 5.2 Other exposure measures (BH family of 10 measures × 3 outcomes) — **[Webb: not for publication until permission]**
 
 Preregistration section 8 asks for every measure in one table and one figure, and treats the
 spread across measures as a finding. The frozen record called this family "not adjusted"; that was
@@ -398,7 +397,7 @@ estimates are unchanged.
 
 ![Figure 4. Post-2022 change by exposure measure and placebo treatment.](../figures/p3_exposure_measures-light.png)
 
-*Figure 4 (`p3_exposure_measures`).* **[Webb: not for publication]** Includes Webb AI v0.2 and
+*Figure 4 (`p3_exposure_measures`).* **[Webb: not for publication until permission]** Includes Webb AI v0.2 and
 v0.1 and Webb robots.
 
 The six Eloundou variants (human and GPT-4 α, β, γ, and the pre-2022-task recomputation), AIOE
@@ -407,7 +406,7 @@ to +0.6, long spell from −2.4 to +2.4, all with q ≥ 0.45 (Table A3). The pre
 recomputation, which uses only task text unchanged since 2021, gives −1.4, −1.2 and +1.5,
 practically the primary estimates.
 
-**Webb's patent-based AI scores give larger estimates** **[Webb: not for publication]**:
+**Webb's patent-based AI scores give larger estimates** **[Webb: not for publication until permission]**:
 
 | Measure | Outcome | β | 90% CI | 95% CI | p | BH q |
 |---|---|---|---|---|---|---|
@@ -476,8 +475,9 @@ is +0.8 and +9.6. The two estimators are not the same specification: equation (1
 industry × loss-year, years-since and state fixed effects and the full covariate set; DRDID, as
 preregistered and run, conditions only on four covariates and has no occupation or industry-year
 adjustment. The difference between the two is not itself estimated, and its intervals overlap
-widely (top vs bottom: [−12.4, 2.8] and [−1.8, 16.0]). We read the gap as a sign that the tercile
-contrasts are sensitive to what is held fixed — consistent with the compositional change in
+widely (top vs bottom: [−12.4, 2.8] and [−1.8, 16.0]). An exploratory check of whether the gap comes from the
+occupation and industry × loss-year adjustment is in section 6.2. We read the gap as a sign that
+the tercile contrasts are sensitive to what is held fixed — consistent with the compositional change in
 section 5.5 — and not as evidence for either sign. The middle-vs-bottom DRDID estimate for
 re-employment is the only one of the six with a 95% interval excluding zero (p 0.023); it is one
 of six contrasts in a secondary analysis with no preregistered multiplicity family.
@@ -634,6 +634,21 @@ rubric (1.45), and equation (1) is estimated with E × Post × High.
 re-employment and long spells (worse in high-automation occupations), but the differences have
 95% intervals of ±14 to ±21 pp and say nothing at the scale of Δ.
 
+### 6.2 Why do the DRDID and fixed-effects tercile contrasts differ? (exploratory; pending)
+
+Added by author decision of 2026-10-28 after the first draft, so it is **exploratory**: not
+preregistered, never a replacement for either preregistered estimate. The question is whether the
+opposite signs in section 5.4 come from the lost-occupation and industry × loss-year adjustment
+that only the fixed-effects version has. On DRDID's own samples (terciles 1 and k, outcome
+observed), weighted regression DiDs add adjustment step by step: no covariates (S0); DRDID's four
+covariates (S1, the regression analogue of DRDID's adjustment); plus occupation fixed effects
+(S2); plus industry × loss-year effects instead (S3); both (S4); and the full fixed effects of
+equation (1) (S5). All with CR3 by lost occupation and t(G − 1). The design and code
+(`src/ailabor/analysis/p3_explore_drdid.py`, tested on simulated data in
+`tests/estimators/test_p3_explore_drdid.py`) were fixed before the check was run on real outcomes.
+**Not yet run**: results will be reported here in full, whatever they show, as shifts in pp read
+against Δ = 3 pp as a yardstick, with no test of the difference and no verdict.
+
 ---
 
 ## 7. Deviations and corrections
@@ -700,7 +715,8 @@ frozen number or label changed.
   exposed tercile were about 2.1 years younger after 2022 (90% CI −3.8 to −0.5; section 5.5). Age
   is adjusted for in bins, but the shift signals that the displaced pool changed with exposure, and
   the DiD assumes a stable pool. The DRDID contrasts, which reweight on covariates, differ in sign
-  from the fixed-effects tercile contrasts (section 5.4).
+  from the fixed-effects tercile contrasts (section 5.4); an exploratory check of why is pending
+  (section 6.2).
 - **Lee bounds for weeks drop 247 people.** The selection indicator for weeks among the re-employed
   (worked since the loss) is missing for 247 people who worked since the loss but are not employed
   now, so they are dropped from those bounds. Left as run (author decision 2026-10-28). The bounds
@@ -790,7 +806,7 @@ human capital (Kambourov and Manovskii 2009; Gathmann and Schönberg 2010), whic
 staying in the occupation preserves earnings; the log-replacement estimate (−0.5% per sd, 95% −6.3%
 to +5.3%) is consistent with that, but does not test it.
 
-**Measures disagree (secondary; Webb results not for publication).** The six Eloundou variants,
+**Measures disagree (secondary).** **[Webb: not for publication until permission]** The six Eloundou variants,
 AIOE and SML agree with the primary measure. Webb's patent-based AI scores give penalties of about
 4–5 pp per sd in re-employment and ρ, with raw p from 0.002 to 0.04 and BH q from 0.064 to 0.25.
 Webb's score is almost uncorrelated with Eloundou's (Spearman 0.08), measures exposure to AI as
@@ -830,7 +846,7 @@ called practically meaningful, and the design had said in advance it would rarel
 gap shows no sign of widening across post-2022 cohorts at the scale the data can detect. Among
 secondary results, exposed workers who returned to work did so more often in their own occupation,
 and a patent-based exposure measure suggests larger penalties than the language-model measure the
-analysis was built on. The answer to "are displaced workers losing the race against AI?" is, for
+analysis was built on **[Webb: not for publication until permission]**. The answer to "are displaced workers losing the race against AI?" is, for
 now, that the national survey of displaced workers cannot see them losing by more than about five
 points per sd of exposure, and cannot yet rule out that they are losing by three.
 
@@ -921,7 +937,7 @@ All from `findings_corrected.yaml`; pp per sd unless stated; CR3 SEs by lost occ
 
 *Figure 5 (`p3_robustness`).*
 
-**Table A3. All exposure measures (BH family of 30).** **[Webb: not for publication]** β [95% CI],
+**Table A3. All exposure measures (BH family of 30).** **[Webb: not for publication until permission]** β [95% CI],
 p, q.
 
 | Measure | employed | ρ | long spell |
@@ -935,8 +951,8 @@ p, q.
 | Eloundou human β, pre-2022 tasks | −1.4 [−4.9, 2.0], 0.41, q 0.70 | −1.2 [−5.4, 3.0], 0.58, q 0.80 | +1.5 [−3.2, 6.2], 0.52, q 0.78 |
 | Felten AIOE | −2.6 [−5.6, 0.5], 0.11, q 0.45 | −2.0 [−6.0, 1.9], 0.31, q 0.70 | +2.4 [−2.8, 7.6], 0.37, q 0.70 |
 | BMR SML | −2.9 [−6.5, 0.6], 0.10, q 0.45 | +0.2 [−3.4, 3.7], 0.92, q 0.97 | −2.4 [−7.7, 2.8], 0.36, q 0.70 |
-| Webb AI v0.2 **[Webb]** | −4.2 [−7.8, −0.7], 0.019, q 0.16 | −4.2 [−8.3, −0.2], 0.041, q 0.25 | +4.8 [−1.3, 10.8], 0.12, q 0.46 |
-| Webb AI v0.1 **[Webb]** | −4.8 [−7.8, −1.7], 0.002, q 0.064 | −4.3 [−8.0, −0.6], 0.022, q 0.16 | +7.2 [2.0, 12.3], 0.007, q 0.10 |
+| Webb AI v0.2 **[Webb: until permission]** | −4.2 [−7.8, −0.7], 0.019, q 0.16 | −4.2 [−8.3, −0.2], 0.041, q 0.25 | +4.8 [−1.3, 10.8], 0.12, q 0.46 |
+| Webb AI v0.1 **[Webb: until permission]** | −4.8 [−7.8, −1.7], 0.002, q 0.064 | −4.3 [−8.0, −0.6], 0.022, q 0.16 | +7.2 [2.0, 12.3], 0.007, q 0.10 |
 
 **Table A4. Level effects by exposure tercile (tercile × post; bottom tercile reference).** β
 [95% CI], p.
