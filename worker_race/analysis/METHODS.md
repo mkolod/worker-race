@@ -660,4 +660,6 @@ sector × loss-year FE instead; S4 both; S5 TP with equation (1)'s FE. Output
 `analysis/exploratory_drdid_fe.yaml` and `_meta.json` (code commit, sample sha256, threads, run
 time). It refuses with uncommitted changes in its own file. Tests:
 `tests/estimators/test_p3_explore_drdid.py` (composition and sector shocks of known size: S1 biased,
-S4 recovers τ; without confounding all recover τ). Not yet run on real outcomes.
+S4 recovers τ; without confounding all recover τ). Run on real outcomes 2026-10-28, 22:01 UTC, one
+core (core 13), single thread, 165 s; the meta file records commit 2509204, whose analysis code is
+identical to b9e270e on main (only the draft differs). Results: paper draft section 6.2.

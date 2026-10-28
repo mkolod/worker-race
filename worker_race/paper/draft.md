@@ -92,7 +92,7 @@ Heining 2023); and the DWS itself shows low re-employment rates for displaced wo
 counterfactual in payroll data (Brynjolfsson, Chandar and Chen, "Canaries in the Coal Mine?"),
 while Danish administrative data rule out earnings and hours effects of chatbot adoption larger
 than a few percent (Humlum and Vestergaard), and occupation-level CPS comparisons show no clear
-disruption (Gimbel et al., Yale Budget Lab; Chen et al. 2025). The closest paper studies whether
+disruption (Gimbel et al. 2025, Yale Budget Lab; Chen et al. 2025). The closest paper studies whether
 AI-exposed displaced workers benefit from retraining (Hyman, Lahey, Ni and Pilossoph 2025), in
 WIOA trainees with a selection-on-observables design.
 
@@ -193,7 +193,7 @@ effect of AI on who is displaced.
 **Identifying assumption.** Absent generative AI, the exposure gradient would have followed its
 pre-2022 path within occupation and industry-by-year (parallel trends in exposure intensity). With
 a continuous treatment and a common date, a causal-response reading of β also needs that workers at
-different exposure levels do not select on gains (Callaway, Goodman-Bacon and Sant'Anna); the
+different exposure levels do not select on gains (Callaway, Goodman-Bacon and Sant'Anna 2024); the
 preregistration therefore asks for level effects by exposure tercile beside β.
 
 ### 3.2 Inference
@@ -475,8 +475,10 @@ is +0.8 and +9.6. The two estimators are not the same specification: equation (1
 industry × loss-year, years-since and state fixed effects and the full covariate set; DRDID, as
 preregistered and run, conditions only on four covariates and has no occupation or industry-year
 adjustment. The difference between the two is not itself estimated, and its intervals overlap
-widely (top vs bottom: [−12.4, 2.8] and [−1.8, 16.0]). An exploratory check of whether the gap comes from the
-occupation and industry × loss-year adjustment is in section 6.2. We read the gap as a sign that
+widely (top vs bottom: [−12.4, 2.8] and [−1.8, 16.0]). An exploratory check (section 6.2) finds that most of the
+gap is already there between DRDID and a regression DiD with DRDID's own covariates on the same
+sample (employment, top vs bottom: +7.1 against −4.2), and that the occupation and industry ×
+loss-year effects move the regression estimate by about 1 pp more. We read the gap as a sign that
 the tercile contrasts are sensitive to what is held fixed — consistent with the compositional change in
 section 5.5 — and not as evidence for either sign. The middle-vs-bottom DRDID estimate for
 re-employment is the only one of the six with a 95% interval excluding zero (p 0.023); it is one
@@ -504,8 +506,9 @@ weighted mean age in the top tercile fell from 43.4 to 41.5, while it was 39.6 �
 bottom and 39.4 → 40.5 in the middle. The frozen run's continuous version gave −0.77 years per sd
 (p 0.08). Age enters equation (1) through 5-year bins, so the main estimates adjust for it, but a
 shift in who is displaced along unobserved lines that go with age (career stage, firm type) would
-not be adjusted for. If younger workers re-employ faster [cite?], residual age-related composition
-would push H1 and H3 toward better outcomes for the exposed after 2022, not worse; the direction of
+not be adjusted for. Younger displaced workers are re-employed at higher rates (long-tenured
+displaced workers in January 2026: 72.9% at ages 25–54, 57.3% at 55–64; BLS USDL-26-1423), partly
+because older workers leave the labour force; so residual age-related composition would push H1 and H3 toward better outcomes for the exposed after 2022, not worse; the direction of
 any residual bias is not known. This is a limitation (section 8).
 
 ### 5.6 Heterogeneity (BH per outcome over nine groups; differences descriptive)
@@ -542,7 +545,7 @@ for ρ and long spell the implied reliabilities fall outside [0, 1], which says 
 model does not fit those outcomes. The AR sets are cluster-robust and bounded. The frozen run's
 "correlation" (0.52) was of the measures × Post (zero in the pre-period) and is corrected.
 
-**Tercile misclassification bounds** (Kane–Rouse–Staiger; Black–Berger–Scott; SML tercile as the
+**Tercile misclassification bounds** (Kane, Rouse and Staiger 1999; Black, Berger and Scott 2000; SML tercile as the
 second report). For re-employment: OLS on one report −5.2 pp, OLS among the 58% whose two reports
 agree −10.4, IV −12.9 (SE 9.5; first-stage F 20), so the bounds are [−12.9, −10.4] for the top-vs-
 bottom contrast. ρ: [−5.6, −5.0]. Long spell: OLS and IV signs differ, so no bound is reported.
@@ -634,20 +637,84 @@ rubric (1.45), and equation (1) is estimated with E × Post × High.
 re-employment and long spells (worse in high-automation occupations), but the differences have
 95% intervals of ±14 to ±21 pp and say nothing at the scale of Δ.
 
-### 6.2 Why do the DRDID and fixed-effects tercile contrasts differ? (exploratory; pending)
+### 6.2 Why do the DRDID and fixed-effects tercile contrasts differ? (exploratory)
 
 Added by author decision of 2026-10-28 after the first draft, so it is **exploratory**: not
-preregistered, never a replacement for either preregistered estimate. The question is whether the
-opposite signs in section 5.4 come from the lost-occupation and industry × loss-year adjustment
-that only the fixed-effects version has. On DRDID's own samples (terciles 1 and k, outcome
-observed), weighted regression DiDs add adjustment step by step: no covariates (S0); DRDID's four
-covariates (S1, the regression analogue of DRDID's adjustment); plus occupation fixed effects
-(S2); plus industry × loss-year effects instead (S3); both (S4); and the full fixed effects of
-equation (1) (S5). All with CR3 by lost occupation and t(G − 1). The design and code
-(`src/ailabor/analysis/p3_explore_drdid.py`, tested on simulated data in
-`tests/estimators/test_p3_explore_drdid.py`) were fixed before the check was run on real outcomes.
-**Not yet run**: results will be reported here in full, whatever they show, as shifts in pp read
-against Δ = 3 pp as a yardstick, with no test of the difference and no verdict.
+preregistered, and never a replacement for either preregistered estimate. The question is whether
+the opposite signs in section 5.4 come from the lost-occupation and industry × loss-year
+adjustment that only the fixed-effects version has.
+
+**Design (fixed and tested on simulated data before the real run).** On DRDID's own samples
+(terciles 1 and k, outcome observed; the same N and G as DRDID), weighted regression DiDs add
+adjustment step by step:
+
+- S0: no covariates;
+- S1: DRDID's four covariates (age, female, college, married), the regression analogue of DRDID's
+  adjustment;
+- S2: S1 plus lost-occupation fixed effects;
+- S3: S1 plus industry × loss-year fixed effects instead;
+- S4: both;
+- S5: the full fixed effects of equation (1).
+
+All use CR3 by lost occupation and t(G − 1), with G after singletons. Code:
+`src/ailabor/analysis/p3_explore_drdid.py` (tests: `tests/estimators/test_p3_explore_drdid.py`).
+Run on 2026-10-28 at 22:01 UTC on one core in 165 s; output
+`analysis/exploratory_drdid_fe.yaml` and `_meta.json`. The meta file records commit 2509204, whose
+analysis code is identical to main's. Every row is reported. No difference between specifications
+is tested, and none carries a verdict.
+
+**Table 3. Exploratory: tercile contrasts by adjustment, against DRDID.** pp; β [90% CI].
+
+| Contrast | Outcome | S0 none | S1 DRDID covariates | S2 + occupation FE | S3 + industry × year FE | S4 both | S5 equation (1) FE | DRDID ATT (stored) |
+|---|---|---|---|---|---|---|---|---|
+| middle vs bottom | employed | +4.2 [−2.0, 10.4] | +4.2 [−2.2, 10.5] | +0.4 [−6.3, 7.1] | +3.7 [−3.8, 11.2] | +1.3 [−6.8, 9.5] | +0.2 [−7.7, 8.1] | +9.6 [2.7, 16.6] |
+| | ρ | +1.4 [−6.4, 9.2] | +2.3 [−5.2, 9.8] | +1.0 [−7.4, 9.5] | +1.2 [−7.3, 9.7] | +0.0 [−9.3, 9.4] | +1.1 [−8.7, 11.0] | +5.0 [−4.1, 14.2] |
+| | long spell | −1.8 [−11.8, 8.2] | −2.9 [−13.0, 7.1] | −0.6 [−11.7, 10.5] | +0.0 [−11.7, 11.7] | −1.0 [−13.3, 11.4] | −3.3 [−16.5, 9.8] | −7.4 [−19.6, 4.7] |
+| top vs bottom | employed | −3.3 [−8.3, 1.7] | −4.2 [−9.3, 0.8] | −5.8 [−10.8, −0.8] | −4.3 [−10.5, 2.0] | −5.0 [−11.6, 1.6] | −5.2 [−12.3, 1.8] | +7.1 [−0.4, 14.5] |
+| | ρ | −1.7 [−8.5, 5.2] | −2.5 [−9.2, 4.2] | −4.0 [−11.4, 3.3] | −0.0 [−8.1, 8.1] | −2.0 [−10.3, 6.3] | −2.1 [−10.7, 6.6] | +0.3 [−9.9, 10.5] |
+| | long spell | +3.0 [−6.2, 12.3] | +3.5 [−5.8, 12.9] | +6.3 [−3.5, 16.1] | +5.8 [−5.0, 16.6] | +6.2 [−4.9, 17.4] | +7.6 [−4.6, 19.8] | −11.4 [−24.1, 1.4] |
+
+N by contrast and outcome (S0, S1, DRDID): 3,607, 2,776 and 1,807 (middle vs bottom), and 4,376,
+3,435 and 2,176 (top vs bottom). The fixed-effect specifications lose a few dozen singleton
+observations. All p-values and 95% intervals are in the yaml. S5 is estimated on the two-tercile
+sample, so it is close to, but not the same as, the preregistered level effects, which are
+estimated jointly on the full sample (top vs bottom −4.8, middle vs bottom +0.8 for employment).
+
+**What the table shows (descriptive).**
+
+- *Most of the gap is already there without the fixed effects.* For employment, top vs bottom,
+  DRDID gives +7.1. The plain regression DiD gives −3.3, and adding DRDID's own covariates gives
+  −4.2. That is a gap of about 11 pp, nearly four times Δ, between DRDID and a covariate-adjusted
+  regression DiD on the same sample and covariates. Adding occupation and industry × loss-year
+  effects then moves the estimate by about 1 pp (S1 −4.2 to S5 −5.2).
+- *Long spells look the same.* Top vs bottom: DRDID −11.4, S1 +3.5, S5 +7.6. That is about 15 pp
+  between DRDID and S1, and about 4 pp from S1 to S5.
+- *Middle vs bottom employment is the one place both steps matter.* DRDID +9.6, S1 +4.2 (about
+  5 pp apart), and the fixed effects then move S1 to S5 by another 4 pp (+0.2), mostly through the
+  occupation effects (S2 +0.4).
+- *ρ is close throughout.* DRDID differs from S1 by about 3 pp in both contrasts, and the fixed
+  effects move S1 by about 1 pp or less.
+
+The DRDID–S1 gap is larger than Δ in four of the six cells. The S1–S5 step is larger than Δ in two
+(middle vs bottom employment, top vs bottom long spell). In this exploratory check, then, the sign
+clash for employment and long spells comes mostly from the step between DRDID and a regression DiD
+with the same covariates, not from the occupation or industry × loss-year adjustment. That points to
+something in the DRDID estimator as run: its propensity-score reweighting and overlap across the
+four groups of a repeated cross-section, or its outcome-regression component. This is a description
+of where the numbers move. It is not a test, and it does not say which estimate is closer to the
+truth.
+
+**Possible next step (not done; needs an author decision).** A diagnostic of DRDID's
+propensity-score overlap and weights, on the same samples:
+
+- the distribution of the estimated propensity scores for each tercile × period group;
+- the share of observations near 0 or 1;
+- the largest normalised weights and the effective sample size;
+- how much of the ATT a few heavily weighted observations or occupations carry;
+- DRDID's improved and traditional variants, and its pure IPW and outcome-regression components,
+  side by side.
+
+It would say whether the DRDID estimate rests on poor overlap. It is described here only.
 
 ---
 
@@ -715,8 +782,10 @@ frozen number or label changed.
   exposed tercile were about 2.1 years younger after 2022 (90% CI −3.8 to −0.5; section 5.5). Age
   is adjusted for in bins, but the shift signals that the displaced pool changed with exposure, and
   the DiD assumes a stable pool. The DRDID contrasts, which reweight on covariates, differ in sign
-  from the fixed-effects tercile contrasts (section 5.4); an exploratory check of why is pending
-  (section 6.2).
+  from the fixed-effects tercile contrasts (section 5.4). An exploratory check (section 6.2)
+  finds most of that gap between DRDID and a regression DiD with the same four covariates, not in
+  the occupation or industry × loss-year adjustment. DRDID's overlap and weights are not yet
+  examined.
 - **Lee bounds for weeks drop 247 people.** The selection indicator for weeks among the re-employed
   (worked since the loss) is missing for 247 people who worked since the loss but are not employed
   now, so they are dropped from those bounds. Left as run (author decision 2026-10-28). The bounds
@@ -823,7 +892,9 @@ general correction.
 **Composition (secondary).** The displaced pool from the most exposed tercile got younger after
 2022 relative to the least exposed (−2.1 years), and the DRDID contrasts, which reweight on four
 covariates without occupation or industry-year effects, have the opposite sign from the
-fixed-effects tercile contrasts for re-employment (+7.1 and +9.6 against −4.8 and +0.8). Equation
+fixed-effects tercile contrasts for re-employment (+7.1 and +9.6 against −4.8 and +0.8). The
+exploratory check of section 6.2 places most of that gap between DRDID and a covariate-adjusted
+regression DiD on the same sample, not in the fixed effects. Equation
 (1)'s fixed effects are the preregistered primary adjustment; the DRDID numbers say the tercile
 comparisons are sensitive to what is held fixed, and the composition of the displaced pool is the
 main threat to reading β causally (econometric standards, "repeated cross-section composition").
@@ -854,46 +925,47 @@ points per sd of exposure, and cannot yet rule out that they are losing by three
 
 ## References
 
-Verification status follows docs/research_notes (transitions_reallocation.md, empirical.md,
-significance_review.md, econometrics_methods_review.md, data_identification.md) and
-docs/program_plan.md ("Verify these before citing"). Items marked [cite?] need a full or checked
-citation before the paper leaves draft.
+Checked 2026-10-28 against primary sources (publisher or DOI landing pages via Crossref, NBER,
+IDEAS/RePEc, BLS, the Budget Lab page), or, where noted, against the verified research notes in
+docs/research_notes. Items marked [cite?] still need checking, with the reason given.
 
-- Abadie (2005). [cite?: full reference not in repo]
-- Autor and Dorn. Routine task intensity measures (ddorn.net data files B1, A8). [cite?: no bibliographic citation in repo]
-- Benjamini and Hochberg [cite?: year and venue not in repo]
-- Black, Berger and Scott (2000). *JASA*. [cite?: title not in repo]
-- Brynjolfsson, Chandar and Chen. "Canaries in the Coal Mine?" Stanford Digital Economy Lab (Aug 2025, revised 12 Aug 2026). Figures cited with their basis: 19% below counterfactual (June 2026 data, descriptive), 15% at the July 2025 vintage.
-- Brynjolfsson, Mitchell and Rock (2018). *AEA Papers and Proceedings* 108: 43–47.
+- Abadie, Alberto (2005). Semiparametric difference-in-differences estimators. *Review of Economic Studies* 72(1): 1–19. doi:10.1111/0034-6527.00321
+- Autor, David H., and David Dorn (2013). The growth of low-skill service jobs and the polarization of the US labor market. *American Economic Review* 103(5): 1553–1597. doi:10.1257/aer.103.5.1553 (source of the task measures, ddorn.net file B1; the occ1990dd crosswalk A8 used for Webb's scores is credited on ddorn.net to Autor (2015, *JEP*) [cite?: not checked])
+- Benjamini, Yoav, and Yosef Hochberg (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society, Series B* 57(1): 289–300. doi:10.1111/j.2517-6161.1995.tb02031.x
+- Black, Dan A., Mark C. Berger, and Frank A. Scott (2000). Bounding parameter estimates with nonclassical measurement error. *Journal of the American Statistical Association* 95(451): 739–748. doi:10.1080/01621459.2000.10474262
+- Brynjolfsson, Chandar and Chen. Canaries in the coal mine? Stanford Digital Economy Lab (Aug 2025, revised 12 Aug 2026). Figures cited with their basis: 19% below counterfactual (June 2026 data, descriptive), 15% at the July 2025 vintage. (research notes, [V-primary])
+- Brynjolfsson, Mitchell and Rock (2018). *AEA Papers and Proceedings* 108: 43–47. (research notes)
+- Bureau of Labor Statistics (2024). Worker Displacement: 2021–2023. USDL-24-1777, 29 August 2024.
 - Bureau of Labor Statistics (2026). Worker Displacement: 2023–25. USDL-26-1423, 27 August 2026.
-- Callaway, Goodman-Bacon and Sant'Anna (2024). Difference-in-differences with a continuous treatment. NBER WP 32117 (not yet in a journal, checked 2026-10-28).
-- Chen, Kane, Kozlowski, Kunievsky and Evans (2025). The (short-term) effects of large language models on unemployment and earnings. arXiv 2509.15510.
-- Davis and von Wachter (2011). Recessions and the costs of job loss. *Brookings Papers on Economic Activity* 2011(2): 1–72. [pages marked unverified in transitions_reallocation.md, given in significance_review.md]
-- Eloundou, Manning, Mishkin and Rock. GPTs are GPTs. arXiv 2303.10130 (v5). [cite?: *Science* 2024 publication details unverified]
-- Farber (2017). Employment, hours and earnings consequences of job loss: US evidence from the Displaced Workers Survey. *Journal of Labor Economics* 35(S1): S235–S272.
-- Felten, Raj and Seamans (2021). Occupational, industry and geographic exposure to artificial intelligence. *Strategic Management Journal* 42(12): 2195–2217.
-- Fine and Gray (1999). [cite?: full reference not in repo]
-- Firpo, Fortin and Lemieux (2009). [cite?: venue not in repo]
-- Gathmann and Schönberg (2010). *Journal of Labor Economics*.
-- Gillen, Snowberg and Yariv (2019). *Journal of Political Economy*.
-- Gimbel, Kinder, Kendall and Lee (2025). Evaluating the impact of AI on the labor market. Yale Budget Lab, 2 October 2025. [cite?: repo cites it via secondary coverage]
-- Humlum and Vestergaard. Large language models, small labor market effects. BFI WP 2025-56 / NBER WP 33777; revised March 2026 as "Still waters, rapid currents". Magnitudes cited by version: rules out effects above 1–2% (2025), about 2% (2026).
-- Hyman, Lahey, Ni and Pilossoph (2025). How retrainable are AI-exposed workers? NBER WP 34174.
-- Imbens and Manski (2004). [cite?: full reference not in repo]
-- Jacobson, LaLonde and Sullivan (1993). Earnings losses of displaced workers. *American Economic Review* 83(4): 685–709. [volume and pages not independently fetched]
-- Kambourov and Manovskii (2009). *International Economic Review*.
-- Kane, Rouse and Staiger (1999). NBER WP. [cite?: number not in repo]
-- Lachowska, Mas and Woodbury (2020). Sources of displaced workers' long-term earnings losses. *American Economic Review* 110(10): 3231–66.
-- Lee (2009). *Review of Economic Studies*.
-- Manski (1990). [cite?: title and venue not in repo]
-- Prentice and Gloeckler. Grouped-duration complementary log-log model. [cite?: year and venue not in repo]
-- Rambachan and Roth (2023). *Review of Economic Studies*. [cite?: no verification tag in repo]
-- Romano and Wolf (2005). *Econometrica*.
-- Roth (2022). *American Economic Review: Insights*.
-- Sant'Anna and Zhao (2020). [cite?: venue not in repo]
-- Schmieder, von Wachter and Heining (2023). *American Economic Review* 113(5): 1208–54.
-- Semenova (2025). Generalized Lee bounds. *Journal of Econometrics* 251: 106055.
-- Webb (2020). The impact of artificial intelligence on the labor market. SSRN 3482150.
+- Callaway, Goodman-Bacon and Sant'Anna (2024). Difference-in-differences with a continuous treatment. NBER WP 32117 (not yet in a journal, checked 2026-10-28; research notes).
+- Chen, Kane, Kozlowski, Kunievsky and Evans (2025). The (short-term) effects of large language models on unemployment and earnings. arXiv 2509.15510. (research notes)
+- Davis, Steven J., and Till von Wachter (2011). Recessions and the costs of job loss. *Brookings Papers on Economic Activity* 2011(2): 1–72. doi:10.1353/eca.2011.0016
+- Eloundou, Tyna, Sam Manning, Pamela Mishkin, and Daniel Rock (2024). GPTs are GPTs: labor market impact potential of LLMs. *Science* 384(6702): 1306–1308. doi:10.1126/science.adj0998. Working version: GPTs are GPTs: an early look at the labor market impact potential of large language models, arXiv 2303.10130 (2023; rubric from v5).
+- Farber, Henry S. (2017). Employment, hours, and earnings consequences of job loss: US evidence from the Displaced Workers Survey. *Journal of Labor Economics* 35(S1): S235–S272. doi:10.1086/692353
+- Felten, Raj and Seamans (2021). Occupational, industry, and geographic exposure to artificial intelligence. *Strategic Management Journal* 42(12): 2195–2217. (research notes)
+- Fine, Jason P., and Robert J. Gray (1999). A proportional hazards model for the subdistribution of a competing risk. *Journal of the American Statistical Association* 94(446): 496–509. doi:10.1080/01621459.1999.10474144
+- Firpo, Sergio, Nicole M. Fortin, and Thomas Lemieux (2009). Unconditional quantile regressions. *Econometrica* 77(3): 953–973. doi:10.3982/ECTA6822
+- Gathmann, Christina, and Uta Schönberg (2010). How general is human capital? A task-based approach. *Journal of Labor Economics* 28(1): 1–49. doi:10.1086/649786
+- Gillen, Ben, Erik Snowberg, and Leeat Yariv (2019). Experimenting with measurement error: techniques with applications to the Caltech Cohort Study. *Journal of Political Economy* 127(4): 1826–1863. doi:10.1086/701681
+- Gimbel, Martha, Molly Kinder, Joshua Kendall, and Maddie Lee (2025). Evaluating the impact of AI on the labor market: current state of affairs. The Budget Lab at Yale, 1 October 2025.
+- Humlum, Anders, and Emilie Vestergaard (2025). NBER WP 33777 (May 2025); first circulated as "Large language models, small labor market effects" (BFI WP 2025-56), now titled "Still waters, rapid currents: early labor market transformation under generative AI" on the NBER page. Magnitudes cited by version: effects above 1–2% ruled out (2025 version), about 2% (2026 version). [cite?: the 2026 version's magnitude rests on the research notes]
+- Hyman, Benjamin G., Benjamin Lahey, Karen Ni, and Laura Pilossoph (2025). How retrainable are AI-exposed workers? NBER WP 34174, 25 August 2025.
+- Imbens, Guido W., and Charles F. Manski (2004). Confidence intervals for partially identified parameters. *Econometrica* 72(6): 1845–1857. doi:10.1111/j.1468-0262.2004.00555.x
+- Jacobson, Louis S., Robert J. LaLonde, and Daniel G. Sullivan (1993). Earnings losses of displaced workers. *American Economic Review* 83(4): 685–709.
+- Kambourov, Gueorgui, and Iourii Manovskii (2009). Occupational specificity of human capital. *International Economic Review* 50(1): 63–115. doi:10.1111/j.1468-2354.2008.00524.x
+- Kane, Thomas J., Cecilia Elena Rouse, and Douglas Staiger (1999). Estimating returns to schooling when schooling is misreported. NBER WP 7235. doi:10.3386/w7235
+- Lachowska, Mas and Woodbury (2020). Sources of displaced workers' long-term earnings losses. *American Economic Review* 110(10): 3231–66. doi:10.1257/aer.20180652 (research notes)
+- Lee, David S. (2009). Training, wages, and sample selection: estimating sharp bounds on treatment effects. *Review of Economic Studies* 76(3): 1071–1102. doi:10.1111/j.1467-937x.2009.00536.x
+- Manski, Charles F. (1990). Nonparametric bounds on treatment effects. *American Economic Review* 80(2): 319–323. [cite?: the "Papers and Proceedings" label could not be confirmed; JSTOR blocked]
+- Prentice, R. L., and L. A. Gloeckler (1978). Regression analysis of grouped survival data with application to breast cancer data. *Biometrics* 34(1): 57–. doi:10.2307/2529588 [cite?: last page not confirmed from a primary source]
+- Rambachan, Ashesh, and Jonathan Roth (2023). A more credible approach to parallel trends. *Review of Economic Studies* 90(5): 2555–2591. doi:10.1093/restud/rdad018
+- Romano, Joseph P., and Michael Wolf (2005a). Stepwise multiple testing as formalized data snooping. *Econometrica* 73(4): 1237–1282. doi:10.1111/j.1468-0262.2005.00615.x
+- Romano, Joseph P., and Michael Wolf (2005b). Exact and approximate stepdown methods for multiple hypothesis testing. *Journal of the American Statistical Association* 100(469): 94–108. doi:10.1198/016214504000000539
+- Roth, Jonathan (2022). Pretest with caution: event-study estimates after testing for parallel trends. *American Economic Review: Insights* 4(3): 305–322. doi:10.1257/aeri.20210236
+- Sant'Anna, Pedro H. C., and Jun Zhao (2020). Doubly robust difference-in-differences estimators. *Journal of Econometrics* 219(1): 101–122. doi:10.1016/j.jeconom.2020.06.003
+- Schmieder, von Wachter and Heining (2023). *American Economic Review* 113(5): 1208–54. doi:10.1257/aer.20200252 (research notes)
+- Semenova (2025). Generalized Lee bounds. *Journal of Econometrics* 251: 106055. (research notes)
+- Webb, Michael (2020). The impact of artificial intelligence on the labor market. SSRN 3482150. (research notes)
 
 ---
 
