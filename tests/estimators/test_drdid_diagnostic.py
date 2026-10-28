@@ -59,7 +59,7 @@ def simulate(seed, n=4000, n_occ=200, planted=0, tau=TAU, planted_age=99.0):
     if planted:
         for r in (np.flatnonzero(treat == 1)[:600], rows):
             age[r], college[r], married[r], female[r] = planted_age, 1, 1, 0
-    prob = 0.6 + 0.002 * (age - 40) * post + tau * treat * post + rng.normal(0, 0.02, n)
+    prob = 0.6 + 0.006 * (age - 40) * post + tau * treat * post + rng.normal(0, 0.02, n)
     y = (rng.random(n) < np.clip(prob, 0.01, 0.99)).astype(float)
     y[rows] = 0.0  # the planted controls all lost out, which lifts the ATT
     return pd.DataFrame({
@@ -107,6 +107,9 @@ def test_components_recover_tau_without_planted_problems(tmp_path, seed):
     for f in COMPONENTS:
         c = r["components"][f]
         assert abs(c["att"] - TAU) < 4 * c["se"], f
+    # the age-specific trend (0.006 per year of age, post vs pre; SE of the difference ~0.0012)
+    for k in ("control_survey_weights", "control_ps_weights", "treated"):
+        assert r["or_coefficients"][k]["post_minus_pre"]["AGE"] == pytest.approx(0.006, abs=0.004)
 
 
 def test_planted_extreme_weights_are_found(tmp_path):
@@ -126,6 +129,7 @@ def test_planted_extreme_weights_are_found(tmp_path):
     assert r["att"] > clean["att"] + 0.1
     drop = r["att_share"]["drop_rerun"]
     assert abs(drop["top5pct_controls"]["att"] - clean["att"]) < 0.3 * (r["att"] - clean["att"])
+    assert drop["top1pct_controls"]["dropped_covariate_means"]["AGE"] > 50  # planted rows dropped
     assert clean["att"] < drop["top1pct_controls"]["att"] < r["att"]
     assert r["att_share"]["top1pct_controls"]["share_of_att"] > 0
 

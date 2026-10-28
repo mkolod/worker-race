@@ -23,7 +23,8 @@
 #      as run), drdid_imp_rc1 (improved, not locally efficient); SE clustered by lost occupation
 #      from each influence function (cluster_se, R/p3_corrections.R) beside the analytic SE; and
 #      drdid_imp_rc's two parts (residual DiD; local-efficiency term), with cell means of y, of the
-#      covariates and of the fitted control outcome regressions.
+#      covariates and of the fitted control outcome regressions, and the outcome-regression
+#      coefficients by cell (control: survey weights, and survey x ps / (1 - ps) weights).
 #
 # Usage: Rscript R/p3_drdid_diagnostic.R <sample.parquet> <out.json> [contrasts] [outcomes] [loo]
 #   contrasts "2,3" (default), outcomes "employed,rho,long_spell" (default), loo 1 (default) / 0.
@@ -132,8 +133,33 @@ top_share <- function(c, rel, frac, among = rep(TRUE, length(c))) {
 drop_top <- function(s, y, rel, frac, among) {
   j <- which(among)
   top <- j[order(rel[j], decreasing = TRUE)[seq_len(ceiling(frac * length(j)))]]
-  list(n_dropped = length(top),
+  X <- DRDID:::pre_process_drdid(yname = y, tname = "post", idname = "id", dname = "treat",
+                                 xformla = XFORMLA, data = s, panel = FALSE,
+                                 weightsname = "DWSUPPWT")$covariates
+  list(n_dropped = length(top), n_dropped_post = sum(s$post[top] == 1),
+       dropped_covariate_means = as.list(colMeans(X[top, -1, drop = FALSE])),
        att = tryCatch(run_drdid(s[-top, ], y)$ATT, error = function(e) NA_real_))
+}
+
+# Outcome-regression coefficients by cell, as DRDID fits them: control cells with the survey
+# weights (reg_did_rc, drdid_rc) and with survey weights x ps / (1 - ps) (drdid_imp_rc); treated
+# cells with the survey weights. Post minus pre is the covariate-specific change the outcome
+# regression attributes to the comparison group.
+or_coefficients <- function(dp, p) {
+  X <- dp$covariates; w <- dp$i.weights / mean(dp$i.weights)
+  orw <- w * p$ps / (1 - p$ps)
+  fit <- function(sel, ww) {
+    b <- DRDID:::fastglm_fit(X[sel, , drop = FALSE], dp$y[sel], gaussian(), ww[sel])$coefficients
+    setNames(as.list(as.vector(b)), colnames(X))
+  }
+  pre <- dp$D == 0 & dp$post == 0; post <- dp$D == 0 & dp$post == 1
+  dif <- function(a, b) setNames(Map(`-`, a, b), names(a))
+  c_pre <- fit(pre, w); c_post <- fit(post, w)
+  i_pre <- fit(pre, orw); i_post <- fit(post, orw)
+  t_pre <- fit(dp$D == 1 & dp$post == 0, w); t_post <- fit(dp$D == 1 & dp$post == 1, w)
+  list(control_survey_weights = list(pre = c_pre, post = c_post, post_minus_pre = dif(c_post, c_pre)),
+       control_ps_weights = list(pre = i_pre, post = i_post, post_minus_pre = dif(i_post, i_pre)),
+       treated = list(pre = t_pre, post = t_post, post_minus_pre = dif(t_post, t_pre)))
 }
 
 loo <- function(s, y) {
@@ -166,7 +192,9 @@ cell_means <- function(dp, p, idx) {
   covs <- colnames(X)[-1]
   lapply(idx, function(i) {
     w <- dp$i.weights[i]
-    out <- list(y = wmean(dp$y[i], w), m0_post_minus_pre = wmean(p$m0post[i] - p$m0pre[i], w),
+    out <- list(n = length(i), n_female = sum(X[i, "I(SEX == 2)TRUE"]),
+                n_college = sum(X[i, "I(EDUC >= 111)TRUE"]),
+                n_married = sum(X[i, "married"]), y = wmean(dp$y[i], w), m0_post_minus_pre = wmean(p$m0post[i] - p$m0pre[i], w),
                 m1_minus_m0_post = wmean(p$m1post[i] - p$m0post[i], w),
                 m1_minus_m0_pre = wmean(p$m1pre[i] - p$m0pre[i], w))
     out$covariates <- setNames(lapply(covs, function(v) wmean(X[i, v], w)), covs)
@@ -206,6 +234,7 @@ diagnose <- function(s, y, do_loo = TRUE) {
                               contribution = unname(top_occ),
                               share_of_att = sum(top_occ) / att)),
     components = components(dp),
+    or_coefficients = or_coefficients(dp, p),
     cell_means = cell_means(dp, p, idx),
     ps_hist = lapply(idx, function(i) {
       h <- hist(p$ps[i], breaks = seq(0, 1, 0.02), right = FALSE, plot = FALSE)
