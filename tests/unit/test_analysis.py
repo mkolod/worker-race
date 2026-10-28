@@ -65,3 +65,32 @@ def test_robustness_item11_fills_missing_rho(monkeypatch):
     a.robustness(s, s[s.rho.notna()], "rho", c, s)
     assert seen["rho_lo"].rho_lo.tolist() == [1.0, 0.0, 0.0, 0.0]
     assert seen["rho_hi"].rho_hi.tolist() == [1.0, 0.0, 1.0, 0.0]
+
+
+def test_rho_missing_only_without_lost_wage():
+    """Section 4.2 (post-run correction 2026-10-28): rho is missing only if DWWEEKL is missing; an
+    employed person without current earnings does not satisfy w_now >= w_lost (0)."""
+    c = a.cfg()
+    cpi = pd.Series([100.0, 110.0], index=pd.to_datetime(["2023-01-01", "2026-01-01"]))
+    d = pd.DataFrame({"EMPSTAT": [10, 10], "DWWEEKL": [1000.0, None], "DWWEEKC": [None, 900.0],
+                      "DWWKSUN": [3.0, 3.0], "DWWKSUN_special": [None, None],
+                      "DWHRSWKC": [40.0, 40.0], "OCC2010": [10, 9999], "lost_occ2010": [10, 10],
+                      "loss_year": [2023, 2023], "YEAR": [2026, 2026], "years_since": [3, 3]})
+    o = a.outcomes(d, cpi, c)
+    assert o.rho[0] == 0.0 and pd.isna(o.rho[1])
+    assert o.occ_cause.tolist() == [1.0, 3.0]   # same occupation; occupation not recorded
+
+
+def test_runner_guard_covers_build_side():
+    from ailabor.analysis import p3_corrections, p3_run
+    for p in ("src/ailabor/build", "src/ailabor/ingest", "config/dws_coding.yaml",
+              "src/ailabor/analysis", "R/p3_corrections.R"):
+        assert p in p3_run.FROZEN_PATHS and p in p3_corrections.GUARDED
+
+
+def test_validation_reads_the_page_export():
+    from ailabor.analysis import p3_validation as v
+    labels, unsure = v.read_ratings({"t001": {"label": "E0", "unsure": False, "at": "x"},
+                                     "t002": {"label": "E3", "unsure": True, "at": "y"},
+                                     "t003": "E1"})
+    assert labels == {"t001": "E0", "t002": "E3", "t003": "E1"} and unsure == {"t002"}

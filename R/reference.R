@@ -4,13 +4,22 @@
 #   - fixest re-estimates of equation (1) for each confirmatory outcome (beta, CR1 SE), the
 #     cross-check of pyfixest (econometrics_standards.md rule R6);
 #   - HonestDiD relative-magnitude bounds for the post-period event-study coefficients, M-bar 0.5/1/2;
-#   - DRDID doubly robust DiD (Sant'Anna-Zhao, repeated cross-sections): top vs bottom exposure
-#     tercile, post vs pre, with pre-determined covariates.
+#   - DRDID doubly robust DiD (Sant'Anna-Zhao, repeated cross-sections) on the tercile contrasts
+#     (middle vs bottom and top vs bottom tercile, as the level effects), post vs pre, with
+#     pre-determined covariates; SEs clustered by lost occupation (section 6) from DRDID's influence
+#     function, beside DRDID's own analytic SE (post-run correction 2026-10-28; the frozen script ran
+#     top vs bottom only, with the analytic SE);
+#   - the occupation-frailty cloglog duration model (lme4);
+#   - Fine-Gray competing risks of re-employment in the same vs a different occupation (survival
+#     finegray + coxph, weights DWSUPPWT, SEs clustered by lost occupation), with the not
+#     re-employed censored at the lower end of the time since the loss and, as the sensitivity
+#     check, at the upper end (section 11; post-run correction 2026-10-28, not in the frozen script).
 # Usage: Rscript R/p3_reference.R <sample.parquet> <event_study.json> <out.json>
 suppressPackageStartupMessages({
   library(arrow); library(fixest); library(jsonlite); library(HonestDiD); library(DRDID)
-  library(lme4)
+  library(lme4); library(survival)
 })
+source("R/p3_corrections.R")  # fine_gray(), cluster_se(), t_ci()
 args <- commandArgs(trailingOnly = TRUE)
 d <- as.data.frame(read_parquet(args[1]))
 es <- fromJSON(args[2])
@@ -36,15 +45,21 @@ for (y in names(es$event_study)) {
   out$honestdid[[y]] <- list(robust = as.data.frame(hd), original = as.data.frame(orig))
 }
 
-t <- d[d$E_tercile %in% c(1, 3), ]
-t$treat <- as.integer(t$E_tercile == 3)
-for (y in es$outcomes) {
-  s <- t[!is.na(t[[y]]), ]
-  s$id <- seq_len(nrow(s))
-  r <- drdid(yname = y, tname = "post", dname = "treat", idname = "id",
-             xformla = ~ AGE + I(SEX == 2) + I(EDUC >= 111) + married,
-             data = s, panel = FALSE, weightsname = "DWSUPPWT", boot = FALSE)
-  out$drdid[[y]] <- list(att = r$ATT, se = r$se, n = nrow(s))
+for (k in c(2, 3)) {
+  t <- d[d$E_tercile %in% c(1, k), ]
+  t$treat <- as.integer(t$E_tercile == k)
+  for (y in es$outcomes) {
+    s <- t[!is.na(t[[y]]), ]
+    s$id <- seq_len(nrow(s))
+    r <- drdid(yname = y, tname = "post", dname = "treat", idname = "id",
+               xformla = ~ AGE + I(SEX == 2) + I(EDUC >= 111) + married,
+               data = s, panel = FALSE, weightsname = "DWSUPPWT", boot = FALSE, inffunc = TRUE)
+    cl <- cluster_se(r$att.inf.func, s$lost_occ2010)
+    out$drdid[[paste0("T", k, "_vs_T1")]][[y]] <- list(
+      att = r$ATT, se = cl$se, se_analytic = r$se, clusters = cl$clusters, n = nrow(s),
+      ci90 = t_ci(r$ATT, cl$se, cl$clusters, 0.90), ci95 = t_ci(r$ATT, cl$se, cl$clusters, 0.95),
+      p = 2 * pt(-abs(r$ATT / cl$se), cl$clusters - 1))
+  }
 }
 
 # Duration with an occupation frailty: cloglog hazard of re-employment by 4-week interval.
@@ -56,5 +71,14 @@ fr <- glmer(exit ~ EP + E + factor(interval) + sector + factor(loss_year) + fact
 out$duration_frailty <- list(coef_EP = unname(fixef(fr)["EP"]),
                              se = unname(sqrt(diag(vcov(fr)))[names(fixef(fr)) == "EP"]),
                              frailty_sd = as.data.frame(VarCorr(fr))$sdcor[1])
+
+# Fine-Gray subdistribution hazards of re-employment in the same or a different occupation
+# (R/p3_corrections.R); occupation not recorded is a further competing event.
+for (censor in c("lower", "upper")) {
+  cr <- as.data.frame(read_parquet(file.path(dirname(args[1]),
+                                             paste0("competing_", censor, ".parquet"))))
+  out$fine_gray[[censor]] <- list(same = fine_gray(cr, "same"),
+                                  different = fine_gray(cr, "different"))
+}
 
 write_json(out, args[3], auto_unbox = TRUE, digits = NA, pretty = TRUE)
