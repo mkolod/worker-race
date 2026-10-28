@@ -1,7 +1,10 @@
 # Paper 3: figures
 
-Presentation only: drawn from the frozen record (`findings.yaml`, `findings_deviation1.yaml`; tag
-`prereg-p3-v1`, run 2026-10-25), in the house style (docs/figure_style.md). Nothing is estimated.
+Presentation only: drawn from the corrections run (`findings_corrected.yaml`; post-run corrections
+to the preregistration, 2026-10-28, author-approved; docs/decisions.md), in the house style
+(docs/figure_style.md). Nothing is estimated. The frozen run (`findings.yaml`, tag
+`prereg-p3-v1`) is reported beside it in RESULTS.md; the figures from the frozen record are in git
+history at the tag.
 `make figures-p3` runs `analysis/figures/make_inputs.py` (stored values to tidy CSVs in
 `figures/data/`) and `analysis/figures/make_figures.R` (PDF, light and dark PNG, JSON sidecar in
 `figures/`).
@@ -10,17 +13,18 @@ Common to all: units are pp per standard deviation of exposure (Eloundou human �
 Sample: 5,961 displaced workers in the CPS Displaced Worker Supplement, losses in 2015–2019
 (3,962) vs 2023–2025 (1,999), 398 lost occupations; N per outcome 5,902 (employed), 4,623 (ρ),
 2,933 (long spell). Intervals are 50%, 90% and 95% (thick to thin), CR3 SEs clustered by lost
-occupation, t(G − 1). The 90% and 95% endpoints are stored. The 50% endpoints are computed from the
+occupation, t(G − 1) with G after singleton removal (340, 318, 280). The 90% and 95% endpoints are
+stored. The 50% endpoints are computed from the
 stored β and SE by the same method, and the script checks that this method reproduces every stored
 90% and 95% endpoint and p-value. Grey band: ±Δ = 3 pp (preregistration section 2, decision A2,
 kept by D1; for κ, ±3 pp per loss year, section 11). The preregistration gives no external source
 for 3 pp. Labels appear only beside the numbers, never as the headline.
 
 1. **`p3_headline_margin`**: H1–H3 β (Romano–Wolf family) and acceleration κ − λ (secondary,
-   Benjamini–Hochberg family) against ±Δ, each with its 90% interval, raw p (and Romano–Wolf p
-   for H1–H3) and preregistered label. The κ − λ intervals are computed from the stored β and SE
-   with t(G − 1), G = 398, 381, 355 (reporting note, section 2); the script checks that this G
-   reproduces the stored p-values.
+   Benjamini–Hochberg family over the three outcomes) against ±Δ, each with its 90% interval, raw
+   p, the Romano–Wolf p and preregistered label for H1–H3, and the BH q for κ − λ (no label: the
+   preregistration has none for κ − λ). The κ − λ intervals are stored by the corrections run
+   (G after singleton removal: 340, 318, 280).
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="../figures/p3_headline_margin-dark.png">
@@ -29,7 +33,8 @@ for 3 pp. Labels appear only beside the numbers, never as the headline.
 
 2. **`p3_event_study`**: event-study coefficients by loss year, with 2019 as the reference and
    2020–22 not in the sample (preregistration section 9). ±Δ is shown for scale. The strip gives
-   the stored joint pre-trend F test of the 2015–18 terms (df 4 and 397, 380, 354). There is no
+   the stored joint pre-trend F test of the 2015–18 terms (df 4 and 339, 317, 279: G after
+   singleton removal, corrections run; the frozen run used 397, 380, 354). There is no
    2025 term for the long-spell outcome.
 
    <picture>
@@ -52,7 +57,8 @@ for 3 pp. Labels appear only beside the numbers, never as the headline.
    section 8 requires. It shows the primary measure (vermillion), the other Eloundou variants, the
    pre-2022 task rating, AIOE, SML and Webb AI (v0.2 and v0.1), and the placebo treatments of
    section 9 (Webb robots, Autor–Dorn RTI; AIOE is both a measure and a placebo). The secondary
-   measures are not adjusted for the 10 measures × 3 outcomes. N 5,843–5,902 / 4,570–4,623 /
+   measures form one Benjamini–Hochberg family of 10 measures × 3 outcomes (preregistration
+   section 7; q-values in RESULTS.md; the earlier "not adjusted" was wrong). N 5,843–5,902 / 4,570–4,623 /
    2,902–2,933.
 
    <picture>
@@ -62,9 +68,9 @@ for 3 pp. Labels appear only beside the numbers, never as the headline.
 
 5. **`p3_robustness`**: robustness items 1–11 (preregistration section 10) and the placebo date (a
    fake break at 2018 within 2015–19, section 9), beside the main estimate (vermillion). Item 7 is
-   for ρ only. Item 11 (ρ) is taken from `findings_deviation1.yaml` (deviation 1); the frozen item
-   11 repeated the main estimate and is not drawn. Item 9 is a top-vs-bottom tercile contrast, not
-   a per-sd slope. N 1,320–7,654, by item.
+   for ρ only. Item 11 (ρ) fills the missing ρ on the whole sample, as deviation 1 does; item 1 has
+   one E × year term per COVID year (corrections run). Item 9 is a top-vs-bottom tercile contrast,
+   not a per-sd slope. N 1,320–7,654, by item.
 
    <picture>
      <source media="(prefers-color-scheme: dark)" srcset="../figures/p3_robustness-dark.png">

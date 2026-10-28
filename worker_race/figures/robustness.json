@@ -16,10 +16,10 @@
   },
   "rasterised_layers": [],
   "raster_dpi": null,
-  "vector_pdf_bytes": 31531,
-  "vector_render_s": 0.15,
-  "final_pdf_bytes": 31531,
-  "final_render_s": 0.15,
+  "vector_pdf_bytes": 31699,
+  "vector_render_s": 0.148,
+  "final_pdf_bytes": 31699,
+  "final_render_s": 0.148,
   "thresholds": {
     "max_marks": 30000,
     "max_pdf_bytes": 1000000,
@@ -44,13 +44,13 @@
   "png_quantized": {
     "p3_robustness-dark.png": {
       "colors": 256,
-      "bytes_before": 165900,
-      "bytes_after": 68179
+      "bytes_before": 167771,
+      "bytes_after": 68778
     },
     "p3_robustness-light.png": {
       "colors": 256,
-      "bytes_before": 160465,
-      "bytes_after": 68076
+      "bytes_before": 162113,
+      "bytes_after": 68591
     }
   }
 }
