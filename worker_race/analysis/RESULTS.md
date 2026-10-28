@@ -82,6 +82,8 @@ The corrections change nothing in H1–H3; the numbers are identical to machine 
 - **Corrections.** The frozen run stored only β, SE and p for κ − λ, with p from t(G<sub>0</sub> − 1)
   using the pre-drop G<sub>0</sub>. The corrected run stores the intervals, p and q, with G = 340,
   318 and 280. The changes show only beyond the third decimal.
+- **Family (author decision 2026-10-28).** The BH family is κ, as frozen section 11 says; the
+  κ − λ q-values are secondary numbers.
 - **Label.** The frozen text ("no acceleration detected") was not a preregistered label and is
   withdrawn.
 - **The preregistration's guard.** None of the three κ − λ intervals lies inside ±3 pp per loss
@@ -259,30 +261,48 @@ the employment-weighted median, 1.45, and equation (1) is estimated with E × Po
 | ρ | −2.0 [−9.3, 5.3] | −0.1 [−6.6, 6.4] | +1.9 ([−10.0, 13.8]; [−12.3, 16.1]; 0.79) | 2,062 / 2,570 | 315 |
 | long spell | −3.7 [−13.6, 6.3] | +6.0 [−3.6, 15.5] | +9.6 ([−8.2, 27.5]; [−11.6, 30.9]; 0.37) | 1,352 / 1,630 | 276 |
 
-## Questions for the author (ambiguities not resolved; both versions are computed where possible)
+## Questions for the author (all resolved 2026-10-28)
+
+The author decided all nine on 2026-10-28 (docs/decisions.md, "Paper 3, author decisions on the
+corrections run's open questions (Q1–Q9)"). Every version was already computed above; nothing was
+re-estimated.
 
 1. **Acceleration family.** Section 11 tests κ as the family, while the instruction of 2026-10-28
    says κ − λ. BH q is given for both.
+   *Resolved:* the BH family is κ, as frozen section 11 says (q 0.96, 0.49, 0.49); the κ − λ
+   q-values (0.78, 0.74, 0.54) are reported as secondary numbers.
 2. **Heterogeneity family.** The text does not say whether it is the within-group estimates (as
    run) or the between-group differences, nor whether BH is applied per outcome (as run) or across
    the three outcomes. All four versions are given. Section 11 also lists RIF under heterogeneity,
    and it is unclear whether RIF should be run by group; as run, it is on the whole sample.
+   *Resolved:* as run. The family is the within-group estimates with BH per outcome; the
+   between-group differences are descriptive; RIF stays on the whole sample.
 3. **Balance.** The text does not say whether balance is a means table or a regression test. Both
    are given.
+   *Resolved:* the regression contrasts are primary, with the weighted means table beside them.
 4. **ORIV correlation.** Unweighted (as run) or DWSUPPWT-weighted? Both are given; they differ in
    the third decimal.
+   *Resolved:* unweighted, as run; the weighted value goes in a note.
 5. **Manski bounds.** The support of log replacement, taken as the observed range in the sample,
    and the Imbens–Manski bootstrap intervals were not specified.
+   *Resolved:* both accepted; the paper says the preregistration did not specify them.
 6. **DRDID.** Two points are open:
    - The covariate set is not specified. The run used age, female, college and married, as run.
    - Whether "tercile contrasts" means the two contrasts against the bottom tercile (implemented),
      or includes top vs rest.
+
+   *Resolved:* as run. Covariates age, female, college, married; contrasts middle vs bottom and top
+   vs bottom only.
 7. **Fine–Gray causes.** Cause = OCC2010 of the job held at the survey (or the last job if not
    employed now). 88 re-employed people with no recorded occupation (code 9999) form a third
    competing event. Should they instead be dropped, or assigned?
+   *Resolved:* they stay a third competing event.
 8. **Errata.** The repo has no errata mechanism for frozen preregistrations. The status line and
    the A2 wording are corrected in docs/decisions.md only. Should a `preregistration/errata/` file
    be added?
+   *Resolved:* yes. `preregistration/errata/README.md` explains the mechanism (errata never change a
+   frozen file) and `preregistration/errata/p3_worker_race.md` lists the status line (E1) and the A2
+   wording (E2), with a pointer to the 18 corrections in METHODS.md sections 17–18.
 9. **Not in the correction list.**
    - Lee bounds for weeks among the re-employed: the selection indicator (1 − `never_reemp`) is
      missing for the 247 people who worked since the loss but are not employed now, so they are
@@ -290,3 +310,4 @@ the employment-weighted median, 1.45, and equation (1) is estimated with E × Po
    - §5's optional nonlinear checks with average marginal effects have no code.
 
    Both are left as run.
+   *Resolved:* both left as run and disclosed as limitations in the paper.
