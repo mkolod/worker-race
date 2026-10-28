@@ -1,15 +1,15 @@
-"""Paper 3: tidy inputs for the figures, read from the frozen record only.
+"""Paper 3: tidy inputs for the figures, read from the stored record only.
 
-Presentation only (docs/figure_style.md): no estimation, no data read. Every number comes from
-`findings.yaml` / `findings_deviation1.yaml` (tag prereg-p3-v1, run 2026-10-25) as stored, except
-the 50% intervals and the κ − λ intervals, which are mechanical transformations of stored values:
+Presentation only (docs/figure_style.md): no estimation, no data read. Since the post-run
+corrections to the preregistration (2026-10-28, author-approved; docs/decisions.md) every number
+comes from the corrections run, `findings_corrected.yaml`, as stored; the frozen run
+(`findings.yaml`, `findings_deviation1.yaml`, tag prereg-p3-v1) is shown beside it in RESULTS.md.
+The only computed values are the 50% intervals:
 
 - 50% interval: β ± t(G − 1; 0.75) · SE, the method of the stored 90% and 95% intervals
-  (CR3 SE, t with G − 1 df, G = the stored cluster count). The script checks that this method
-  reproduces every stored 90% and 95% endpoint and p-value before writing anything.
-- κ − λ (acceleration): the record stores β, SE and p only. Intervals use t(G − 1) with G = 398,
-  381, 355 lost occupations (reporting_2026-10-26.md, section 2); the script checks that this G
-  reproduces the stored p-values.
+  (CR3 SE, t with G − 1 df, G = the stored cluster count after singleton removal). The script
+  checks that this method reproduces every stored 90% and 95% endpoint and p-value before writing
+  anything (κ − λ included: the corrected run stores its intervals and G).
 
 Usage (repo root): python papers/p3_worker_race/analysis/figures/make_inputs.py [out_dir]
 Writes CSVs (pp per sd of exposure) to papers/p3_worker_race/figures/data/ by default.
@@ -25,13 +25,11 @@ from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[4]
 PAPER = ROOT / "papers" / "p3_worker_race"
-FINDINGS = PAPER / "analysis" / "findings.yaml"
-DEVIATION1 = PAPER / "analysis" / "findings_deviation1.yaml"
+FINDINGS = PAPER / "analysis" / "findings_corrected.yaml"
+SOURCE = FINDINGS.name
 LEVELS = (0.5, 0.9, 0.95)
 OUTCOMES = {"employed": "H1 employed at survey", "rho": "H2 ρ, kept pace with lost wage",
             "long_spell": "H3 long jobless spell"}
-# G for κ − λ: lost occupations in each outcome's sample (reporting_2026-10-26.md, section 2).
-ACCEL_G = {"employed": 398, "rho": 381, "long_spell": 355}
 MEASURES = {
     "exp_eloundou_human_beta": ("Eloundou human β (primary)", "Same rubric"),
     "exp_eloundou_gpt4_beta": ("Eloundou GPT-4 β", "Same rubric"),
@@ -75,7 +73,6 @@ def row(r: dict, **extra) -> dict:
 
 def build(out: Path) -> dict[str, pd.DataFrame]:
     d = yaml.safe_load(FINDINGS.read_text())
-    dev = yaml.safe_load(DEVIATION1.read_text())
     tables: dict[str, pd.DataFrame] = {}
 
     # Confirmatory H1-H3.
@@ -84,18 +81,11 @@ def build(out: Path) -> dict[str, pd.DataFrame]:
             p_rw=r["p_rw"], decision=r["decision"], family="Confirmatory (Romano–Wolf)")
         for r in d["confirmatory"]])
 
-    # Acceleration κ − λ (secondary, BH family); intervals computed with the reporting note's G.
-    acc = []
-    for o, g in ACCEL_G.items():
-        a = d["acceleration"][o]["kappa_minus_lambda"]
-        p = 2 * stats.t.sf(abs(a["beta"] / a["se"]), g - 1)
-        if abs(p - a["p"]) > 1e-9:
-            raise ValueError(f"G={g} does not reproduce the stored κ − λ p for {o}")
-        acc.append({"outcome": o, "label": OUTCOMES[o], **intervals(a["beta"], a["se"], g - 1),
-                    "se": 100 * a["se"], "p": a["p"], "clusters": g,
-                    "decision": "no acceleration detected",
-                    "family": "Acceleration κ − λ (secondary, per loss year)"})
-    tables["acceleration"] = pd.DataFrame(acc)
+    # Acceleration κ − λ (secondary, BH family over the three outcomes).
+    tables["acceleration"] = pd.DataFrame([
+        row(d["acceleration"][o]["kappa_minus_lambda"], outcome=o, label=OUTCOMES[o],
+            q_bh=d["acceleration"][o]["kappa_minus_lambda"]["q_bh"],
+            family="Acceleration κ − λ (secondary, per loss year)") for o in OUTCOMES])
 
     # Event study, with the 2019 reference year at 0.
     es = []
@@ -127,8 +117,9 @@ def build(out: Path) -> dict[str, pd.DataFrame]:
     for r in d["confirmatory"]:
         ms.append(row(r, outcome=r["outcome"], label=OUTCOMES[r["outcome"]],
                       measure="exp_eloundou_human_beta"))
-    for o, v in d["by_measure"].items():
-        ms += [row(r, outcome=o, label=OUTCOMES[o], measure=r["measure"]) for r in v]
+    for o, v in d["by_measure"].items():   # BH family: 10 measures x 3 outcomes (section 7)
+        ms += [row(r, outcome=o, label=OUTCOMES[o], measure=r["measure"], q_bh=r["q_bh"])
+               for r in v]
     for o, v in d["placebo_treatments"].items():
         ms += [row(r, outcome=o, label=OUTCOMES[o], measure=r["measure"]) for r in v
                if r["measure"] != "exp_aioe"]  # AIOE is already in by_measure (same estimate)
@@ -137,23 +128,17 @@ def build(out: Path) -> dict[str, pd.DataFrame]:
     ms["group"] = ms["measure"].map(lambda m: MEASURES[m][1])
     tables["measures"] = ms
 
-    # Robustness items 1-11 (item 11 from deviation 1) and the placebo date.
+    # Robustness items 1-11 (item 11 on the whole sample, as deviation 1) and the placebo date.
     rb = []
     for r in d["confirmatory"]:
         rb.append(row(r, outcome=r["outcome"], label=OUTCOMES[r["outcome"]],
-                      check="Main estimate", source="findings.yaml"))
+                      check="Main estimate", source=SOURCE))
     for o, v in d["robustness"].items():
         for r in v:
-            if r["check"].startswith("11 "):
-                continue  # frozen item 11 repeats the main estimate (deviation 1 bug)
-            rb.append(row(r, outcome=o, label=OUTCOMES[o], check=r["check"],
-                          source="findings.yaml"))
-    for r in dev["robustness_rho_item11"]:
-        rb.append(row(r, outcome="rho", label=OUTCOMES["rho"], check=r["check"],
-                      source="findings_deviation1.yaml"))
+            rb.append(row(r, outcome=o, label=OUTCOMES[o], check=r["check"], source=SOURCE))
     for o, r in d["placebo_date"].items():
         rb.append(row(r, outcome=o, label=OUTCOMES[o], check="Placebo date (break at 2018)",
-                      source="findings.yaml"))
+                      source=SOURCE))
     tables["robustness"] = pd.DataFrame(rb)
 
     out.mkdir(parents=True, exist_ok=True)

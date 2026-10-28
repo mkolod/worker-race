@@ -1,6 +1,6 @@
 # Paper 3 figures (docs/figure_style.md). Presentation only: draws the tidy CSVs that
-# make_inputs.py wrote from the frozen record (findings.yaml, findings_deviation1.yaml; tag
-# prereg-p3-v1, run 2026-10-25). No estimation here. Usage (repo root):
+# make_inputs.py wrote from the corrections run (findings_corrected.yaml; post-run corrections to
+# the preregistration, 2026-10-28). No estimation here. Usage (repo root):
 #   Rscript papers/p3_worker_race/analysis/figures/make_figures.R [data_dir] [out_dir]
 # Δ = 3 pp for H1-H3 and 3 pp per loss year for κ (preregistration/p3_worker_race.md, section 2,
 # decision A2, kept by D1; section 11). Units: pp per sd of exposure (Eloundou human β).
@@ -39,8 +39,8 @@ conf <- rd("confirmatory.csv")
 acc <- rd("acceleration.csv")
 conf$ylab <- sprintf("%s\nβ %s %s, p %s (RW %s)\nlabel: %s", conf$label, pp(conf$estimate),
                      ci(conf$lower_0.9, conf$upper_0.9), pv(conf$p), pv(conf$p_rw), conf$decision)
-acc$ylab <- sprintf("%s\nκ − λ %s %s, p %s\nlabel: %s", outcome_short[acc$outcome],
-                    pp(acc$estimate), ci(acc$lower_0.9, acc$upper_0.9), pv(acc$p), acc$decision)
+acc$ylab <- sprintf("%s\nκ − λ %s %s, p %s (BH q %s)", outcome_short[acc$outcome],
+                    pp(acc$estimate), ci(acc$lower_0.9, acc$upper_0.9), pv(acc$p), pv(acc$q_bh))
 conf$y <- factor(conf$ylab, levels = rev(conf$ylab))
 acc$y <- factor(acc$ylab, levels = rev(acc$ylab))
 panel_iv <- function(d, mode, title, xlab) {
@@ -59,7 +59,8 @@ headline <- function(mode) {
     title = "Paper 3: headline estimates against the preregistered margin",
     caption = cap(paste(LEVEL_NOTE, "90% interval in the label."),
                   paste(DELTA_NOTE, "RW: Romano–Wolf adjusted p."),
-                  "κ − λ intervals computed from the stored β and SE with t(G − 1), G = 398, 381, 355 (reporting note §2).",
+                  "BH q: Benjamini–Hochberg over the three κ − λ (§7). Corrections run (2026-10-28);",
+                  "G counted after singleton removal for every interval, κ − λ included.",
                   paste(SAMPLE_NOTE, "N 5,902 / 4,623 / 2,933.")),
     theme = theme_ailabor(mode))
 }
@@ -139,8 +140,8 @@ measures <- function(mode) {
     labs(title = "Paper 3: the post-2022 change by exposure measure",
          x = "pp per sd of that measure", y = NULL,
          caption = cap(LEVEL_NOTE, DELTA_NOTE,
-                       "Vermillion: primary measure (the H1–H3 estimate). The other measures are secondary,",
-                       "not adjusted for 10 measures × 3 outcomes (prereg. §8). Placebo treatments: §9 (AIOE is also one).",
+                       "Vermillion: primary measure (the H1–H3 estimate). The other measures are secondary, one",
+                       "Benjamini–Hochberg family of 10 measures × 3 outcomes (§7; q in RESULTS.md). Placebo treatments: §9 (AIOE is also one).",
                        "Row groups: Same rubric (Eloundou variants); O*NET: other O*NET-based; Independent sources; Placebo treatments.",
                        n_range(ms))) +
     theme_ailabor(mode) +
@@ -171,8 +172,8 @@ robustness <- function(mode) {
          x = "pp per sd of exposure", y = NULL,
          caption = cap(LEVEL_NOTE, DELTA_NOTE,
                        "Item 9 is a top-vs-bottom tercile contrast (pp), not per sd.",
-                       "Vermillion: main estimate. Item 7 is for ρ only. Item 11 (ρ) is from findings_deviation1.yaml",
-                       "(deviation 1); the frozen item 11 repeated the main estimate and is not drawn. Placebo date: break at 2018.",
+                       "Vermillion: main estimate. Item 7 is for ρ only. Item 11 (ρ) fills the missing ρ on the whole sample (deviation 1).",
+                       "Item 1: one E × year term for each COVID year (corrections run). Placebo date: break at 2018.",
                        n_range(rb))) +
     theme_ailabor(mode) + theme(panel.grid.major.y = element_blank(),
                                 panel.spacing = unit(10, "pt"))

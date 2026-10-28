@@ -1,4 +1,4 @@
-outcome,label,estimate,lower_0.5,upper_0.5,lower_0.9,upper_0.9,lower_0.95,upper_0.95,se,p,clusters,decision,family
-employed,H1 employed at survey,-0.5637477406,-1.90303788,0.7755423988,-3.834466007,2.706970526,-4.463844487,3.336349006,1.983815463,0.776425595,398,no acceleration detected,"Acceleration κ − λ (secondary, per loss year)"
-rho,"H2 ρ, kept pace with lost wage",1.409590558,0.0314863671,2.78769475,-1.956130741,4.775311858,-2.603919555,5.423100672,2.041224815,0.4902629439,381,no acceleration detected,"Acceleration κ − λ (secondary, per loss year)"
-long_spell,H3 long jobless spell,-7.177241412,-10.79208329,-3.562399537,-16.00667424,1.652191413,-17.70662579,3.352142964,5.353866465,0.1809192314,355,no acceleration detected,"Acceleration κ − λ (secondary, per loss year)"
+outcome,label,q_bh,family,estimate,lower_0.5,upper_0.5,lower_0.9,upper_0.9,lower_0.95,upper_0.95,se,p,n,clusters
+employed,H1 employed at survey,0.7764509332,"Acceleration κ − λ (secondary, per loss year)",-0.5637477406,-1.903248,0.7757525186,-3.835775408,2.708279927,-4.465885898,3.338390417,1.983815463,0.7764509332,5902,340
+rho,"H2 ρ, kept pace with lost wage",0.7355200159,"Acceleration κ − λ (secondary, per loss year)",1.409590558,0.03122396876,2.787957148,-1.957766241,4.776947358,-2.606469579,5.425650695,2.041224815,0.4903466772,4623,318
+long_spell,H3 long jobless spell,0.5434503256,"Acceleration κ − λ (secondary, per loss year)",-7.177241412,-10.79308278,-3.561400041,-16.01290636,1.658423531,-17.71634429,3.361861464,5.353866465,0.1811501085,2933,280

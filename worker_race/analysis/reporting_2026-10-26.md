@@ -29,6 +29,10 @@ simulated samples, so *inconclusive* was the expected label of a true null.
 
 ## 2. Acceleration (A11; secondary family, Benjamini–Hochberg at 10%)
 
+*Note 2026-10-28:* the corrections run stores these κ − λ intervals and q-values with G after
+singleton removal (340, 318, 280) instead of 398, 381, 355; they agree to the first decimal
+(RESULTS.md). The "no acceleration detected" text was not a preregistered label and is withdrawn.
+
 κ is the change in the exposure gap per post-2022 loss year and λ the same slope within 2015–2019;
 the preregistration reads κ as acceleration only relative to λ, and its guard (section 11) says an
 insignificant κ is not evidence of no acceleration unless its interval lies inside ±Δ per year.
@@ -114,8 +118,9 @@ relative to Δ = 3 pp. They are not readings of the economics.
     outcomes and duration.
   - No secondary result carries a margin beyond the preregistered ones.
   - The two Webb AI measures, whose p-values are below 0.05 unadjusted, are in a family of 10
-    measures × 3 outcomes that the preregistration did not adjust (RESULTS.md). They are read as
-    such.
+    measures × 3 outcomes. *Corrected 2026-10-28:* this note first said the preregistration did
+    not adjust that family; section 7 makes it a Benjamini–Hochberg family at 10%, and the
+    corrections run computes it (q 0.064–0.25 for the Webb rows with p < 0.05; RESULTS.md).
 - **Post hoc context (labelled post hoc; not a margin, not a verdict).** The review
   (docs/research_notes/significance_review.md, C7) lists displaced-worker magnitudes:
   - Jacobson–LaLonde–Sullivan (1993): long-term earnings losses of about 25% a year.

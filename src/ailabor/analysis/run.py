@@ -5,6 +5,8 @@ analysis code matches the tagged commit. Writes papers/p3_worker_race/analysis/f
 pre-specified estimate, whatever its sign; section 14) and findings_meta.json (tag, commits, time).
 
 Run (in tmux, logs in logs/): python -m ailabor.analysis.p3_run
+The post-run corrections of 2026-10-28 have their own entry point, ailabor.analysis.p3_corrections,
+which leaves findings.yaml as it was.
 Logged deviations run on their own and write findings_deviation<k>.yaml, leaving the frozen run's
 findings.yaml as it was: python -m ailabor.analysis.p3_run --deviation 1
 """
@@ -22,8 +24,11 @@ from ailabor.analysis import p3_dws as a
 from ailabor.utils import io
 
 OUT = io.ROOT / "papers" / "p3_worker_race" / "analysis"
+# Guarded paths: the frozen list plus the build side (post-run correction 2026-10-28, METHODS.md
+# section 17 item 16): the panel builder, the ingest code and the DWS coding config.
 FROZEN_PATHS = ["src/ailabor/analysis", "R/p3_reference.R", "R/p3_leebounds.R",
-                "config/p3_prereg.yaml", "preregistration/p3_worker_race.md"]
+                "R/p3_corrections.R", "config/p3_prereg.yaml", "preregistration/p3_worker_race.md",
+                "src/ailabor/build", "src/ailabor/ingest", "config/dws_coding.yaml"]
 
 
 def git(*args: str) -> str:
@@ -36,7 +41,7 @@ def real_sample() -> tuple[pd.DataFrame, dict]:
     df = a.load(real_outcomes=True)
     wide = a.outcomes(a.prepare(df, c, "all"), a.cpi(), c)
     cols = [*a.CONFIRMATORY, "pair_topcoded", "never_reemp", "weeks_reemp", "log_repl",
-            "fulltime", "same_occ"]
+            "fulltime", "same_occ", "occ_cause"]
     return df.drop(columns=[x for x in cols if x in df]).join(wide[cols]), c
 
 

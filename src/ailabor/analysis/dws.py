@@ -36,6 +36,8 @@ OUTCOMES = ["EMPSTAT", "DWWEEKC", "DWWEEKC_topcoded", "DWWKSUN", "DWWKSUN_specia
 COVARIATE_FE = ["age_bin", "sex", "eth", "educ_g", "married", "tenure_bin", "ft_lost"]
 FE = "lost_occ2010 + sector^loss_year + years_since + STATEFIP + " + " + ".join(COVARIATE_FE)
 CONFIRMATORY = {"employed": "H1", "rho": "H2", "long_spell": "H3"}
+SECONDARY_OUTCOMES = ("log_repl", "fulltime", "same_occ", "weeks_reemp")
+OCC2010_NIU = [0, 9920, 9999]  # no occupation recorded (never worked / last worked 5+ years ago)
 
 
 def cfg() -> dict:
@@ -91,7 +93,9 @@ def outcomes(d: pd.DataFrame, cpi_m: pd.Series, c: dict) -> pd.DataFrame:
     cur = d.DWWEEKC.clip(upper=cap) / d.YEAR.map(january)
     d["pair_topcoded"] = ((d.DWWEEKL >= cap) | (d.DWWEEKC >= cap)).fillna(False).astype(bool)
     rho = pd.Series(np.where(d.employed == 1, (cur >= lost).astype(float), 0.0), index=d.index)
-    rho[d.DWWEEKL.isna() | ((d.employed == 1) & d.DWWEEKC.isna())] = np.nan
+    # Section 4.2: missing only if DWWEEKL is missing (post-run correction 2026-10-28; the frozen
+    # code also set it missing for an employed person without DWWEEKC: no such row in any sample).
+    rho[d.DWWEEKL.isna()] = np.nan
     d["rho"] = rho
     weeks = d.DWWKSUN
     never = (d.employed == 0) & (d.DWWKSUN_special == o["dwwksun_niu"])
@@ -106,6 +110,15 @@ def outcomes(d: pd.DataFrame, cpi_m: pd.Series, c: dict) -> pd.DataFrame:
     d["same_occ"] = ((d.employed == 1) & (d.OCC2010 == d.lost_occ2010)).astype(float)
     d["weeks_reemp"] = weeks.clip(upper=o["weeks_cap"])
     d["never_reemp"] = never.astype(float)
+    # Competing risks (section 11, Fine-Gray): the occupation of the job held since the loss, from
+    # OCC2010 (current job, or last job if not employed now): 1 same as the lost occupation,
+    # 2 different, 3 not recorded (NIU); missing if not re-employed or the weeks are unknown.
+    occ = d.OCC2010.astype(float)
+    occ = occ.where(~occ.isin(OCC2010_NIU)).to_numpy()
+    lost_occ = d.lost_occ2010.astype(float).to_numpy()
+    cause = pd.Series(np.where(np.isnan(occ), 3.0, np.where(occ == lost_occ, 1.0, 2.0)),
+                      index=d.index)
+    d["occ_cause"] = cause.where(weeks.notna())
     return d
 
 
@@ -182,10 +195,15 @@ def fit(d: pd.DataFrame, ys: list[str], treat: str = "EP", fe: str = FE, vcov: s
     return pf.feols(fml, d, vcov={vcov: "lost_occ2010"}, weights=weights)
 
 
+def clusters(model) -> int:
+    """Lost occupations in the estimation sample after pyfixest's singleton removal (section 6)."""
+    return int(model._data["lost_occ2010"].nunique())
+
+
 def tidy(model, term: str = "EP") -> dict:
-    """beta, CR SE, 90/95% CIs with t(G-1) critical values, p, N, clusters."""
+    """beta, CR SE, 90/95% CIs with t(G-1) critical values, p, N, clusters (G after singletons)."""
     b, se = float(model.coef()[term]), float(model.se()[term])
-    G = int(model._data["lost_occ2010"].nunique())
+    G = clusters(model)
     t90, t95 = stats.t.ppf(0.95, G - 1), stats.t.ppf(0.975, G - 1)
     p = 2 * stats.t.sf(abs(b / se), G - 1)
     return {"beta": b, "se": se, "ci90": (b - t90 * se, b + t90 * se),
@@ -259,7 +277,7 @@ def event_study(d: pd.DataFrame, y: str, ref: int = 2019) -> tuple[pd.DataFrame,
     b = m.coef()[pre].values
     V = m._vcov[np.ix_([list(m.coef().index).index(t) for t in pre],
                        [list(m.coef().index).index(t) for t in pre])]
-    G = int(d.lost_occ2010.nunique())
+    G = clusters(m)  # after singleton removal, as in tidy() (post-run correction 2026-10-28)
     F = float(b @ np.linalg.solve(V, b)) / len(pre)
     return coefs, {"F": F, "df": (len(pre), G - 1), "p": float(stats.f.sf(F, len(pre), G - 1))}
 
@@ -279,10 +297,14 @@ def acceleration(d: pd.DataFrame, y: str) -> dict:
     i, j = names.index("EP_trend"), names.index("Epre_trend")
     diff = float(m.coef()["EP_trend"] - m.coef()["Epre_trend"])
     se_diff = float(np.sqrt(m._vcov[i, i] + m._vcov[j, j] - 2 * m._vcov[i, j]))
-    G = int(d.lost_occ2010.nunique())
+    G = clusters(m)  # after singleton removal, as in tidy() (post-run correction 2026-10-28)
+    t90, t95 = stats.t.ppf(0.95, G - 1), stats.t.ppf(0.975, G - 1)
     return {"kappa": tidy(m, "EP_trend"), "lambda": tidy(m, "Epre_trend"),
             "kappa_minus_lambda": {"beta": diff, "se": se_diff,
-                                   "p": float(2 * stats.t.sf(abs(diff / se_diff), G - 1))}}
+                                   "ci90": (diff - t90 * se_diff, diff + t90 * se_diff),
+                                   "ci95": (diff - t95 * se_diff, diff + t95 * se_diff),
+                                   "p": float(2 * stats.t.sf(abs(diff / se_diff), G - 1)),
+                                   "n": int(m._N), "clusters": G}}
 
 
 def placebo_date(d: pd.DataFrame, y: str, c: dict, fake: int = 2018) -> dict:
@@ -307,8 +329,13 @@ def robustness(df: pd.DataFrame, d: pd.DataFrame, y: str, c: dict,
     """Section 10, items 1-11. d: rows with y observed; s: the whole sample (item 11 fills y)."""
     out = {}
     cv = add_terciles(prepare(df, c, "covid"), c)
-    cv["EC"] = cv.E * cv.loss_year.isin(c["sample"]["covid_years"])
-    out["1 covid years in"] = tidy(fit(cv, [y], extra="EC"))
+    # Section 10, item 1: the COVID years "with their own E x year terms", one per year
+    # (post-run correction 2026-10-28; the frozen code pooled 2020-21 in one term).
+    ec = []
+    for yr in c["sample"]["covid_years"]:
+        cv[f"EC{yr}"] = cv.E * (cv.loss_year == yr)
+        ec.append(f"EC{yr}")
+    out["1 covid years in"] = tidy(fit(cv, [y], extra=" + ".join(ec)))
     out["2 2022 in pre"] = tidy(fit(prepare(df, c, "y2022_pre"), [y]))
     out["3 no tech"] = tidy(fit(d[d.tech == 0], [y]))
     out["4 detailed industry x post"] = tidy(fit(d.assign(ind=d.DWIND1990.astype(int)), [y],
@@ -361,20 +388,37 @@ BALANCE = {"age": "AGE", "female": "SEX", "college": "EDUC", "married": "MARST",
            "tenure": "DWYEARS", "fulltime_lost": "DWFULLTIME", "lost_wage_missing": "DWWEEKL"}
 
 
-def balance(d: pd.DataFrame) -> pd.DataFrame:
-    """Section 5: pre-determined covariates regressed on E x Post with the design's FE (without the
-    covariate FE). A non-zero coefficient means the composition of displaced workers by exposure
-    changed after 2022."""
-    b = d.assign(age=d.AGE.astype(float), female=(d.SEX == 2).astype(float),
-                 college=(d.EDUC >= 111).astype(float), married=d.married.astype(float),
-                 tenure=d.DWYEARS.astype(float), fulltime_lost=(d.DWFULLTIME == 2).astype(float),
-                 lost_wage_missing=d.DWWEEKL.isna().astype(float))
-    fe = "lost_occ2010 + sector^loss_year + years_since + STATEFIP"
-    rows = []
+def balance_covariates(d: pd.DataFrame) -> pd.DataFrame:
+    return d.assign(age=d.AGE.astype(float), female=(d.SEX == 2).astype(float),
+                    college=(d.EDUC >= 111).astype(float), married=d.married.astype(float),
+                    tenure=d.DWYEARS.astype(float),
+                    fulltime_lost=(d.DWFULLTIME == 2).astype(float),
+                    lost_wage_missing=d.DWWEEKL.isna().astype(float))
+
+
+def balance(d: pd.DataFrame) -> dict:
+    """Section 5: "balance of pre-determined covariates by exposure tercile x period" (post-run
+    correction 2026-10-28; the frozen code regressed each covariate on the continuous E x Post).
+
+    The text does not say whether balance is a table or a test, so both are reported and neither is
+    chosen (question for the author): `means`, the DWSUPPWT-weighted mean of each covariate in each
+    tercile x period cell; `contrasts`, each covariate regressed on tercile x post (T2P, T3P: middle
+    and top vs bottom tercile) with the design's fixed effects (without the covariate FE), weights
+    and CR3, as the level effects of section 11 are estimated."""
+    b = balance_covariates(d)
+    means = []
     for name in BALANCE:
         s = b[b[name].notna()]
-        rows.append({"covariate": name, **tidy(fit(s, [name], fe=fe))})
-    return pd.DataFrame(rows)
+        for (t, p), g in s.groupby(["E_tercile", "post"]):
+            means.append({"covariate": name, "tercile": int(t), "post": int(p), "n": len(g),
+                          "mean": float(np.average(g[name], weights=g.DWSUPPWT))})
+    b = b.assign(T2P=(b.E_tercile == 2) * b.post, T3P=(b.E_tercile == 3) * b.post)
+    fe = "lost_occ2010 + sector^loss_year + years_since + STATEFIP"
+    contrasts = []
+    for name in BALANCE:
+        m = fit(b[b[name].notna()], [name], treat="T2P + T3P", fe=fe)
+        contrasts += [{"covariate": name, "contrast": k, **tidy(m, k)} for k in ("T2P", "T3P")]
+    return {"means": means, "contrasts": contrasts}
 
 
 def level_effects(d: pd.DataFrame, y: str) -> pd.DataFrame:
@@ -401,6 +445,43 @@ def heterogeneity(d: pd.DataFrame, y: str) -> pd.DataFrame:
     out = pd.DataFrame(rows)
     out["q_bh"] = bh(out.p.to_numpy())
     return out
+
+
+HETEROGENEITY_SPLITS = {  # reference group first
+    "age": ["age_20_34", "age_35_54", "age_55_64"], "college": ["no_college", "college"],
+    "sex": ["male", "female"], "tenure": ["tenure_under3", "tenure_3plus"]}
+
+
+def heterogeneity_differences(d: pd.DataFrame, y: str) -> pd.DataFrame:
+    """Section 11: differences in beta between the groups of each pre-specified split, from one
+    regression per split with E x Post interacted with the group (reference: first group), the
+    group as an extra fixed effect, weights and CR3. Reported beside the within-group estimates
+    because the text does not say which the heterogeneity family holds (question for the author)."""
+    rows = []
+    for split, groups in HETEROGENEITY_SPLITS.items():
+        g = pd.Series(np.nan, index=d.index)
+        for k, name in enumerate(groups):
+            g[HETEROGENEITY[name](d).fillna(False).astype(bool)] = k
+        s = d[g.notna() & d[y].notna()].assign(grp=g)
+        terms = []
+        for k, name in enumerate(groups[1:], start=1):
+            s[f"EPx{k}"] = s.EP * (s.grp == k)
+            terms.append(f"EPx{k}")
+        m = fit(s, [y], extra=" + ".join(terms), fe=FE + " + grp")
+        for k, name in enumerate(groups[1:], start=1):
+            rows.append({"outcome": y, "split": split, "difference": f"{name} - {groups[0]}",
+                         **tidy(m, f"EPx{k}")})
+        if len(terms) > 1:  # joint test that all groups share beta (F with t(G-1)-style df)
+            names = list(m.coef().index)
+            ix = [names.index(t) for t in terms]
+            b = m.coef()[terms].to_numpy()
+            F = float(b @ np.linalg.solve(m._vcov[np.ix_(ix, ix)], b)) / len(terms)
+            G = clusters(m)
+            rows.append({"outcome": y, "split": split, "difference": "joint (all groups equal)",
+                         "F": F, "df": (len(terms), G - 1),
+                         "p": float(stats.f.sf(F, len(terms), G - 1)), "n": int(m._N),
+                         "clusters": G})
+    return pd.DataFrame(rows)
 
 
 def bh(p: np.ndarray) -> np.ndarray:
@@ -437,22 +518,136 @@ def oriv(d: pd.DataFrame, y: str, c: dict) -> dict:
     clusters = st.lost_occ2010.to_numpy()
     iv = IV2SLS(st[y], None, st[["X"]], st[["Z"]]).fit(cov_type="clustered", clusters=clusters)
     liml = IVLIML(st[y], None, st[["X"]], st[["Z"]]).fit(cov_type="clustered", clusters=clusters)
-    r = np.corrcoef(s.XA, s.XB)[0, 1]
+    # Diagnostics (section 8): the correlation of the two measures across the people in the ORIV
+    # sample (post-run correction 2026-10-28: the frozen code correlated the two measures x Post,
+    # which are zero in the pre-period). Unweighted as run; the weighted value is stored beside it
+    # because the text does not say which (question for the author).
+    r = np.corrcoef(s[za], s[zb])[0, 1]
+    rw = np.cov(s[za], s[zb], aweights=s.DWSUPPWT)
     ols_a = tidy(fit(s.assign(EP=s.XA), [y]))
     ols_b = tidy(fit(s.assign(EP=s.XB), [y]))
+    ar = {f"ar{int(100 * lv)}": anderson_rubin(st[y].to_numpy(), st.X.to_numpy(), st.Z.to_numpy(),
+                                               clusters, lv) for lv in (0.90, 0.95)}
     return {"outcome": y, "oriv_beta": float(iv.params["X"]), "oriv_se": float(iv.std_errors["X"]),
             "liml_beta": float(liml.params["X"]), "liml_se": float(liml.std_errors["X"]),
-            "first_stage_F": float(iv.first_stage.diagnostics["f.stat"].iloc[0]),
-            "corr_measures": float(r), "ols_a": ols_a["beta"], "ols_b": ols_b["beta"],
+            "first_stage_F": float(iv.first_stage.diagnostics["f.stat"].iloc[0]), **ar,
+            "corr_measures": float(r),
+            "corr_measures_weighted": float(rw[0, 1] / np.sqrt(rw[0, 0] * rw[1, 1])),
+            "ols_a": ols_a["beta"], "ols_b": ols_b["beta"],
             "reliability_a_implied": float(ols_a["beta"] / iv.params["X"]) if iv.params["X"] else None}
 
 
-def manski_rho(d: pd.DataFrame) -> dict:
-    """Worst/best-case bounds on the share keeping pace where rho is missing, by tercile x period."""
-    g = d.groupby(["E_tercile", "post"])
-    lo = g.apply(lambda x: x.rho.fillna(0).mean(), include_groups=False)
-    hi = g.apply(lambda x: x.rho.fillna(1).mean(), include_groups=False)
-    return pd.DataFrame({"lower": lo, "upper": hi}).reset_index().to_dict("records")
+def anderson_rubin(y: np.ndarray, x: np.ndarray, z: np.ndarray, groups: np.ndarray,
+                   level: float = 0.95) -> dict:
+    """Cluster-robust Anderson-Rubin confidence set for beta in y = x beta + u, one instrument z,
+    on data with the controls already partialled out (the weighted FWL transform).
+
+    The AR test of beta0 is the cluster-robust t test of z in the OLS of y - x beta0 on z (CRV1:
+    small-sample factor G/(G-1), as (N-1)/(N-k) = 1 with k = 1; critical value t(G-1)), the grid
+    inversion that
+    docs/econometrics_standards.md verifies with pyfixest. With g_y, g_x the OLS coefficients of y
+    and x on z and V their joint cluster-robust covariance, beta0 is in the set when
+    (g_y - beta0 g_x)^2 <= c (V_yy - 2 beta0 V_yx + beta0^2 V_xx), a quadratic inequality solved in
+    closed form: a bounded interval, the real line minus an open interval (two rays), or the whole
+    line. G counts the clusters with any non-zero row (FWL zeroes singleton rows).
+    """
+    zz = float(z @ z)
+    gy, gx = float(z @ y) / zz, float(z @ x) / zz
+    ey, ex = y - z * gy, x - z * gx
+    # Rows the FWL transform zeroes (singletons, up to the demeaning tolerance) carry no cluster.
+    keep = np.zeros(len(z), dtype=bool)
+    for v in (z, y, x):
+        keep |= np.abs(v) > 1e-8 * max(np.abs(v).max(), 1e-300)
+    sc = pd.DataFrame({"g": groups, "sy": z * ey, "sx": z * ex})[keep].groupby("g").sum()
+    G = len(sc)
+    S = sc[["sy", "sx"]].to_numpy()
+    V = G / (G - 1) * (S.T @ S) / zz ** 2
+    q = stats.t.ppf(1 - (1 - level) / 2, G - 1) ** 2
+    a, b, c0 = gx ** 2 - q * V[1, 1], -2 * (gy * gx - q * V[0, 1]), gy ** 2 - q * V[0, 0]
+    disc = b * b - 4 * a * c0
+    out = {"level": level, "clusters": G, "first_stage_t2": gx ** 2 / V[1, 1]}
+    if a > 0 and disc >= 0:
+        r = sorted([(-b - np.sqrt(disc)) / (2 * a), (-b + np.sqrt(disc)) / (2 * a)])
+        return {**out, "type": "interval", "lower": float(r[0]), "upper": float(r[1])}
+    if a < 0 and disc > 0:
+        r = sorted([(-b - np.sqrt(disc)) / (2 * a), (-b + np.sqrt(disc)) / (2 * a)])
+        return {**out, "type": "two rays", "lower": float(r[0]), "upper": float(r[1]),
+                "set": f"(-inf, {r[0]:.6g}] U [{r[1]:.6g}, inf)"}
+    if a == 0 and b != 0:
+        return {**out, "type": "ray", "bound": float(-c0 / b),
+                "side": "upper" if b > 0 else "lower"}
+    return {**out, "type": "real line" if c0 <= 0 or a < 0 else "empty"}
+
+
+def manski_cell_means(y: np.ndarray, sel: np.ndarray, w: np.ndarray, lo: float,
+                      hi: float) -> tuple[float, float]:
+    """Worst-case (Manski) bounds on a weighted mean when y is observed only where sel == 1."""
+    W = w.sum()
+    obs = float((w * sel * np.nan_to_num(y)).sum())
+    miss = float((w * (1 - sel)).sum())
+    return (obs + miss * lo) / W, (obs + miss * hi) / W
+
+
+def manski_bounds(d: pd.DataFrame, outcome: str = "log_repl", selected: str = "employed",
+                  draws: int = 999, seed: int = 20261024) -> dict:
+    """Section 11: Manski worst-case bounds for log replacement, paired with the Lee-type bounds
+    (post-run correction 2026-10-28; the frozen code bounded rho instead, unweighted).
+
+    Same sample and contrast as lee_bounds(): terciles 1 (bottom) and 3 (top) of the primary
+    measure, people with the selection indicator observed, selected people without the outcome
+    dropped; weights DWSUPPWT (section 6). The outcome of the non-selected is set to the bottom and
+    the top of its observed support [y_min, y_max] in that sample. Per period: the top-minus-bottom
+    contrast lies in [L3 - U1, U3 - L1]; the change post vs pre in [L_post - U_pre, U_post - L_pre],
+    as for the Lee bounds. Intervals: Imbens-Manski (2004) at 90% and 95%, with the SE of each
+    bound from `draws` cluster-bootstrap draws over lost occupations (support held fixed)."""
+    t = d[d.E_tercile.isin([1, 3]) & d[selected].notna()]
+    t = t[~((t[selected] == 1) & t[outcome].isna())]
+    sel = t[selected].to_numpy(float)
+    y = t[outcome].to_numpy(float)
+    lo, hi = float(np.nanmin(y[sel == 1])), float(np.nanmax(y[sel == 1]))
+    w, top, post = t.DWSUPPWT.to_numpy(float), (t.E_tercile == 3).to_numpy(), t.post.to_numpy()
+    occ = t.lost_occ2010.to_numpy()
+
+    def bounds(ix: np.ndarray) -> dict:
+        out = {}
+        for p, name in ((0, "pre"), (1, "post")):
+            m = {}
+            for arm in (False, True):
+                k = ix[(post[ix] == p) & (top[ix] == arm)]
+                m[arm] = manski_cell_means(y[k], sel[k], w[k], lo, hi)
+            out[f"{name}_l"], out[f"{name}_u"] = m[True][0] - m[False][1], m[True][1] - m[False][0]
+        out["change_l"] = out["post_l"] - out["pre_u"]
+        out["change_u"] = out["post_u"] - out["pre_l"]
+        return out
+
+    est = bounds(np.arange(len(t)))
+    rng = np.random.default_rng(seed)
+    uocc = np.unique(occ)
+    rows_of = {o: np.flatnonzero(occ == o) for o in uocc}
+    boot = []
+    for _ in range(draws):
+        ix = np.concatenate([rows_of[o] for o in rng.choice(uocc, len(uocc), replace=True)])
+        boot.append(bounds(ix))
+    boot = pd.DataFrame(boot)
+    res = {"support": [lo, hi], "n": len(t), "clusters": len(uocc), "draws": draws,
+           "estimate": est}
+    for k in ("pre", "post", "change"):
+        L, U = est[f"{k}_l"], est[f"{k}_u"]
+        sl, su = float(boot[f"{k}_l"].std()), float(boot[f"{k}_u"].std())
+        res[f"{k}_se"] = [sl, su]
+        for lv in (0.90, 0.95):
+            c = imbens_manski_c(U - L, max(sl, su), lv)
+            res[f"{k}_ci{int(100 * lv)}"] = [L - c * sl, U + c * su]
+    return res
+
+
+def imbens_manski_c(width: float, sigma: float, level: float) -> float:
+    """Imbens-Manski (2004) critical value: Phi(c + width / sigma) - Phi(-c) = level."""
+    from scipy.optimize import brentq
+    if sigma <= 0:
+        return 0.0
+    return float(brentq(lambda c: stats.norm.cdf(c + width / sigma) - stats.norm.cdf(-c) - level,
+                        0.0, 10.0))
 
 
 def event_study_vcov(d: pd.DataFrame, y: str, ref: int = 2019) -> dict:
@@ -471,7 +666,8 @@ def event_study_vcov(d: pd.DataFrame, y: str, ref: int = 2019) -> dict:
 
 
 def r_reference(d: pd.DataFrame, workdir) -> dict:
-    """Run R/p3_reference.R (fixest cross-check, HonestDiD, DRDID) on the analysis sample."""
+    """Run R/p3_reference.R (fixest cross-check, HonestDiD, DRDID, frailty and Fine-Gray duration
+    models) on the analysis sample."""
     import json
     workdir.mkdir(parents=True, exist_ok=True)
     cols = ["lost_occ2010", "sector", "loss_year", "years_since", "STATEFIP", *COVARIATE_FE,
@@ -480,6 +676,8 @@ def r_reference(d: pd.DataFrame, workdir) -> dict:
     pp = person_period(d)
     pp[["exit", "interval", "EP", "E", "sector", "loss_year", "years_since", "lost_occ2010",
         "DWSUPPWT"]].to_parquet(workdir / "person_period.parquet")
+    for censor in ("lower", "upper"):
+        competing_risks_data(d, censor=censor).to_parquet(workdir / f"competing_{censor}.parquet")
     es = {"outcomes": list(CONFIRMATORY),
           "event_study": {y: event_study_vcov(d, y) for y in CONFIRMATORY}}
     (workdir / "event_study.json").write_text(json.dumps(es, default=int))
@@ -491,17 +689,25 @@ def r_reference(d: pd.DataFrame, workdir) -> dict:
     return json.loads((workdir / "r_out.json").read_text())
 
 
-def person_period(d: pd.DataFrame, width: int = 4, horizon: int = 52) -> pd.DataFrame:
+def censor_weeks(years_since: float, censor: str = "lower") -> float:
+    """Weeks from the loss to the January survey for a person not re-employed, known only to the
+    calendar year (section 11): lower end, a loss in December of the loss year ((s - 1) * 52 + 2);
+    upper end, a loss in January of the loss year (s * 52 + 2; the sensitivity check)."""
+    return (years_since - (1 if censor == "lower" else 0)) * 52 + 2
+
+
+def person_period(d: pd.DataFrame, width: int = 4, horizon: int = 52,
+                  censor: str = "lower") -> pd.DataFrame:
     """Section 11 duration data: one row per person and 4-week interval until re-employment or
     censoring. Re-employed after w weeks: event in interval floor(w / width) (w >= horizon is
-    censored at the horizon). Not re-employed since the loss: censored at the lower bound of the time
-    since the loss (loss in December of the loss year, survey in January: (years_since - 1) * 52 + 2
-    weeks), capped at the horizon. Needs columns weeks_reemp, never_reemp."""
+    censored at the horizon). Not re-employed since the loss: censored at the lower end of the time
+    since the loss (censor_weeks; "upper" for the sensitivity check), capped at the horizon. Needs
+    columns weeks_reemp, never_reemp."""
     k_max = horizon // width
     rows = []
     for i, r in d[["weeks_reemp", "never_reemp", "years_since"]].iterrows():
         if r.never_reemp == 1:
-            last, event = min(((r.years_since - 1) * 52 + 2) // width, k_max), 0
+            last, event = min(censor_weeks(r.years_since, censor) // width, k_max), 0
         elif pd.notna(r.weeks_reemp):
             w = r.weeks_reemp
             last, event = (min(int(w // width), k_max - 1), 1) if w < horizon else (k_max, 0)
@@ -513,7 +719,7 @@ def person_period(d: pd.DataFrame, width: int = 4, horizon: int = 52) -> pd.Data
     return pp.join(d, how="left")
 
 
-def duration_cloglog(d: pd.DataFrame) -> dict:
+def duration_cloglog(d: pd.DataFrame, censor: str = "lower") -> dict:
     """Grouped-duration hazard of re-employment: cloglog GLM with interval dummies, E x Post, E,
     and sector, loss-year and years-since dummies; SEs clustered by lost occupation. Occupation
     dummies and sector x loss-year cells are not used: cells with no exit in the window send their
@@ -521,14 +727,39 @@ def duration_cloglog(d: pd.DataFrame) -> dict:
     reference (R/p3_reference.R)."""
     import statsmodels.api as sm
     import statsmodels.formula.api as smf
-    pp = person_period(d)
+    pp = person_period(d, censor=censor)
     m = smf.glm("exit ~ EP + E + C(interval) + C(sector) + C(loss_year) + C(years_since)",
                 data=pp, family=sm.families.Binomial(sm.families.links.CLogLog()),
                 freq_weights=pp.DWSUPPWT / pp.DWSUPPWT.mean())
     r = m.fit(cov_type="cluster", cov_kwds={"groups": pp.lost_occ2010.to_numpy()})
-    return {"coef_EP": float(r.params["EP"]), "se": float(r.bse["EP"]),
-            "hazard_ratio": float(np.exp(r.params["EP"])), "person_periods": len(pp),
-            "people": int(pp.index.nunique())}
+    b, se = float(r.params["EP"]), float(r.bse["EP"])
+    G = int(pp.lost_occ2010.nunique())
+    t90, t95 = stats.t.ppf(0.95, G - 1), stats.t.ppf(0.975, G - 1)
+    return {"censor": censor, "coef_EP": b, "se": se, "hazard_ratio": float(np.exp(b)),
+            "ci90": (b - t90 * se, b + t90 * se), "ci95": (b - t95 * se, b + t95 * se),
+            "p": float(2 * stats.t.sf(abs(b / se), G - 1)), "clusters": G,
+            "person_periods": len(pp), "people": int(pp.index.nunique())}
+
+
+def competing_risks_data(d: pd.DataFrame, width: int = 4, horizon: int = 52,
+                         censor: str = "lower") -> pd.DataFrame:
+    """Person-level data for the Fine-Gray model (section 11), on the grouped time scale of
+    person_period(): re-employed after w < horizon weeks exits at the end of interval floor(w / 4)
+    (time floor(w / 4) + 1) with cause occ_cause (1 same occupation, 2 different, 3 occupation not
+    recorded, a third competing event); w >= horizon and the not re-employed are censored (status
+    0) after the intervals person_period() gives them. People censored at time 0 contribute nothing
+    and are left out, as in person_period()."""
+    k_max = horizon // width
+    out = d[["weeks_reemp", "never_reemp", "years_since", "occ_cause", "EP", "E", "sector",
+             "loss_year", "lost_occ2010", "DWSUPPWT"]].copy()
+    never = out.never_reemp == 1
+    w = out.weeks_reemp
+    ev = ~never & w.notna() & (w < horizon)
+    out["time"] = np.where(never, np.minimum(censor_weeks(out.years_since, censor) // width, k_max),
+                           np.where(ev, np.minimum(w // width, k_max - 1) + 1, k_max))
+    out["status"] = np.where(ev, out.occ_cause, 0).astype(int)
+    out = out[(never | w.notna()) & (out.time > 0) & ~(ev & out.occ_cause.isna())]
+    return out.drop(columns=["weeks_reemp", "never_reemp", "occ_cause"])
 
 
 def rif_quantiles(d: pd.DataFrame, y: str = "log_repl", taus=(0.25, 0.5, 0.75)) -> pd.DataFrame:
@@ -606,9 +837,88 @@ def misclassification_bounds(d: pd.DataFrame, y: str, c: dict) -> dict:
             else None}
 
 
+# --- exploratory (A9) ------------------------------------------------------------------------------
+
+AUTOMATION = {"T0": 0.0, "T1": 1.0, "T2": 2.0, "T3": 3.0, "T4": 4.0}
+
+
+def automation_occ2010() -> pd.DataFrame:
+    """Eloundou et al.'s GPT-4 automation rubric (T0-T4, rated 2023; full_labelset.tsv column
+    gpt4_automation) on OCC2010: task ratings T0-T4 as 0-4, averaged within O*NET-SOC codes, then
+    6-digit SOC, then OCC2010 cells by OEWS May 2021 employment through the crosswalks the exposure
+    measures use (ailabor.build.exposure.to_occ2010). Cached in data/interim/p3/."""
+    from ailabor.build import exposure as ex
+    interim = io.paths()["interim"] / "p3"
+    f = interim / "automation_occ2010.parquet"
+    if f.exists():
+        return pd.read_parquet(f)
+    labels = pd.read_csv(io.latest_pull("eloundou_gpts") / "full_labelset.tsv", sep="\t",
+                         index_col=0)
+    t = labels.assign(auto=labels.gpt4_automation.map(AUTOMATION)).dropna(subset=["auto"])
+    t = t.groupby("O*NET-SOC Code").auto.mean().rename("eloundou_gpt4_automation").reset_index()
+    t["soc"] = t["O*NET-SOC Code"].str[:7]
+    soc = t.groupby("soc", as_index=False).eloundou_gpt4_automation.mean()
+    p18 = pd.read_parquet(interim / "census2018_soc_patterns.parquet")
+    p10 = pd.read_parquet(interim / "census2010_soc_patterns.parquet")
+    c18 = pd.read_parquet(interim / "census2018_to_occ2010.parquet").rename(
+        columns={"census2018": "census"})
+    c10 = pd.read_parquet(interim / "census2010_to_occ2010.parquet").rename(
+        columns={"census2010": "census"})
+    cells = set(pd.read_parquet(interim / "cps_occ_to_occ2010.parquet").occ2010) - {9920, 9999}
+    w = ex.oews_weights(pd.read_csv(io.latest_pull("oews_2021_national")
+                                    / "national_May2021_dl.csv", dtype=str, encoding="utf-8-sig"))
+    out = ex.to_occ2010(soc, [(p18, c18), (p10, c10)], w, cells, "eloauto")
+    out = out[["occ2010", "eloundou_gpt4_automation"]].astype({"occ2010": int})
+    out.to_parquet(f)
+    return out
+
+
+def automation_split(d: pd.DataFrame, y: str, auto: pd.DataFrame, c: dict) -> dict:
+    """A9, EXPLORATORY (not pre-specified beyond "a split by the automation rubric"): lost
+    occupations above vs at or below the OEWS-employment-weighted median of the automation score
+    across OCC2010 cells (fixed outside the sample, like the terciles); equation (1) with E x Post
+    and E x Post x High, weights, CR3. beta_low, beta_high and their difference."""
+    e = pd.read_parquet(io.paths()["interim"] / "p3" / "exposure_occ2010.parquet")
+    wcol = c["exposure"]["weight"].removeprefix("exp_")
+    a = auto.merge(e[["occ2010", wcol]], on="occ2010").dropna()
+    a = a.sort_values("eloundou_gpt4_automation")
+    cum = a[wcol].cumsum() / a[wcol].sum()
+    cut = float(a.eloundou_gpt4_automation.iloc[int(np.searchsorted(cum.to_numpy(), 0.5))])
+    high = d.lost_occ2010.map(a.set_index("occ2010").eloundou_gpt4_automation) > cut
+    s = d[d[y].notna() & d.lost_occ2010.isin(a.occ2010)].assign(high=high.astype(int))
+    s["EPxHigh"] = s.EP * s.high
+    m = fit(s, [y], extra="EPxHigh")
+    lo, diff = tidy(m, "EP"), tidy(m, "EPxHigh")
+    L = np.zeros(len(m.coef()))
+    names = list(m.coef().index)
+    L[names.index("EP")] = L[names.index("EPxHigh")] = 1.0
+    bh_, seh = float(L @ m.coef().to_numpy()), float(np.sqrt(L @ m._vcov @ L))
+    G = clusters(m)
+    t90, t95 = stats.t.ppf(0.95, G - 1), stats.t.ppf(0.975, G - 1)
+    high_r = {"beta": bh_, "se": seh, "ci90": (bh_ - t90 * seh, bh_ + t90 * seh),
+              "ci95": (bh_ - t95 * seh, bh_ + t95 * seh),
+              "p": float(2 * stats.t.sf(abs(bh_ / seh), G - 1)), "n": int(m._N), "clusters": G}
+    return {"outcome": y, "label": "exploratory (A9)", "cut_weighted_median": cut,
+            "n_high": int(s.high.sum()), "n_low": int((1 - s.high).sum()),
+            "beta_low": lo, "beta_high": high_r, "difference_high_minus_low": diff}
+
+
+def with_bh(rows: list[dict], key: str = "p", out: str = "q_bh") -> list[dict]:
+    """Benjamini-Hochberg q-values over one family (section 7), added to each row."""
+    q = bh(np.array([r[key] for r in rows], dtype=float))
+    return [{**r, out: float(v)} for r, v in zip(rows, q, strict=True)]
+
+
 def run_all(full: pd.DataFrame, c: dict, workdir, lee_draws: int = 999) -> dict:
     """Every pre-specified estimate (sections 2-11) on a panel that carries outcome columns: the
-    simulated ones in the dry run, the real ones (outcomes()) only after the freeze."""
+    simulated ones in the dry run, the real ones (outcomes()) only after the freeze.
+
+    Post-run corrections to the preregistration (2026-10-28, author-approved; docs/decisions.md):
+    the three Benjamini-Hochberg families of section 7 that the frozen code did not compute
+    (secondary outcomes; the 10 measures x 3 outcomes; acceleration), the Fine-Gray model and the
+    upper-end censoring check, Anderson-Rubin sets for ORIV, Manski bounds for log replacement,
+    DRDID on both tercile contrasts with clustered SEs, the exploratory automation split (A9),
+    post-singleton cluster counts throughout, and the smaller items of METHODS.md section 17."""
     s = add_terciles(prepare(full, c), c)
     s["reemployed"] = 1.0 - s.never_reemp
     ys = list(CONFIRMATORY)
@@ -621,25 +931,51 @@ def run_all(full: pd.DataFrame, c: dict, workdir, lee_draws: int = 999) -> dict:
         es, pre = event_study(s, y)
         res["event_study"][y] = {"coefs": es.to_dict("records"), "pretest": pre}
     res["acceleration"] = {y: acceleration(s, y) for y in ys}
+    # Section 7: acceleration is one BH family over the three outcomes. Section 11 tests kappa and
+    # reads it relative to lambda; q-values are given for both (question for the author).
+    for term, name in (("kappa_minus_lambda", "q_bh"), ("kappa", "q_bh")):
+        q = bh(np.array([res["acceleration"][y][term]["p"] for y in ys]))
+        for y, v in zip(ys, q, strict=True):
+            res["acceleration"][y][term][name] = float(v)
     res["placebo_date"] = {y: placebo_date(s[s[y].notna()], y, c) for y in ys}
     cols = ex["same_rubric"] + ex["other_onet"] + ex["independent"]
-    res["by_measure"] = {y: by_measure(s[s[y].notna()], y, cols).to_dict("records") for y in ys}
+    bm = {y: by_measure(s[s[y].notna()], y, cols).to_dict("records") for y in ys}
+    # Section 7: the exposure-measure comparison is one BH family, 10 measures x 3 outcomes.
+    flat = with_bh([r for y in ys for r in bm[y]])
+    res["by_measure"] = {y: flat[k * len(cols):(k + 1) * len(cols)] for k, y in enumerate(ys)}
     res["placebo_treatments"] = {y: by_measure(s[s[y].notna()], y, ex["placebo"]).to_dict("records")
                                  for y in ys}
     res["robustness"] = {y: robustness(full, s[s[y].notna()], y, c, s).to_dict("records") for y in ys}
-    sec = {"balance": balance(s).to_dict("records"),
+    het = {y: heterogeneity(s, y).to_dict("records") for y in ys}
+    het_all = with_bh([r for y in ys for r in het[y]], out="q_bh_across_outcomes")
+    het = {y: [r for r in het_all if r["outcome"] == y] for y in ys}
+    hd = []
+    for y in ys:
+        t = heterogeneity_differences(s, y)
+        pair = t[t.difference != "joint (all groups equal)"].to_dict("records")
+        hd += with_bh(pair) + t[t.difference == "joint (all groups equal)"].to_dict("records")
+    hd_pairs = [r for r in hd if "q_bh" in r]
+    q_all = bh(np.array([r["p"] for r in hd_pairs]))
+    for r, v in zip(hd_pairs, q_all, strict=True):
+        r["q_bh_across_outcomes"] = float(v)
+    secondary = with_bh([{"outcome": y, **tidy(fit(s[s[y].notna()], [y]))}
+                         for y in SECONDARY_OUTCOMES])
+    auto = automation_occ2010()
+    sec = {"balance": balance(s),
            "level_effects": pd.concat([level_effects(s, y) for y in ys]).to_dict("records"),
-           "heterogeneity": {y: heterogeneity(s, y).to_dict("records") for y in ys},
+           "heterogeneity": het,
+           "heterogeneity_differences": hd,
            "oriv": [oriv(s, y, c) for y in ys],
-           "manski_rho": manski_rho(s),
+           "manski_log_repl": manski_bounds(s, draws=lee_draws),
            "misclassification": [misclassification_bounds(s, y, c) for y in ys],
            "duration": duration_cloglog(s),
+           "duration_upper_censoring": duration_cloglog(s, censor="upper"),
            "rif_log_repl": rif_quantiles(s).to_dict("records"),
-           "secondary_outcomes": [{"outcome": y, **tidy(fit(s[s[y].notna()], [y]))}
-                                  for y in ("log_repl", "fulltime", "same_occ", "weeks_reemp")],
+           "secondary_outcomes": secondary,
            "lee_bounds": {"log_repl": lee_bounds(s, workdir, lee_draws),
                           "weeks_reemp": lee_bounds(s, workdir, lee_draws, "weeks_reemp",
                                                     "reemployed")},
            "r_reference": r_reference(s, workdir)}
     res["secondary"] = sec
+    res["exploratory"] = {"automation_split_a9": [automation_split(s, y, auto, c) for y in ys]}
     return res

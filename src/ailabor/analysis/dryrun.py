@@ -76,6 +76,8 @@ def simulate(d: pd.DataFrame, mult: float, delta: dict, rng: np.random.Generator
     d["log_repl"] = np.where(d.employed == 1, rng.normal(-0.05, 0.4, len(d)), np.nan)
     d["fulltime"] = ((d.employed == 1) & (rng.uniform(size=len(d)) < 0.8)).astype(float)
     d["same_occ"] = ((d.employed == 1) & (rng.uniform(size=len(d)) < 0.4)).astype(float)
+    # Occupation of the job since the loss (Fine-Gray causes; added 2026-10-28): 1 same, 2 other.
+    d["occ_cause"] = np.where(reemp, np.where(rng.uniform(size=len(d)) < 0.4, 1.0, 2.0), np.nan)
     # Earnings pairs at the cap (robustness 7): only the lost side is known before the freeze.
     d["pair_topcoded"] = (d.DWWEEKL >= 2884.61).fillna(False).astype(bool)
     return d
@@ -89,7 +91,7 @@ def report(seed: int = 1) -> None:
     rng = np.random.default_rng(seed)
     wide = simulate(a.prepare(df, c, "all"), 0.0, c["outcomes"]["delta"], rng)
     sim = df.join(wide[[*a.CONFIRMATORY, "pair_topcoded", "never_reemp", "weeks_reemp", "log_repl",
-                        "fulltime", "same_occ"]])
+                        "fulltime", "same_occ", "occ_cause"]])
     t0 = time.time()
     res = {"seed": seed, **a.run_all(sim, c, io.paths()["interim"] / "p3" / "dryrun" / "r",
                                       lee_draws=199)}

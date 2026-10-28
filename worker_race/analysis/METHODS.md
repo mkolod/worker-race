@@ -8,6 +8,12 @@ and the preregistration differ, the preregistration governs; every difference fo
 section 17, "Where code, text and record disagree". Section numbers (§) refer to the
 preregistration.
 
+**Post-run corrections (2026-10-28, author-approved).** The author decided to correct the analysis
+to the preregistration's text (docs/decisions.md, 2026-10-28). Sections 1–16 describe the frozen run
+as implemented at the tag; section 18 describes what the corrections run
+(`analysis/p3_corrections.py`, output `findings_corrected.yaml`) changes, and section 17 marks each
+item resolved or open.
+
 Code (all under `src/ailabor/` unless stated):
 
 - `ingest/ipums_cps.py`, `ingest/p3.py` — the pulls of §3 (IPUMS extract; exposure files,
@@ -459,72 +465,180 @@ HonestDiD, DRDID, lme4, arrow).
 
 ## 17. Where code, text and record disagree
 
-Reported, not fixed. "Text" is the frozen preregistration unless stated.
+Reported at first, not fixed; each item now carries its status after the post-run corrections of
+2026-10-28. "Text" is the frozen preregistration unless stated.
 
-1. **BH families not computed.** §7 makes secondary outcomes, the exposure-measure comparison and
+1. **BH families not computed.** *Resolved (section 18.1).* §7 makes secondary outcomes, the exposure-measure comparison and
    acceleration Benjamini–Hochberg families at 10%. `D.run_all` computes BH only for
    heterogeneity. RESULTS.md, FIGURES.md and `reporting_2026-10-26.md` describe the 10 measures ×
    3 outcomes as "not adjusted" and the reporting note says "the preregistration did not adjust"
    them; §7 lists them as a BH family. The acceleration q-values exist only as the reporting
    note's computed values.
-2. **Status line.** The frozen preregistration still begins "Status: approved text, not yet
+2. **Status line.** *Resolved by record (docs/decisions.md, 2026-10-28, item 7); the frozen file is not edited; errata mechanism: question for the author.* The frozen preregistration still begins "Status: approved text, not yet
    frozen"; the freeze is recorded in docs/decisions.md only (changing the line would change the
    logged sha256).
-3. **Clusters and singletons.** pyfixest drops singleton fixed-effect observations by default, so
+3. **Clusters and singletons.** *Resolved (section 18.4).* pyfixest drops singleton fixed-effect observations by default, so
    H1–H3 use 340, 318 and 280 clusters (N 5,902 of 5,961 for H1), while §6 and §12 speak of about
    400 and 398 clusters. `D.tidy` uses the post-removal G for t(G − 1), but the event-study F test
    and the κ − λ p use G<sub>0</sub> before removal (df 397, 380, 354). The difference in critical
    values is small (t(339) vs t(397)). The MDE uses G = 398.
-4. **H3 cohorts.** §11's κ for H3 rests on 2023 and 2024 only, and the event study has no 2025
+4. **H3 cohorts.** *Documentation only; stated in RESULTS.md (no code change).* §11's κ for H3 rests on 2023 and 2024 only, and the event study has no 2025
    term, both because of the s ≥ 2 rule of D3; this is stated in §12 and FIGURES.md, not in §9.
-5. **ρ missing rule.** §4.2 makes ρ missing only when DWWEEKL is missing; `D.outcomes` also sets it
+5. **ρ missing rule.** *Resolved (section 18.5); no row affected.* §4.2 makes ρ missing only when DWWEEKL is missing; `D.outcomes` also sets it
    missing for an employed person with DWWEEKC missing.
-6. **DRDID.** RESULTS.md says "top tercile vs rest"; the code compares tercile 3 with tercile 1
+6. **DRDID.** *Resolved (section 18.3); covariate set: question for the author.* RESULTS.md says "top tercile vs rest"; the code compares tercile 3 with tercile 1
    (N 4,376 for H1). Its SE is analytic and not clustered by lost occupation, as §6 requires for
    every estimate.
-7. **Acceleration labels.** The code stores no label for κ or κ − λ; "no acceleration detected"
+7. **Acceleration labels.** *Resolved (section 18.1, 18.4): intervals, p and q stored; no label.* The code stores no label for κ or κ − λ; "no acceleration detected"
    in RESULTS.md and the figures is text. The §11 guard (an interval not inside ±Δ per year is not
    evidence of no acceleration) is applied in the reporting note.
-8. **Robustness 1.** §10 says COVID years enter "with their own E × year terms"; the code uses one
+8. **Robustness 1.** *Resolved (section 18.5).* §10 says COVID years enter "with their own E × year terms"; the code uses one
    pooled term E × 1[ℓ ∈ {2020, 2021}].
-9. **ORIV.** §8 asks for Anderson–Rubin intervals; none are computed. LIML equals 2SLS (just
+9. **ORIV.** *Resolved (sections 18.2, 18.5); weighted or unweighted correlation: question for the author.* §8 asks for Anderson–Rubin intervals; none are computed. LIML equals 2SLS (just
    identified), so it adds no check. `corr_measures` is the correlation of z<sub>A</sub>·Post and
    z<sub>B</sub>·Post across people (zero in the pre-period), not of the two measures.
-10. **Balance.** §5 says "by exposure tercile × period"; the code regresses each covariate on the
+10. **Balance.** *Resolved (section 18.5); table or test: question for the author.* §5 says "by exposure tercile × period"; the code regresses each covariate on the
     continuous E × Post.
-11. **Heterogeneity.** The code estimates β within each of nine groups (both sides of each split)
+11. **Heterogeneity.** *Both computed (section 18.5); which the family holds, and RIF by group: questions for the author.* The code estimates β within each of nine groups (both sides of each split)
     and adjusts across those nine per outcome; it does not test differences between groups. §11
     does not say which. §11 lists RIF quantiles under heterogeneity; the code runs them once on the
     whole sample.
-12. **Duration.** §11's upper-end censoring sensitivity and the Fine–Gray competing-risks model
+12. **Duration.** *Resolved (section 18.2).* §11's upper-end censoring sensitivity and the Fine–Gray competing-risks model
     (same vs different occupation) are not implemented; neither RESULTS.md nor the reporting note
     says so. People never re-employed with s = 1 contribute no interval (censored within the
     first four weeks).
-13. **Manski bounds.** §11 pairs Lee bounds with Manski bounds for log replacement among the
+13. **Manski bounds.** *Resolved (section 18.2); support and intervals: question for the author.* §11 pairs Lee bounds with Manski bounds for log replacement among the
     re-employed. The code's Manski bounds are on the share keeping pace (ρ, missing set to 0 and
     1), unweighted, by tercile × period; there are none for log replacement.
-14. **Validation code.** The documented command `p3_validation agreement ratings_author.json` fails
+14. **Validation code.** *Resolved (section 18.6): all README numbers reproduced by committed code.* The documented command `p3_validation agreement ratings_author.json` fails
     on the committed file: `V.agreement` expects {item: label} and the file holds {item: {label,
     unsure, at}}. Flattened to labels, it reproduces `agreement.json` exactly (checked for this
     document; 150 items, no estimation). The "without the unsure item" statistics (one item, t147),
     raw agreement for E1 vs not, and the 64% / κ 0.41 agreement between Eloundou's own labels are
     in the README but not in committed code or `agreement.json`.
-15. **Tests the house rules ask for.** CLAUDE.md asks for a simulated-data test with known
+15. **Tests the house rules ask for.** *Resolved (section 18.6).* CLAUDE.md asks for a simulated-data test with known
     parameters for new estimators and a tests/crosscheck file for methods in both Python and R.
     Equation (1) with CR3 is validated by the dry run and the FWL transform and Lee wrapper by
     tests/estimators; ORIV, the misclassification bounds, RIF and the cloglog model have none, and
     the pyfixest–fixest and cloglog–glmer agreements are stored by `run_all` but not asserted by
     any test.
-16. **Runner guard scope.** `RUN.FROZEN_PATHS` covers `src/ailabor/analysis/` but not
+16. **Runner guard scope.** *Resolved (section 18.7).* `RUN.FROZEN_PATHS` covers `src/ailabor/analysis/` but not
     `src/ailabor/build/`, `ingest/`, `utils/` or `config/dws_coding.yaml`; the panel is not
     hashed by the runner. The build code is unchanged since the tag (`git diff prereg-p3-v1 --
     src/ailabor/build` is empty). Because the guard covers the whole analysis directory, the
     runner refuses on main for unrelated modules (Papers 1, 11, 12) as well.
-17. **Wording of A2.** docs/decisions.md's A2 entry still reads "2 weeks (weeks without work)" for
+17. **Wording of A2.** *Resolved by record (docs/decisions.md, 2026-10-28, item 7).* docs/decisions.md's A2 entry still reads "2 weeks (weeks without work)" for
     H3; D3 replaced it with Δ = 3 pp, which the preregistration and the config use.
-18. **Docstring timing.** `p3_dryrun.py` says about 12 s per replication; `dryrun/README.md` says
+18. **Docstring timing.** *Documentation only; both timings stand for their loads (no code change).* `p3_dryrun.py` says about 12 s per replication; `dryrun/README.md` says
     about 40 s under full load.
 
 Not mapped: the nonlinear secondary checks with average marginal effects (§5, "only as secondary
-checks") and the exploratory automation split (A9) have no code; the BLS-aggregate outcome
+checks") have no code (the exploratory automation split, A9, has code since 2026-10-28, section 18); the BLS-aggregate outcome
 variances mentioned in §12 were replaced by the worst-case bound, as §12 itself says.
+
+## 18. Post-run corrections (2026-10-28, author-approved)
+
+The author decided on 2026-10-28 to correct the analysis to the preregistration's text
+(docs/decisions.md, same date). Entry point `analysis/p3_corrections.py` ("CORR"): it refuses with
+uncommitted changes in `CORR.GUARDED` (the frozen runner's paths, now including build/, ingest/,
+`config/dws_coding.yaml`, `R/p3_corrections.R`, plus `config/samples.yaml`, `config/exposure.yaml`)
+and records the code commit, tag, sha256 of the panel and of the exposure file, package versions
+and run time in `findings_corrected_meta.json`. It calls the same `D.run_all` (corrected) on the
+real outcomes and writes `findings_corrected.yaml`. As run: commit 8376b70, 2,930 s on 6 cores
+(2026-10-28). The frozen files are never written.
+
+### 18.1 Multiple testing (§7; item 1)
+
+`D.bh` / `D.with_bh` (Benjamini–Hochberg step-up q-values). Families as run in the corrected
+`run_all`:
+
+| Family | Members | Stored as |
+|---|---|---|
+| H1–H3 | Romano–Wolf (unchanged) | `confirmatory[].p_rw` |
+| Secondary outcomes | log_repl, fulltime, same_occ, weeks_reemp (4) | `secondary.secondary_outcomes[].q_bh` |
+| Exposure-measure comparison | 10 measures × 3 outcomes (30) | `by_measure.<y>[].q_bh` |
+| Acceleration | 3 outcomes, on κ − λ and (separately) on κ | `acceleration.<y>.{kappa_minus_lambda,kappa}.q_bh` |
+| Heterogeneity | 9 groups per outcome (as run) and 27 across outcomes; group differences per outcome and across | `heterogeneity.<y>[].q_bh`, `q_bh_across_outcomes`; `heterogeneity_differences[]` |
+
+### 18.2 Analyses that had no code (items 9, 12, 13; A9)
+
+- **Fine–Gray** (`R/p3_corrections.R` `fine_gray`, called by `R/p3_reference.R`; data from
+  `D.competing_risks_data`): one row per person on the 4-week grid of `D.person_period`. Re-employed
+  after w < 52 weeks exits at time ⌊w/4⌋ + 1 with cause `occ_cause` (`D.outcomes`: 1 if OCC2010 =
+  lost OCC2010, 2 if different, 3 if OCC2010 is NIU, codes `D.OCC2010_NIU`; OCC2010 is the current
+  job, or the last job for people not employed now); not re-employed and w ≥ 52 are censored; time 0
+  is left out. `survival::finegray(etype = cause, weights = DWSUPPWT/mean)` then
+  `coxph(Surv(fgstart, fgstop, fgstatus) ~ EP + E + sector + factor(loss_year) +
+  factor(years_since), weights = fgwt, cluster = lost_occ2010, ties = "efron")`; intervals and p with
+  t(G − 1), G = lost occupations in the data. For cause "same" and "different", each censoring end.
+- **Censoring ends** (`D.censor_weeks`): lower (s − 1)·52 + 2 weeks (frozen), upper s·52 + 2 weeks
+  (sensitivity), both capped at the 52-week horizon. `secondary.duration` (lower) and
+  `secondary.duration_upper_censoring` (cloglog), `r_reference.fine_gray.{lower,upper}`.
+- **Anderson–Rubin** (`D.anderson_rubin`, called in `D.oriv` on the stacked FWL data): with g<sub>y</sub>,
+  g<sub>x</sub> the OLS coefficients of y and X on Z and V their joint cluster-robust covariance
+  (factor G/(G − 1)), β<sub>0</sub> is in the set iff
+
+```math
+(g_y - \beta_0 g_x)^2 \le t^2_{G-1,\,1-\alpha/2}\,\bigl(V_{yy} - 2\beta_0 V_{yx} + \beta_0^2 V_{xx}\bigr)
+```
+
+  solved in closed form (bounded interval, two rays, or the real line); G counts clusters with a
+  non-zero transformed row (post-singleton). This is the CRV1 grid inversion of
+  docs/econometrics_standards.md (test: endpoints equal pyfixest's critical t). `oriv[].ar90`, `ar95`.
+- **Manski bounds for log replacement** (`D.manski_bounds`): Lee-bound sample (terciles 1 and 3,
+  employed observed, employed without the outcome dropped), DWSUPPWT weights; non-selected outcome
+  set to the observed minimum and maximum [y<sub>min</sub>, y<sub>max</sub>]; per period
+  [L<sub>3</sub> − U<sub>1</sub>, U<sub>3</sub> − L<sub>1</sub>]; change
+  [L<sub>post</sub> − U<sub>pre</sub>, U<sub>post</sub> − L<sub>pre</sub>]; Imbens–Manski 90/95%
+  intervals with bound SEs from 999 cluster-bootstrap draws over lost occupations (seed 20261024,
+  support fixed). `secondary.manski_log_repl`. The frozen `manski_rho` is not recomputed.
+- **A9, exploratory** (`D.automation_occ2010`, `D.automation_split`): GPT-4 automation rubric
+  (`gpt4_automation`, T0–T4 → 0–4) averaged within O*NET-SOC, SOC, then OCC2010 by OEWS employment
+  (`build.exposure.to_occ2010`); split at the employment-weighted median across cells (1.45);
+  equation (1) with E × Post × High. `exploratory.automation_split_a9`.
+
+### 18.3 DRDID (item 6)
+
+`R/p3_reference.R`: `DRDID::drdid` (repeated cross-sections, default "imp", same covariates as
+run) for tercile 2 vs 1 and tercile 3 vs 1 (`r_reference.drdid.T2_vs_T1`, `T3_vs_T1`); SE
+clustered by lost occupation from the influence function (`cluster_se`):
+
+```math
+\widehat{\text{SE}} = \frac{1}{n}\sqrt{\frac{G}{G-1}\sum_g \Bigl(\sum_{i \in g}\psi_i\Bigr)^2}
+```
+
+with t(G − 1); DRDID's analytic SE stored as `se_analytic`.
+
+### 18.4 Clusters (item 3)
+
+`D.clusters(model)` = lost occupations in pyfixest's estimation data after the singleton drop. Used
+by `D.tidy` (unchanged), `D.event_study` (F df now (4, G − 1) = (4, 339), (4, 317), (4, 279)),
+`D.acceleration` (κ − λ p, intervals, G stored: 340, 318, 280), heterogeneity joint tests, A9.
+H1–H3: G = 340, 318, 280 (N 5,902, 4,623, 2,933). The design MDE (G = 398) is unchanged.
+
+### 18.5 Smaller items (items 5, 8, 9, 10, 11)
+
+- ρ (`D.outcomes`): missing only if DWWEEKL is missing; no row in any sample is affected.
+- Robustness 1: terms E·1[ℓ = 2020] and E·1[ℓ = 2021].
+- ORIV: `corr_measures` = correlation of z<sub>A</sub> and z<sub>B</sub> across the people in the ORIV
+  sample (unweighted); `corr_measures_weighted` with DWSUPPWT.
+- Balance (`D.balance`): `means` (weighted, tercile × period) and `contrasts` (T2P, T3P with the
+  design's FE without covariate FE, weights, CR3).
+- Heterogeneity differences (`D.heterogeneity_differences`): per split, equation (1) with
+  E × Post × 1[group k] for non-reference groups and the group as an extra FE; joint F for age.
+
+### 18.6 Tests and validation (items 14, 15)
+
+`tests/estimators/test_p3_corrections.py` (ORIV, AR vs pyfixest grid and coverage, misclassification
+bounds, RIF, cloglog, censoring ends, competing-risks data, Manski, Imbens–Manski c, heterogeneity
+differences, balance, post-singleton G, BH); `tests/estimators/test_p3_corrections_r.py` (Fine–Gray
+on the Fine–Gray 1999 design, grouped times, clustered influence-function SE);
+`tests/crosscheck/test_p3_fixest.py` (pyfixest vs fixest on equation (1) with singletons; stored
+corrected run). `V.read_ratings` reads the committed ratings format; `V.agreement` adds the
+statistics without unsure items, raw E1-vs-not agreement and Eloundou's own GPT-4 vs human
+agreement (64%, κ 0.41), all reproduced in `validation/agreement.json`.
+
+### 18.7 Guard (item 16)
+
+`RUN.FROZEN_PATHS` adds `src/ailabor/build`, `src/ailabor/ingest`, `config/dws_coding.yaml` and
+`R/p3_corrections.R`. The ingest directory also holds other papers' code, so the guard is coarse.

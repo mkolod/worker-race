@@ -3,7 +3,7 @@ employed,H1 employed at survey,Original (exact parallel trends),0,-4.725025093,3
 employed,H1 employed at survey,M̄ = 0.5,0.5,-9.599042639,8.435522319
 employed,H1 employed at survey,M̄ = 1,1,-17.24503331,16.08151299
 employed,H1 employed at survey,M̄ = 2,2,-33.03566623,31.87214591
-rho,"H2 ρ, kept pace with lost wage",Original (exact parallel trends),0,-6.343006002,3.786204469
+rho,"H2 ρ, kept pace with lost wage",Original (exact parallel trends),0,-6.343006002,3.78620447
 rho,"H2 ρ, kept pace with lost wage",M̄ = 0.5,0.5,-15.36450119,11.95016759
 rho,"H2 ρ, kept pace with lost wage",M̄ = 1,1,-27.46986576,23.84860285
 rho,"H2 ρ, kept pace with lost wage",M̄ = 2,2,-51.68059491,48.57665527
