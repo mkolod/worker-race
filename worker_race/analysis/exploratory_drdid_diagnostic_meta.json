@@ -1,0 +1,15 @@
+{
+ "code_commit": "774b3e850b120dfdab164b3e6ea2ce7c93402c71",
+ "sample": "data/interim/p3/corrected/r/sample.parquet",
+ "sample_sha256": "0ecc268c8f3317dd0626897b04eff1ef4adddb8785db847de012245a00f818f5",
+ "versions": {
+  "R": "R version 4.6.1 (2026-06-24)",
+  "DRDID": "1.3.0"
+ },
+ "threads": "1",
+ "cpus": [
+  13
+ ],
+ "run_utc": "2026-10-28T22:31:03Z",
+ "seconds": 92.0
+}

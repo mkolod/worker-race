@@ -1,0 +1,2634 @@
+label: exploratory (author decision 2026-10-28); not preregistered; describe and measure only, no verdicts
+input:
+  sample: p3/corrected/r/sample.parquet
+  covariates: ~ AGE + I(SEX == 2) + I(EDUC >= 111) + married
+  weights: DWSUPPWT
+  estimator_as_run: DRDID::drdid(panel = FALSE, estMethod = 'imp', trim.level = 0.995)
+reproduction:
+  T2_vs_T1:
+    employed:
+      att_stored: 0.0963357886452294
+      att_recomputed: 0.0963357886452294
+      abs_diff: 0.0
+      reproduced: true
+    rho:
+      att_stored: 0.0501570590119269
+      att_recomputed: 0.0501570590119269
+      abs_diff: 0.0
+      reproduced: true
+    long_spell:
+      att_stored: -0.0743902840309989
+      att_recomputed: -0.0743902840309989
+      abs_diff: 0.0
+      reproduced: true
+  T3_vs_T1:
+    employed:
+      att_stored: 0.0707199079260409
+      att_recomputed: 0.0707199079260409
+      abs_diff: 0.0
+      reproduced: true
+    rho:
+      att_stored: 0.0030623380667229
+      att_recomputed: 0.0030623380667229
+      abs_diff: 0.0
+      reproduced: true
+    long_spell:
+      att_stored: -0.113967031267027
+      att_recomputed: -0.113967031267027
+      abs_diff: 0.0
+      reproduced: true
+diagnostic:
+  T2_vs_T1:
+    employed:
+      n: 3607
+      clusters: 261
+      att: 0.0963357886452294
+      att_reimplemented: 0.0963357886452294
+      imp_part1_residual_did: 0.0966907135581024
+      imp_part2_local_efficiency: -0.000354924912873041
+      ps_flag: 0
+      pscore_ipt:
+        treat_pre:
+          n: 1078
+          quantiles:
+            q0: 0.255962440704936
+            q1: 0.256318203098986
+            q5: 0.258177856027433
+            q25: 0.281108314089947
+            q50: 0.476575128795428
+            q75: 0.655424514953935
+            q95: 0.831681371128091
+            q99: 0.832724321705182
+            q100: 0.833308708511297
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        treat_post:
+          n: 507
+          quantiles:
+            q0: 0.255962440704936
+            q1: 0.256234570386755
+            q5: 0.258423796542181
+            q25: 0.47191954460916
+            q50: 0.503328953222522
+            q75: 0.813760735945825
+            q95: 0.831877318660135
+            q99: 0.832529162621108
+            q100: 0.833178986076211
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_pre:
+          n: 1375
+          quantiles:
+            q0: 0.255962440704936
+            q1: 0.256140281404182
+            q5: 0.256852453933828
+            q25: 0.259265584676497
+            q50: 0.28054265720347
+            q75: 0.475177988594109
+            q95: 0.655487759982891
+            q99: 0.816364312180544
+            q100: 0.83311409458721
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_post:
+          n: 647
+          quantiles:
+            q0: 0.255962440704936
+            q1: 0.256229232128528
+            q5: 0.257057445305349
+            q25: 0.259265584676497
+            q50: 0.28054265720347
+            q75: 0.475527238075197
+            q95: 0.767247194209171
+            q99: 0.831288929658537
+            q100: 0.832789334333876
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+      pscore_logit:
+        treat_pre:
+          n: 1078
+          quantiles:
+            q0: 0.255723890146689
+            q1: 0.256537245420459
+            q5: 0.258211071695474
+            q25: 0.264140723201237
+            q50: 0.493187801289056
+            q75: 0.64566118094988
+            q95: 0.833345312455485
+            q99: 0.834262112184221
+            q100: 0.835435714406205
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        treat_post:
+          n: 507
+          quantiles:
+            q0: 0.255723890146689
+            q1: 0.256345957705284
+            q5: 0.258386098183766
+            q25: 0.485293287884816
+            q50: 0.495161169561977
+            q75: 0.8286341567061
+            q95: 0.833488909923877
+            q99: 0.834256710205886
+            q100: 0.835142049555535
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_pre:
+          n: 1375
+          quantiles:
+            q0: 0.255723890146689
+            q1: 0.256130356093586
+            q5: 0.257394246828899
+            q25: 0.26046603692118
+            q50: 0.263518873209502
+            q75: 0.489881071085669
+            q95: 0.64567624587077
+            q99: 0.833488909923877
+            q100: 0.83499505947614
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_post:
+          n: 647
+          quantiles:
+            q0: 0.255723890146689
+            q1: 0.256333747851123
+            q5: 0.257556319270005
+            q25: 0.260835076389415
+            q50: 0.263726052041816
+            q75: 0.490893062221115
+            q95: 0.775246744107041
+            q99: 0.833420751767916
+            q100: 0.834258531378167
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+      weights:
+        treat_pre:
+          n: 1078
+          kish_ess: 805.344224965943
+          kish_ess_survey_only: 805.344224965943
+          ess_share: 0.747072564903472
+          max_normalized: 0.00341274962822832
+          max_over_uniform: 3.67894409923013
+          top5_normalized:
+          - 0.00341274962822832
+          - 0.00325642622346392
+          - 0.00284856770630299
+          - 0.00265708085984154
+          - 0.00244835634861117
+          share_top1pct_weight: 0.0287902378051398
+          n_zero_weight: 0
+        treat_post:
+          n: 507
+          kish_ess: 377.931825988511
+          kish_ess_survey_only: 377.931825988511
+          ess_share: 0.745427664671619
+          max_normalized: 0.00786143060159779
+          max_over_uniform: 3.98574531501008
+          top5_normalized:
+          - 0.00786143060159779
+          - 0.00708108816560218
+          - 0.00666335464662784
+          - 0.00608584289324176
+          - 0.00575597292029731
+          share_top1pct_weight: 0.0390354223246926
+          n_zero_weight: 0
+        cont_pre:
+          n: 1375
+          kish_ess: 508.232554452054
+          kish_ess_survey_only: 1020.96691803589
+          ess_share: 0.36962367596513
+          max_normalized: 0.0111067905685176
+          max_over_uniform: 15.2718370317117
+          top5_normalized:
+          - 0.0111067905685176
+          - 0.00894733212524388
+          - 0.00843718550201198
+          - 0.00738626566862543
+          - 0.00695205467847132
+          share_top1pct_weight: 0.0988429664775973
+          n_zero_weight: 0
+        cont_post:
+          n: 647
+          kish_ess: 183.932801098439
+          kish_ess_survey_only: 460.483367499218
+          ess_share: 0.284285627663739
+          max_normalized: 0.0275979291847812
+          max_over_uniform: 17.8558601825535
+          top5_normalized:
+          - 0.0275979291847812
+          - 0.0233776127645898
+          - 0.0166670162957602
+          - 0.0135249622980592
+          - 0.0135161810207887
+          share_top1pct_weight: 0.11691625729976
+          n_zero_weight: 0
+      att_share:
+        top1pct_all:
+          n: 37
+          share_of_att: 0.0125201376205521
+          share_of_abs: 0.0722396744939063
+        top5pct_all:
+          n: 181
+          share_of_att: 0.115810894215564
+          share_of_abs: 0.185254633822721
+        top1pct_controls:
+          n: 21
+          share_of_att: -0.0326943164619243
+          share_of_abs: 0.0368594089980624
+        top5pct_controls:
+          n: 102
+          share_of_att: 0.0333943287121395
+          share_of_abs: 0.131292209554975
+        drop_rerun:
+          top1pct_controls:
+            n_dropped: 21
+            n_dropped_post: 6
+            dropped_covariate_means:
+              AGE: 37.9523809523809
+              I(SEX == 2)TRUE: 0.952380952380952
+              I(EDUC >= 111)TRUE: 1
+              married: 0.238095238095238
+            att: 0.0989308167425187
+          top5pct_controls:
+            n_dropped: 102
+            n_dropped_post: 32
+            dropped_covariate_means:
+              AGE: 40.0392156862745
+              I(SEX == 2)TRUE: 0.568627450980392
+              I(EDUC >= 111)TRUE: 0.941176470588235
+              married: 0.490196078431373
+            att: 0.0821300864717566
+        top5_occupations:
+          occupations:
+          - 4760
+          - 20
+          - 7340
+          - 4220
+          - 9620
+          contribution:
+          - 0.014570702834455
+          - 0.0121323485317681
+          - -0.010654031029455
+          - -0.0099792286284509
+          - 0.0093516344539635
+          share_of_att: 0.160079928541119
+      components:
+        reg_did_rc:
+          label: outcome regression
+          att: 0.094281156839733
+          se: 0.0411028883843934
+          se_analytic: 0.0442073114760251
+        std_ipw_did_rc:
+          label: IPW, normalized (Hajek)
+          att: 0.0883642646135322
+          se: 0.0445404892420588
+          se_analytic: 0.0483770673356333
+        ipw_did_rc:
+          label: IPW, Horvitz-Thompson
+          att: -0.0894103254110239
+          se: 0.0999663962833191
+          se_analytic: 0.0956486206979155
+        drdid_rc:
+          label: DR traditional, locally efficient
+          att: 0.0892340190937063
+          se: 0.0428268446643965
+          se_analytic: 0.0442885399279804
+        drdid_rc1:
+          label: DR traditional, not locally efficient
+          att: 0.0876836185134932
+          se: 0.0422552927484416
+          se_analytic: 0.0456356290941106
+        drdid_imp_rc:
+          label: DR improved, locally efficient (as run)
+          att: 0.0963357886452294
+          se: 0.042247510231375
+          se_analytic: 0.0439907963568551
+        drdid_imp_rc1:
+          label: DR improved, not locally efficient
+          att: 0.0966907135581024
+          se: 0.0416570780006376
+          se_analytic: 0.0441411736395696
+      or_coefficients:
+        control_survey_weights:
+          pre:
+            (Intercept): 0.798626188899237
+            AGE: -0.00413678617627124
+            I(SEX == 2)TRUE: -0.0157996825879461
+            I(EDUC >= 111)TRUE: 0.150456143299391
+            married: 0.115541248123519
+          post:
+            (Intercept): 0.903771663467454
+            AGE: -0.00754573066666736
+            I(SEX == 2)TRUE: -0.0552418523362551
+            I(EDUC >= 111)TRUE: 0.00886720650334042
+            married: 0.118125144964269
+          post_minus_pre:
+            (Intercept): 0.105145474568217
+            AGE: -0.00340894449039611
+            I(SEX == 2)TRUE: -0.0394421697483091
+            I(EDUC >= 111)TRUE: -0.141588936796051
+            married: 0.00258389684074947
+        control_ps_weights:
+          pre:
+            (Intercept): 0.788664264579015
+            AGE: -0.00347231509779769
+            I(SEX == 2)TRUE: -0.00469725281674331
+            I(EDUC >= 111)TRUE: 0.16412719595047
+            married: 0.0621442273866053
+          post:
+            (Intercept): 1.07725003523835
+            AGE: -0.0118100384228076
+            I(SEX == 2)TRUE: -0.0230942620237453
+            I(EDUC >= 111)TRUE: 0.0244744513811204
+            married: 0.0588233274246778
+          post_minus_pre:
+            (Intercept): 0.28858577065933
+            AGE: -0.0083377233250099
+            I(SEX == 2)TRUE: -0.018397009207002
+            I(EDUC >= 111)TRUE: -0.13965274456935
+            married: -0.00332089996192747
+        treated:
+          pre:
+            (Intercept): 0.832044655503465
+            AGE: -0.00263892047852858
+            I(SEX == 2)TRUE: -0.0337151427704087
+            I(EDUC >= 111)TRUE: 0.0835620442415567
+            married: -0.0235468792612537
+          post:
+            (Intercept): 1.00848966048761
+            AGE: -0.00676026493874911
+            I(SEX == 2)TRUE: -0.0771625240853526
+            I(EDUC >= 111)TRUE: 0.0776411769084249
+            married: -0.0242245130989078
+          post_minus_pre:
+            (Intercept): 0.176445004984148
+            AGE: -0.00412134446022053
+            I(SEX == 2)TRUE: -0.0434473813149439
+            I(EDUC >= 111)TRUE: -0.00592086733313177
+            married: -0.000677633837654176
+      cell_means:
+        treat_pre:
+          n: 1078
+          n_female: 569
+          n_college: 393
+          n_married: 495
+          y: 0.730209403584933
+          m0_post_minus_pre: -0.0990777611271891
+          m1_minus_m0_post: 0.0862368153003635
+          m1_minus_m0_pre: -0.00251592129995712
+          covariates:
+            AGE: 39.3679607884447
+            I(SEX == 2)TRUE: 0.510394536842651
+            I(EDUC >= 111)TRUE: 0.348335618808542
+            married: 0.418142276845116
+          covariates_dr_weighted:
+            AGE: 39.3679607884447
+            I(SEX == 2)TRUE: 0.510394536842651
+            I(EDUC >= 111)TRUE: 0.348335618808542
+            married: 0.418142276845116
+        treat_post:
+          n: 507
+          n_female: 282
+          n_college: 230
+          n_married: 248
+          y: 0.718926833599176
+          m0_post_minus_pre: -0.124759289822582
+          m1_minus_m0_post: 0.094174792258145
+          m1_minus_m0_pre: -0.0140364156540926
+          covariates:
+            AGE: 40.456043207109
+            I(SEX == 2)TRUE: 0.534279012163529
+            I(EDUC >= 111)TRUE: 0.463439894450914
+            married: 0.446859677955942
+          covariates_dr_weighted:
+            AGE: 40.456043207109
+            I(SEX == 2)TRUE: 0.534279012163529
+            I(EDUC >= 111)TRUE: 0.463439894450914
+            married: 0.446859677955942
+        cont_pre:
+          n: 1375
+          n_female: 380
+          n_college: 125
+          n_married: 614
+          y: 0.695007324456237
+          m0_post_minus_pre: -0.0611897231292448
+          m1_minus_m0_post: 0.0844105918267707
+          m1_minus_m0_pre: 0.0231038710035574
+          covariates:
+            AGE: 39.5899958206145
+            I(SEX == 2)TRUE: 0.283454066099638
+            I(EDUC >= 111)TRUE: 0.0932000760650655
+            married: 0.438046533865766
+          covariates_dr_weighted:
+            AGE: 39.7076744076431
+            I(SEX == 2)TRUE: 0.496667302595232
+            I(EDUC >= 111)TRUE: 0.328708603172442
+            married: 0.445895405311793
+        cont_post:
+          n: 647
+          n_female: 182
+          n_college: 80
+          n_married: 262
+          y: 0.641935884297256
+          m0_post_minus_pre: -0.0618292430948817
+          m1_minus_m0_post: 0.0879149309991087
+          m1_minus_m0_pre: 0.0233356314055268
+          covariates:
+            AGE: 38.9885797514718
+            I(SEX == 2)TRUE: 0.274792877321452
+            I(EDUC >= 111)TRUE: 0.135915562820127
+            married: 0.392265498711623
+          covariates_dr_weighted:
+            AGE: 39.8955249841455
+            I(SEX == 2)TRUE: 0.547987508999246
+            I(EDUC >= 111)TRUE: 0.472372485300807
+            married: 0.40899711330342
+      loo:
+        n_occupations: 261
+        n_failed: 0
+        min: 0.0860659017544497
+        max: 0.112326066508885
+        occ_min: 5620
+        occ_max: 4110
+        n_sign_flip: 0
+        quantiles:
+          q1: 0.088800020054196
+          q5: 0.0926706607667925
+          q50: 0.0962384134839874
+          q95: 0.100254382750209
+          q99: 0.106305101909156
+        top5_occupations:
+          '4760': 0.0908425516179849
+          '20': 0.0870293779563765
+          '7340': 0.105855457605634
+          '4220': 0.105320401116781
+          '9620': 0.0863374400718677
+    rho:
+      n: 2776
+      clusters: 248
+      att: 0.0501570590119269
+      att_reimplemented: 0.0501570590119269
+      imp_part1_residual_did: 0.0476727062423833
+      imp_part2_local_efficiency: 0.00248435276954352
+      ps_flag: 0
+      pscore_ipt:
+        treat_pre:
+          n: 833
+          quantiles:
+            q0: 0.26571991354128
+            q1: 0.266042336209805
+            q5: 0.267528719026424
+            q25: 0.314183395879451
+            q50: 0.474289054518774
+            q75: 0.693934798046669
+            q95: 0.840690625586649
+            q99: 0.843606687469837
+            q100: 0.844111661382827
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        treat_post:
+          n: 420
+          quantiles:
+            q0: 0.266042336209805
+            q1: 0.266487765523325
+            q5: 0.268955340617577
+            q25: 0.457028160284531
+            q50: 0.516076417160549
+            q75: 0.72656542995896
+            q95: 0.841044309026683
+            q99: 0.843416997001616
+            q100: 0.844328900659693
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_pre:
+          n: 1043
+          quantiles:
+            q0: 0.26571991354128
+            q1: 0.26571991354128
+            q5: 0.266687929312687
+            q25: 0.273034497409603
+            q50: 0.312406489811867
+            q75: 0.466059361721656
+            q95: 0.691473452965077
+            q99: 0.817278872647109
+            q100: 0.844328900659693
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_post:
+          n: 480
+          quantiles:
+            q0: 0.26571991354128
+            q1: 0.26571991354128
+            q5: 0.266365008184097
+            q25: 0.271561538954811
+            q50: 0.310104763860808
+            q75: 0.466470445343349
+            q95: 0.808996349680575
+            q99: 0.841925657255225
+            q100: 0.844111661382827
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+      pscore_logit:
+        treat_pre:
+          n: 833
+          quantiles:
+            q0: 0.275050566412667
+            q1: 0.275160665859352
+            q5: 0.275711573016804
+            q25: 0.290196372763324
+            q50: 0.484495778334036
+            q75: 0.67925595382179
+            q95: 0.83910514858599
+            q99: 0.839339800591867
+            q100: 0.839525835158473
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        treat_post:
+          n: 420
+          quantiles:
+            q0: 0.275050566412667
+            q1: 0.275171127254633
+            q5: 0.27578875515761
+            q25: 0.483151465031132
+            q50: 0.501789679670256
+            q75: 0.717068247423966
+            q95: 0.839134961195996
+            q99: 0.839317650737533
+            q100: 0.839488642189606
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_pre:
+          n: 1043
+          quantiles:
+            q0: 0.275050566412667
+            q1: 0.275117173519227
+            q5: 0.275328620222617
+            q25: 0.276070028764405
+            q50: 0.290082664813095
+            q75: 0.484151060447048
+            q95: 0.679165735135212
+            q99: 0.829604709586827
+            q100: 0.839432839664228
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_post:
+          n: 480
+          quantiles:
+            q0: 0.275050566412667
+            q1: 0.275133138434571
+            q5: 0.275380946757384
+            q25: 0.276070028764405
+            q50: 0.290082664813095
+            q75: 0.484047648006887
+            q95: 0.828950485728952
+            q99: 0.839072162322425
+            q100: 0.839377021450728
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+      weights:
+        treat_pre:
+          n: 833
+          kish_ess: 629.292801598776
+          kish_ess_survey_only: 629.292801598776
+          ess_share: 0.755453543335865
+          max_normalized: 0.00422455882562462
+          max_over_uniform: 3.51905750174531
+          top5_normalized:
+          - 0.00422455882562462
+          - 0.00344702862173293
+          - 0.00317625050009489
+          - 0.00314407892855186
+          - 0.00308131469560955
+          share_top1pct_weight: 0.0289758782388383
+          n_zero_weight: 0
+        treat_post:
+          n: 420
+          kish_ess: 312.786957226016
+          kish_ess_survey_only: 312.786957226016
+          ess_share: 0.744730850538132
+          max_normalized: 0.00939625388999816
+          max_over_uniform: 3.94642663379923
+          top5_normalized:
+          - 0.00939625388999816
+          - 0.00846356160772271
+          - 0.00796427205069888
+          - 0.00727401001898029
+          - 0.00687973801257945
+          share_top1pct_weight: 0.0399778355799795
+          n_zero_weight: 0
+        cont_pre:
+          n: 1043
+          kish_ess: 383.106835439804
+          kish_ess_survey_only: 770.903165425225
+          ess_share: 0.367312402147463
+          max_normalized: 0.0139501561133253
+          max_over_uniform: 14.5500128261982
+          top5_normalized:
+          - 0.0139501561133253
+          - 0.0107488381712221
+          - 0.00990248615599072
+          - 0.00913462834004006
+          - 0.00870586263510692
+          share_top1pct_weight: 0.0986036912201991
+          n_zero_weight: 0
+        cont_post:
+          n: 480
+          kish_ess: 131.388478709529
+          kish_ess_survey_only: 347.866952929209
+          ess_share: 0.273725997311518
+          max_normalized: 0.033565740910638
+          max_over_uniform: 16.1115556371062
+          top5_normalized:
+          - 0.033565740910638
+          - 0.0289188395901404
+          - 0.0234602394945577
+          - 0.0182896427740666
+          - 0.0166845532123703
+          share_top1pct_weight: 0.120919015981773
+          n_zero_weight: 0
+      att_share:
+        top1pct_all:
+          n: 28
+          share_of_att: -0.00899325934819785
+          share_of_abs: 0.0826914853081919
+        top5pct_all:
+          n: 139
+          share_of_att: -0.265834813413963
+          share_of_abs: 0.216479909603373
+        top1pct_controls:
+          n: 16
+          share_of_att: -0.0126509775904068
+          share_of_abs: 0.0517317649784116
+        top5pct_controls:
+          n: 77
+          share_of_att: -0.0215467903669825
+          share_of_abs: 0.156346752808377
+        drop_rerun:
+          top1pct_controls:
+            n_dropped: 16
+            n_dropped_post: 5
+            dropped_covariate_means:
+              AGE: 36.4375
+              I(SEX == 2)TRUE: 0.9375
+              I(EDUC >= 111)TRUE: 1
+              married: 0.3125
+            att: 0.057713914139373
+          top5pct_controls:
+            n_dropped: 77
+            n_dropped_post: 24
+            dropped_covariate_means:
+              AGE: 39.8441558441558
+              I(SEX == 2)TRUE: 0.532467532467532
+              I(EDUC >= 111)TRUE: 0.987012987012987
+              married: 0.545454545454545
+            att: 0.0461099214191792
+        top5_occupations:
+          occupations:
+          - 8740
+          - 4030
+          - 4220
+          - 7340
+          - 5620
+          contribution:
+          - 0.0182511975524433
+          - -0.0174014098917484
+          - -0.014912204944273
+          - -0.0142687042895735
+          - 0.0120856996646777
+          share_of_att: -0.323891038041342
+      components:
+        reg_did_rc:
+          label: outcome regression
+          att: 0.0520497922186421
+          se: 0.0513699463670841
+          se_analytic: 0.0541474771942066
+        std_ipw_did_rc:
+          label: IPW, normalized (Hajek)
+          att: 0.0395440625666352
+          se: 0.0591679760040704
+          se_analytic: 0.0599311213915691
+        ipw_did_rc:
+          label: IPW, Horvitz-Thompson
+          att: -0.0072585262008712
+          se: 0.0746955472913741
+          se_analytic: 0.0767387746273455
+        drdid_rc:
+          label: DR traditional, locally efficient
+          att: 0.0416617585886206
+          se: 0.0531933414209758
+          se_analytic: 0.0554845519266064
+        drdid_rc1:
+          label: DR traditional, not locally efficient
+          att: 0.0415233892176867
+          se: 0.0564778133170122
+          se_analytic: 0.0566901698197871
+        drdid_imp_rc:
+          label: DR improved, locally efficient (as run)
+          att: 0.0501570590119269
+          se: 0.0554695387322255
+          se_analytic: 0.055779189852495
+        drdid_imp_rc1:
+          label: DR improved, not locally efficient
+          att: 0.0476727062423833
+          se: 0.0557254734213895
+          se_analytic: 0.0557936649159965
+      or_coefficients:
+        control_survey_weights:
+          pre:
+            (Intercept): 0.586934061855935
+            AGE: -0.00660439381873148
+            I(SEX == 2)TRUE: 0.00469241714235267
+            I(EDUC >= 111)TRUE: 0.0405480672846495
+            married: 0.0789235568421129
+          post:
+            (Intercept): 0.502623831405744
+            AGE: -0.00523896444025515
+            I(SEX == 2)TRUE: -0.0146382371615155
+            I(EDUC >= 111)TRUE: -0.06905884252327
+            married: 0.0291604135679046
+          post_minus_pre:
+            (Intercept): -0.0843102304501905
+            AGE: 0.00136542937847632
+            I(SEX == 2)TRUE: -0.0193306543038681
+            I(EDUC >= 111)TRUE: -0.109606909807919
+            married: -0.0497631432742084
+        control_ps_weights:
+          pre:
+            (Intercept): 0.690536731400291
+            AGE: -0.00868297137640193
+            I(SEX == 2)TRUE: -0.00313493411531712
+            I(EDUC >= 111)TRUE: 0.0402041291770889
+            married: 0.0428009519924453
+          post:
+            (Intercept): 0.418399230794833
+            AGE: -0.00314643948730684
+            I(SEX == 2)TRUE: 0.0515215241216168
+            I(EDUC >= 111)TRUE: -0.0400182911804806
+            married: -0.0514503404300127
+          post_minus_pre:
+            (Intercept): -0.272137500605457
+            AGE: 0.0055365318890951
+            I(SEX == 2)TRUE: 0.0546564582369339
+            I(EDUC >= 111)TRUE: -0.0802224203575695
+            married: -0.094251292422458
+        treated:
+          pre:
+            (Intercept): 0.633230895667124
+            AGE: -0.00628057504152959
+            I(SEX == 2)TRUE: -0.0300160009077498
+            I(EDUC >= 111)TRUE: 0.0684976648504723
+            married: -0.0600489172688961
+          post:
+            (Intercept): 0.663011198143464
+            AGE: -0.00795979666125288
+            I(SEX == 2)TRUE: 0.0157050348309819
+            I(EDUC >= 111)TRUE: -0.0638440285706273
+            married: -0.0167178262918941
+          post_minus_pre:
+            (Intercept): 0.0297803024763404
+            AGE: -0.00167922161972329
+            I(SEX == 2)TRUE: 0.0457210357387317
+            I(EDUC >= 111)TRUE: -0.1323416934211
+            married: 0.043331090977002
+      cell_means:
+        treat_pre:
+          n: 833
+          n_female: 428
+          n_college: 309
+          n_married: 406
+          y: 0.365095923374009
+          m0_post_minus_pre: -0.0963712733598383
+          m1_minus_m0_post: 0.0422122495506387
+          m1_minus_m0_pre: -0.0120111225269795
+          covariates:
+            AGE: 39.8503412750275
+            I(SEX == 2)TRUE: 0.500459072676842
+            I(EDUC >= 111)TRUE: 0.361029081523038
+            married: 0.458955528024082
+          covariates_dr_weighted:
+            AGE: 39.8503412750275
+            I(SEX == 2)TRUE: 0.500459072676842
+            I(EDUC >= 111)TRUE: 0.361029081523038
+            married: 0.458955528024082
+        treat_post:
+          n: 420
+          n_female: 231
+          n_college: 193
+          n_married: 211
+          y: 0.310704793187196
+          m0_post_minus_pre: -0.099883172813164
+          m1_minus_m0_post: 0.035661583715404
+          m1_minus_m0_pre: -0.00862843911661172
+          covariates:
+            AGE: 40.5996048890205
+            I(SEX == 2)TRUE: 0.521787745960536
+            I(EDUC >= 111)TRUE: 0.462787559242465
+            married: 0.465986303884337
+          covariates_dr_weighted:
+            AGE: 40.5996048890205
+            I(SEX == 2)TRUE: 0.521787745960536
+            I(EDUC >= 111)TRUE: 0.462787559242465
+            married: 0.465986303884337
+        cont_pre:
+          n: 1043
+          n_female: 295
+          n_college: 95
+          n_married: 471
+          y: 0.365253654415009
+          m0_post_minus_pre: -0.0858686306484131
+          m1_minus_m0_post: 0.0560615838126665
+          m1_minus_m0_pre: -0.0131293624788258
+          covariates:
+            AGE: 39.7055901445942
+            I(SEX == 2)TRUE: 0.297454348301358
+            I(EDUC >= 111)TRUE: 0.0962501921358258
+            married: 0.446665215554334
+          covariates_dr_weighted:
+            AGE: 40.3397414328112
+            I(SEX == 2)TRUE: 0.484160752904707
+            I(EDUC >= 111)TRUE: 0.344966566871264
+            married: 0.489115976007792
+        cont_post:
+          n: 480
+          n_female: 135
+          n_college: 53
+          n_married: 198
+          y: 0.296920263570315
+          m0_post_minus_pre: -0.0897221209021452
+          m1_minus_m0_post: 0.0579046241137553
+          m1_minus_m0_pre: -0.00853843366308519
+          covariates:
+            AGE: 38.9774473517946
+            I(SEX == 2)TRUE: 0.275196167203593
+            I(EDUC >= 111)TRUE: 0.132683391851977
+            married: 0.400859919566804
+          covariates_dr_weighted:
+            AGE: 39.9255893480424
+            I(SEX == 2)TRUE: 0.540904147347006
+            I(EDUC >= 111)TRUE: 0.475817957191097
+            married: 0.427265076889432
+      loo:
+        n_occupations: 248
+        n_failed: 0
+        min: 0.0333667851330116
+        max: 0.0639281454949613
+        occ_min: 8740
+        occ_max: 4030
+        n_sign_flip: 0
+        quantiles:
+          q1: 0.0395722187853354
+          q5: 0.0453390926281348
+          q50: 0.0501922856425555
+          q95: 0.0556159749157051
+          q99: 0.0623584873559439
+        top5_occupations:
+          '8740': 0.0333667851330116
+          '4030': 0.0639281454949613
+          '4220': 0.0637126788253592
+          '7340': 0.0630311567409264
+          '5620': 0.0357513926914098
+    long_spell:
+      n: 1807
+      clusters: 230
+      att: -0.0743902840309989
+      att_reimplemented: -0.0743902840309989
+      imp_part1_residual_did: -0.0791757139538887
+      imp_part2_local_efficiency: 0.0047854299228898
+      ps_flag: 0
+      pscore_ipt:
+        treat_pre:
+          n: 631
+          quantiles:
+            q0: 0.281923860729482
+            q1: 0.282099645632353
+            q5: 0.283311588302923
+            q25: 0.290914975921265
+            q50: 0.511587820675673
+            q75: 0.674330000281038
+            q95: 0.842344632626727
+            q99: 0.84378995565736
+            q100: 0.844096972960705
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        treat_post:
+          n: 204
+          quantiles:
+            q0: 0.282159881565881
+            q1: 0.282401301191241
+            q5: 0.283341782641352
+            q25: 0.50301238244337
+            q50: 0.513189490451804
+            q75: 0.717306958846215
+            q95: 0.842108838849055
+            q99: 0.843477827668369
+            q100: 0.84378995565736
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_pre:
+          n: 760
+          quantiles:
+            q0: 0.281687959847357
+            q1: 0.281923860729482
+            q5: 0.282571985741449
+            q25: 0.286190521093663
+            q50: 0.289954164607381
+            q75: 0.507801166490466
+            q95: 0.673949209921409
+            q99: 0.842838098864077
+            q100: 0.843943525849049
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_post:
+          n: 212
+          quantiles:
+            q0: 0.281687959847357
+            q1: 0.281713908944391
+            q5: 0.282808335477444
+            q25: 0.286561793583845
+            q50: 0.289864812753924
+            q75: 0.506473090603237
+            q95: 0.838899434945742
+            q99: 0.842287161158041
+            q100: 0.843328506165571
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+      pscore_logit:
+        treat_pre:
+          n: 631
+          quantiles:
+            q0: 0.262562010001058
+            q1: 0.263116114964512
+            q5: 0.266843294062454
+            q25: 0.296413092754111
+            q50: 0.521336541022763
+            q75: 0.682697351343967
+            q95: 0.853487993470849
+            q99: 0.857700332012448
+            q100: 0.858236432136112
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        treat_post:
+          n: 204
+          quantiles:
+            q0: 0.26298814199752
+            q1: 0.263841739333388
+            q5: 0.268827977014896
+            q25: 0.487261779596559
+            q50: 0.525451885939555
+            q75: 0.729090140961805
+            q95: 0.854174365981931
+            q99: 0.857154456070914
+            q100: 0.857700332012448
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_pre:
+          n: 760
+          quantiles:
+            q0: 0.262136322899511
+            q1: 0.262562010001058
+            q5: 0.264269203994756
+            q25: 0.275537904297516
+            q50: 0.293439980937485
+            q75: 0.505681108972571
+            q95: 0.677745170816388
+            q99: 0.855106152800083
+            q100: 0.857968593141456
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_post:
+          n: 212
+          quantiles:
+            q0: 0.262136322899511
+            q1: 0.262183148480681
+            q5: 0.264932705461044
+            q25: 0.275099027618328
+            q50: 0.292984121641607
+            q75: 0.50602355263593
+            q95: 0.83800519064773
+            q99: 0.854995462499445
+            q100: 0.856893012341857
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+      weights:
+        treat_pre:
+          n: 631
+          kish_ess: 464.875236265121
+          kish_ess_survey_only: 464.875236265121
+          ess_share: 0.736727791228401
+          max_normalized: 0.00584433395564901
+          max_over_uniform: 3.68777472601453
+          top5_normalized:
+          - 0.00584433395564901
+          - 0.00487817237842741
+          - 0.00455025114166918
+          - 0.00417649672488524
+          - 0.00404778774914714
+          share_top1pct_weight: 0.0313160108797575
+          n_zero_weight: 0
+        treat_post:
+          n: 204
+          kish_ess: 155.092438239609
+          kish_ess_survey_only: 155.092438239609
+          ess_share: 0.760257050194161
+          max_normalized: 0.0161073611973845
+          max_over_uniform: 3.28590168426643
+          top5_normalized:
+          - 0.0161073611973845
+          - 0.0139139427190046
+          - 0.0118255265653712
+          - 0.0117548767587769
+          - 0.00967401887728221
+          share_top1pct_weight: 0.0418468304817602
+          n_zero_weight: 0
+        cont_pre:
+          n: 760
+          kish_ess: 279.858130451808
+          kish_ess_survey_only: 561.594979959225
+          ess_share: 0.368234382173431
+          max_normalized: 0.0176855255622603
+          max_over_uniform: 13.4409994273179
+          top5_normalized:
+          - 0.0176855255622603
+          - 0.0168058386799423
+          - 0.0131484211439596
+          - 0.0116259513741199
+          - 0.0114599469826423
+          share_top1pct_weight: 0.101946891751007
+          n_zero_weight: 0
+        cont_post:
+          n: 212
+          kish_ess: 55.8981232957883
+          kish_ess_survey_only: 140.468628505114
+          ess_share: 0.263670392904662
+          max_normalized: 0.0700339927963688
+          max_over_uniform: 14.8472064728302
+          top5_normalized:
+          - 0.0700339927963688
+          - 0.0434429529383685
+          - 0.0321463046474782
+          - 0.030883897314808
+          - 0.0292396720839934
+          share_top1pct_weight: 0.145623250382216
+          n_zero_weight: 0
+      att_share:
+        top1pct_all:
+          n: 19
+          share_of_att: 0.0443079436095787
+          share_of_abs: 0.0769309109340505
+        top5pct_all:
+          n: 91
+          share_of_att: 0.252252506249641
+          share_of_abs: 0.190054530990983
+        top1pct_controls:
+          n: 10
+          share_of_att: 0.100579249141087
+          share_of_abs: 0.037495511148742
+        top5pct_controls:
+          n: 49
+          share_of_att: 0.314366110382956
+          share_of_abs: 0.146733417224819
+        drop_rerun:
+          top1pct_controls:
+            n_dropped: 10
+            n_dropped_post: 2
+            dropped_covariate_means:
+              AGE: 41.9
+              I(SEX == 2)TRUE: 1
+              I(EDUC >= 111)TRUE: 1
+              married: 0.3
+            att: -0.061841273016931
+          top5pct_controls:
+            n_dropped: 49
+            n_dropped_post: 14
+            dropped_covariate_means:
+              AGE: 39.8979591836735
+              I(SEX == 2)TRUE: 0.489795918367347
+              I(EDUC >= 111)TRUE: 0.959183673469388
+              married: 0.489795918367347
+            att: 0.07515244174531
+        top5_occupations:
+          occupations:
+          - 20
+          - 8740
+          - 7800
+          - 9620
+          - 4720
+          contribution:
+          - -0.0251181096404688
+          - 0.0217869169064937
+          - -0.0148220523235389
+          - -0.0147103884446817
+          - 0.014574879093135
+          share_of_att: 0.24584869714222
+      components:
+        reg_did_rc:
+          label: outcome regression
+          att: -0.0504187650913012
+          se: 0.0709341232960035
+          se_analytic: 0.067907384538136
+        std_ipw_did_rc:
+          label: IPW, normalized (Hajek)
+          att: -0.081727460164509
+          se: 0.086007214846093
+          se_analytic: 0.078379524976113
+        ipw_did_rc:
+          label: IPW, Horvitz-Thompson
+          att: -0.143395978287054
+          se: 0.103354442901427
+          se_analytic: 0.0979408275095803
+        drdid_rc:
+          label: DR traditional, locally efficient
+          att: -0.0756198166603846
+          se: 0.075038005052299
+          se_analytic: 0.0673198997531517
+        drdid_rc1:
+          label: DR traditional, not locally efficient
+          att: -0.0845207716834721
+          se: 0.0784830545068556
+          se_analytic: 0.0703948941224758
+        drdid_imp_rc:
+          label: DR improved, locally efficient (as run)
+          att: -0.0743902840309989
+          se: 0.07361696236363
+          se_analytic: 0.0677328997714161
+        drdid_imp_rc1:
+          label: DR improved, not locally efficient
+          att: -0.0791757139538887
+          se: 0.07367670848742
+          se_analytic: 0.0683897930904992
+      or_coefficients:
+        control_survey_weights:
+          pre:
+            (Intercept): 0.145124604436631
+            AGE: 0.00473180334011186
+            I(SEX == 2)TRUE: 0.108179805748431
+            I(EDUC >= 111)TRUE: -0.131689227848034
+            married: -0.104308418110825
+          post:
+            (Intercept): -0.0147235248043661
+            AGE: 0.00727881753329185
+            I(SEX == 2)TRUE: 0.046316679789517
+            I(EDUC >= 111)TRUE: 0.0190257610343435
+            married: -0.0229661996350233
+          post_minus_pre:
+            (Intercept): -0.159848129240997
+            AGE: 0.00254701419317998
+            I(SEX == 2)TRUE: -0.0618631259589136
+            I(EDUC >= 111)TRUE: 0.150714988882378
+            married: 0.0813422184758013
+        control_ps_weights:
+          pre:
+            (Intercept): 0.208004376903826
+            AGE: 0.00312236917188972
+            I(SEX == 2)TRUE: 0.0595370835380035
+            I(EDUC >= 111)TRUE: -0.183692807378937
+            married: -0.0291928152183379
+          post:
+            (Intercept): -0.186006450796209
+            AGE: 0.00854518884897443
+            I(SEX == 2)TRUE: 0.0761356307778056
+            I(EDUC >= 111)TRUE: 0.0459847790295468
+            married: 0.207467925612718
+          post_minus_pre:
+            (Intercept): -0.394010827700035
+            AGE: 0.00542281967708471
+            I(SEX == 2)TRUE: 0.0165985472398021
+            I(EDUC >= 111)TRUE: 0.229677586408484
+            married: 0.236660740831056
+        treated:
+          pre:
+            (Intercept): 0.0862189908296629
+            AGE: 0.00544053998505565
+            I(SEX == 2)TRUE: 0.00109548857415982
+            I(EDUC >= 111)TRUE: -0.0549802576106976
+            married: -0.00972012875020612
+          post:
+            (Intercept): 0.123480922323217
+            AGE: 0.00465412683579648
+            I(SEX == 2)TRUE: -0.0858935866304034
+            I(EDUC >= 111)TRUE: -0.0109462699896956
+            married: -0.0674789008571152
+          post_minus_pre:
+            (Intercept): 0.0372619314935545
+            AGE: -0.000786413149259168
+            I(SEX == 2)TRUE: -0.0869890752045632
+            I(EDUC >= 111)TRUE: 0.044033987621002
+            married: -0.0577587721069091
+      cell_means:
+        treat_pre:
+          n: 631
+          n_female: 321
+          n_college: 245
+          n_married: 301
+          y: 0.280710506732987
+          m0_post_minus_pre: 0.0197742029183493
+          m1_minus_m0_post: -0.0697212036844728
+          m1_minus_m0_pre: -0.00258126102658939
+          covariates:
+            AGE: 40.1296800064095
+            I(SEX == 2)TRUE: 0.504421225770028
+            I(EDUC >= 111)TRUE: 0.366106466315766
+            married: 0.438221830894638
+          covariates_dr_weighted:
+            AGE: 40.1296800064095
+            I(SEX == 2)TRUE: 0.504421225770028
+            I(EDUC >= 111)TRUE: 0.366106466315766
+            married: 0.438221830894638
+        treat_post:
+          n: 204
+          n_female: 116
+          n_college: 90
+          n_married: 93
+          y: 0.235899572145604
+          m0_post_minus_pre: 0.042735639206472
+          m1_minus_m0_post: -0.081756974980478
+          m1_minus_m0_pre: 0.0086607521163692
+          covariates:
+            AGE: 41.5261587107045
+            I(SEX == 2)TRUE: 0.560851241627107
+            I(EDUC >= 111)TRUE: 0.458202527453887
+            married: 0.409909263256647
+          covariates_dr_weighted:
+            AGE: 41.5261587107045
+            I(SEX == 2)TRUE: 0.560851241627107
+            I(EDUC >= 111)TRUE: 0.458202527453887
+            married: 0.409909263256647
+        cont_pre:
+          n: 760
+          n_female: 213
+          n_college: 68
+          n_married: 342
+          y: 0.311444143835064
+          m0_post_minus_pre: -0.0437190762985561
+          m1_minus_m0_post: -0.0216888186681693
+          m1_minus_m0_pre: -0.0240600528199076
+          covariates:
+            AGE: 40.6510123512493
+            I(SEX == 2)TRUE: 0.295249265935479
+            I(EDUC >= 111)TRUE: 0.0952819819817993
+            married: 0.435491737369912
+          covariates_dr_weighted:
+            AGE: 39.8914978509857
+            I(SEX == 2)TRUE: 0.490653110340981
+            I(EDUC >= 111)TRUE: 0.327116413354949
+            married: 0.421970241631556
+        cont_post:
+          n: 212
+          n_female: 58
+          n_college: 28
+          n_married: 100
+          y: 0.284703467157803
+          m0_post_minus_pre: -0.033699808291901
+          m1_minus_m0_post: -0.0206812541137993
+          m1_minus_m0_pre: -0.0171036666961322
+          covariates:
+            AGE: 40.4157777321251
+            I(SEX == 2)TRUE: 0.272320623639222
+            I(EDUC >= 111)TRUE: 0.142644084198772
+            married: 0.438861420710908
+          covariates_dr_weighted:
+            AGE: 41.8165020660226
+            I(SEX == 2)TRUE: 0.580289351499463
+            I(EDUC >= 111)TRUE: 0.52064878034196
+            married: 0.443226727660203
+      loo:
+        n_occupations: 230
+        n_failed: 0
+        min: -0.099788382628209
+        max: -0.0509116011329866
+        occ_min: 8740
+        occ_max: 20
+        n_sign_flip: 0
+        quantiles:
+          q1: -0.0930143215012476
+          q5: -0.0835426336395722
+          q50: -0.0743603002915114
+          q95: -0.0677966707987057
+          q99: -0.0611787045305493
+        top5_occupations:
+          '20': -0.0509116011329866
+          '8740': -0.099788382628209
+          '7800': -0.0603574935946406
+          '9620': -0.0610050468211094
+          '4720': -0.0947294065379125
+  T3_vs_T1:
+    employed:
+      n: 4376
+      clusters: 292
+      att: 0.0707199079260409
+      att_reimplemented: 0.0707199079260409
+      imp_part1_residual_did: 0.0592537740665422
+      imp_part2_local_efficiency: 0.0114661338594986
+      ps_flag: 0
+      pscore_ipt:
+        treat_pre:
+          n: 1509
+          quantiles:
+            q0: 0.192785843581452
+            q1: 0.199361130582649
+            q5: 0.242322140337246
+            q25: 0.442922858152616
+            q50: 0.76043547392772
+            q75: 0.874418020080735
+            q95: 0.933271054525077
+            q99: 0.940888033142803
+            q100: 0.943166008422215
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        treat_post:
+          n: 845
+          quantiles:
+            q0: 0.192785843581452
+            q1: 0.197701672222724
+            q5: 0.233250704541615
+            q25: 0.468786717596138
+            q50: 0.831455438741056
+            q75: 0.892630529043977
+            q95: 0.93417530904531
+            q99: 0.940888033142803
+            q100: 0.942604369815197
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_pre:
+          n: 1375
+          quantiles:
+            q0: 0.192785843581452
+            q1: 0.192785843581452
+            q5: 0.197701672222724
+            q25: 0.231019097667401
+            q50: 0.327406257435363
+            q75: 0.424992199600859
+            q95: 0.837220982909779
+            q99: 0.904515643264901
+            q100: 0.943166008422215
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_post:
+          n: 647
+          quantiles:
+            q0: 0.192785843581452
+            q1: 0.192785843581452
+            q5: 0.196052644571287
+            q25: 0.227334410186706
+            q50: 0.320553906374535
+            q75: 0.439066787609719
+            q95: 0.873449230921481
+            q99: 0.938570091709782
+            q100: 0.942604369815197
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+      pscore_logit:
+        treat_pre:
+          n: 1509
+          quantiles:
+            q0: 0.160256480905445
+            q1: 0.169392790945177
+            q5: 0.226519282704669
+            q25: 0.483156435478154
+            q50: 0.757563825773804
+            q75: 0.892108879562348
+            q95: 0.944684351950702
+            q99: 0.954506084218236
+            q100: 0.957303339727548
+          share_below_0.05: 0
+          share_above_0.95: 0.0278330019880716
+          n_above_0.995: 0
+        treat_post:
+          n: 845
+          quantiles:
+            q0: 0.160256480905445
+            q1: 0.167070540798706
+            q5: 0.21903816380731
+            q25: 0.515894002323578
+            q50: 0.816026856517633
+            q75: 0.91641447684818
+            q95: 0.945887524346504
+            q99: 0.954506084218236
+            q100: 0.956619826839165
+          share_below_0.05: 0
+          share_above_0.95: 0.0355029585798817
+          n_above_0.995: 0
+        cont_pre:
+          n: 1375
+          quantiles:
+            q0: 0.160256480905445
+            q1: 0.160256480905445
+            q5: 0.167070540798706
+            q25: 0.215648424515016
+            q50: 0.287465048520658
+            q75: 0.466163015819311
+            q95: 0.824027784435194
+            q99: 0.924925413162632
+            q100: 0.957303339727548
+          share_below_0.05: 0
+          share_above_0.95: 0.00218181818181818
+          n_above_0.995: 0
+        cont_post:
+          n: 647
+          quantiles:
+            q0: 0.160256480905445
+            q1: 0.160256480905445
+            q5: 0.164773811374039
+            q25: 0.210087173859429
+            q50: 0.277375843877584
+            q75: 0.47901338536186
+            q95: 0.887267269640711
+            q99: 0.951590340020999
+            q100: 0.956619826839165
+          share_below_0.05: 0
+          share_above_0.95: 0.0123647604327666
+          n_above_0.995: 0
+      weights:
+        treat_pre:
+          n: 1509
+          kish_ess: 1177.32403842547
+          kish_ess_survey_only: 1177.32403842547
+          ess_share: 0.780201483383349
+          max_normalized: 0.00262661387798996
+          max_over_uniform: 3.96356034188686
+          top5_normalized:
+          - 0.00262661387798996
+          - 0.00226714827920691
+          - 0.00216246752564861
+          - 0.00191039154893122
+          - 0.00189677362602374
+          share_top1pct_weight: 0.0297751157868691
+          n_zero_weight: 0
+        treat_post:
+          n: 845
+          kish_ess: 616.011612837948
+          kish_ess_survey_only: 616.011612837948
+          ess_share: 0.729007825843725
+          max_normalized: 0.00567209041088754
+          max_over_uniform: 4.79291639719997
+          top5_normalized:
+          - 0.00567209041088754
+          - 0.00464975012382052
+          - 0.00450016393237058
+          - 0.0036994259185753
+          - 0.00362266139837955
+          share_top1pct_weight: 0.036364540766755
+          n_zero_weight: 0
+        cont_pre:
+          n: 1375
+          kish_ess: 266.059108776391
+          kish_ess_survey_only: 1020.96691803589
+          ess_share: 0.193497533655557
+          max_normalized: 0.0172898733437165
+          max_over_uniform: 23.7735758476102
+          top5_normalized:
+          - 0.0172898733437165
+          - 0.0159974714629398
+          - 0.0119987884577455
+          - 0.0111966382403242
+          - 0.0110795695030522
+          share_top1pct_weight: 0.148529356113474
+          n_zero_weight: 0
+        cont_post:
+          n: 647
+          kish_ess: 104.944026495231
+          kish_ess_survey_only: 460.483367499218
+          ess_share: 0.16220096830793
+          max_normalized: 0.0348701864728299
+          max_over_uniform: 22.561010647921
+          top5_normalized:
+          - 0.0348701864728299
+          - 0.027614372058753
+          - 0.0255220503418396
+          - 0.0219462441469499
+          - 0.0193104563929153
+          share_top1pct_weight: 0.164557698397782
+          n_zero_weight: 0
+      att_share:
+        top1pct_all:
+          n: 44
+          share_of_att: 0.439326545225063
+          share_of_abs: 0.105649719881034
+        top5pct_all:
+          n: 219
+          share_of_att: -0.198837346016387
+          share_of_abs: 0.288909305023358
+        top1pct_controls:
+          n: 21
+          share_of_att: 0.427443877242617
+          share_of_abs: 0.0525838812039186
+        top5pct_controls:
+          n: 102
+          share_of_att: 0.124006193068272
+          share_of_abs: 0.193615763871508
+        drop_rerun:
+          top1pct_controls:
+            n_dropped: 21
+            n_dropped_post: 7
+            dropped_covariate_means:
+              AGE: 46.9047619047619
+              I(SEX == 2)TRUE: 0.952380952380952
+              I(EDUC >= 111)TRUE: 1
+              married: 0.619047619047619
+            att: 0.00868502056222754
+          top5pct_controls:
+            n_dropped: 102
+            n_dropped_post: 35
+            dropped_covariate_means:
+              AGE: 42.2450980392157
+              I(SEX == 2)TRUE: 0.5
+              I(EDUC >= 111)TRUE: 1
+              married: 0.598039215686274
+            att: -0.0227617491130494
+        top5_occupations:
+          occupations:
+          - 7340
+          - 9620
+          - 4220
+          - 4020
+          - 5510
+          contribution:
+          - -0.0170047662802463
+          - 0.0146373712303047
+          - -0.0137443997022459
+          - -0.0110693351761909
+          - 0.00974316081460292
+          share_of_att: -0.246577938591382
+      components:
+        reg_did_rc:
+          label: outcome regression
+          att: 0.0580749932863516
+          se: 0.0427987549725108
+          se_analytic: 0.0509741526985525
+        std_ipw_did_rc:
+          label: IPW, normalized (Hajek)
+          att: 0.10243543127523
+          se: 0.0602378490074265
+          se_analytic: 0.0635008137500395
+        ipw_did_rc:
+          label: IPW, Horvitz-Thompson
+          att: -0.0824828826509949
+          se: 0.117155065732033
+          se_analytic: 0.116102401759309
+        drdid_rc:
+          label: DR traditional, locally efficient
+          att: 0.0817105306913269
+          se: 0.0518954344891154
+          se_analytic: 0.0549808263629551
+        drdid_rc1:
+          label: DR traditional, not locally efficient
+          att: 0.082010065790131
+          se: 0.0532003983756325
+          se_analytic: 0.0561231199186175
+        drdid_imp_rc:
+          label: DR improved, locally efficient (as run)
+          att: 0.0707199079260409
+          se: 0.0452735573991556
+          se_analytic: 0.0495748843692895
+        drdid_imp_rc1:
+          label: DR improved, not locally efficient
+          att: 0.0592537740665422
+          se: 0.0453805750764863
+          se_analytic: 0.0497339932730113
+      or_coefficients:
+        control_survey_weights:
+          pre:
+            (Intercept): 0.798626188899237
+            AGE: -0.00413678617627124
+            I(SEX == 2)TRUE: -0.015799682587946
+            I(EDUC >= 111)TRUE: 0.150456143299391
+            married: 0.115541248123519
+          post:
+            (Intercept): 0.903771663467453
+            AGE: -0.00754573066666735
+            I(SEX == 2)TRUE: -0.055241852336255
+            I(EDUC >= 111)TRUE: 0.00886720650334045
+            married: 0.118125144964269
+          post_minus_pre:
+            (Intercept): 0.105145474568216
+            AGE: -0.00340894449039611
+            I(SEX == 2)TRUE: -0.039442169748309
+            I(EDUC >= 111)TRUE: -0.14158893679605
+            married: 0.0025838968407494
+        control_ps_weights:
+          pre:
+            (Intercept): 0.777038760002565
+            AGE: -0.00299182756056817
+            I(SEX == 2)TRUE: 0.0087187009853189
+            I(EDUC >= 111)TRUE: 0.159047268565919
+            married: 0.0371697376575
+          post:
+            (Intercept): 1.27904488071454
+            AGE: -0.015993490815229
+            I(SEX == 2)TRUE: -0.0143890664172501
+            I(EDUC >= 111)TRUE: -0.0213565732420744
+            married: 0.0435450757520192
+          post_minus_pre:
+            (Intercept): 0.502006120711973
+            AGE: -0.0130016632546608
+            I(SEX == 2)TRUE: -0.0231077674025689
+            I(EDUC >= 111)TRUE: -0.180403841807994
+            married: 0.00637533809451914
+        treated:
+          pre:
+            (Intercept): 0.98268764795941
+            AGE: -0.00679482050424334
+            I(SEX == 2)TRUE: -0.0374590489122871
+            I(EDUC >= 111)TRUE: 0.0883030796053328
+            married: 0.0536343139450127
+          post:
+            (Intercept): 0.75349413735086
+            AGE: -0.0038829878682055
+            I(SEX == 2)TRUE: 0.0291832716033138
+            I(EDUC >= 111)TRUE: 0.0317107403068803
+            married: 0.0665781678199295
+          post_minus_pre:
+            (Intercept): -0.22919351060855
+            AGE: 0.00291183263603784
+            I(SEX == 2)TRUE: 0.0666423205156008
+            I(EDUC >= 111)TRUE: -0.0565923392984524
+            married: 0.0129438538749169
+      cell_means:
+        treat_pre:
+          n: 1509
+          n_female: 815
+          n_college: 818
+          n_married: 870
+          y: 0.747835104772078
+          m0_post_minus_pre: -0.171220899600938
+          m1_minus_m0_post: 0.0650186555534183
+          m1_minus_m0_pre: -0.0136525827997158
+          covariates:
+            AGE: 43.3777965219779
+            I(SEX == 2)TRUE: 0.520635537246021
+            I(EDUC >= 111)TRUE: 0.558669761610411
+            married: 0.560500311470693
+          covariates_dr_weighted:
+            AGE: 43.3777965219779
+            I(SEX == 2)TRUE: 0.520635537246021
+            I(EDUC >= 111)TRUE: 0.558669761610411
+            married: 0.560500311470693
+        treat_post:
+          n: 845
+          n_female: 444
+          n_college: 553
+          n_married: 452
+          y: 0.661913973425789
+          m0_post_minus_pre: -0.16397162388177
+          m1_minus_m0_post: 0.0456011912668253
+          m1_minus_m0_pre: -0.0142504731676272
+          covariates:
+            AGE: 41.4563598340897
+            I(SEX == 2)TRUE: 0.523867998385882
+            I(EDUC >= 111)TRUE: 0.654445635677685
+            married: 0.50096363092694
+          covariates_dr_weighted:
+            AGE: 41.4563598340897
+            I(SEX == 2)TRUE: 0.523867998385882
+            I(EDUC >= 111)TRUE: 0.654445635677685
+            married: 0.50096363092694
+        cont_pre:
+          n: 1375
+          n_female: 380
+          n_college: 125
+          n_married: 614
+          y: 0.695007324456237
+          m0_post_minus_pre: -0.0333006208542368
+          m1_minus_m0_post: -0.0187097821201916
+          m1_minus_m0_pre: 0.0426180290211353
+          covariates:
+            AGE: 39.5899958206145
+            I(SEX == 2)TRUE: 0.283454066099638
+            I(EDUC >= 111)TRUE: 0.0932000760650655
+            married: 0.438046533865766
+          covariates_dr_weighted:
+            AGE: 42.189754759089
+            I(SEX == 2)TRUE: 0.46382350458364
+            I(EDUC >= 111)TRUE: 0.529116323440341
+            married: 0.548536610628345
+        cont_post:
+          n: 647
+          n_female: 182
+          n_college: 80
+          n_married: 262
+          y: 0.641935884297256
+          m0_post_minus_pre: -0.0332789784043217
+          m1_minus_m0_post: -0.0251583041116772
+          m1_minus_m0_pre: 0.0415295264851528
+          covariates:
+            AGE: 38.9885797514718
+            I(SEX == 2)TRUE: 0.274792877321452
+            I(EDUC >= 111)TRUE: 0.135915562820127
+            married: 0.392265498711623
+          covariates_dr_weighted:
+            AGE: 42.9777369327642
+            I(SEX == 2)TRUE: 0.585672355080249
+            I(EDUC >= 111)TRUE: 0.675765845082075
+            married: 0.520909622979383
+      loo:
+        n_occupations: 292
+        n_failed: 0
+        min: 0.0556828315123164
+        max: 0.0871383703284833
+        occ_min: 9620
+        occ_max: 7340
+        n_sign_flip: 0
+        quantiles:
+          q1: 0.0634437179653052
+          q5: 0.0674573768471098
+          q50: 0.0706476461324611
+          q95: 0.0747393230019848
+          q99: 0.0804855649259249
+        top5_occupations:
+          '7340': 0.0871383703284833
+          '9620': 0.0556828315123164
+          '4220': 0.0827422141509384
+          '4020': 0.0807570644199504
+          '5510': 0.0586608927961462
+    rho:
+      n: 3435
+      clusters: 278
+      att: 0.0030623380667229
+      att_reimplemented: 0.00306233806672291
+      imp_part1_residual_did: 0.0131597335029429
+      imp_part2_local_efficiency: -0.01009739543622
+      ps_flag: 0
+      pscore_ipt:
+        treat_pre:
+          n: 1220
+          quantiles:
+            q0: 0.196696999738441
+            q1: 0.204524081557907
+            q5: 0.260962378576676
+            q25: 0.442245857264241
+            q50: 0.786486114241109
+            q75: 0.878856996087939
+            q95: 0.936045719542689
+            q99: 0.945542598144163
+            q100: 0.947397228420092
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        treat_post:
+          n: 692
+          quantiles:
+            q0: 0.198632327798946
+            q1: 0.204346041408049
+            q5: 0.252926548530603
+            q25: 0.479370428501824
+            q50: 0.848783099663741
+            q75: 0.895901676307201
+            q95: 0.93890639075665
+            q99: 0.94491080810674
+            q100: 0.946785744027661
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_pre:
+          n: 1043
+          quantiles:
+            q0: 0.196696999738441
+            q1: 0.196696999738441
+            q5: 0.202545857670596
+            q25: 0.24370246913476
+            q50: 0.349826941642856
+            q75: 0.427999227243492
+            q95: 0.851889066718225
+            q99: 0.913721340295535
+            q100: 0.947397228420092
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_post:
+          n: 480
+          quantiles:
+            q0: 0.196696999738441
+            q1: 0.196696999738441
+            q5: 0.200581943102311
+            q25: 0.233722377206723
+            q50: 0.332008626942133
+            q75: 0.430989345897343
+            q95: 0.878827094466919
+            q99: 0.940291460823324
+            q100: 0.946785744027661
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+      pscore_logit:
+        treat_pre:
+          n: 1220
+          quantiles:
+            q0: 0.16896386578715
+            q1: 0.178081029033399
+            q5: 0.240874390320807
+            q25: 0.489599623296478
+            q50: 0.786521439603459
+            q75: 0.898068991446583
+            q95: 0.947315352224606
+            q99: 0.957379165427743
+            q100: 0.959283187797547
+          share_below_0.05: 0
+          share_above_0.95: 0.0352459016393443
+          n_above_0.995: 0
+        treat_post:
+          n: 692
+          quantiles:
+            q0: 0.171207708085609
+            q1: 0.177872695254966
+            q5: 0.236687854925518
+            q25: 0.528438059206928
+            q50: 0.835354384273748
+            q75: 0.919991588409969
+            q95: 0.950400050555403
+            q99: 0.956725790867135
+            q100: 0.958657741332221
+          share_below_0.05: 0
+          share_above_0.95: 0.0520231213872832
+          n_above_0.995: 0
+        cont_pre:
+          n: 1043
+          quantiles:
+            q0: 0.16896386578715
+            q1: 0.16896386578715
+            q5: 0.175766209273035
+            q25: 0.225254446476145
+            q50: 0.307445167985187
+            q75: 0.473726034414972
+            q95: 0.837529083384507
+            q99: 0.931149141843894
+            q100: 0.959283187797547
+          share_below_0.05: 0
+          share_above_0.95: 0.00383509108341323
+          n_above_0.995: 0
+        cont_post:
+          n: 480
+          quantiles:
+            q0: 0.16896386578715
+            q1: 0.16896386578715
+            q5: 0.173475128384279
+            q25: 0.213013628952788
+            q50: 0.287518133370535
+            q75: 0.477690711239257
+            q95: 0.899228518346364
+            q99: 0.951877468137601
+            q100: 0.958657741332221
+          share_below_0.05: 0
+          share_above_0.95: 0.0125
+          n_above_0.995: 0
+      weights:
+        treat_pre:
+          n: 1220
+          kish_ess: 944.660866256815
+          kish_ess_survey_only: 944.660866256815
+          ess_share: 0.774312185456406
+          max_normalized: 0.00326597828080606
+          max_over_uniform: 3.98449350258339
+          top5_normalized:
+          - 0.00326597828080606
+          - 0.00268885047433065
+          - 0.0023754147341289
+          - 0.00235848196726194
+          - 0.00226360007441309
+          share_top1pct_weight: 0.0299772759759738
+          n_zero_weight: 0
+        treat_post:
+          n: 692
+          kish_ess: 499.827841654167
+          kish_ess_survey_only: 499.827841654167
+          ess_share: 0.722294568864403
+          max_normalized: 0.00709002217077827
+          max_over_uniform: 4.90629534217856
+          top5_normalized:
+          - 0.00709002217077827
+          - 0.00581211318549981
+          - 0.00562513284192373
+          - 0.00462422314910641
+          - 0.00452826872830375
+          share_top1pct_weight: 0.0366512134960525
+          n_zero_weight: 0
+        cont_pre:
+          n: 1043
+          kish_ess: 189.834804618236
+          kish_ess_survey_only: 770.903165425226
+          ess_share: 0.182008441628222
+          max_normalized: 0.021929917337593
+          max_over_uniform: 22.8729037831095
+          top5_normalized:
+          - 0.021929917337593
+          - 0.0210052779035118
+          - 0.0153956920883521
+          - 0.0141138473052811
+          - 0.0135390926393339
+          share_top1pct_weight: 0.153595631003843
+          n_zero_weight: 0
+        cont_post:
+          n: 480
+          kish_ess: 74.0121998019049
+          kish_ess_survey_only: 347.866952929209
+          ess_share: 0.154192082920635
+          max_normalized: 0.0485903953437468
+          max_over_uniform: 23.3233897649985
+          top5_normalized:
+          - 0.0485903953437468
+          - 0.0353694319133474
+          - 0.0331567316983002
+          - 0.0232570565483557
+          - 0.0229538402651296
+          share_top1pct_weight: 0.16332745576888
+          n_zero_weight: 0
+      att_share:
+        top1pct_all:
+          n: 35
+          share_of_att: -9.12565690097893
+          share_of_abs: 0.142179636937649
+        top5pct_all:
+          n: 172
+          share_of_att: 1.03528034247486
+          share_of_abs: 0.339020884149023
+        top1pct_controls:
+          n: 16
+          share_of_att: -7.71580642539502
+          share_of_abs: 0.0716145085636456
+        top5pct_controls:
+          n: 77
+          share_of_att: -1.44961408065016
+          share_of_abs: 0.24094534819431
+        drop_rerun:
+          top1pct_controls:
+            n_dropped: 16
+            n_dropped_post: 5
+            dropped_covariate_means:
+              AGE: 46.3125
+              I(SEX == 2)TRUE: 0.9375
+              I(EDUC >= 111)TRUE: 1
+              married: 0.625
+            att: 0.0464193305697705
+          top5pct_controls:
+            n_dropped: 77
+            n_dropped_post: 26
+            dropped_covariate_means:
+              AGE: 41.1688311688312
+              I(SEX == 2)TRUE: 0.519480519480519
+              I(EDUC >= 111)TRUE: 1
+              married: 0.623376623376623
+            att: 0.0266421628342847
+        top5_occupations:
+          occupations:
+          - 4220
+          - 8740
+          - 7340
+          - 4030
+          - 7800
+          contribution:
+          - -0.0194280314128252
+          - 0.0181737474013151
+          - -0.0175548909678675
+          - -0.0165183043260522
+          - -0.0156533107305737
+          share_of_att: -16.6476688481881
+      components:
+        reg_did_rc:
+          label: outcome regression
+          att: 0.0457275186489219
+          se: 0.0599910432608805
+          se_analytic: 0.0641163000668621
+        std_ipw_did_rc:
+          label: IPW, normalized (Hajek)
+          att: 0.00218092290424135
+          se: 0.0705906432071242
+          se_analytic: 0.0717442498224177
+        ipw_did_rc:
+          label: IPW, Horvitz-Thompson
+          att: -0.0661399366280509
+          se: 0.0905444004888561
+          se_analytic: 0.0941386412297679
+        drdid_rc:
+          label: DR traditional, locally efficient
+          att: -0.0228754617387439
+          se: 0.0617170144096464
+          se_analytic: 0.0638908947012431
+        drdid_rc1:
+          label: DR traditional, not locally efficient
+          att: -0.00923565182438586
+          se: 0.0644315329399469
+          se_analytic: 0.0655270429663105
+        drdid_imp_rc:
+          label: DR improved, locally efficient (as run)
+          att: 0.0030623380667229
+          se: 0.0616175308590649
+          se_analytic: 0.062896562268678
+        drdid_imp_rc1:
+          label: DR improved, not locally efficient
+          att: 0.0131597335029429
+          se: 0.0618016919725843
+          se_analytic: 0.0629828926690984
+      or_coefficients:
+        control_survey_weights:
+          pre:
+            (Intercept): 0.586934061855935
+            AGE: -0.00660439381873148
+            I(SEX == 2)TRUE: 0.00469241714235262
+            I(EDUC >= 111)TRUE: 0.0405480672846495
+            married: 0.0789235568421129
+          post:
+            (Intercept): 0.502623831405744
+            AGE: -0.00523896444025515
+            I(SEX == 2)TRUE: -0.0146382371615154
+            I(EDUC >= 111)TRUE: -0.06905884252327
+            married: 0.0291604135679045
+          post_minus_pre:
+            (Intercept): -0.0843102304501907
+            AGE: 0.00136542937847633
+            I(SEX == 2)TRUE: -0.019330654303868
+            I(EDUC >= 111)TRUE: -0.109606909807919
+            married: -0.0497631432742084
+        control_ps_weights:
+          pre:
+            (Intercept): 0.782753193797011
+            AGE: -0.0103688598248215
+            I(SEX == 2)TRUE: -0.022713581272472
+            I(EDUC >= 111)TRUE: 0.0173278962941734
+            married: 0.0378073227444578
+          post:
+            (Intercept): 0.377325275503115
+            AGE: -0.00197485005121221
+            I(SEX == 2)TRUE: 0.0807344403079026
+            I(EDUC >= 111)TRUE: -0.0513140152445175
+            married: -0.0880821579100999
+          post_minus_pre:
+            (Intercept): -0.405427918293896
+            AGE: 0.00839400977360933
+            I(SEX == 2)TRUE: 0.103448021580375
+            I(EDUC >= 111)TRUE: -0.0686419115386908
+            married: -0.125889480654558
+        treated:
+          pre:
+            (Intercept): 0.715869374883288
+            AGE: -0.0103061404934237
+            I(SEX == 2)TRUE: 0.0160153347382252
+            I(EDUC >= 111)TRUE: 0.094827247964336
+            married: -0.0048828267990672
+          post:
+            (Intercept): 0.487567345402792
+            AGE: -0.00625652107279444
+            I(SEX == 2)TRUE: 0.0378436120244555
+            I(EDUC >= 111)TRUE: 0.0248133640636151
+            married: -0.0327419089310904
+          post_minus_pre:
+            (Intercept): -0.228302029480496
+            AGE: 0.00404961942062925
+            I(SEX == 2)TRUE: 0.0218282772862303
+            I(EDUC >= 111)TRUE: -0.0700138839007209
+            married: -0.0278590821320232
+      cell_means:
+        treat_pre:
+          n: 1220
+          n_female: 657
+          n_college: 672
+          n_married: 712
+          y: 0.331032163858151
+          m0_post_minus_pre: -0.100444985390693
+          m1_minus_m0_post: -0.0217305399404123
+          m1_minus_m0_pre: -0.024028203098086
+          covariates:
+            AGE: 43.1411895609997
+            I(SEX == 2)TRUE: 0.520685877896169
+            I(EDUC >= 111)TRUE: 0.571841683415199
+            married: 0.569994023566895
+          covariates_dr_weighted:
+            AGE: 43.1411895609997
+            I(SEX == 2)TRUE: 0.520685877896169
+            I(EDUC >= 111)TRUE: 0.571841683415199
+            married: 0.569994023566895
+        treat_post:
+          n: 692
+          n_female: 360
+          n_college: 462
+          n_married: 385
+          y: 0.246086872091668
+          m0_post_minus_pre: -0.113490788073931
+          m1_minus_m0_post: -0.0108684695951436
+          m1_minus_m0_pre: -0.0149815198963701
+          covariates:
+            AGE: 41.6420632225663
+            I(SEX == 2)TRUE: 0.521391093075175
+            I(EDUC >= 111)TRUE: 0.66407404012031
+            married: 0.523954191023207
+          covariates_dr_weighted:
+            AGE: 41.6420632225663
+            I(SEX == 2)TRUE: 0.521391093075175
+            I(EDUC >= 111)TRUE: 0.66407404012031
+            married: 0.523954191023207
+        cont_pre:
+          n: 1043
+          n_female: 295
+          n_college: 95
+          n_married: 471
+          y: 0.365253654415009
+          m0_post_minus_pre: -0.104204991897751
+          m1_minus_m0_post: -0.0404764290681667
+          m1_minus_m0_pre: -0.0644823037339671
+          covariates:
+            AGE: 39.7055901445942
+            I(SEX == 2)TRUE: 0.297454348301358
+            I(EDUC >= 111)TRUE: 0.0962501921358258
+            married: 0.446665215554334
+          covariates_dr_weighted:
+            AGE: 42.7908169512952
+            I(SEX == 2)TRUE: 0.45793285484716
+            I(EDUC >= 111)TRUE: 0.555311459359926
+            married: 0.586469735543164
+        cont_post:
+          n: 480
+          n_female: 135
+          n_college: 53
+          n_married: 198
+          y: 0.296920263570315
+          m0_post_minus_pre: -0.109354033964525
+          m1_minus_m0_post: -0.0361654018196035
+          m1_minus_m0_pre: -0.0606110232965155
+          covariates:
+            AGE: 38.9774473517946
+            I(SEX == 2)TRUE: 0.275196167203593
+            I(EDUC >= 111)TRUE: 0.132683391851977
+            married: 0.400859919566804
+          covariates_dr_weighted:
+            AGE: 42.1820977261924
+            I(SEX == 2)TRUE: 0.594473358639735
+            I(EDUC >= 111)TRUE: 0.675242194168792
+            married: 0.508793228134357
+      loo:
+        n_occupations: 278
+        n_failed: 0
+        min: -0.01374264753245
+        max: 0.0215661952330975
+        occ_min: 9620
+        occ_max: 7340
+        n_sign_flip: 25
+        quantiles:
+          q1: -0.0107032693149539
+          q5: -0.00183582854379263
+          q50: 0.00312659193147142
+          q95: 0.00656697160169975
+          q99: 0.0182686051765815
+        top5_occupations:
+          '4220': 0.0203092914120702
+          '8740': -0.0133361775029267
+          '7340': 0.0215661952330975
+          '4030': 0.0138487855507273
+          '7800': 0.0181226744374766
+    long_spell:
+      n: 2176
+      clusters: 256
+      att: -0.113967031267027
+      att_reimplemented: -0.113967031267027
+      imp_part1_residual_did: -0.0759517694281738
+      imp_part2_local_efficiency: -0.0380152618388533
+      ps_flag: 0
+      pscore_ipt:
+        treat_pre:
+          n: 892
+          quantiles:
+            q0: 0.213090936170164
+            q1: 0.218810855681937
+            q5: 0.254699784563596
+            q25: 0.471692708885022
+            q50: 0.784286767862621
+            q75: 0.890861650270666
+            q95: 0.938380613099808
+            q99: 0.944432059272697
+            q100: 0.945746926811992
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        treat_post:
+          n: 312
+          quantiles:
+            q0: 0.214510623125453
+            q1: 0.216094848285987
+            q5: 0.250794196727763
+            q25: 0.472218631311783
+            q50: 0.847060111822789
+            q75: 0.903323385941806
+            q95: 0.938599567301252
+            q99: 0.942632213382876
+            q100: 0.944432059272697
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_pre:
+          n: 760
+          quantiles:
+            q0: 0.213090936170164
+            q1: 0.214510623125453
+            q5: 0.218810855681937
+            q25: 0.253818160576872
+            q50: 0.340364680457356
+            q75: 0.454369574457745
+            q95: 0.840435468927605
+            q99: 0.90431429358215
+            q100: 0.945746926811992
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+        cont_post:
+          n: 212
+          quantiles:
+            q0: 0.213090936170164
+            q1: 0.214667543614257
+            q5: 0.217370584499316
+            q25: 0.250632226513202
+            q50: 0.340364680457356
+            q75: 0.469062314070034
+            q95: 0.906220423703884
+            q99: 0.942833195710111
+            q100: 0.945311929291917
+          share_below_0.05: 0
+          share_above_0.95: 0
+          n_above_0.995: 0
+      pscore_logit:
+        treat_pre:
+          n: 892
+          quantiles:
+            q0: 0.184520247261971
+            q1: 0.191638817481948
+            q5: 0.23777674020758
+            q25: 0.502657424983504
+            q50: 0.778061748124059
+            q75: 0.902096717647121
+            q95: 0.947662447180976
+            q99: 0.954687540122782
+            q100: 0.956176306941958
+          share_below_0.05: 0
+          share_above_0.95: 0.0358744394618834
+          n_above_0.995: 0
+        treat_post:
+          n: 312
+          quantiles:
+            q0: 0.186280489725952
+            q1: 0.188250123129717
+            q5: 0.232645066400178
+            q25: 0.503385873820669
+            q50: 0.838921327516376
+            q75: 0.917376600075756
+            q95: 0.947921229738952
+            q99: 0.952627460384611
+            q100: 0.954687540122782
+          share_below_0.05: 0
+          share_above_0.95: 0.0480769230769231
+          n_above_0.995: 0
+        cont_pre:
+          n: 760
+          quantiles:
+            q0: 0.184520247261971
+            q1: 0.186280489725952
+            q5: 0.191638817481948
+            q25: 0.236615292518814
+            q50: 0.314033210320923
+            q75: 0.478631763271105
+            q95: 0.829328173052184
+            q99: 0.918483272018303
+            q100: 0.956176306941958
+          share_below_0.05: 0
+          share_above_0.95: 0.00131578947368421
+          n_above_0.995: 0
+        cont_post:
+          n: 212
+          quantiles:
+            q0: 0.184520247261971
+            q1: 0.186475537557212
+            q5: 0.189839754568278
+            q25: 0.232430645322832
+            q50: 0.314033210320923
+            q75: 0.499015241955762
+            q95: 0.920801400192135
+            q99: 0.952856744842473
+            q100: 0.955685311318645
+          share_below_0.05: 0
+          share_above_0.95: 0.0235849056603774
+          n_above_0.995: 0
+      weights:
+        treat_pre:
+          n: 892
+          kish_ess: 702.396594614113
+          kish_ess_survey_only: 702.396594614113
+          ess_share: 0.787440128491158
+          max_normalized: 0.00436778659375967
+          max_over_uniform: 3.89606564163362
+          top5_normalized:
+          - 0.00436778659375967
+          - 0.00315413791290989
+          - 0.00301761602522651
+          - 0.00296900466455737
+          - 0.00295767326568644
+          share_top1pct_weight: 0.0272351830852496
+          n_zero_weight: 0
+        treat_post:
+          n: 312
+          kish_ess: 229.486275152825
+          kish_ess_survey_only: 229.486275152825
+          ess_share: 0.73553293318213
+          max_normalized: 0.0143885658410672
+          max_over_uniform: 4.48923254241298
+          top5_normalized:
+          - 0.0143885658410672
+          - 0.0091897163610833
+          - 0.00904626168358562
+          - 0.00897176261010087
+          - 0.00889492451741313
+          share_top1pct_weight: 0.041596306495837
+          n_zero_weight: 0
+        cont_pre:
+          n: 760
+          kish_ess: 153.455353044156
+          kish_ess_survey_only: 561.594979959225
+          ess_share: 0.201914938215994
+          max_normalized: 0.0282632374544657
+          max_over_uniform: 21.4800604653939
+          top5_normalized:
+          - 0.0282632374544657
+          - 0.0217522856672166
+          - 0.0210578873237988
+          - 0.0180028048162262
+          - 0.0155981165397849
+          share_top1pct_weight: 0.148547209294057
+          n_zero_weight: 0
+        cont_post:
+          n: 212
+          kish_ess: 32.535560123469
+          kish_ess_survey_only: 140.468628505114
+          ess_share: 0.15346962322391
+          max_normalized: 0.0864292855815514
+          max_over_uniform: 18.3230085432889
+          top5_normalized:
+          - 0.0864292855815514
+          - 0.0679175888493998
+          - 0.0548292204774659
+          - 0.0438498690078367
+          - 0.0430197895907806
+          share_top1pct_weight: 0.209176094908417
+          n_zero_weight: 0
+      att_share:
+        top1pct_all:
+          n: 22
+          share_of_att: 0.511352698365708
+          share_of_abs: 0.11782936026018
+        top5pct_all:
+          n: 109
+          share_of_att: -0.055469880211558
+          share_of_abs: 0.290700982110283
+        top1pct_controls:
+          n: 10
+          share_of_att: 0.368698621717263
+          share_of_abs: 0.0470618298431536
+        top5pct_controls:
+          n: 49
+          share_of_att: 0.205445958032139
+          share_of_abs: 0.176711052969068
+        drop_rerun:
+          top1pct_controls:
+            n_dropped: 10
+            n_dropped_post: 3
+            dropped_covariate_means:
+              AGE: 45.6
+              I(SEX == 2)TRUE: 0.9
+              I(EDUC >= 111)TRUE: 1
+              married: 0.5
+            att: -0.0293381107685872
+          top5pct_controls:
+            n_dropped: 49
+            n_dropped_post: 13
+            dropped_covariate_means:
+              AGE: 42.0816326530612
+              I(SEX == 2)TRUE: 0.448979591836735
+              I(EDUC >= 111)TRUE: 1
+              married: 0.63265306122449
+            att: 0.137805369882071
+        top5_occupations:
+          occupations:
+          - 5700
+          - 4520
+          - 8740
+          - 9130
+          - 9610
+          contribution:
+          - -0.022377518420631
+          - 0.0222966471894097
+          - 0.0207918853978282
+          - -0.0204483863289283
+          - -0.019164544010429
+          share_of_att: 0.165854247167875
+      components:
+        reg_did_rc:
+          label: outcome regression
+          att: -0.0493032241657442
+          se: 0.0750324773221275
+          se_analytic: 0.0811177890090891
+        std_ipw_did_rc:
+          label: IPW, normalized (Hajek)
+          att: -0.182987585559303
+          se: 0.114313301315736
+          se_analytic: 0.105495229790328
+        ipw_did_rc:
+          label: IPW, Horvitz-Thompson
+          att: -0.358566847222657
+          se: 0.210119989566923
+          se_analytic: 0.191020506005911
+        drdid_rc:
+          label: DR traditional, locally efficient
+          att: -0.159171144594227
+          se: 0.0910807505214183
+          se_analytic: 0.0843381707633235
+        drdid_rc1:
+          label: DR traditional, not locally efficient
+          att: -0.146789264923472
+          se: 0.0961573655107512
+          se_analytic: 0.0883547749956451
+        drdid_imp_rc:
+          label: DR improved, locally efficient (as run)
+          att: -0.113967031267027
+          se: 0.077213842205543
+          se_analytic: 0.0754232782880467
+        drdid_imp_rc1:
+          label: DR improved, not locally efficient
+          att: -0.0759517694281738
+          se: 0.0766194369186512
+          se_analytic: 0.076564054242915
+      or_coefficients:
+        control_survey_weights:
+          pre:
+            (Intercept): 0.145124604436631
+            AGE: 0.00473180334011186
+            I(SEX == 2)TRUE: 0.108179805748431
+            I(EDUC >= 111)TRUE: -0.131689227848034
+            married: -0.104308418110825
+          post:
+            (Intercept): -0.0147235248043661
+            AGE: 0.00727881753329185
+            I(SEX == 2)TRUE: 0.046316679789517
+            I(EDUC >= 111)TRUE: 0.0190257610343435
+            married: -0.0229661996350232
+          post_minus_pre:
+            (Intercept): -0.159848129240997
+            AGE: 0.00254701419317999
+            I(SEX == 2)TRUE: -0.0618631259589136
+            I(EDUC >= 111)TRUE: 0.150714988882378
+            married: 0.0813422184758013
+        control_ps_weights:
+          pre:
+            (Intercept): 0.261491246599511
+            AGE: 0.0021501244971125
+            I(SEX == 2)TRUE: 0.0286769754517369
+            I(EDUC >= 111)TRUE: -0.18978647035481
+            married: -0.0220161094904631
+          post:
+            (Intercept): -0.375705941845469
+            AGE: 0.0102633717917537
+            I(SEX == 2)TRUE: 0.180155905045023
+            I(EDUC >= 111)TRUE: 0.0740116469730127
+            married: 0.273487459989106
+          post_minus_pre:
+            (Intercept): -0.63719718844498
+            AGE: 0.00811324729464123
+            I(SEX == 2)TRUE: 0.151478929593286
+            I(EDUC >= 111)TRUE: 0.263798117327823
+            married: 0.295503569479569
+        treated:
+          pre:
+            (Intercept): -0.0735304719693928
+            AGE: 0.00946654332805408
+            I(SEX == 2)TRUE: 0.04568454855701
+            I(EDUC >= 111)TRUE: -0.084892314066057
+            married: -0.0416459329766534
+          post:
+            (Intercept): 0.31393832775476
+            AGE: -0.000567384371183807
+            I(SEX == 2)TRUE: -0.0193716442419796
+            I(EDUC >= 111)TRUE: 0.068780910127654
+            married: -0.0599611928484376
+          post_minus_pre:
+            (Intercept): 0.387468799724153
+            AGE: -0.0100339276992379
+            I(SEX == 2)TRUE: -0.0650561927989896
+            I(EDUC >= 111)TRUE: 0.153673224193711
+            married: -0.0183152598717843
+      cell_means:
+        treat_pre:
+          n: 892
+          n_female: 476
+          n_college: 485
+          n_married: 547
+          y: 0.29265084498776
+          m0_post_minus_pre: 0.123313116185711
+          m1_minus_m0_post: -0.0919181134235538
+          m1_minus_m0_pre: 0.0422067820586532
+          covariates:
+            AGE: 43.8765321906405
+            I(SEX == 2)TRUE: 0.51835536978145
+            I(EDUC >= 111)TRUE: 0.564049437735811
+            married: 0.599701900491053
+          covariates_dr_weighted:
+            AGE: 43.8765321906405
+            I(SEX == 2)TRUE: 0.51835536978145
+            I(EDUC >= 111)TRUE: 0.564049437735811
+            married: 0.599701900491053
+        treat_post:
+          n: 312
+          n_female: 163
+          n_college: 206
+          n_married: 163
+          y: 0.296271483047388
+          m0_post_minus_pre: 0.0996619721264614
+          m1_minus_m0_post: -0.0337449873695204
+          m1_minus_m0_pre: 0.0381907014666996
+          covariates:
+            AGE: 41.5727170632162
+            I(SEX == 2)TRUE: 0.542594932281089
+            I(EDUC >= 111)TRUE: 0.660881426832834
+            married: 0.484049823354837
+          covariates_dr_weighted:
+            AGE: 41.5727170632162
+            I(SEX == 2)TRUE: 0.542594932281089
+            I(EDUC >= 111)TRUE: 0.660881426832834
+            married: 0.484049823354837
+        cont_pre:
+          n: 760
+          n_female: 213
+          n_college: 68
+          n_married: 342
+          y: 0.311444143835064
+          m0_post_minus_pre: -0.108836859360939
+          m1_minus_m0_post: 0.0447401764646639
+          m1_minus_m0_pre: -0.0311345156554738
+          covariates:
+            AGE: 40.6510123512493
+            I(SEX == 2)TRUE: 0.295249265935479
+            I(EDUC >= 111)TRUE: 0.0952819819817993
+            married: 0.435491737369912
+          covariates_dr_weighted:
+            AGE: 41.8696347863528
+            I(SEX == 2)TRUE: 0.442847882793594
+            I(EDUC >= 111)TRUE: 0.51743320214216
+            married: 0.546521577106122
+        cont_post:
+          n: 212
+          n_female: 58
+          n_college: 28
+          n_married: 100
+          y: 0.284703467157803
+          m0_post_minus_pre: -0.100728795337414
+          m1_minus_m0_post: 0.0504914860076462
+          m1_minus_m0_pre: -0.0283436897496589
+          covariates:
+            AGE: 40.415777732125
+            I(SEX == 2)TRUE: 0.272320623639222
+            I(EDUC >= 111)TRUE: 0.142644084198772
+            married: 0.438861420710908
+          covariates_dr_weighted:
+            AGE: 45.0569440529482
+            I(SEX == 2)TRUE: 0.653703330307929
+            I(EDUC >= 111)TRUE: 0.714728169838111
+            married: 0.586214541042051
+      loo:
+        n_occupations: 256
+        n_failed: 0
+        min: -0.13980050274937
+        max: -0.0949763726147574
+        occ_min: 430
+        occ_max: 9610
+        n_sign_flip: 0
+        quantiles:
+          q1: -0.136475388614047
+          q5: -0.121201242644564
+          q50: -0.113849684714446
+          q95: -0.108518760516455
+          q99: -0.0977566779377362
+        top5_occupations:
+          '5700': -0.096611036817946
+          '4520': -0.135949809097395
+          '8740': -0.139354637453821
+          '9130': -0.0977740595282416
+          '9610': -0.0949763726147574
