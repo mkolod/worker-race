@@ -475,8 +475,10 @@ is +0.8 and +9.6. The two estimators are not the same specification: equation (1
 industry × loss-year, years-since and state fixed effects and the full covariate set; DRDID, as
 preregistered and run, conditions only on four covariates and has no occupation or industry-year
 adjustment. The difference between the two is not itself estimated, and its intervals overlap
-widely (top vs bottom: [−12.4, 2.8] and [−1.8, 16.0]). An exploratory check of whether the gap comes from the
-occupation and industry × loss-year adjustment is in section 6.2. We read the gap as a sign that
+widely (top vs bottom: [−12.4, 2.8] and [−1.8, 16.0]). An exploratory check (section 6.2) finds that most of the
+gap is already there between DRDID and a regression DiD with DRDID's own covariates on the same
+sample (employment, top vs bottom: +7.1 against −4.2), and that the occupation and industry ×
+loss-year effects move the regression estimate by about 1 pp more. We read the gap as a sign that
 the tercile contrasts are sensitive to what is held fixed — consistent with the compositional change in
 section 5.5 — and not as evidence for either sign. The middle-vs-bottom DRDID estimate for
 re-employment is the only one of the six with a 95% interval excluding zero (p 0.023); it is one
@@ -635,20 +637,84 @@ rubric (1.45), and equation (1) is estimated with E × Post × High.
 re-employment and long spells (worse in high-automation occupations), but the differences have
 95% intervals of ±14 to ±21 pp and say nothing at the scale of Δ.
 
-### 6.2 Why do the DRDID and fixed-effects tercile contrasts differ? (exploratory; pending)
+### 6.2 Why do the DRDID and fixed-effects tercile contrasts differ? (exploratory)
 
 Added by author decision of 2026-10-28 after the first draft, so it is **exploratory**: not
-preregistered, never a replacement for either preregistered estimate. The question is whether the
-opposite signs in section 5.4 come from the lost-occupation and industry × loss-year adjustment
-that only the fixed-effects version has. On DRDID's own samples (terciles 1 and k, outcome
-observed), weighted regression DiDs add adjustment step by step: no covariates (S0); DRDID's four
-covariates (S1, the regression analogue of DRDID's adjustment); plus occupation fixed effects
-(S2); plus industry × loss-year effects instead (S3); both (S4); and the full fixed effects of
-equation (1) (S5). All with CR3 by lost occupation and t(G − 1). The design and code
-(`src/ailabor/analysis/p3_explore_drdid.py`, tested on simulated data in
-`tests/estimators/test_p3_explore_drdid.py`) were fixed before the check was run on real outcomes.
-**Not yet run**: results will be reported here in full, whatever they show, as shifts in pp read
-against Δ = 3 pp as a yardstick, with no test of the difference and no verdict.
+preregistered, and never a replacement for either preregistered estimate. The question is whether
+the opposite signs in section 5.4 come from the lost-occupation and industry × loss-year
+adjustment that only the fixed-effects version has.
+
+**Design (fixed and tested on simulated data before the real run).** On DRDID's own samples
+(terciles 1 and k, outcome observed; the same N and G as DRDID), weighted regression DiDs add
+adjustment step by step:
+
+- S0: no covariates;
+- S1: DRDID's four covariates (age, female, college, married), the regression analogue of DRDID's
+  adjustment;
+- S2: S1 plus lost-occupation fixed effects;
+- S3: S1 plus industry × loss-year fixed effects instead;
+- S4: both;
+- S5: the full fixed effects of equation (1).
+
+All use CR3 by lost occupation and t(G − 1), with G after singletons. Code:
+`src/ailabor/analysis/p3_explore_drdid.py` (tests: `tests/estimators/test_p3_explore_drdid.py`).
+Run on 2026-10-28 at 22:01 UTC on one core in 165 s; output
+`analysis/exploratory_drdid_fe.yaml` and `_meta.json`. The meta file records commit 2509204, whose
+analysis code is identical to main's. Every row is reported. No difference between specifications
+is tested, and none carries a verdict.
+
+**Table 3. Exploratory: tercile contrasts by adjustment, against DRDID.** pp; β [90% CI].
+
+| Contrast | Outcome | S0 none | S1 DRDID covariates | S2 + occupation FE | S3 + industry × year FE | S4 both | S5 equation (1) FE | DRDID ATT (stored) |
+|---|---|---|---|---|---|---|---|---|
+| middle vs bottom | employed | +4.2 [−2.0, 10.4] | +4.2 [−2.2, 10.5] | +0.4 [−6.3, 7.1] | +3.7 [−3.8, 11.2] | +1.3 [−6.8, 9.5] | +0.2 [−7.7, 8.1] | +9.6 [2.7, 16.6] |
+| | ρ | +1.4 [−6.4, 9.2] | +2.3 [−5.2, 9.8] | +1.0 [−7.4, 9.5] | +1.2 [−7.3, 9.7] | +0.0 [−9.3, 9.4] | +1.1 [−8.7, 11.0] | +5.0 [−4.1, 14.2] |
+| | long spell | −1.8 [−11.8, 8.2] | −2.9 [−13.0, 7.1] | −0.6 [−11.7, 10.5] | +0.0 [−11.7, 11.7] | −1.0 [−13.3, 11.4] | −3.3 [−16.5, 9.8] | −7.4 [−19.6, 4.7] |
+| top vs bottom | employed | −3.3 [−8.3, 1.7] | −4.2 [−9.3, 0.8] | −5.8 [−10.8, −0.8] | −4.3 [−10.5, 2.0] | −5.0 [−11.6, 1.6] | −5.2 [−12.3, 1.8] | +7.1 [−0.4, 14.5] |
+| | ρ | −1.7 [−8.5, 5.2] | −2.5 [−9.2, 4.2] | −4.0 [−11.4, 3.3] | −0.0 [−8.1, 8.1] | −2.0 [−10.3, 6.3] | −2.1 [−10.7, 6.6] | +0.3 [−9.9, 10.5] |
+| | long spell | +3.0 [−6.2, 12.3] | +3.5 [−5.8, 12.9] | +6.3 [−3.5, 16.1] | +5.8 [−5.0, 16.6] | +6.2 [−4.9, 17.4] | +7.6 [−4.6, 19.8] | −11.4 [−24.1, 1.4] |
+
+N by contrast and outcome (S0, S1, DRDID): 3,607, 2,776 and 1,807 (middle vs bottom), and 4,376,
+3,435 and 2,176 (top vs bottom). The fixed-effect specifications lose a few dozen singleton
+observations. All p-values and 95% intervals are in the yaml. S5 is estimated on the two-tercile
+sample, so it is close to, but not the same as, the preregistered level effects, which are
+estimated jointly on the full sample (top vs bottom −4.8, middle vs bottom +0.8 for employment).
+
+**What the table shows (descriptive).**
+
+- *Most of the gap is already there without the fixed effects.* For employment, top vs bottom,
+  DRDID gives +7.1. The plain regression DiD gives −3.3, and adding DRDID's own covariates gives
+  −4.2. That is a gap of about 11 pp, nearly four times Δ, between DRDID and a covariate-adjusted
+  regression DiD on the same sample and covariates. Adding occupation and industry × loss-year
+  effects then moves the estimate by about 1 pp (S1 −4.2 to S5 −5.2).
+- *Long spells look the same.* Top vs bottom: DRDID −11.4, S1 +3.5, S5 +7.6. That is about 15 pp
+  between DRDID and S1, and about 4 pp from S1 to S5.
+- *Middle vs bottom employment is the one place both steps matter.* DRDID +9.6, S1 +4.2 (about
+  5 pp apart), and the fixed effects then move S1 to S5 by another 4 pp (+0.2), mostly through the
+  occupation effects (S2 +0.4).
+- *ρ is close throughout.* DRDID differs from S1 by about 3 pp in both contrasts, and the fixed
+  effects move S1 by about 1 pp or less.
+
+The DRDID–S1 gap is larger than Δ in four of the six cells. The S1–S5 step is larger than Δ in two
+(middle vs bottom employment, top vs bottom long spell). In this exploratory check, then, the sign
+clash for employment and long spells comes mostly from the step between DRDID and a regression DiD
+with the same covariates, not from the occupation or industry × loss-year adjustment. That points to
+something in the DRDID estimator as run: its propensity-score reweighting and overlap across the
+four groups of a repeated cross-section, or its outcome-regression component. This is a description
+of where the numbers move. It is not a test, and it does not say which estimate is closer to the
+truth.
+
+**Possible next step (not done; needs an author decision).** A diagnostic of DRDID's
+propensity-score overlap and weights, on the same samples:
+
+- the distribution of the estimated propensity scores for each tercile × period group;
+- the share of observations near 0 or 1;
+- the largest normalised weights and the effective sample size;
+- how much of the ATT a few heavily weighted observations or occupations carry;
+- DRDID's improved and traditional variants, and its pure IPW and outcome-regression components,
+  side by side.
+
+It would say whether the DRDID estimate rests on poor overlap. It is described here only.
 
 ---
 
@@ -716,8 +782,10 @@ frozen number or label changed.
   exposed tercile were about 2.1 years younger after 2022 (90% CI −3.8 to −0.5; section 5.5). Age
   is adjusted for in bins, but the shift signals that the displaced pool changed with exposure, and
   the DiD assumes a stable pool. The DRDID contrasts, which reweight on covariates, differ in sign
-  from the fixed-effects tercile contrasts (section 5.4); an exploratory check of why is pending
-  (section 6.2).
+  from the fixed-effects tercile contrasts (section 5.4). An exploratory check (section 6.2)
+  finds most of that gap between DRDID and a regression DiD with the same four covariates, not in
+  the occupation or industry × loss-year adjustment. DRDID's overlap and weights are not yet
+  examined.
 - **Lee bounds for weeks drop 247 people.** The selection indicator for weeks among the re-employed
   (worked since the loss) is missing for 247 people who worked since the loss but are not employed
   now, so they are dropped from those bounds. Left as run (author decision 2026-10-28). The bounds
@@ -824,7 +892,9 @@ general correction.
 **Composition (secondary).** The displaced pool from the most exposed tercile got younger after
 2022 relative to the least exposed (−2.1 years), and the DRDID contrasts, which reweight on four
 covariates without occupation or industry-year effects, have the opposite sign from the
-fixed-effects tercile contrasts for re-employment (+7.1 and +9.6 against −4.8 and +0.8). Equation
+fixed-effects tercile contrasts for re-employment (+7.1 and +9.6 against −4.8 and +0.8). The
+exploratory check of section 6.2 places most of that gap between DRDID and a covariate-adjusted
+regression DiD on the same sample, not in the fixed effects. Equation
 (1)'s fixed effects are the preregistered primary adjustment; the DRDID numbers say the tercile
 comparisons are sensitive to what is held fixed, and the composition of the displaced pool is the
 main threat to reading β causally (econometric standards, "repeated cross-section composition").
