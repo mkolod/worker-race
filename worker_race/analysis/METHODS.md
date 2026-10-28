@@ -547,6 +547,11 @@ and run time in `findings_corrected_meta.json`. It calls the same `D.run_all` (c
 real outcomes and writes `findings_corrected.yaml`. As run: commit 8376b70, 2,930 s on 6 cores
 (2026-10-28). The frozen files are never written.
 
+The questions this section left to the author (acceleration and heterogeneity families, balance,
+ORIV correlation, Manski support, DRDID, Fine–Gray causes, errata, Lee-bounds gap) were decided on
+2026-10-28 (docs/decisions.md, "Paper 3, author decisions on the corrections run's open questions
+(Q1–Q9)"; RESULTS.md); no code or number changed.
+
 ### 18.1 Multiple testing (§7; item 1)
 
 `D.bh` / `D.with_bh` (Benjamini–Hochberg step-up q-values). Families as run in the corrected
