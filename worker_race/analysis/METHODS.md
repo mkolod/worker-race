@@ -663,3 +663,87 @@ time). It refuses with uncommitted changes in its own file. Tests:
 S4 recovers τ; without confounding all recover τ). Run on real outcomes 2026-10-28, 22:01 UTC, one
 core (core 13), single thread, 165 s; the meta file records commit 2509204, whose analysis code is
 identical to b9e270e on main (only the draft differs). Results: paper draft section 6.2.
+
+### 19.1 Diagnostic of DRDID's propensity scores, weights and components (author approval 2026-10-28)
+
+Exploratory and not preregistered. It describes and measures only, with no verdicts.
+
+**Code.** `R/p3_drdid_diagnostic.R` ("DG") does the computation. The runner
+`analysis/p3_drdid_diag.py` refuses with any uncommitted change in the repository and then calls
+`Rscript R/p3_drdid_diagnostic.R <sample> <json>`.
+
+**Sample and reproduction.** The input is the exact DRDID file
+`data/interim/p3/corrected/r/sample.parquet` (sha256 `0ecc268c8f3317dd0626897b04eff1ef4adddb8785db847de012245a00f818f5`).
+`DG.contrast_data` builds each contrast as `R/p3_reference.R` does, and `DG.run_drdid` uses the same
+`drdid()` call. `DG.prep` takes the arrays from `DRDID:::pre_process_drdid` with the same arguments.
+`DG.imp_parts` is an in-file copy of `drdid_imp_rc` (DRDID 1.3.0). It gives per-observation
+contributions c<sub>i</sub> with ATT = mean(c<sub>i</sub>), checked against `drdid()` to 10<sup>−10</sup>.
+It also splits the ATT into the residual DiD and the local-efficiency term. The runner writes
+nothing unless every stored ATT, N and G in `findings_corrected.yaml` reproduces to 10<sup>−10</sup>.
+As run, all six reproduce with difference 0.
+
+**Propensity scores (`DG.ps_summary`).** Both of DRDID's scores are recorded: the
+inverse-probability-tilting score of the "improved" estimators (`DRDID:::pscore.cal`, the one used
+in the run) and the weighted logit of the "traditional" ones. For each group × period cell the
+diagnostic stores the quantiles (0, 1, 5, 25, 50, 75, 95, 99, 100%), the shares below 0.05 and
+above 0.95, and the count at or above the trim level 0.995. Weighted histograms in 0.02 bins go to
+`figures/data/exploratory_drdid_pscore.csv`, drawn by `analysis/figures/exploratory_drdid_pscore.R`.
+
+**Weights (`DG.weight_summary`).** Treated weights are w<sub>i</sub> = DWSUPPWT/mean. Control weights
+are w<sub>i</sub>·p/(1 − p)·1[p < 0.995], as in `drdid_imp_rc`. Each cell records its five largest
+normalized weights w<sub>i</sub>/Σ<sub>cell</sub>w, the largest weight relative to the cell mean, and
+the Kish effective sample size
+
+```math
+\mathrm{ESS} = \frac{\bigl(\sum_i w_i\bigr)^2}{\sum_i w_i^2},
+```
+
+with and without the propensity factor.
+
+**Shares and reruns.**
+
+- `DG.top_share` gives the share of the ATT, Σc<sub>i</sub>/Σc, carried by the top 1% and 5% of
+  observations, ranked by weight relative to their cell mean (all observations, and controls only).
+  It also gives the share carried by the five occupations with the largest |Σc<sub>i</sub>|. These
+  shares hold the fitted score and outcome regressions fixed, so they miss influence that runs
+  through the fits. They are unstable when the ATT is near 0 (top vs bottom ρ).
+- `DG.drop_top` reruns `drdid()` without the top 1% and 5% of control weights and records the
+  profile of the dropped rows.
+- `DG.loo` reruns `drdid()` without each lost occupation in turn.
+
+**Components (`DG.components`).** DRDID's estimators for repeated cross-sections, called on the
+same arrays:
+
+- `reg_did_rc` (outcome regression);
+- `std_ipw_did_rc` (normalized IPW) and `ipw_did_rc` (Horvitz–Thompson IPW);
+- `drdid_rc` and `drdid_rc1` (traditional DR, with and without the local-efficiency terms);
+- `drdid_imp_rc` (as run) and `drdid_imp_rc1` (improved DR, without the local-efficiency terms).
+
+Each reports its ATT with the SE clustered by lost occupation from its influence function
+(`cluster_se`, §18.3) beside the analytic SE.
+
+**Outcome-regression coefficients (`DG.or_coefficients`).** The coefficients are fitted by cell:
+control cells with the survey weights (as `reg_did_rc` fits them) and with survey × p/(1 − p) (as
+`drdid_imp_rc` fits them), and treated cells with the survey weights. Each fit is recorded pre,
+post and post − pre. `DG.cell_means` adds, per cell, the counts, the weighted means of y and the
+covariates, and the reweighted control covariate means.
+
+**Tests.** `tests/estimators/test_p3_drdid_diagnostic.py` checks:
+
+- Kish ESS and shares on known weight vectors;
+- the reimplementation against `drdid()`;
+- all seven estimators recovering a known τ, and the outcome regressions recovering a known
+  age-specific trend;
+- a planted handful of treated-like controls (scores above 0.95, ESS cut, ATT moved, the top-5%
+  drop rerun back near the clean ATT);
+- a planted control above the 0.995 trim getting zero weight;
+- leave-one-occupation-out finding a planted occupation;
+- the runner stopping on a non-reproduced ATT, N or G.
+
+Only R computes these quantities, so no crosscheck is needed.
+
+**Run.** 2026-10-28 at 22:31 UTC, commit 774b3e8, one core (taskset), single-threaded BLAS, 92 s.
+An earlier run at 3b6a0e0 had no outcome-regression coefficients or dropped-row profiles. It was
+discarded uncommitted after the code gained those quantities; the quantities common to both runs
+were identical. Output: `analysis/exploratory_drdid_diagnostic.yaml` and `_meta.json`. Results:
+paper draft section 6.2, Tables 4–5.

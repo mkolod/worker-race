@@ -479,7 +479,10 @@ adjustment. The difference between the two is not itself estimated, and its inte
 widely (top vs bottom: [−12.4, 2.8] and [−1.8, 16.0]). An exploratory check (section 6.2) finds that most of the
 gap is already there between DRDID and a regression DiD with DRDID's own covariates on the same
 sample (employment, top vs bottom: +7.1 against −4.2), and that the occupation and industry ×
-loss-year effects move the regression estimate by about 1 pp more. We read the gap as a sign that
+loss-year effects move the regression estimate by about 1 pp more. A further exploratory
+diagnostic (section 6.2) finds DRDID's sign already in its outcome-regression part. That part lets
+the bottom tercile's college–non-college employment gap change between periods: among
+bottom-tercile college graduates, employment fell 14 pp more than among non-graduates. We read the gap as a sign that
 the tercile contrasts are sensitive to what is held fixed — consistent with the compositional change in
 section 5.5 — and not as evidence for either sign. The middle-vs-bottom DRDID estimate for
 re-employment is the only one of the six with a 95% interval excluding zero (p 0.023); it is one
@@ -705,17 +708,95 @@ four groups of a repeated cross-section, or its outcome-regression component. Th
 of where the numbers move. It is not a test, and it does not say which estimate is closer to the
 truth.
 
-**Possible next step (not done; needs an author decision).** A diagnostic of DRDID's
-propensity-score overlap and weights, on the same samples:
+**Diagnostic of DRDID's propensity scores, weights and components (exploratory, run).** The author
+approved this next step on 2026-10-28. It measures; it adds no effect estimate beyond DRDID's own
+estimators and the leave-out reruns below, and it reaches no verdict.
 
-- the distribution of the estimated propensity scores for each tercile × period group;
-- the share of observations near 0 or 1;
-- the largest normalised weights and the effective sample size;
-- how much of the ATT a few heavily weighted observations or occupations carry;
-- DRDID's improved and traditional variants, and its pure IPW and outcome-regression components,
-  side by side.
+*Method.* The input is DRDID's own sample file (sha256 `0ecc268c…f818f5`), with DRDID's covariates,
+survey weights and specification as run. Repeated cross-sections are used with the "improved"
+estimator, whose propensity score comes from inverse probability tilting; controls with a score of
+0.995 or more are trimmed. For each contrast and outcome the diagnostic records:
 
-It would say whether the DRDID estimate rests on poor overlap. It is described here only.
+- propensity scores by group × period;
+- control weights, survey weight × p/(1 − p), with their Kish effective sample size, (Σw)²/Σw²;
+- DRDID's seven estimators for repeated cross-sections, side by side;
+- the outcome-regression coefficients that DRDID fits in each group × period cell;
+- DRDID reruns without the 1% and 5% of control observations that have the largest weight relative
+  to their cell mean, and without each lost occupation in turn.
+
+The code first reproduced all six stored DRDID ATTs exactly (difference 0), with the same N and G.
+It was tested on simulated data with planted extreme weights, a planted occupation and a known
+effect. Code: `R/p3_drdid_diagnostic.R`, runner `ailabor.analysis.p3_drdid_diag`, tests
+`tests/estimators/test_p3_drdid_diagnostic.py`. Run on 2026-10-28 at commit 774b3e8, on one core in
+92 s. Output: `analysis/exploratory_drdid_diagnostic.yaml` and `_meta.json`.
+
+**Table 4. Exploratory: DRDID's estimators side by side, with S1.** ATT in pp (SE clustered by
+lost occupation). "OR only" is the outcome regression with no propensity weights. "Not loc. eff."
+is the variant without the local-efficiency terms. S1 is the regression DiD with DRDID's covariates
+from Table 3.
+
+| Contrast | Outcome | OR only | IPW normalized | IPW Horvitz–Thompson | DR trad. | DR trad. (not loc. eff.) | DR improved (as run) | DR improved (not loc. eff.) | S1 regression |
+|---|---|---|---|---|---|---|---|---|---|
+| middle vs bottom | employed | +9.4 (4.1) | +8.8 (4.5) | −8.9 (10.0) | +8.9 (4.3) | +8.8 (4.2) | +9.6 (4.2) | +9.7 (4.2) | +4.2 |
+| | ρ | +5.2 (5.1) | +4.0 (5.9) | −0.7 (7.5) | +4.2 (5.3) | +4.2 (5.6) | +5.0 (5.5) | +4.8 (5.6) | +2.3 |
+| | long spell | −5.0 (7.1) | −8.2 (8.6) | −14.3 (10.3) | −7.6 (7.5) | −8.5 (7.8) | −7.4 (7.4) | −7.9 (7.4) | −2.9 |
+| top vs bottom | employed | +5.8 (4.3) | +10.2 (6.0) | −8.2 (11.7) | +8.2 (5.2) | +8.2 (5.3) | +7.1 (4.5) | +5.9 (4.5) | −4.2 |
+| | ρ | +4.6 (6.0) | +0.2 (7.1) | −6.6 (9.1) | −2.3 (6.2) | −0.9 (6.4) | +0.3 (6.2) | +1.3 (6.2) | −2.5 |
+| | long spell | −4.9 (7.5) | −18.3 (11.4) | −35.9 (21.0) | −15.9 (9.1) | −14.7 (9.6) | −11.4 (7.7) | −7.6 (7.7) | +3.5 |
+
+**Table 5. Exploratory: overlap, weights and leave-out reruns of DRDID as run.** Scores are the
+"improved" estimator's. ESS is the Kish effective sample size of the comparison (bottom-tercile)
+cells, with survey weights × p/(1 − p); in brackets, with the survey weights alone. Reruns give
+DRDID's ATT in pp.
+
+| Contrast | Outcome | Score range | Share < 0.05 / > 0.95 | Control ESS pre / post | Max weight / cell mean (controls) | ATT without top 1% / 5% of control weights | Leave-one-occupation-out range (sign flips / G) |
+|---|---|---|---|---|---|---|---|
+| middle vs bottom | employed | 0.26–0.83 | 0 / 0 | 508 of 1,375 (1,021) / 184 of 647 (460) | 18 | +9.9 / +8.2 | +8.6 to +11.2 (0 / 261) |
+| | ρ | 0.27–0.84 | 0 / 0 | 383 of 1,043 (771) / 131 of 480 (348) | 16 | +5.8 / +4.6 | +3.3 to +6.4 (0 / 248) |
+| | long spell | 0.28–0.84 | 0 / 0 | 280 of 760 (562) / 56 of 212 (140) | 15 | −6.2 / +7.5 | −10.0 to −5.1 (0 / 230) |
+| top vs bottom | employed | 0.19–0.94 | 0 / 0 | 266 of 1,375 (1,021) / 105 of 647 (460) | 24 | +0.9 / −2.3 | +5.6 to +8.7 (0 / 292) |
+| | ρ | 0.20–0.95 | 0 / 0 | 190 of 1,043 (771) / 74 of 480 (348) | 23 | +4.6 / +2.7 | −1.4 to +2.2 (25 / 278) |
+| | long spell | 0.21–0.95 | 0 / 0 | 153 of 760 (562) / 33 of 212 (140) | 21 | −2.9 / +13.8 | −14.0 to −9.5 (0 / 256) |
+
+**What the diagnostic shows (descriptive).**
+
+- *There are no extreme scores.* Every propensity score lies between 0.19 and 0.95, and none is
+  trimmed. The four covariates separate the terciles only moderately.
+- *The comparison group is heavily reweighted all the same.* The reweighting has to turn a
+  comparison group that is 9–14% college graduates into one that looks like the top tercile, which
+  is 56–65% college graduates. In the top-vs-bottom contrast this cuts the comparison cells' Kish
+  ESS to 15–20% of their N, against 66–74% with the survey weights alone. In the post period
+  that leaves 105 (employed), 74 (ρ) and 33 (long spell).
+- *The sign is already in the outcome-regression part.* The outcome-regression-only estimator uses
+  no propensity weights, yet it has DRDID's sign in all six cells (top vs bottom: employed +5.8,
+  long spell −4.9, against S1's −4.2 and +3.5). Every doubly robust variant and the normalized IPW
+  estimator share that sign for employment and long spells. The Horvitz–Thompson IPW estimator,
+  whose weights are not normalized, has the opposite sign in both employment contrasts, with SEs of
+  10–12 pp.
+- *The outcome regression lets covariate effects change between periods; S1 does not.* DRDID fits
+  the comparison group's outcome separately before and after 2022. Among bottom-tercile displaced
+  workers, college graduates' employment fell 14.2 pp more than non-graduates' between the periods
+  (post − pre coefficient −0.142, from 125 and 80 college-educated comparison workers). Their share
+  of long spells rose 15.1 pp more. Evaluated at the top tercile's covariates, the fitted comparison
+  change in employment is about −17 pp, against −3 pp at the comparison group's own covariates. S1
+  holds each covariate's coefficient fixed across periods and groups, so this college-specific
+  change does not enter it.
+- *A few dozen heavily weighted comparison workers matter.* These workers are all college graduates;
+  in the top 1%, nearly all are women. Dropping the top 1% of comparison weights (21 people) moves
+  top-vs-bottom employment from +7.1 to +0.9, and dropping the top 5% (102 people) moves it to −2.3.
+  For long spells the reruns give −2.9 and +13.8. In the middle-vs-bottom contrast, employment
+  barely moves (+9.9, +8.2).
+- *No single occupation drives the employment or long-spell estimates.* Leaving out one lost
+  occupation at a time never changes their sign. Top-vs-bottom employment ranges from +5.6 to +8.7.
+  ρ, whose ATT is +0.3, changes sign in 25 of 278 reruns.
+
+Taken together, the opposite signs line up with how each estimator handles the college-educated
+minority of the bottom tercile. DRDID assumes trends are parallel within covariate cells, and it
+leans on these workers, through both its outcome regression and its weights, to stand in for the
+mostly college-educated top tercile. Their employment fell more between the periods. S1 assumes one
+common trend. This describes where the estimates differ. It does not test either assumption, and it
+does not say which estimate is closer to the truth. The rows behind these statements are small: 80
+college-educated comparison workers in the post period for employment, and 28 for long spells.
 
 ---
 
@@ -785,8 +866,12 @@ frozen number or label changed.
   the DiD assumes a stable pool. The DRDID contrasts, which reweight on covariates, differ in sign
   from the fixed-effects tercile contrasts (section 5.4). An exploratory check (section 6.2)
   finds most of that gap between DRDID and a regression DiD with the same four covariates, not in
-  the occupation or industry × loss-year adjustment. DRDID's overlap and weights are not yet
-  examined.
+  the occupation or industry × loss-year adjustment. A diagnostic of DRDID (also exploratory,
+  section 6.2) finds no extreme propensity scores. DRDID's sign is already in its
+  outcome-regression part, which lets the comparison group's college–non-college gap change
+  between periods. Its estimate leans on a few dozen heavily weighted college-educated comparison
+  workers: without the top 5% of comparison weights, top-vs-bottom employment is −2.3 instead of
+  +7.1.
 - **Lee bounds for weeks drop 247 people.** The selection indicator for weeks among the re-employed
   (worked since the loss) is missing for 247 people who worked since the loss but are not employed
   now, so they are dropped from those bounds. Left as run (author decision 2026-10-28). The bounds
@@ -895,7 +980,10 @@ general correction.
 covariates without occupation or industry-year effects, have the opposite sign from the
 fixed-effects tercile contrasts for re-employment (+7.1 and +9.6 against −4.8 and +0.8). The
 exploratory check of section 6.2 places most of that gap between DRDID and a covariate-adjusted
-regression DiD on the same sample, not in the fixed effects. Equation
+regression DiD on the same sample, not in the fixed effects. The exploratory diagnostic there
+traces it to how the estimators treat the bottom tercile's small college-educated group, whose
+employment fell more after 2022. DRDID lets that change stand in for the mostly college-educated
+top tercile; the regression assumes one common trend. Equation
 (1)'s fixed effects are the preregistered primary adjustment; the DRDID numbers say the tercile
 comparisons are sensitive to what is held fixed, and the composition of the displaced pool is the
 main threat to reading β causally (econometric standards, "repeated cross-section composition").
