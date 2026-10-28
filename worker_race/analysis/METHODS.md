@@ -1,0 +1,530 @@
+# Paper 3 methods as implemented
+
+This file describes in plain English what the code does for `preregistration/p3_worker_race.md`
+(A1–A11 and D1–D3, decided by the author on 2026-10-24; frozen under the tag `prereg-p3-v1`, commit
+f42aef1, on 2026-10-25; run the same day). It was written after the run, as documentation only: no
+result, code, configuration, preregistration text or decision was changed for it. Where this file
+and the preregistration differ, the preregistration governs; every difference found is listed in
+section 17, "Where code, text and record disagree". Section numbers (§) refer to the
+preregistration.
+
+Code (all under `src/ailabor/` unless stated):
+
+- `ingest/ipums_cps.py`, `ingest/p3.py` — the pulls of §3 (IPUMS extract; exposure files,
+  crosswalks, CPI, the Census January 2024 file, Semenova's code)
+- `build/crosswalks.py` — SOC → Census → OCC2010 crosswalks ("X")
+- `build/exposure.py` — exposure measures on OCC2010 ("EX")
+- `build/panels.py` — the person-level DWS panel, target `dws` ("P")
+- `analysis/p3_dws.py` — the guarded loader, sample, variables and every pre-specified estimate,
+  `run_all` ("D")
+- `analysis/p3_run.py` — the real-data runner and the deviation-1 rerun ("RUN")
+- `analysis/p3_dryrun.py` — simulated outcomes, Monte Carlo and minimum detectable effects ("DR")
+- `analysis/p3_validation.py` — the blinded validation subsample of §8 ("V")
+- `R/p3_reference.R` — fixest cross-check, HonestDiD, DRDID, the occupation-frailty duration model
+- `R/p3_leebounds.R` — Lee-type bounds with Semenova's `basic_lee_bound`
+- `config/p3_prereg.yaml` — every code and cut-off fixed in advance; `config/dws_coding.yaml`,
+  `config/samples.yaml` (`dws_extract`), `config/exposure.yaml`, `config/sources.yaml` (build side)
+- `papers/p3_worker_race/analysis/figures/make_inputs.py`, `make_figures.R` — figures from the
+  stored record
+
+Tests: `tests/unit/test_p3_analysis.py`, `tests/unit/test_p3_build.py`;
+`tests/estimators/test_p3_fwl_weighted.py`, `tests/estimators/test_p3_leebounds.py`;
+`tests/figures/test_paper_figures.py` (Paper 3 case). There is no Paper 3 file in
+`tests/crosscheck/` (section 17, item 15). The dry run (`DR`, §13) is the simulated-data validation
+of equation (1) with CR3.
+
+## 1. Freezing and the guard (§0)
+
+- **Guarded loader.** `D.load(real_outcomes=False)` reads only `D.PREDETERMINED` and the `exp_*`
+  columns of `data/processed/p3/dws_person.parquet`. With `real_outcomes=True` it raises
+  `PermissionError` unless `D.frozen()` finds the tag `D.TAG` = `prereg-p3-v1`; then it also reads
+  `D.OUTCOMES` (EMPSTAT, DWWEEKC and its top-code flag, DWWKSUN and its special code, DWHRSWKC,
+  OCC2010). DWWEEKL, the lost-job wage, is pre-determined and readable before the freeze (it
+  enters ρ as the benchmark, not as an outcome).
+- **Runner.** `RUN.main` refuses unless the tag exists and `git diff --name-only prereg-p3-v1` is
+  empty on `RUN.FROZEN_PATHS`: the whole of `src/ailabor/analysis/`, `R/p3_reference.R`,
+  `R/p3_leebounds.R`, `config/p3_prereg.yaml` and the preregistration. The build code
+  (`build/`, `ingest/`) and the build configs are not in the list (section 17, item 16). The
+  frozen run's `findings_meta.json` records tag commit = HEAD = f42aef1 and run time
+  2026-10-25T15:00:43Z.
+- **Freeze record.** docs/decisions.md, "2026-10-25: Paper 3 preregistration frozen": tag on
+  f42aef1 (merge of PR #13), sha256 of the preregistration at the tag
+  `7e566c12…9eeae19`.
+- **Shared code path.** The dry run (`DR.report`) and the runner call the same `D.run_all`; the only
+  difference is the outcome columns (simulated vs `D.outcomes` on the real columns).
+- **Tests:** `test_p3_analysis.py::test_load_refuses_outcomes_before_freeze` (loader refuses
+  without the tag; outcome and pre-determined lists are disjoint). The runner's refusal has no
+  unit test.
+
+## 2. Data and sample (§3; A3, A4)
+
+- **Panel** (`P.build_dws`, `make data-p3`): IPUMS CPS January basic + DWS, samples cps2018_01s,
+  cps2020_01s, cps2022_01s, cps2024_01s, cps2026_01s (extract 2, `config/samples.yaml`
+  `dws_extract`), rows with `DWREAS` 1–6 (19,052 rows). `P.clean_dws`: IPUMS special codes to
+  missing (`config/dws_coding.yaml` `special_from`, the raw code kept as `*_special`, e.g.
+  `DWWKSUN_special` = 999 for "not asked"), DWWEEKL set missing for the 2024 wave (IPUMS stores
+  0.00), per-wave top-code flags (`topcodes`), and loss year ℓ = YEAR − DWLASTWRK for DWLASTWRK
+  1–3. `P.patch_dwweekl`: the 2024 lost-job wage from the Census public-use file (PRSLWKLY / 100,
+  negative = missing; top-code flag from PTSLWKLY), linked on HRHHID, HRHHID2 and line number
+  (decision 2026-10-24, "exposure measure, data gaps and licences"). `P.lost_occ2010`: DWOCC to
+  OCC2010 through the OCC → OCC2010 pairs IPUMS assigns to current jobs in the same wave
+  (`X.cps_occ_to_occ2010`); in 2018 a DWOCC that is itself a valid OCC2010 code is kept; 9990
+  stays missing. Exposure columns `exp_*` are merged on `lost_occ2010`.
+- **Primary sample** (`D.prepare(df, c, "primary")`, config `sample`): DWSTAT = 1; AGE 20–64;
+  DWCLASS ∈ {1, 2, 3}; ℓ ∈ {2015, …, 2019} ∪ {2023, 2024, 2025}; `lost_occ2010` and the primary
+  exposure not missing. Post<sub>ℓ</sub> = 1[ℓ ≥ 2023]; years since loss s = YEAR − ℓ ∈ {1, 2, 3}.
+  Other periods: `"covid"` adds 2020–21 (robustness 1), `"y2022_pre"` adds 2022 with Post = 0
+  (robustness 2), `"all"` is the union (simulation and outcome construction only).
+- **As run:** 5,961 people (3,962 pre, 1,999 post) in 398 lost occupations (`findings.yaml` `n`,
+  `pre`, `post`, `clusters`), as §12 states.
+- **Tests:** `test_p3_build.py` (`test_clean_dws_codes_loss_year_and_topcodes`,
+  `test_lost_occ2010_same_wave_identity_and_unknown`, `test_patch_dwweekl_fills_one_wave_from_census`,
+  `test_cps_occ_map_must_be_a_function`). `D.prepare` has no unit test of its own; it runs in every
+  dry-run replication.
+
+## 3. Exposure (§4.1, §8; A5, A7, A8)
+
+- **Measures on OCC2010** (`EX.main`, output `data/interim/p3/exposure_occ2010.parquet`): Eloundou
+  et al. occupation scores (GPTs-are-GPTs commit 0471612; `EX.eloundou_soc`), the task-level
+  recomputation over tasks whose text is unchanged since O*NET 26.1 (`EX.unchanged_since`,
+  `EX.task_scores`; `elotask_pre2022_*`), Felten AIOE (commit adca5fc), BMR SML rebuilt from the
+  DWA ratings on O*NET 22.0 (`EX.sml_dwa`, `EX.sml_onet`, `EX.sml_soc`), Webb v0.2 percentiles via
+  occ1990dd (`EX.webb_occ1990dd_to_occ2010`) and v0.1 raw scores (`EX.webb_soc`), Autor–Dorn RTI
+  = ln routine − ln manual − ln abstract (`EX.rti`). SOC scores go to the Census code with the most
+  specific matching SOC pattern (`X.match_soc`) and then to OCC2010 as OEWS May 2021
+  employment-weighted means (`EX.aggregate`, `EX.oews_weights`); unreached cells take the other SOC
+  vintage, then the SOC broad-group mean (`EX.to_occ2010`, `EX.group_fill`). Weight column
+  `occ2010_emp_oews2021` (`EX.occ2010_employment`).
+- **Standardisation** (`D.exposure_constants`, applied in `D.prepare` to every `exp_*` column as
+  `z_*`): over OCC2010 cells c with both the measure x and the employment weight w (at least 11
+  cells),
+
+```math
+z_o = \frac{x_o - \mu}{\sigma}, \qquad \mu = \frac{\sum_c w_c x_c}{\sum_c w_c}, \qquad \sigma^2 = \frac{\sum_c w_c (x_c - \mu)^2}{\sum_c w_c}
+```
+
+  fixed outside the estimation sample. E<sub>o</sub> = z of `exp_eloundou_human_beta`
+  (config `exposure.primary`); EP = E<sub>o</sub> × Post<sub>ℓ</sub>.
+- **Terciles** (`D.add_terciles`): cells sorted by the raw measure; cut-points c<sub>1</sub>,
+  c<sub>2</sub> are the values at the first cell whose cumulative employment share reaches 1/3 and
+  2/3; tercile = 1 + 1[x > c<sub>1</sub>] + 1[x > c<sub>2</sub>]. Used for the primary measure
+  (`E_tercile`) and, in the misclassification bounds, for SML (`T_other`).
+- **Families of measures** (config `exposure`): same rubric (Eloundou GPT-4 β; human and GPT-4 α
+  and γ; `elotask_pre2022_human_beta`), other O*NET (AIOE), independent (SML, Webb AI v0.2
+  `webb_pct_ai`, Webb AI v0.1 `webb_ai`): 10 measures. Placebo treatments: `webb_pct_robot`,
+  `ad_rti`, `aioe`. ORIV pair: Eloundou human β and SML.
+- **Tests:** `test_p3_build.py` (`test_soc_pattern_specificity`,
+  `test_match_soc_prefers_most_specific_and_rejects_ties`, `test_parse_collapse`,
+  `test_aggregate_weights_and_imputed_share`, `test_group_fill_uses_broad_group_of_residual_code`,
+  `test_eloundou_soc_and_rti`, `test_oews_weights_keeps_detailed_national_rows`,
+  `test_unchanged_since_and_task_scores`, `test_sml_dwa_filters_and_reverses`,
+  `test_sml_onet_weights_and_soc`, `test_webb_occ1990dd_to_occ2010_and_soc`). Standardisation and
+  terciles have no unit test.
+
+## 4. Outcomes (§4.2; A1, D3)
+
+`D.outcomes(d, cpi, c)`, called by `RUN.real_sample` on `D.prepare(df, c, "all")` after the tag.
+CPI-U NSA (`D.cpi`, FRED CPIAUCNS); both weekly earnings capped at the nominal 2,884.61 (config
+`outcomes.earnings_cap_nominal`) before deflating:
+
+```math
+\bar w_i = \frac{\min(\text{DWWEEKL}_i,\,2884.61)}{\overline{\text{CPI}}_{\ell(i)}}, \qquad w_i^{\text{now}} = \frac{\min(\text{DWWEEKC}_i,\,2884.61)}{\text{CPI}_{\text{Jan},\,\text{YEAR}(i)}}
+```
+
+with CPI̅<sub>ℓ</sub> the calendar-year mean of the monthly index.
+
+- **employed (H1):** EMPSTAT ∈ {10, 12}.
+- **ρ (H2):** 1[employed] · 1[w<sup>now</sup> ≥ w̄]; 0 if not employed; missing if DWWEEKL is
+  missing, and also if employed with DWWEEKC missing (section 17, item 5). `pair_topcoded` flags
+  DWWEEKL ≥ cap or DWWEEKC ≥ cap (nominal).
+- **long_spell (H3, D3):** 1 if not employed and `DWWKSUN_special` = 999 (never asked: has not
+  worked since the loss; also stored as `never_reemp`), or DWWKSUN > 26; 0 if DWWKSUN ≤ 26; missing
+  otherwise (don't know, refused, no response) and whenever s < 2 (config
+  `long_spell_min_years_since`). So H3 has no 2025 cohort and only the 2023 and 2024 post cohorts.
+- **Secondary:** `log_repl` = ln w<sup>now</sup> − ln w̄ for the employed with both positive;
+  `fulltime` = employed and DWHRSWKC ≥ 35; `same_occ` = employed and OCC2010 = lost OCC2010 (both 0
+  for the non-employed); `weeks_reemp` = DWWKSUN capped at 52.
+- **Tests:** `test_p3_analysis.py::test_outcomes_definitions` (deflation and ρ, the cap with both
+  sides top-coded, the long-spell coding including "never asked", don't know and s < 2,
+  fulltime, same occupation).
+
+## 5. Equation (1), standard errors and intervals (§5, §6; A6)
+
+```math
+Y_i = \beta \,\bigl(E_{o(i)} \times \text{Post}_{\ell(i)}\bigr) + \alpha_{o(i)} + \gamma_{k(i)\,\ell(i)} + \delta_{s(i)} + \eta_{r(i)} + X_i'\theta + \varepsilon_i
+```
+
+- **Estimator** (`D.fit`): pyfixest 0.60.0 `feols`, weights `DWSUPPWT`, fixed effects `D.FE` =
+  `lost_occ2010 + sector^loss_year + years_since + STATEFIP` plus the covariates as fixed effects
+  (`D.COVARIATE_FE`: 5-year age bins, sex, race/Hispanic origin in five groups, education in four
+  (EDUC ≤ 72, 73, 74–110, ≥ 111), married, tenure bins [0, 3), [3, 6), [6, 11), [11, 100) with
+  missing as its own level, full-time at the lost job). Sector: config `industry_groups`, 14
+  DWIND1990 ranges plus one "unknown_or_other" group (`D.sector`). Linear probability models for
+  the binary outcomes. pyfixest's default drops singleton fixed-effect observations (section 17,
+  item 3).
+- **Variance:** CR3 (`CRV3`) clustered by lost OCC2010; CR1 for H1–H3 as `se_cr1`.
+- **Intervals and p** (`D.tidy`), with G the number of lost occupations in the estimation sample
+  (after singleton removal):
+
+```math
+\hat\beta \pm t_{G-1,\,1-\alpha/2}\,\widehat{\text{SE}}_{\text{CR3}}, \qquad p = 2\,\Bigl[1 - F_{t,\,G-1}\bigl(|\hat\beta / \widehat{\text{SE}}_{\text{CR3}}|\bigr)\Bigr]
+```
+
+  for α = 0.10 and 0.05. As run, G = 340, 318, 280 for H1–H3 (N 5,902, 4,623, 2,933).
+- **Few clusters:** §6 requires the wild cluster bootstrap below 50 clusters. The code has no such
+  branch; the smallest cluster count in the record is 119 (a heterogeneity cell), so it was not
+  needed.
+- **Tests:** dry run (§13; section 15 below) for β recovery, CR3 coverage and size;
+  `test_p3_analysis.py::test_sector_groups_and_unknown`.
+
+## 6. Confirmatory family and decision rule (§2, §7; A2, D1)
+
+- `D.confirmatory`: H1–H3 by `D.fit` with `sw(employed, rho, long_spell)` (each on its own
+  non-missing rows), CR3 and CR1.
+- **Romano–Wolf:** pyfixest `rwolf(reps=999, seed=20261024)` over the three models
+  `y ~ EP − 1` (CRV1) fitted on the weighted Frisch–Waugh–Lovell transform (`D.fwl_weighted`): each
+  column is demeaned by the fixed effects with the weights (pyfixest `demean`, tolerance
+  10<sup>−10</sup>) and multiplied by √w,
+
+```math
+\tilde y = \sqrt{w}\,\bigl(y - \Pi_w^{FE}\, y\bigr), \qquad \widetilde{EP} = \sqrt{w}\,\bigl(EP - \Pi_w^{FE}\, EP\bigr)
+```
+
+  which reproduces the weighted β. Each FWL fit uses the outcome's non-missing rows (singletons
+  included, where the transform is zero).
+- **Decision** (`D.decide`, Δ = 0.03 for each outcome, config `outcomes.delta`): label *change
+  detected* if the Romano–Wolf p < 0.05; else *no change of practical size* if the CR3 90% interval
+  lies inside (−Δ, Δ); else *inconclusive*. The label is stored as `decision`.
+- **Reporting:** under the author's 2026-10-26 standard ("size before significance",
+  docs/decisions.md) the estimate, 90% and 95% intervals, raw and adjusted p, position relative to
+  ±Δ and the design MDE are reported first and the label beside them
+  (`reporting_2026-10-26.md`, a reporting change; no stored number changed).
+- **Tests:** `test_p3_analysis.py::test_decide_rule` (all three branches; adjusted p takes
+  precedence); `tests/estimators/test_p3_fwl_weighted.py::test_fwl_weighted_matches_wls_with_fe`
+  (FWL OLS β equals WLS-with-FE β to 10<sup>−6</sup>; SEs within 5%). `rwolf` itself is
+  pyfixest's.
+
+## 7. Event study, pre-trends, HonestDiD (§9)
+
+- `D.event_study(d, y)`: on the outcome's non-missing rows, E<sub>o</sub>·1[ℓ = j] for every loss
+  year j present except 2019 (2015–2018, 2023–2025; no 2025 for H3), same fixed effects, weights
+  and CR3. Joint pre-period test (2015–2018, q = 4) with the CR3 covariance V:
+
+```math
+F = \frac{\hat b' V^{-1} \hat b}{q} \sim F(q,\,G_0 - 1)
+```
+
+  where G<sub>0</sub> is the number of occupations in the outcome's rows before singleton removal
+  (398, 381, 355; df 397, 380, 354 as stored). Section 17, item 3.
+- **HonestDiD** (`D.event_study_vcov` → `D.r_reference` → `R/p3_reference.R`):
+  `createSensitivityResults_relativeMagnitudes` with M̄ ∈ {0.5, 1, 2} and
+  `constructOriginalCS`; target l = equal weights 1/n<sub>post</sub> on the post-period
+  coefficients (the preregistration does not name a target); 95% level (package default); method
+  C-LF, Δ<sup>RM</sup>.
+- **Gate** (§9, "Consequence, fixed now"): pre-trend p < 0.05 and the M̄ = 1 interval containing
+  zero would make H1–H3 descriptive. The code stores both inputs; the gate is applied in the text
+  (RESULTS.md; `reporting_2026-10-26.md` section 3, where it is flagged as pretest-dependent under
+  ES rule 3a). As run it was not triggered (p = 0.89, 0.65, 0.48).
+- **Placebo date** (`D.placebo_date`): pre-period losses only, E<sub>o</sub>·1[ℓ ≥ 2018] in
+  equation (1).
+- **Placebo treatments** (`D.by_measure` with config `exposure.placebo`): equation (1) with
+  z × Post of Webb robots, Autor–Dorn RTI and AIOE.
+- **Tests:** none specific; run end to end in the dry run (`report_simulated.json`).
+
+## 8. Acceleration (§11, A11)
+
+`D.acceleration(d, y)` on the outcome's non-missing rows:
+
+```math
+Y_i = \beta\, E_o \text{Post}_\ell + \kappa\, E_o \text{Post}_\ell\,(\ell - 2024) + \lambda\, E_o (1-\text{Post}_\ell)(\ell - 2017) + \textstyle\sum_{s \ne s_{\min}} \phi_s E_o \mathbf{1}[s_i = s] + \dots
+```
+
+with the lowest years-since level in the outcome's rows as reference (s = 1, or s = 2 for H3).
+κ and λ by `D.tidy`; κ − λ with
+
+```math
+\widehat{\text{SE}}(\hat\kappa - \hat\lambda) = \sqrt{V_{\kappa\kappa} + V_{\lambda\lambda} - 2V_{\kappa\lambda}}
+```
+
+and p from t(G<sub>0</sub> − 1), G<sub>0</sub> before singleton removal (398, 381, 355). Only β,
+SE and p of κ − λ are stored; its intervals and the Benjamini–Hochberg q-values were computed
+afterwards from the stored numbers (`reporting_2026-10-26.md` section 2,
+`figures/make_inputs.py`, which checks that this G reproduces the stored p). Section 17, item 7.
+
+## 9. Robustness (§10)
+
+`D.robustness(df, d, y, c, s)`; df = the full panel, d = the primary sample with y observed,
+s = the whole primary sample (deviation 1). All with equation (1), weights and CR3 unless stated:
+
+| Item | Implementation |
+|---|---|
+| 1 COVID years in | `prepare(df, c, "covid")`, one extra term E × 1[ℓ ∈ {2020, 2021}] (`EC`; section 17, item 8) |
+| 2 2022 in pre | `prepare(df, c, "y2022_pre")` |
+| 3 no tech | drops DWIND1990 ∈ {440, 441, 442, 732} (config `tech_industries_dwind1990`) |
+| 4 detailed industry × post | fixed effects `ind^post + loss_year` in place of `sector^loss_year` |
+| 5 E × years since | adds E × 1[s = k] for the non-reference levels |
+| 6 unweighted | `weights=None` |
+| 7 drop top-coded pairs | ρ only: drops `pair_topcoded` |
+| 8 long tenure | DWYEARS ≥ 3 |
+| 9 terciles | T2P, T3P (tercile × post); the T3P (top vs bottom) contrast is stored |
+| 10 no 2022 wave | YEAR ≠ 2022 |
+| 11 missing wage (D2) | ρ only: on s, ρ missing set to 0 (lower) and to `employed` (upper) |
+
+- **Deviation 1** (docs/decisions.md, 2026-10-25): the frozen code passed only the rows with ρ
+  observed, so item 11 had nothing to fill and repeated the main estimate (N 4,623). The fix adds
+  the argument `s` (whole primary sample; ρ missing for 1,273 of 5,961). `findings.yaml` keeps the
+  frozen item 11; `RUN.deviation1` writes `findings_deviation1.yaml` (N 5,902; head 97e9430).
+- **Tests:** `test_p3_analysis.py::test_robustness_item11_fills_missing_rho` (fails on the frozen
+  code, passes on the fix). Items 1–10 have no unit test; they run in the dry run.
+
+## 10. Other exposure measures, ORIV, misclassification, validation (§8; A7)
+
+- **By measure** (`D.by_measure`): equation (1) with z × Post of each of the 10 measures, on the
+  rows where that measure exists. Stored without a multiplicity adjustment (section 17, item 1).
+- **ORIV** (`D.oriv`): rows with y, Eloundou human β and SML. Two copies: in copy 1 X = z<sub>A</sub>
+  × Post is instrumented by Z = z<sub>B</sub> × Post, in copy 2 the reverse; each copy is passed
+  separately through `D.fwl_weighted` (fixed effects per copy, weights), stacked, and estimated by
+  linearmodels 7.1 `IV2SLS` and `IVLIML` with clusters = lost occupation. Stored: the 2SLS and LIML
+  estimates and SEs (identical, as the model is just identified), the first-stage
+  `f.stat` (the cluster-robust Wald statistic; with one instrument this is the robust first-stage
+  F), `corr_measures` (the unweighted correlation across people of z<sub>A</sub>·Post and
+  z<sub>B</sub>·Post), the two OLS estimates and the implied reliability
+  β̂<sub>OLS,A</sub> / β̂<sub>ORIV</sub>. No Anderson–Rubin interval (section 17, item 9).
+- **Misclassification bounds** (`D.misclassification_bounds`): terciles 1 and 3 of the primary
+  measure, with an SML tercile. OLS of y on T3P (top × post); OLS on the people whose two terciles
+  agree; IV of T3P on Z3P (SML top × post) via the FWL transform and `IV2SLS` (clustered). With
+  β<sub>near</sub> the larger-magnitude OLS, the bounds are sorted(β<sub>near</sub>,
+  β<sub>IV</sub>) if the signs agree, otherwise none. Also stored: first-stage F, share of agreeing
+  reports, N of the agreeing sample.
+- **Validation subsample** (`V.draw`, `V.task_occ2010`, `V.agreement`): seed 20261024; 25 OCC2010
+  cells per primary tercile among the lost occupations of the primary sample, 2 Core tasks each
+  from `full_labelset.tsv`, shuffled; page from `validation/rating.template.html` (`V.main page`).
+  `V.agreement`: Cohen's κ (sklearn) and raw agreement against `gpt4_exposure` and
+  `human_exposure_agg`, three categories and E1 vs not (κ only), with the author's E3 folded into
+  E2; Spearman across the 75 occupations of the mean of E1 = 1, E2 = ½, E0 = 0 over the two tasks
+  with `eloundou_human_beta`. Output `validation/agreement.json`. Section 17, item 14.
+- **Tests:** none for `D.oriv`, `D.misclassification_bounds` or `V` (section 17, item 15).
+
+## 11. Secondary analyses (§5, §11)
+
+- **Balance** (`D.balance`): age, female, college (EDUC ≥ 111), married, tenure (DWYEARS),
+  full-time at the lost job (DWFULLTIME = 2), lost wage missing, each regressed on E × Post with
+  the design's fixed effects without the covariate fixed effects (section 17, item 10).
+- **Level effects** (`D.level_effects`): T2P and T3P together, per confirmatory outcome.
+- **Heterogeneity** (`D.heterogeneity`, `D.HETEROGENEITY`, `D.bh`): equation (1) within each of
+  nine groups (age 20–34, 35–54, 55–64; college, no college; female, male; tenure ≥ 3, < 3),
+  Benjamini–Hochberg q-values across the nine groups of each outcome (section 17, item 11).
+- **Secondary outcomes:** `log_repl`, `fulltime`, `same_occ`, `weeks_reemp` by equation (1) on
+  their non-missing rows (no BH; section 17, item 1).
+- **RIF quantiles** (`D.rif_quantiles`, `log_repl`, τ = 0.25, 0.5, 0.75): weighted quantile
+  q<sub>τ</sub>, Gaussian kernel density with h = 1.06 σ̂<sub>w</sub> n<sup>−1/5</sup>,
+
+```math
+\text{RIF}_i = q_\tau + \frac{\tau - \mathbf{1}[y_i \le q_\tau]}{\hat f(q_\tau)}
+```
+
+  regressed by equation (1) with CR3 (q<sub>τ</sub> and f̂ treated as known).
+- **Duration** (`D.person_period`, `D.duration_cloglog`): person × 4-week intervals up to 52
+  weeks. Re-employed after w < 52 weeks: exit in interval ⌊w/4⌋; w ≥ 52 (`weeks_reemp` is capped at
+  52) censored at 13 intervals. Never re-employed: censored after
+  ⌊((s − 1)·52 + 2)/4⌋ intervals, capped at 13 (the lower end of the time since loss). statsmodels
+  GLM, binomial with cloglog link, `exit ~ EP + E + C(interval) + C(sector) + C(loss_year) +
+  C(years_since)`, frequency weights DWSUPPWT / mean, SEs clustered by lost occupation; hazard ratio
+  exp(β̂). R reference (`R/p3_reference.R`): `lme4::glmer` with the same terms and an occupation
+  random intercept (`nAGQ = 0`). The upper-end censoring sensitivity and the Fine–Gray competing
+  risks of §11 are not implemented (section 17, item 12).
+- **Lee-type bounds** (`D.lee_bounds` → `R/p3_leebounds.R`): terciles 1 vs 3; selection =
+  employed for `log_repl`, re-employed (1 − `never_reemp`) for `weeks_reemp`; cells age (20–34,
+  35–54, 55–64) × college. Per period and cell, Semenova's `basic_lee_bound` (commit 8c79595,
+  `treat_helps = NULL`, weights) when both arms exist and each has ≥ 2 selected; aggregated by
+  always-taker mass m<sub>x</sub> = W<sub>x</sub> min(s<sub>0x</sub>, s<sub>1x</sub>); the change is
+
+```math
+\bigl[\,L_{\text{post}} - U_{\text{pre}},\; U_{\text{post}} - L_{\text{pre}}\,\bigr]
+```
+
+  with 95% regions from 999 cluster-bootstrap draws over lost occupations (seed 20261024 + b, the
+  same draw for both periods) and `compute_confidence_region`. `mass_used` and `draws_ok` are
+  stored (1 and 999 for both outcomes as run).
+- **Manski** (`D.manski_rho`): unweighted mean of ρ with missing set to 0 and to 1, by tercile ×
+  period (section 17, item 13).
+- **DRDID** (`R/p3_reference.R`): `DRDID::drdid`, repeated cross-sections (`panel = FALSE`),
+  tercile 3 vs tercile 1, post vs pre, covariates age, female, college, married, weights DWSUPPWT,
+  analytic SE (`boot = FALSE`; not clustered; section 17, item 6).
+- **Fixest cross-check** (`R/p3_reference.R`): `fixest::feols` of equation (1) for H1–H3, weights,
+  CR1 by lost occupation; β, SE and N stored under `r_reference.fixest` (β agree with pyfixest to
+  about 10<sup>−14</sup> as run; nothing asserts it).
+- **Augmentation vs automation** (A9, exploratory): not implemented.
+- **Tests:** `tests/estimators/test_p3_leebounds.py` (bounds collapse to the truth without
+  differential selection; bracket it with; skipped without R or the downloaded code). None for
+  the RIF, the duration models, DRDID, Manski, balance or heterogeneity.
+
+## 12. Multiple testing (§7)
+
+| Family | Preregistered | Implemented |
+|---|---|---|
+| H1–H3 | Romano–Wolf, wild cluster bootstrap, 999 | `D.confirmatory`, `p_rw` |
+| Heterogeneity | BH at 10% | `D.heterogeneity`, `q_bh` per outcome (9 groups) |
+| Secondary outcomes | BH at 10% | not computed |
+| Exposure-measure comparison | BH at 10% | not computed |
+| Acceleration (3 outcomes) | BH at 10% | not computed in the run; BH on the stored κ − λ p (and on κ) computed afterwards in `reporting_2026-10-26.md` |
+
+Section 17, item 1.
+
+## 13. Power (§12)
+
+`DR.summarize`: MDE = (t<sub>0.975, 397</sub> + t<sub>0.80, 397</sub>) × mean CR3 SE under the null
+scenario (G = 398 hard-coded), and the same scaled by 0.5 / sd<sub>sim</sub> (worst-case binary
+sd); `dryrun/mde.csv`. Power at Δ and 2Δ is the rejection rate (raw p < 0.05) of the ±Δ and +2Δ
+scenarios in `dryrun/mc_summary.csv`; the shares of "no change of practical size" under the null
+(6% H1, 0% H2 and H3) are `share_no_change`. The κ MDEs of §12 (5.0, 6.9, 15.6 pp) equal about 2.8
+× κ's SE in `dryrun/report_simulated.json` (one replication); no committed function computes them.
+
+## 14. Figures
+
+`make figures-p3`: `make_inputs.py` reads `findings.yaml` and `findings_deviation1.yaml` only,
+checks that t(G − 1) with the stored G reproduces every stored 90%/95% endpoint and p, adds 50%
+intervals and the κ − λ intervals (G = 398, 381, 355), and writes tidy CSVs to
+`papers/p3_worker_race/figures/data/`; `make_figures.R` draws the five figures in the house style
+(docs/figure_style.md; decisions 2026-10-27). The §8 figure is `p3_exposure_measures`. Details and
+captions in `FIGURES.md`. Test: `tests/figures/test_paper_figures.py::test_figure_scripts_run_headless`
+(Paper 3 case).
+
+## 15. The dry run (§13)
+
+- `DR.simulate`: on the real sample, covariates, exposure, weights and missingness, each
+  confirmatory outcome is Bernoulli with probability
+
+```math
+\pi_i = \text{clip}_{[0.01,\,0.99]}\bigl(b_y + m\,\Delta_y\, EP_i + u_{o(i)} + v_{k(i)\ell(i)}\bigr), \quad u \sim N(0, 0.05^2),\ v \sim N(0, 0.03^2)
+```
+
+  with b = 0.65, 0.35, 0.30 and m ∈ {0, 1, −1, 2}; "perm" shuffles E across occupations before
+  estimation; "stress" adds occupation × post (sd 0.05) and occupation × loss-year (sd 0.03)
+  shocks. ρ is missing where DWWEEKL is, long_spell where s < 2. Secondary outcomes are simulated
+  with assumed scales.
+- `DR.mc`: `D.fit` + `D.tidy` + `D.decide` (raw p) per replication. Seeds as run: 11–13 (H1, H2;
+  501 replications), 21–23 (H3 after D3), 31–36 (stress, 504). `DR.report`: one full `D.run_all`
+  pass (seed 1, 199 Lee draws). Results and pass criteria: `dryrun/README.md`.
+
+## 16. Inputs, outputs and commands
+
+**Raw inputs** (data/raw, never edited; sha256 in data/provenance.jsonl):
+
+| Source (`config/sources.yaml`) | Folder | Version |
+|---|---|---|
+| `ipums_cps_dws` | `ipums_cps_dws/2026-10-24-2/` (extract 2, `cps_00002`; extract 1 in `2026-10-24/` is superseded, it lacked the Census IDs) | IPUMS CPS v13.0, January 2018–2026 |
+| `census_cps_jan2024_supp` | `census_cps_jan2024_supp/2026-10-24/` | Jan 2024 public-use file, cpsjan24.pdf |
+| `fred_cpi` | `fred_cpi/2026-10-24/` (pulled 2026-10-25T02:46Z) | CPIAUCNS as of the pull |
+| `eloundou_gpts` | `eloundou_gpts/2026-10-24/` | commit 0471612 |
+| `oews_2021_national` | `oews_2021_national/2026-10-24/` | May 2021 (copy at 0471612) |
+| `felten_aioe` | `felten_aioe/2026-10-24/` | commit adca5fc |
+| `bmr_sml` | `bmr_sml/2026-10-24/` (placed by hand) | openICPSR E114436 V1 |
+| `webb_patents` | `webb_patents/2026-10-24/` | data page v0.2 and v0.1 |
+| `autor_dorn_tasks` | `autor_dorn_tasks/2026-10-24/` | ddorn.net B1, A8 |
+| `occ_crosswalks` | `occ_crosswalks/2026-10-24/` | Census list 2019-09-26; IPUMS files |
+| `onet_db` | `onet_db/2026-10-24/` | O*NET 22.0, 26.1, 27.2 |
+| `semenova_leebounds` | `semenova_leebounds/2026-10-24/` | commit 8c79595 (no licence; never committed) |
+
+**Derived:** `data/interim/p3/` (crosswalks, `exposure_occ2010.parquet`, `leebounds/`,
+`validation/key.parquet`, `dryrun/mc_*.parquet`, `real/r/` R exchange files);
+`data/processed/p3/dws_person.parquet`.
+
+**Outputs (committed):** `analysis/findings.yaml`, `findings_meta.json` (frozen run);
+`findings_deviation1.yaml`; `RESULTS.md` (written by hand from the record);
+`reporting_2026-10-26.md`; `dryrun/` (`report_simulated.json`, `mc_summary.csv`, `mde.csv`,
+README); `validation/` (`items.json`, `ratings_author.json`, `agreement.json`, README);
+`FIGURES.md`; `figures/` (PDF, PNG, JSON sidecars, `data/*.csv`).
+
+**Commands** (repo root; long jobs in tmux, logs in logs/; none was re-run for this document):
+
+```bash
+make data-p3                                   # needs IPUMS_API_KEY in .env and the SML zip by hand
+uv run python -m ailabor.analysis.p3_dryrun report
+uv run python -m ailabor.analysis.p3_dryrun mc --scenario null --seed 11 --reps 167   # etc.
+uv run python -m ailabor.analysis.p3_dryrun summarize
+uv run python -m ailabor.analysis.p3_validation sample      # then: page; agreement <ratings>
+# frozen run: only from a checkout of the tag (on main the runner refuses, since
+# src/ailabor/analysis has changed); data/ must be present in that checkout
+git worktree add ../p3-frozen prereg-p3-v1 && cd ../p3-frozen && uv run python -m ailabor.analysis.p3_run
+uv run python -m ailabor.analysis.p3_run --deviation 1      # on main; records HEAD
+make figures-p3
+uv run pytest tests/unit/test_p3_analysis.py tests/unit/test_p3_build.py \
+  tests/estimators/test_p3_fwl_weighted.py tests/estimators/test_p3_leebounds.py \
+  tests/figures/test_paper_figures.py -k p3
+```
+
+Software as run: pyfixest 0.60.0, linearmodels 7.1, statsmodels; R from `renv.lock` (fixest,
+HonestDiD, DRDID, lme4, arrow).
+
+## 17. Where code, text and record disagree
+
+Reported, not fixed. "Text" is the frozen preregistration unless stated.
+
+1. **BH families not computed.** §7 makes secondary outcomes, the exposure-measure comparison and
+   acceleration Benjamini–Hochberg families at 10%. `D.run_all` computes BH only for
+   heterogeneity. RESULTS.md, FIGURES.md and `reporting_2026-10-26.md` describe the 10 measures ×
+   3 outcomes as "not adjusted" and the reporting note says "the preregistration did not adjust"
+   them; §7 lists them as a BH family. The acceleration q-values exist only as the reporting
+   note's computed values.
+2. **Status line.** The frozen preregistration still begins "Status: approved text, not yet
+   frozen"; the freeze is recorded in docs/decisions.md only (changing the line would change the
+   logged sha256).
+3. **Clusters and singletons.** pyfixest drops singleton fixed-effect observations by default, so
+   H1–H3 use 340, 318 and 280 clusters (N 5,902 of 5,961 for H1), while §6 and §12 speak of about
+   400 and 398 clusters. `D.tidy` uses the post-removal G for t(G − 1), but the event-study F test
+   and the κ − λ p use G<sub>0</sub> before removal (df 397, 380, 354). The difference in critical
+   values is small (t(339) vs t(397)). The MDE uses G = 398.
+4. **H3 cohorts.** §11's κ for H3 rests on 2023 and 2024 only, and the event study has no 2025
+   term, both because of the s ≥ 2 rule of D3; this is stated in §12 and FIGURES.md, not in §9.
+5. **ρ missing rule.** §4.2 makes ρ missing only when DWWEEKL is missing; `D.outcomes` also sets it
+   missing for an employed person with DWWEEKC missing.
+6. **DRDID.** RESULTS.md says "top tercile vs rest"; the code compares tercile 3 with tercile 1
+   (N 4,376 for H1). Its SE is analytic and not clustered by lost occupation, as §6 requires for
+   every estimate.
+7. **Acceleration labels.** The code stores no label for κ or κ − λ; "no acceleration detected"
+   in RESULTS.md and the figures is text. The §11 guard (an interval not inside ±Δ per year is not
+   evidence of no acceleration) is applied in the reporting note.
+8. **Robustness 1.** §10 says COVID years enter "with their own E × year terms"; the code uses one
+   pooled term E × 1[ℓ ∈ {2020, 2021}].
+9. **ORIV.** §8 asks for Anderson–Rubin intervals; none are computed. LIML equals 2SLS (just
+   identified), so it adds no check. `corr_measures` is the correlation of z<sub>A</sub>·Post and
+   z<sub>B</sub>·Post across people (zero in the pre-period), not of the two measures.
+10. **Balance.** §5 says "by exposure tercile × period"; the code regresses each covariate on the
+    continuous E × Post.
+11. **Heterogeneity.** The code estimates β within each of nine groups (both sides of each split)
+    and adjusts across those nine per outcome; it does not test differences between groups. §11
+    does not say which. §11 lists RIF quantiles under heterogeneity; the code runs them once on the
+    whole sample.
+12. **Duration.** §11's upper-end censoring sensitivity and the Fine–Gray competing-risks model
+    (same vs different occupation) are not implemented; neither RESULTS.md nor the reporting note
+    says so. People never re-employed with s = 1 contribute no interval (censored within the
+    first four weeks).
+13. **Manski bounds.** §11 pairs Lee bounds with Manski bounds for log replacement among the
+    re-employed. The code's Manski bounds are on the share keeping pace (ρ, missing set to 0 and
+    1), unweighted, by tercile × period; there are none for log replacement.
+14. **Validation code.** The documented command `p3_validation agreement ratings_author.json` fails
+    on the committed file: `V.agreement` expects {item: label} and the file holds {item: {label,
+    unsure, at}}. Flattened to labels, it reproduces `agreement.json` exactly (checked for this
+    document; 150 items, no estimation). The "without the unsure item" statistics (one item, t147),
+    raw agreement for E1 vs not, and the 64% / κ 0.41 agreement between Eloundou's own labels are
+    in the README but not in committed code or `agreement.json`.
+15. **Tests the house rules ask for.** CLAUDE.md asks for a simulated-data test with known
+    parameters for new estimators and a tests/crosscheck file for methods in both Python and R.
+    Equation (1) with CR3 is validated by the dry run and the FWL transform and Lee wrapper by
+    tests/estimators; ORIV, the misclassification bounds, RIF and the cloglog model have none, and
+    the pyfixest–fixest and cloglog–glmer agreements are stored by `run_all` but not asserted by
+    any test.
+16. **Runner guard scope.** `RUN.FROZEN_PATHS` covers `src/ailabor/analysis/` but not
+    `src/ailabor/build/`, `ingest/`, `utils/` or `config/dws_coding.yaml`; the panel is not
+    hashed by the runner. The build code is unchanged since the tag (`git diff prereg-p3-v1 --
+    src/ailabor/build` is empty). Because the guard covers the whole analysis directory, the
+    runner refuses on main for unrelated modules (Papers 1, 11, 12) as well.
+17. **Wording of A2.** docs/decisions.md's A2 entry still reads "2 weeks (weeks without work)" for
+    H3; D3 replaced it with Δ = 3 pp, which the preregistration and the config use.
+18. **Docstring timing.** `p3_dryrun.py` says about 12 s per replication; `dryrun/README.md` says
+    about 40 s under full load.
+
+Not mapped: the nonlinear secondary checks with average marginal effects (§5, "only as secondary
+checks") and the exploratory automation split (A9) have no code; the BLS-aggregate outcome
+variances mentioned in §12 were replaced by the worst-case bound, as §12 itself says.
