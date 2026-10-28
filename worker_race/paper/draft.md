@@ -81,10 +81,11 @@ re-employed workers from more exposed occupations returned more often to their o
 (section 5.9).
 
 **Contribution and relation to the literature.** The job-loss literature established that
-displacement is costly and lasting: high-tenure workers separated in mass layoffs lose earnings
-that "average 25 percent per year" for years (Jacobson, LaLonde and Sullivan 1993); the present
-value of the loss is 1.4 years of pre-displacement earnings when unemployment is below 6% and 2.8
-years above 8% (Davis and von Wachter 2011); losses come mostly through lower wages rather than
+displacement is costly and lasting: high-tenure workers who separate from distressed firms lose
+earnings that "average 25 percent per year" for years (Jacobson, LaLonde and Sullivan 1993); for
+men displaced in mass layoffs, the present value of the loss (5% discount rate, 20 years) is 1.4
+years of pre-displacement earnings when unemployment is below 6% and 2.8 years above 8% (Davis and
+von Wachter 2011); <!-- citation fix (author decision 2026-10-28, prior-art audit) --> losses come mostly through lower wages rather than
 hours (Lachowska, Mas and Woodbury 2020) and nearly double in downturns (Schmieder, von Wachter and
 Heining 2023); and the DWS itself shows low re-employment rates for displaced workers (Farber
 2017). The early literature on generative AI asks about employment and earnings of workers who
@@ -838,7 +839,7 @@ loose (BLS's measure is for full-time re-employed workers and its aggregate abso
 and the business cycle, which equation (1) removes through industry × loss-year effects), so this
 is a statement about where the fall is not visibly located, not a decomposition. Relative to the
 job-loss literature, which measures the cost of displacement itself in earnings (about 25% a year
-for high-tenure workers, Jacobson, LaLonde and Sullivan 1993; 1.4 to 2.8 years of earnings, Davis
+for high-tenure workers, Jacobson, LaLonde and Sullivan 1993; 1.4 to 2.8 years of earnings for men displaced in mass layoffs, Davis
 and von Wachter 2011), our estimand is different in kind: not the cost of losing a job but whether
 that cost changed after 2022 with the exposure of the lost occupation. Among the re-employed, the
 change in log replacement is −0.5% per sd (95% −6.3% to +5.3%), small next to those losses; the
@@ -949,7 +950,7 @@ docs/research_notes. Items marked [cite?] still need checking, with the reason g
 - Gillen, Ben, Erik Snowberg, and Leeat Yariv (2019). Experimenting with measurement error: techniques with applications to the Caltech Cohort Study. *Journal of Political Economy* 127(4): 1826–1863. doi:10.1086/701681
 - Gimbel, Martha, Molly Kinder, Joshua Kendall, and Maddie Lee (2025). Evaluating the impact of AI on the labor market: current state of affairs. The Budget Lab at Yale, 1 October 2025.
 - Humlum, Anders, and Emilie Vestergaard (2025). NBER WP 33777 (May 2025); first circulated as "Large language models, small labor market effects" (BFI WP 2025-56), now titled "Still waters, rapid currents: early labor market transformation under generative AI" on the NBER page. Magnitudes cited by version: effects above 1–2% ruled out (2025 version), about 2% (2026 version). [cite?: the 2026 version's magnitude rests on the research notes]
-- Hyman, Benjamin G., Benjamin Lahey, Karen Ni, and Laura Pilossoph (2025). How retrainable are AI-exposed workers? NBER WP 34174, 25 August 2025.
+- Hyman, Benjamin G., Benjamin Lahey, Karen Ni, and Laura Pilossoph (2025). How retrainable are AI-exposed workers? NBER WP 34174, August 2025, revised August 2026. <!-- citation fix (author decision 2026-10-28, prior-art audit) -->
 - Imbens, Guido W., and Charles F. Manski (2004). Confidence intervals for partially identified parameters. *Econometrica* 72(6): 1845–1857. doi:10.1111/j.1468-0262.2004.00555.x
 - Jacobson, Louis S., Robert J. LaLonde, and Daniel G. Sullivan (1993). Earnings losses of displaced workers. *American Economic Review* 83(4): 685–709.
 - Kambourov, Gueorgui, and Iourii Manovskii (2009). Occupational specificity of human capital. *International Economic Review* 50(1): 63–115. doi:10.1111/j.1468-2354.2008.00524.x
