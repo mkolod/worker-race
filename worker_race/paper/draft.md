@@ -305,7 +305,7 @@ intervals cover within 93–97% over at least 500 replications; permuted exposur
 the nominal rate. Outcomes were simulated on the real sample's covariates, exposure, weights,
 clusters and missingness, with true β of 0, ±Δ and +2Δ (the preregistration also lists −2Δ, which was not run before the
 freeze; it was run late, on 2026-10-29, after the real data were seen, and gave coverage of
-95.8–96.4%; Appendix M.2, erratum E4) and with exposure permuted across
+95.8–96.4%; Appendix M.2, late check L2) and with exposure permuted across
 occupations (501 replications each), and later under two stress scenarios with shocks the fixed
 effects do not absorb (504 each). The estimates recovered the known β, permuted exposure rejected
 at 4.4–5.0%, and coverage was 95.0–97.6%; three of the 21 coverage cells (one standard, two stress)
@@ -941,25 +941,29 @@ run and disclosed (section 8).
 
 **Errata.** The frozen preregistration still opens with "Status: approved text, not yet frozen", and
 the decision log's A2 entry gives Δ for H3 as "2 weeks", which D3 replaced with 3 pp before the
-freeze (E1, E2). Four more entries were added on 2026-10-29 by author decision on PR #84:
+freeze (E1, E2).
 
-- **E3, coverage.** The dry-run record lists coverage under the 93–97% criterion without comment, but
+**Dry-run shortfalls and late checks.** These are not errata (errata are slips of text). Four
+entries were recorded on 2026-10-29 by author decision on PR #84:
+
+- **L1, coverage.** The dry-run record lists coverage under the 93–97% criterion without comment, but
   3 of 21 cells lie above the band: 0.9741 (null × long spell), 0.9702 (stress × ρ) and 0.9762
   (stress_plus × ρ), all on the conservative side (Appendix M.2).
-- **E4, −2Δ.** Section 13 lists ±2Δ; only +2Δ was run before the freeze. −2Δ was run late, on
+- **L2, −2Δ.** Section 13 lists ±2Δ; only +2Δ was run before the freeze. −2Δ was run late, on
   2026-10-29, after the real data were seen, on simulated outcomes only: mean β̂ −0.0603, −0.0596 and
   −0.0609 against a truth of −0.06 (employed, ρ, long spell); coverage 0.9601, 0.9641 and 0.9581
   (Monte Carlo SEs 0.0087, 0.0083, 0.0090); rejection 0.9202, 0.8044 and 0.5649, beside +2Δ's
   0.9281, 0.8124 and 0.5589 (Appendix M.2). It changes no estimate.
-- **E5, analyses coded after the freeze.** Fine–Gray competing risks, the upper-end censoring
+- **L3, analyses coded after the freeze.** Fine–Gray competing risks, the upper-end censoring
   sensitivity, the Anderson–Rubin sets, the Manski bounds for log replacement and the A9 split had
   no code at the freeze; they were coded and tested on simulated data in the corrections run, after
   the real data were seen (Appendix M.6).
-- **E6, DRDID diagnostic (exploratory).** Its outcome-regression coefficients and dropped-row
+- **L4, DRDID diagnostic (exploratory).** Its outcome-regression coefficients and dropped-row
   profiles were added after an earlier, discarded real-data run of the diagnostic (Appendix M.8).
 
-None changes the design or any preregistered result. All are listed in
-`preregistration/errata/p3_worker_race.md`; the frozen file is not edited.
+None changes the design or any preregistered result. They are listed in
+`preregistration/errata/p3_worker_race.md`, in a section separate from the errata; the frozen file
+is not edited.
 
 **Reporting change.** Under the program's "size before significance" standard of 2026-10-26 (after
 the freeze), results lead with estimates and intervals and the preregistered label is a column. No
@@ -1399,7 +1403,7 @@ Pre-freeze runs only (the late −2Δ run follows below).
 The README lists the coverage ranges under the criterion without comment. Read cell by cell, three
 of the 21 cells (one standard, two stress) lie above 97.0%, all on the conservative side (intervals
 too wide, not too narrow). The record contains no decision about them. They are recorded as
-erratum E3 (`preregistration/errata/p3_worker_race.md`; section 7).
+late check L1 (`preregistration/errata/p3_worker_race.md`, section "Dry-run shortfalls and late checks"; section 7).
 
 **The −2Δ scenario, run late (2026-10-29).** Section 13 lists ±2Δ; before the freeze only +2Δ was
 run. By author decision on PR #84, −2Δ was run on 2026-10-29, **after the real data were seen**, on
@@ -1426,7 +1430,7 @@ Monte Carlo SEs), and coverage is 95.8–96.4%, inside 93–97%. Rejection rates
 probe (2 replications in 72.5 s on one core, including loading); actual wall time 4,130 s
 (68.8 min) on five cores (2, 3, 4, 10, 11), single-threaded, chunks 3,601–4,107 s
 (`analysis/dryrun/minus2_late_probe.json`, `minus2_late_run.json`; logs in `logs/`). Recorded as
-erratum E4 and in section 7.
+late check L2 and in section 7.
 
 **Monte Carlo SEs.** For the runs before the freeze, the stored Monte Carlo SE of the mean estimate
 enters only as the ratio `bias_over_mcse`; it is not stored as its own column. Monte Carlo SEs of
