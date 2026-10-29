@@ -95,7 +95,20 @@ while Danish administrative data rule out earnings and hours effects of chatbot 
 than a few percent (Humlum and Vestergaard), and occupation-level CPS comparisons show no clear
 disruption (Gimbel et al. 2025, Yale Budget Lab; Chen et al. 2025). The closest paper studies whether
 AI-exposed displaced workers benefit from retraining (Hyman, Lahey, Ni and Pilossoph 2025), in
-WIOA trainees with a selection-on-observables design.
+WIOA trainees with a selection-on-observables design. <!-- added (author decision 2026-10-28, follow-up search) --> Before generative AI, exposure to
+technology already went with losses for incumbent workers: automation at Dutch firms raised
+incumbents' separations, with a five-year loss of about 9% of one year's earnings, mainly through
+fewer days worked (Bessen, Goos, Salomons and van den Berge 2025); exposure to labour-saving
+technology, measured from patent text, lowered exposed workers' earnings, for "both blue- and
+white-collar workers" (Kogan, Papanikolaou, Schmidt and Seegmiller 2023); and US workers who
+started in an occupation that later shrank by at least 25% earned about 5% less over their careers
+(Barth, Hoen, Kerr and Kerr 2026). Our question is whether the gradient by exposure *changed*
+after 2022. As of 2026-10-28, we found no study that compares re-employment or earnings recovery
+of displaced workers by AI exposure across the ChatGPT break (search record:
+docs/research_notes/prior_art_followup_search.md, section 3). The closest planned work, a
+California Policy Lab project on unemployment insurance claimants (Hyman, von Wachter, Moghadam
+and Motghare), will "compare outcomes for unemployment insurance claimants from high AI exposure
+occupations" with similar low-exposure claimants; its results are listed as forthcoming.
 
 This paper contributes three things. (i) It measures the *recovery* of displaced workers, the
 margin on which the job-loss literature finds the costs, against AI exposure fixed before 2022,
@@ -571,7 +584,14 @@ always-re-employed:
 
 For the always-re-employed, the post-2022 top-vs-bottom change in log replacement lies between
 about −27% and +22%: wide, and centred near zero. The weeks bounds drop 247 people with a missing
-selection indicator (section 8).
+selection indicator (section 8). <!-- added (author decision 2026-10-28, follow-up search) --> Lee-type bounds identify a total effect: Kroft, Mourifié and
+Vayalinkal (2024) show that canonical Lee bounds combine "the within-layer causal effect of
+treatment" with "a sorting effect reflecting outcome differences across layers". Semenova's
+generalised bounds, used here, trim in the same way, so we read them the same way. For the
+earnings part of ρ, re-employment in the own occupation or in another one is such a layer, and
+exposed workers returned more often to their own occupation after 2022 (section 5.9). Part of any
+change in these bounds may therefore be sorting across those layers. We did not compute
+within-layer bounds.
 
 **Manski worst-case bounds for log replacement** (corrections run; the frozen code computed
 unweighted bounds on ρ instead, which are not preregistered). Weighted, on the Lee-bound sample (N
@@ -889,6 +909,18 @@ frozen number or label changed.
   the classical-error model fails for the other two outcomes.
 - **Short post-period.** Losses through 2025, observed one to three years later. Effects that take
   longer, or that arrive with later capability, are outside this sample.
+- **Labour-market tightness.** <!-- added (author decision 2026-10-28, follow-up search) --> In the DWS from 1990 to 2022, "a 1.0 percentage point increase
+  in the mean annual unemployment rate at the time of displacement" raises the mean earnings loss
+  of displaced workers "by about 1.4 percentage points" (Guo, Krolikowski and Yang 2023). For
+  workers displaced in 2020 and re-employed by January 2022, the loss was 2.8% (standard error
+  2.7%), which the authors relate to the tight recovery. The primary sample leaves out 2020–2022
+  losses, and robustness item 1 gives the 2020–21 losses their own exposure × year terms, so those
+  cohorts do not load onto β. But the pre-period (2015–2019 losses, some of them observed in the
+  January 2022 wave) and the post-period (2023–2025 losses) can still differ in tightness at loss
+  and at survey. Industry × loss-year effects absorb level shifts by industry, not an exposure
+  gradient that varies with tightness. If the exposure gradient depends on tightness, that
+  interaction loads onto E × Post. We have not estimated it: the results are already seen, and an
+  added specification would be a forking path.
 - **The estimand is narrow.** β is a difference in exposure gradients among the displaced. It does
   not measure whether AI raised or lowered displacement itself, and composition can move with
   exposure.
@@ -1020,7 +1052,9 @@ docs/research_notes. Items marked [cite?] still need checking, with the reason g
 
 - Abadie, Alberto (2005). Semiparametric difference-in-differences estimators. *Review of Economic Studies* 72(1): 1–19. doi:10.1111/0034-6527.00321
 - Autor, David H., and David Dorn (2013). The growth of low-skill service jobs and the polarization of the US labor market. *American Economic Review* 103(5): 1553–1597. doi:10.1257/aer.103.5.1553 (source of the task measures, ddorn.net file B1; the occ1990dd crosswalk A8 used for Webb's scores is credited on ddorn.net to Autor (2015, *JEP*) [cite?: not checked])
+- Barth, Erling, Maria Forthun Hoen, Sari Pekkala Kerr, and William R. Kerr (2026). Declining occupations and career outcomes in the United States. NBER WP 35614, August 2026. <!-- added (author decision 2026-10-28, follow-up search) -->
 - Benjamini, Yoav, and Yosef Hochberg (1995). Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society, Series B* 57(1): 289–300. doi:10.1111/j.2517-6161.1995.tb02031.x
+- Bessen, James, Maarten Goos, Anna Salomons, and Wiljan van den Berge (2025). What happens to workers at firms that automate? *Review of Economics and Statistics* 107(1): 125–141. doi:10.1162/rest_a_01284 <!-- added (author decision 2026-10-28, follow-up search) -->
 - Black, Dan A., Mark C. Berger, and Frank A. Scott (2000). Bounding parameter estimates with nonclassical measurement error. *Journal of the American Statistical Association* 95(451): 739–748. doi:10.1080/01621459.2000.10474262
 - Brynjolfsson, Chandar and Chen. Canaries in the coal mine? Stanford Digital Economy Lab (Aug 2025, revised 12 Aug 2026). Figures cited with their basis: 19% below counterfactual (June 2026 data, descriptive), 15% at the July 2025 vintage. (research notes, [V-primary])
 - Brynjolfsson, Mitchell and Rock (2018). *AEA Papers and Proceedings* 108: 43–47. (research notes)
@@ -1037,12 +1071,16 @@ docs/research_notes. Items marked [cite?] still need checking, with the reason g
 - Gathmann, Christina, and Uta Schönberg (2010). How general is human capital? A task-based approach. *Journal of Labor Economics* 28(1): 1–49. doi:10.1086/649786
 - Gillen, Ben, Erik Snowberg, and Leeat Yariv (2019). Experimenting with measurement error: techniques with applications to the Caltech Cohort Study. *Journal of Political Economy* 127(4): 1826–1863. doi:10.1086/701681
 - Gimbel, Martha, Molly Kinder, Joshua Kendall, and Maddie Lee (2025). Evaluating the impact of AI on the labor market: current state of affairs. The Budget Lab at Yale, 1 October 2025.
+- Guo, Angela W., Pawel M. Krolikowski, and Meifeng Yang (2023). Job loss consequences and the pandemic recession. Federal Reserve Bank of Cleveland *Economic Commentary* 2023-02, 3 February 2023. doi:10.26509/frbc-ec-202302 <!-- added (author decision 2026-10-28, follow-up search) -->
 - Humlum, Anders, and Emilie Vestergaard (2025). NBER WP 33777 (May 2025); first circulated as "Large language models, small labor market effects" (BFI WP 2025-56), now titled "Still waters, rapid currents: early labor market transformation under generative AI" on the NBER page. Magnitudes cited by version: effects above 1–2% ruled out (2025 version), about 2% (2026 version). [cite?: the 2026 version's magnitude rests on the research notes]
 - Hyman, Benjamin G., Benjamin Lahey, Karen Ni, and Laura Pilossoph (2025). How retrainable are AI-exposed workers? NBER WP 34174, August 2025, revised August 2026. <!-- citation fix (author decision 2026-10-28, prior-art audit) -->
+- Hyman, Benjamin, Till von Wachter, Roozbeh Moghadam, and Swapnil Motghare. AI and the future of work: the labor market impacts of AI. California Policy Lab research project; results "Forthcoming" (project page read 2026-10-28): https://capolicylab.org/topics/labor/ai-and-the-future-of-work-the-labor-market-impacts-of-ai/ <!-- added (author decision 2026-10-28, follow-up search) -->
 - Imbens, Guido W., and Charles F. Manski (2004). Confidence intervals for partially identified parameters. *Econometrica* 72(6): 1845–1857. doi:10.1111/j.1468-0262.2004.00555.x
 - Jacobson, Louis S., Robert J. LaLonde, and Daniel G. Sullivan (1993). Earnings losses of displaced workers. *American Economic Review* 83(4): 685–709.
 - Kambourov, Gueorgui, and Iourii Manovskii (2009). Occupational specificity of human capital. *International Economic Review* 50(1): 63–115. doi:10.1111/j.1468-2354.2008.00524.x
 - Kane, Thomas J., Cecilia Elena Rouse, and Douglas Staiger (1999). Estimating returns to schooling when schooling is misreported. NBER WP 7235. doi:10.3386/w7235
+- Kogan, Leonid, Dimitris Papanikolaou, Lawrence D. W. Schmidt, and Bryan Seegmiller (2023). Technology and labor displacement: evidence from linking patents with worker-level data. NBER WP 31846, November 2023. doi:10.3386/w31846. Previously circulated as "Technology, vintage-specific human capital, and labor displacement: evidence from linking patents with occupations", NBER WP 29552 (2021). <!-- added (author decision 2026-10-28, follow-up search) -->
+- Kroft, Kory, Ismael Mourifié, and Atom Vayalinkal (2024). Horowitz-Manski-Lee bounds with multilayered sample selection. NBER WP 32952, September 2024. <!-- added (author decision 2026-10-28, follow-up search) -->
 - Lachowska, Mas and Woodbury (2020). Sources of displaced workers' long-term earnings losses. *American Economic Review* 110(10): 3231–66. doi:10.1257/aer.20180652 (research notes)
 - Lee, David S. (2009). Training, wages, and sample selection: estimating sharp bounds on treatment effects. *Review of Economic Studies* 76(3): 1071–1102. doi:10.1111/j.1467-937x.2009.00536.x
 - Manski, Charles F. (1990). Nonparametric bounds on treatment effects. *American Economic Review* 80(2): 319–323. [cite?: the "Papers and Proceedings" label could not be confirmed; JSTOR blocked]
