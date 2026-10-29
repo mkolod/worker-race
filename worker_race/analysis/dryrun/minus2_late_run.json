@@ -1,0 +1,36 @@
+{
+ "tag": "run",
+ "chunks": [
+  {
+   "seed": 44,
+   "reps": 100,
+   "core": 10,
+   "seconds": 3601.1
+  },
+  {
+   "seed": 45,
+   "reps": 100,
+   "core": 11,
+   "seconds": 3665.1
+  },
+  {
+   "seed": 42,
+   "reps": 100,
+   "core": 3,
+   "seconds": 3913.1
+  },
+  {
+   "seed": 41,
+   "reps": 101,
+   "core": 2,
+   "seconds": 4009.1
+  },
+  {
+   "seed": 43,
+   "reps": 100,
+   "core": 4,
+   "seconds": 4107.1
+  }
+ ],
+ "wall_seconds": 4130.1
+}
