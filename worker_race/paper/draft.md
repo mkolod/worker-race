@@ -13,8 +13,9 @@
 Every number below is read from the committed outputs of the preregistered analysis
 (`papers/p3_worker_race/analysis/`: `findings.yaml` for the frozen run, `findings_corrected.yaml`
 for the author-approved corrections run, RESULTS.md, METHODS.md, FIGURES.md) and the frozen
-preregistration (`preregistration/p3_worker_race.md`, tag `prereg-p3-v1`). Nothing was
-re-estimated for this draft. Units are percentage points (pp) per standard deviation (sd) of the
+preregistration (`preregistration/p3_worker_race.md`, tag `prereg-p3-v1`). Appendix M also reads
+the dry-run outputs (`analysis/dryrun/`), the simulated-data test files, the decision log and the
+commit history, each cited where used. Nothing was re-estimated for this draft. Units are percentage points (pp) per standard deviation (sd) of the
 lost occupation's AI exposure unless stated.
 
 ---
@@ -119,6 +120,25 @@ reports an interval, not a search. (iii) It compares ten exposure measures in on
 reports how far the answer depends on the measure. The headline is an interval, and its message
 is what it rules out: after 2022, the recovery gap by exposure did not move by more than about
 5 pp per sd of exposure in re-employment or keeping pace, in either direction.
+
+**How to read this paper.** Every method in the preregistered analysis was fixed, and its code run
+end to end on simulated data with a known truth (five analyses that had no code yet are the
+exception; section 3.5), and the whole was then frozen under a git tag
+(`prereg-p3-v1`, commit f42aef1, 2026-10-25), before any outcome in the real data was computed or
+seen. This was done to prevent data torture: if methods are chosen after looking at results, the
+choice can steer the findings toward whatever the analyst hoped or feared, and the reported
+intervals no longer mean what they say. Three things came later and are labelled as such where
+they appear: deviation 1 and the 18 post-run corrections (section 7), which bring the code back to
+the frozen text and change no design; and the exploratory checks of section 6, which were designed
+and tested on simulated data before their own runs but after the preregistered results had been
+seen. Section 3.5 says, for each choice tested on simulated data, which candidates were tried,
+the criterion fixed in advance, what was chosen and what failed or was dropped. **Appendix M**
+holds the full record of that search: when each design and criterion was committed (with commit
+hashes), the simulation settings (data-generating processes, replications, seeds), the results of
+every scenario and candidate, passed or failed, with Monte Carlo spreads and run times; the first
+dry run with the original H3 and why that H3 was replaced; the power calculation; the approaches
+dropped; what the dry run did not catch; the simulated-data tests behind the two exploratory
+checks of section 6.2; and a list of what the rule asks for but the repository does not record.
 
 ---
 
@@ -264,6 +284,63 @@ without the tag and with any frozen file changed. Two records exist: the **froze
 **corrections run** of 2026-10-28 (`findings_corrected.yaml`), which implements 18 places where the
 frozen code departed from the frozen text, each as the text says (section 7). Results below come
 from the corrections run; where the two differ, both are shown.
+
+### 3.5 How the methods were chosen: what was tried on simulated data
+
+**Fixed before the real data.** Every estimator, interval, check and decision rule of the
+preregistered analysis was chosen, and its code run on outcomes simulated with a known truth,
+before the preregistration was frozen under the tag `prereg-p3-v1` (commit f42aef1, 2026-10-25)
+and before any real outcome was computed or seen. The exceptions are five preregistered analyses
+that had no code at the freeze (Fine–Gray, upper-end censoring, Anderson–Rubin sets, Manski bounds
+for log replacement, the A9 split): their text was fixed in advance, but their code and its
+simulated-data tests were written in the corrections run, after the real data were seen
+(Appendix M.6). The loader that reads outcomes refuses to run
+without the tag. The point is to keep the findings from steering the methods (no data torture).
+What was decided after the real data were seen is labelled: deviation 1 and the 18 corrections
+(section 7) and the exploratory checks (section 6).
+
+**The dry run.** The preregistration's pass criteria were committed before any simulation was run
+(commit 721e11a, 2026-10-24): estimates recover the known β "within simulation error"; 95%
+intervals cover within 93–97% over at least 500 replications; permuted exposure rejects at about
+the nominal rate. Outcomes were simulated on the real sample's covariates, exposure, weights,
+clusters and missingness, with true β of 0, ±Δ and +2Δ (the preregistration also lists −2Δ, which was not run) and with
+exposure permuted across
+occupations (501 replications each), and later under two stress scenarios with shocks the fixed
+effects do not absorb (504 each). The estimates recovered the known β, permuted exposure rejected
+at 4.4–5.0%, and coverage was 95.0–97.6%; three of the 21 coverage cells (one standard, two stress)
+lie slightly above the 97% bound, on the conservative side (Appendix M.2). The choices it informed:
+
+| Choice | Candidates tried | Criterion fixed in advance | Chosen, and why | Failed or dropped |
+|---|---|---|---|---|
+| Standard errors of β | pyfixest CR3 (leave-one-cluster-out refits); a faster closed-form CR3 with the fixed effects partialled out once; CR1 alongside | 95% coverage 93–97% (§13, commit 721e11a) | pyfixest CR3: coverage 95.0–97.4% in the 15 standard cells and 95.2–97.6% under stress, slightly conservative | Closed-form CR3 dropped: its SEs were 12–17% below pyfixest's CR3, which re-absorbs the other fixed effects in each leave-one-out fit. Its coverage was not recorded. |
+| Romano–Wolf with survey weights | pyfixest's wild bootstrap as is; the same on the weighted Frisch–Waugh–Lovell transform | the transform must reproduce the weighted β (estimator test) | the weighted FWL transform: β equal to the weighted fixed-effects β to 10<sup>−6</sup>, SEs within 5% | pyfixest's wild bootstrap does not take weights, so it could not be used directly |
+| H3, the third confirmatory outcome | weeks without work (Δ = 2 weeks); a long-jobless-spell indicator (Δ = 3 pp) | none for this choice; D3 was decided on what the survey asks, not on the simulation | the long-jobless-spell indicator (D3), because the weeks question is asked only of people who worked again, so weeks measure a selected group | weeks without work, although its simulated power at its Δ was 93–94% against 17% for the new H3; kept as a secondary outcome with Lee-type bounds |
+| Outcome variance for power | published BLS aggregates (planned in commit 721e11a); the simulated sd; the worst-case sd 0.5 | MDE at 80% power, 5% two-sided, without outcome data (§0, §12) | MDEs at the simulated and at the worst-case sd; the worst case needs no outside number and can only overstate the MDE | the BLS-aggregate variances |
+| The margin Δ, once the MDEs were known | keep 3 pp; raise Δ to the MDE | what counts as practically meaningful is not set by the sample size (D1) | keep 3 pp and state in advance that a true null will usually be labelled inconclusive | raising Δ |
+| Dependence the fixed effects miss | the five standard scenarios only; two stress scenarios added (occupation × post and occupation × loss-year shocks) | the same §13 criteria (the stress scenarios have no criterion of their own) | CR3 by lost occupation kept: null rejection 3.0–4.8% under stress | none failed |
+| Lee-type bounds | Semenova's general routines; her `basic_lee_bound` within covariate cells with the project's own aggregation and cluster bootstrap | estimator tests with known effects | `basic_lee_bound` by cell: the bounds collapse to the truth without differential selection and bracket it with | the general routines, which drop the weights in the first stage and stop on a failed bootstrap draw |
+| Duration model | sector × loss-year cells and occupation dummies; sector, loss-year and years-since dummies with SEs clustered by occupation | not recorded | the separate dummies | cells with no exit cause separation; the record does not say whether this was seen in the simulated run |
+
+The Python–R cross-checks were also run on simulated outcomes: fixest reproduced β to six
+decimals and the R occupation-frailty duration model agreed with the cloglog model.
+
+**What still fails, stated plainly.** The design has 17–38% power at Δ and MDEs of 5–9 pp
+(section 3.3): the simulation showed this before the freeze, and the margin was kept anyway. CR3
+is slightly conservative: coverage reaches 97.6%, above the preregistered 93–97% band in three of
+21 cells, and the null is rejected in 2.6–4.6% of samples (3.0–4.8% under stress). The simulated ρ
+has a small bias of about −0.001 (4% of Δ), from clipping simulated probabilities. And the dry
+run did not catch everything: its simulated ρ had no missing values, so the bug behind
+deviation 1 passed, and the 18 departures of section 7 were found by a documentation pass after
+the frozen run, not by the simulation.
+
+**The exploratory checks of section 6.2** were designed and tested on simulated data before their
+own runs, with planted problems of known size, but they were designed after the preregistered
+results had been seen; that is why they are exploratory.
+
+Appendix M gives the full record: the committed designs and criteria with their commits, the
+data-generating processes, replications and seeds, every scenario's and candidate's results, run
+times, and what is not recorded. Every method in the preregistered analysis was fixed before any
+real outcome was read; what came after is labelled.
 
 ---
 
@@ -1188,6 +1265,301 @@ contrasts of section 5.5).** Pre → post.
 | male | −1.6 [−6.1, 2.9], 0.49, q 0.98 | −0.6 [−6.7, 5.6], 0.86, q 0.86 | +0.1 [−9.1, 9.3], 0.99, q 0.99 |
 | tenure ≥ 3 | −0.2 [−6.4, 5.9], 0.94, q 0.98 | +2.5 [−4.2, 9.3], 0.46, q 0.86 | −0.0 [−9.1, 9.0], 0.99, q 0.99 |
 | tenure < 3 | −3.1 [−7.8, 1.7], 0.20, q 0.98 | −5.2 [−11.2, 0.8], 0.09, q 0.51 | +1.7 [−7.5, 10.8], 0.72, q 0.99 |
+
+---
+
+## Appendix M: Methods search and simulation checks
+
+Every method of the preregistered analysis was fixed, and its code run on simulated outcomes with a
+known truth (except five analyses that had no code at the freeze; M.6), before the preregistration, configuration and analysis code were frozen under the tag
+`prereg-p3-v1` (commit f42aef1, 2026-10-25 07:45 −0700) and before any real outcome was computed or
+seen. Real outcomes were first read by the frozen run at 2026-10-25T15:00:43Z (METHODS.md
+section 1). The guarded loader refuses outcome columns without the tag (METHODS.md section 1). This
+was done so that the findings could not steer the methods. Sections M.6 to M.8 cover what came after
+the real data were seen; each is labelled.
+
+This appendix copies numbers from the files cited; nothing in it was re-estimated or recomputed.
+Paths are relative to the repository root; `analysis/` is `papers/p3_worker_race/analysis/`. Commit
+times are as git records them (−0700 unless marked Z for UTC). Raw outputs: `analysis/dryrun/`
+(README.md, `mc_summary.csv`, `mde.csv`, `report_simulated.json`) and METHODS.md sections 13, 15
+and 19.
+
+### M.1 Timeline: designs, criteria and runs
+
+| When | Commit | What was committed or run | Source |
+|---|---|---|---|
+| 2026-10-24 17:00 | 721e11a | Preregistration first draft: section 0 (code run end to end on simulated and permuted outcomes before freezing), section 12 (MDEs from BLS aggregate variances, planned), section 13 (dry-run design and pass criteria) | `git show 721e11a:preregistration/p3_worker_race.md` |
+| 2026-10-24 17:05 | b035ffd | Author's decisions A1–A10 | git log; docs/decisions.md 2026-10-24 |
+| 2026-10-24 19:14 | 6e29b88 | Analysis code; first dry run (five scenarios × 501 replications; H3 then weeks without work); Romano–Wolf on the weighted FWL transform with an estimator test; MDEs in section 12; acceleration test (A11) | commit message; `dryrun/` at 6e29b88 |
+| 2026-10-24 19:17 | c5479ea | D1 (keep Δ = 3 pp), D2 (bounds for the missing pre-shock wage) | git log; docs/decisions.md "power and missing pre-shock wage (D1, D2)" |
+| 2026-10-24 21:35 | d3d2453 | D3 (H3 redefined); H3 Monte Carlo re-run; stress scenarios; secondary analyses run on simulated outcomes; closed-form CR3 tried and rejected | commit message; `dryrun/README.md` at d3d2453 |
+| 2026-10-24 22:22 | 46cff87 | Lee-type bounds with estimator tests of known effects; validation subsample design | commit message |
+| 2026-10-24 23:38 | 77b6f65 | One analysis function (`run_all`) for the dry run and the real run; misclassification bounds; final full simulated pass | commit message; `dryrun/README.md` |
+| 2026-10-25 07:45 | f42aef1 | Freeze: tag `prereg-p3-v1`; sha256 of the preregistration `7e566c12…9eeae19` | docs/decisions.md "Paper 3 preregistration frozen" |
+| 2026-10-25 15:00Z | f42aef1 | Frozen run on real outcomes | METHODS.md section 1 |
+| 2026-10-28 | 8376b70 | Corrections run (post-run, author-approved; section 7) | `findings_corrected_meta.json`; METHODS.md section 18 |
+| 2026-10-28 21:57Z | b9e270e | Exploratory S0–S5 check: design, code and simulated-data tests, not run (M.7) | commit message; docs/decisions.md "author decisions on the first draft", item 3 |
+| 2026-10-28 22:01Z | 2509204 | S0–S5 run on real outcomes, 165 s | `analysis/exploratory_drdid_fe_meta.json` |
+| 2026-10-28 22:26Z | 3b6a0e0 | DRDID diagnostic: code and simulated-data tests, not run (M.8) | commit message |
+| 2026-10-28 22:30Z | 774b3e8 | Diagnostic gains outcome-regression coefficients and dropped-row profiles | commit message; METHODS.md section 19.1 |
+| 2026-10-28 22:31Z | 774b3e8 | DRDID diagnostic run on real outcomes, 92 s | `analysis/exploratory_drdid_diagnostic_meta.json` |
+
+### M.2 Dry run of the confirmatory estimator (section 13 of the preregistration)
+
+**Design and criteria as committed before the run** (commit 721e11a, unchanged at the freeze
+f42aef1): "The full analysis runs on outcomes simulated on the real covariates and exposure with
+known β (zero, ±Δ, ±2Δ), and on permuted exposure. Pass criteria: estimates recover the known β
+within simulation error; nominal coverage of 95% intervals within 93–97% over at least 500
+replications; permuted runs reject at about the nominal rate." Section 0, step 2 adds that code for
+every pre-specified estimate is run end to end on simulated and permuted outcomes. No number was
+fixed for "within simulation error" or "about the nominal rate". The scenario list says ±2Δ; the
+runs used +2Δ only (`mc_summary.csv`).
+
+**Data-generating process** (`dryrun/README.md`; METHODS.md section 15). Sample, exposure, weights,
+clusters and missingness are real. Each binary outcome is Bernoulli with probability
+
+```math
+\pi_i = \text{clip}_{[0.01,\,0.99]}\bigl(b_y + m\,\Delta_y\, EP_i + u_{o(i)} + v_{k(i)\ell(i)}\bigr), \quad u \sim N(0, 0.05^2),\ v \sim N(0, 0.03^2)
+```
+
+with base rates b = 0.65 (employed), 0.35 (ρ), 0.30 (long spell), which only set the noise scale,
+and m ∈ {0, 1, −1, 2}. "perm" shuffles exposure across occupations before estimation. "stress" adds
+occupation × post (sd 0.05) and occupation × loss-year (sd 0.03) shocks that the fixed effects do
+not absorb. ρ is missing where the lost-job wage is; the long spell is missing for losses under two
+years before the survey.
+
+**Replications and seeds** (METHODS.md section 15). 501 replications per standard scenario, 504 per
+stress scenario. Seeds as run: 11–13 (H1, H2), 21–23 (H3 after D3), 31–36 (stress); the documented
+command splits a scenario into runs such as `--seed 11 --reps 167`. Which seed went with which
+scenario is not recorded beyond this. One full pass of every estimate (`report_simulated.json`):
+seed 1, 199 Lee-bound bootstrap draws.
+
+**Results, all scenarios** (`dryrun/mc_summary.csv`, copied as stored). `true` and `mean_beta` in
+outcome units (0.03 = 3 pp); `bias_over_mcse` is the bias divided by its Monte Carlo SE; `sd_beta`
+is the spread of β̂ across replications; `mean_se` the mean CR3 SE; `cover95` the share of 95%
+intervals covering the truth; `reject05` the share with raw p < 0.05; `share_no_change` the share
+labelled "no change of practical size".
+
+| scenario | outcome | reps | true | mean_beta | bias_over_mcse | sd_beta | mean_se | cover95 | reject05 | share_no_change |
+|---|---|---|---|---|---|---|---|---|---|---|
+| minus | employed | 501 | −0.03 | −0.03 | −0.0474 | 0.0175 | 0.0183 | 0.9621 | 0.3752 | 0.016 |
+| minus | long_spell | 501 | −0.03 | −0.0301 | −0.0749 | 0.0265 | 0.029 | 0.9621 | 0.1677 | 0.0 |
+| minus | rho | 501 | −0.03 | −0.0312 | −1.3288 | 0.0195 | 0.0211 | 0.9601 | 0.3074 | 0.0 |
+| null | employed | 501 | 0.0 | −0.0003 | −0.4049 | 0.0174 | 0.0183 | 0.9621 | 0.0379 | 0.0599 |
+| null | long_spell | 501 | 0.0 | −0.0001 | −0.0555 | 0.0262 | 0.0291 | 0.9741 | 0.0259 | 0.0 |
+| null | rho | 501 | 0.0 | −0.0013 | −1.5033 | 0.0197 | 0.0212 | 0.9541 | 0.0459 | 0.0 |
+| perm | employed | 501 | 0.0 | 0.0006 | 0.8347 | 0.0156 | 0.0167 | 0.9541 | 0.0459 | 0.1617 |
+| perm | long_spell | 501 | 0.0 | 0.0004 | 0.4015 | 0.0247 | 0.0262 | 0.9501 | 0.0499 | 0.0 |
+| perm | rho | 501 | 0.0 | −0.0016 | −2.0235 | 0.0177 | 0.0191 | 0.9561 | 0.0439 | 0.0339 |
+| plus | employed | 501 | 0.03 | 0.0294 | −0.7853 | 0.0173 | 0.0183 | 0.9541 | 0.3633 | 0.016 |
+| plus | long_spell | 501 | 0.03 | 0.03 | −0.0348 | 0.0259 | 0.0289 | 0.9561 | 0.1657 | 0.0 |
+| plus | rho | 501 | 0.03 | 0.0287 | −1.427 | 0.0198 | 0.0211 | 0.9541 | 0.2515 | 0.002 |
+| plus2 | employed | 501 | 0.06 | 0.0598 | −0.2048 | 0.0172 | 0.0182 | 0.9561 | 0.9281 | 0.0 |
+| plus2 | long_spell | 501 | 0.06 | 0.0592 | −0.6559 | 0.026 | 0.0286 | 0.9521 | 0.5589 | 0.0 |
+| plus2 | rho | 501 | 0.06 | 0.059 | −1.1184 | 0.0194 | 0.0211 | 0.9621 | 0.8124 | 0.0 |
+| stress | employed | 504 | 0.0 | −0.0005 | −0.5629 | 0.0196 | 0.02 | 0.9524 | 0.0476 | 0.0198 |
+| stress | long_spell | 504 | 0.0 | −0.0013 | −1.0547 | 0.0272 | 0.0302 | 0.9603 | 0.0397 | 0.0 |
+| stress | rho | 504 | 0.0 | −0.0005 | −0.5524 | 0.0208 | 0.0226 | 0.9702 | 0.0298 | 0.0 |
+| stress_plus | employed | 504 | 0.03 | 0.0297 | −0.2949 | 0.0191 | 0.0199 | 0.9603 | 0.3056 | 0.004 |
+| stress_plus | long_spell | 504 | 0.03 | 0.0285 | −1.2623 | 0.0266 | 0.0303 | 0.9663 | 0.131 | 0.0 |
+| stress_plus | rho | 504 | 0.03 | 0.0297 | −0.2959 | 0.0206 | 0.0226 | 0.9762 | 0.2579 | 0.0 |
+
+**Against the criteria** (`dryrun/README.md`):
+
+| Criterion | Result | Met? |
+|---|---|---|
+| Estimates recover the known β | Mean β̂ within 0.0015 of the truth in all 21 cells; the README gives absolute bias ≤ 2.0 Monte Carlo SEs (the largest stored ratio is −2.0235, perm × ρ). The ρ bias of about −0.001 (4% of Δ) comes from clipping simulated probabilities to [0.01, 0.99]. | yes, as the README reads "within simulation error" (no threshold was fixed) |
+| 95% coverage within 93–97% | 95.0–97.4% in the 15 standard cells; 95.2–97.6% under stress. CR3 is slightly conservative. | standard cells: one cell (null × long spell, 0.9741) is above 97%; stress: two cells (0.9702, 0.9762) are above 97% |
+| Permuted exposure rejects at about the nominal rate | 4.4–5.0% | yes |
+| β = 0 rejects at about 5% (in the README, not in section 13) | 2.6–4.6% (standard), 3.0–4.8% (stress) | not a preregistered criterion |
+| Every pre-specified estimate runs end to end (section 0) | `run_all`, the same function the real run calls, for all three outcomes; fixest cross-check β equal to 6 decimals; R occupation-frailty duration model agrees with the cloglog model | yes |
+
+The README lists the coverage ranges under the criterion without comment. Read cell by cell, three
+of the 21 cells (one standard, two stress) lie above 97.0%, all on the conservative side (intervals
+too wide, not too narrow). The record contains no decision about them.
+
+**Monte Carlo SEs.** The stored Monte Carlo SE of the mean estimate enters only as the ratio
+`bias_over_mcse`; it is not stored as its own column. Monte Carlo SEs of coverage, rejection rates
+and `share_no_change` are not recorded.
+
+**Run times** (`dryrun/README.md`; METHODS.md section 17, item 18). About 40 s per replication under
+full load (CR3 refits leave-one-cluster-out); 1 h 25 min on 15 processes for the first run; the H3
+re-run 20 min; the stress scenarios 33 min; one full pass of every estimate about 13 minutes. The
+docstring of `p3_dryrun.py` says about 12 s per replication; METHODS.md says both timings stand for
+their loads.
+
+### M.3 The first dry run and the original H3 (commit 6e29b88)
+
+H3 was first weeks without work, with Δ = 2 weeks (docs/decisions.md, A2 entry; errata E2). The
+first dry run (five scenarios × three outcomes, 501 replications each; weeks simulated with base
+20 ± 15) gave, for the weeks outcome (`dryrun/mc_summary.csv` at
+commit 6e29b88):
+
+| scenario | outcome | reps | true | mean_beta | bias_over_mcse | sd_beta | mean_se | cover95 | reject05 | share_no_change |
+|---|---|---|---|---|---|---|---|---|---|---|
+| minus | weeks | 501 | −2.0 | −1.9914 | 0.3571 | 0.5405 | 0.5807 | 0.9661 | 0.9381 | 0.0259 |
+| null | weeks | 501 | 0.0 | 0.0086 | 0.3571 | 0.5405 | 0.5807 | 0.9661 | 0.0339 | 0.9202 |
+| perm | weeks | 501 | 0.0 | −0.0181 | −0.8238 | 0.4908 | 0.5234 | 0.9581 | 0.0419 | 0.9501 |
+| plus | weeks | 501 | 2.0 | 2.0086 | 0.3571 | 0.5405 | 0.5807 | 0.9661 | 0.9301 | 0.0359 |
+| plus2 | weeks | 501 | 4.0 | 4.0086 | 0.3571 | 0.5405 | 0.5807 | 0.9661 | 1.0 | 0.0 |
+
+The employment and ρ rows of that run are identical to the current file. Its README summary:
+coverage 95.4–96.6% in all 15 cells; permuted exposure rejected 4.2–4.6%; β = 0 rejected 3.4–4.6%;
+mean β̂ within 0.001 (binary) and 0.01 weeks of the truth; ρ bias about −0.001 (1.1–2.0 Monte Carlo
+SEs). MDE for weeks: 1.6 weeks (simulated sd) and 2.8 weeks (worst-case sd 26 weeks)
+(`dryrun/mde.csv` at 6e29b88). The weeks outcome passed every criterion and had power 93–94% at its
+Δ (preregistration section 12 at 6e29b88).
+
+**Replaced (D3), for a reason the simulation could not show.** While the secondary analyses were
+being specified, the Census universe of the weeks question was found to be people who have worked
+since the loss, so weeks were conditional on re-employment and selected (docs/decisions.md, "H3
+redefined (D3)"). The author replaced H3 with the long-jobless-spell indicator (Δ = 3 pp, losses
+at least two calendar years before the survey) before any outcome was seen, and the dry run was
+re-run for it (commit d3d2453, 20 min). The new H3 has far lower power (17% at Δ). Weeks among the
+re-employed stay as a secondary outcome with Lee-type bounds.
+
+### M.4 Power and minimum detectable effects (section 12)
+
+**Rule.** Planned in commit 721e11a: outcome variances from published BLS DWS aggregates. Replaced
+before the freeze (commit 6e29b88) by the dry run's SE of β scaled to the worst-case outcome sd
+(0.5 for a binary outcome), "because it needs no outside number and can only overstate the MDE"
+(preregistration section 12). MDE = (t<sub>0.975, 397</sub> + t<sub>0.80, 397</sub>) × mean CR3 SE
+under the null scenario, with G = 398 hard-coded (METHODS.md section 13).
+
+**Results** (`dryrun/mde.csv`, copied as stored):
+
+| outcome | mean_se_sim | mde_sim | sd_sim | sd_max | mde_at_sd_max |
+|---|---|---|---|---|---|
+| employed | 0.0183 | 0.0513 | 0.477 | 0.5 | 0.0538 |
+| long_spell | 0.0291 | 0.0816 | 0.4583 | 0.5 | 0.089 |
+| rho | 0.0212 | 0.0594 | 0.477 | 0.5 | 0.0623 |
+
+Power at Δ and 2Δ is `reject05` of the ±Δ and +2Δ scenarios in M.2 (preregistration section 12:
+36–38%, 25–31%, 17% at Δ; 93%, 81%, 56% at 2Δ). The κ MDEs (5.0, 6.9, 15.6 pp per loss year) come
+from one replication of `report_simulated.json` and equal about 2.8 × κ's SE; no committed function
+computes them (METHODS.md section 13). At commit 6e29b88 they were 5.0 pp, 7.0 pp and 1.5 weeks
+(weeks H3). After the singleton drop the real samples had 340, 318 and 280 clusters, not 398; the
+design MDE was not changed (docs/decisions.md, post-run corrections, item 4).
+
+**Margin (D1).** With MDEs of 5–6 pp for H1 and H2, the author kept Δ = 3 pp rather than raising
+it to the MDE: "What counts as practically meaningful is not set by the sample size"
+(docs/decisions.md, D1, commit c5479ea).
+
+### M.5 Candidates dropped before the freeze
+
+| Candidate | Why dropped | Evidence and numbers | Source |
+|---|---|---|---|
+| Closed-form CR3 with the fixed effects partialled out once (to speed up the Monte Carlo) | Its SEs were 12–17% below pyfixest's CR3, which re-absorbs the other fixed effects in each leave-one-out fit | Comparison criterion, replications, seeds, coverage and run time not recorded | `dryrun/README.md` (from d3d2453); the 6e29b88 README had planned it for later runs |
+| Romano–Wolf wild bootstrap on the weighted model directly | pyfixest's wild bootstrap does not take weights | Replaced by the weighted FWL transform; test: FWL β equals weighted fixed-effects β to 10<sup>−6</sup>, SEs within 5% | preregistration section 7; METHODS.md section 6; `tests/estimators/test_p3_fwl_weighted.py`; commit 6e29b88 |
+| Outcome variances from BLS aggregates for the MDE | Needs an outside number; the worst case can only overstate the MDE | — | preregistration section 12 |
+| Weeks without work as H3 | Selected (asked only of people who worked again) | M.3 | docs/decisions.md, D3 |
+| Semenova's general Lee-bound routines | They drop the weights in the first stage and stop on a failed bootstrap draw | Replaced by `basic_lee_bound` by covariate cell; tests: bounds collapse to the truth without differential selection and bracket it with; DGP, seeds and numerical results of these tests are in the test file and not in the record | preregistration section 11; METHODS.md section 11; `tests/estimators/test_p3_leebounds.py`; commit 46cff87 |
+| Sector × loss-year cells and occupation dummies in the cloglog duration model | Cells with no exit cause separation | Added to the preregistration with the simulated run of the secondary analyses; whether the separation was observed in that run is not recorded | preregistration section 11; commit d3d2453 |
+
+No rule fixed for the dry run was itself found faulty and replaced before the freeze; the stress
+scenarios were added after the first run, without a criterion of their own, and were read against
+the section 13 criteria.
+
+### M.6 What the dry run did not catch (after the freeze; section 7)
+
+- **Deviation 1** (docs/decisions.md, 2026-10-25). Robustness check 11 ran on the rows with ρ
+  observed, so it had nothing to fill. "The dry run did not catch it because the simulated ρ had no
+  missing values." A unit test fails on the frozen code and passes on the fix
+  (`test_p3_analysis.py::test_robustness_item11_fills_missing_rho`). Section 7 reports both ways.
+- **The 18 post-run corrections** (section 7; METHODS.md sections 17–18). Found by a documentation
+  pass after the frozen run, not by the dry run, which checks that the code runs and recovers β,
+  not that each code path matches the text. Several preregistered analyses had no code at the freeze
+  (Fine–Gray, upper-end censoring, Anderson–Rubin sets, Manski bounds for log replacement, the A9
+  split) and were therefore not tested on simulated data before the real data were seen. Their
+  simulated-data tests were written on 2026-10-28 with the corrections
+  (`tests/estimators/test_p3_corrections.py`, `test_p3_corrections_r.py`,
+  `tests/crosscheck/test_p3_fixest.py`); these are pass/fail tests, and their numerical results,
+  seeds and run times are not recorded outside the test files. The dry-run simulator gained a
+  simulated occupation-since-loss column so that the corrected `run_all` still runs on simulated
+  outcomes (docs/decisions.md, post-run corrections, item 8); no new Monte Carlo was run.
+
+### M.7 Exploratory: DRDID vs fixed-effects tercile contrasts (section 6.2, Table 3)
+
+Labelled exploratory: designed on 2026-10-28, after the preregistered results (including the
+opposite signs of DRDID and the fixed-effects tercile contrasts) had been seen.
+
+**Design and criterion as committed before the run.** Commit b9e270e (docs/decisions.md, "author
+decisions on the first draft (PR #67)", item 3; METHODS.md section 19): weighted regression DiDs
+S0–S5 on DRDID's own samples, CR3 by lost occupation, t(G − 1); "no test of the difference and no
+verdict". The real run used commit 2509204, whose analysis code is identical to b9e270e.
+
+**Simulated-data tests** (`tests/estimators/test_p3_explore_drdid.py`, committed in b9e270e). DGP:
+3,000 people, 120 occupations (half in tercile 1, half in tercile 3), occupation effects N(0, 0.15²),
+true effect τ = 0.05 on treated × post. With confounding, post-period treated-tercile losses come
+more often from low-effect occupations, and a −0.08 sector × post shock hits the treated tercile's
+sectors. Criteria as coded: with confounding (seeds 1 and 2), S4 lies within 3 SEs of τ and its 95%
+interval covers τ, and S1 lies below τ − 0.04; without confounding (seed 3), S0–S4 each lie within
+3.5 SEs of τ. One replication per seed. S5 is not tested (it needs equation (1)'s columns). The
+tests pass; the estimates they produced, their Monte Carlo spread and their run time are not
+recorded.
+
+**Real run.** 2026-10-28T22:01:48Z, one core, single thread, 165.2 s
+(`analysis/exploratory_drdid_fe_meta.json`); all 36 rows in Table 3.
+
+### M.8 Exploratory: diagnostic of DRDID's scores, weights and components (section 6.2, Tables 4–5)
+
+Labelled exploratory: approved by the author on 2026-10-28 after M.7's results; describe and
+measure only, no verdicts (docs/decisions.md, "exploratory DRDID weights diagnostic run").
+
+**Design as committed before the run.** Code and tests at commit 3b6a0e0; at 774b3e8 the code also
+records the outcome-regression coefficients by cell and the profile of dropped rows. The runner
+writes nothing unless every stored DRDID ATT, N and G reproduces to 10<sup>−10</sup> (METHODS.md
+section 19.1). An earlier real-data run at 3b6a0e0 was discarded uncommitted after the code gained
+those quantities; the quantities common to both runs were identical (METHODS.md section 19.1;
+docs/decisions.md). The two additions were therefore made after that earlier run's output existed.
+
+**Simulated-data tests** (`tests/estimators/test_p3_drdid_diagnostic.py`). DGP: terciles 1 and 3,
+treatment a logit in age, college and sex; employment probability 0.6 + 0.006 × (age − 40) × post
++ τ × treated × post with τ = 0.05; 4,000 people and 200 occupations unless stated. Checks and
+criteria as coded:
+
+| Test | Seeds and size | Criterion |
+|---|---|---|
+| Kish ESS and shares on known weight vectors | fixed vectors | exact to 10<sup>−12</sup> |
+| Reimplementation against `drdid()` | — | ATT equal to 10<sup>−12</sup>; N = 4,000 |
+| All seven estimators recover τ; outcome regressions recover the age trend | seeds 1, 2, 3; 8,000 people | each ATT within 4 SEs of τ; post − pre age coefficient 0.006 ± 0.004 |
+| Planted treated-like controls | seed 4; 5 planted controls sharing the covariates of 600 treated | 5 scores above 0.95, none trimmed; max weight > 20 × uniform; Kish ESS < 0.2 × the clean one; ATT up by more than 0.1; the top-5% drop-and-rerun lies within 30% of the planted shift from the clean ATT |
+| Planted control above the 0.995 trim | seed 4; 1 planted control | zero weight |
+| Leave-one-occupation-out | seed 5; 3,000 people, 60 occupations, occupation 7 planted | the planted occupation gives the minimum |
+| Runner stops on a non-reproduced ATT, N or G | fixed inputs | stops |
+
+One replication per seed. The tests pass; the estimates they produced, Monte Carlo spreads and run
+times are not recorded.
+
+**A rule found wanting and supplemented.** The first design measured influence by contribution
+shares, which hold the fitted score and outcome regressions fixed. "The simulated tests showed that
+they miss the influence that runs through the fits", so a drop-and-rerun of the top 1% and 5% of
+control weights was added (docs/decisions.md, "exploratory DRDID weights diagnostic run",
+departures from the brief). Both are reported. The numbers behind "showed" are not recorded.
+
+**Real run.** 2026-10-28T22:31:03Z, commit 774b3e8, one core, 92.0 s
+(`analysis/exploratory_drdid_diagnostic_meta.json`); all six stored ATTs reproduced with difference
+0. The run started with two idle cores instead of the three the program's compute rule requires
+(docs/decisions.md; a process breach, not a methods change).
+
+### M.9 Not recorded
+
+The rule asks for these; the repository does not record them:
+
+- a numerical threshold for "within simulation error" and "about the nominal rate" (section 13);
+- Monte Carlo SEs of coverage, rejection rates and `share_no_change`, and the Monte Carlo SE of the
+  mean estimate as its own number (only `bias_over_mcse`);
+- which seed went with which dry-run scenario, beyond the seed ranges, and the seeds of the first
+  (weeks) run;
+- the closed-form CR3 comparison: its design, criterion, replications, seeds, coverage and run time;
+- a separate criterion for the stress scenarios;
+- whether the duration model's separation was seen in the simulated run;
+- the numerical results, seeds and run times of the estimator tests for Lee-type bounds and the
+  weighted FWL transform beyond their pass/fail assertions;
+- the numerical results and run times of the simulated-data tests of the two exploratory checks
+  (M.7, M.8), and the numbers behind the finding that contribution shares miss influence through
+  the fits;
+- how the κ MDEs were computed (no committed function).
 
 ---
 
