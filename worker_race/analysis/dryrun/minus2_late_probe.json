@@ -1,0 +1,12 @@
+{
+ "tag": "probe",
+ "chunks": [
+  {
+   "seed": 40,
+   "reps": 2,
+   "core": 2,
+   "seconds": 75.0
+  }
+ ],
+ "wall_seconds": 86.0
+}

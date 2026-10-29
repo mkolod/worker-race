@@ -1,0 +1,4 @@
+scenario,outcome,reps,true,mean_beta,mcse_mean_beta,bias_over_mcse,sd_beta,mean_se,cover95,mcse_cover95,reject05,mcse_reject05,share_no_change,mcse_share_no_change
+minus2,employed,501,-0.06,-0.0603,0.0007,-0.392,0.0167,0.0183,0.9601,0.0087,0.9202,0.0121,0.0,0.0
+minus2,long_spell,501,-0.06,-0.0609,0.0012,-0.7752,0.0264,0.029,0.9581,0.009,0.5649,0.0221,0.0,0.0
+minus2,rho,501,-0.06,-0.0596,0.0009,0.4593,0.0197,0.021,0.9641,0.0083,0.8044,0.0177,0.0,0.0
