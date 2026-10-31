@@ -26,6 +26,8 @@ Code (all under `src/ailabor/` unless stated):
 - `analysis/p3_run.py` — the real-data runner and the deviation-1 rerun ("RUN")
 - `analysis/p3_dryrun.py` — simulated outcomes, Monte Carlo and minimum detectable effects ("DR")
 - `analysis/p3_validation.py` — the blinded validation subsample of §8 ("V")
+- `analysis/p3_power.py` — power report added after the freeze, rules 9 and 10.2 ("PW"; section 20)
+- `analysis/p3_planted.py` — planted effects in the real data, rule 10.1 ("PL"; section 21)
 - `R/p3_reference.R` — fixest cross-check, HonestDiD, DRDID, the occupation-frailty duration model
 - `R/p3_leebounds.R` — Lee-type bounds with Semenova's `basic_lee_bound`
 - `config/p3_prereg.yaml` — every code and cut-off fixed in advance; `config/dws_coding.yaml`,
@@ -747,3 +749,108 @@ An earlier run at 3b6a0e0 had no outcome-regression coefficients or dropped-row 
 discarded uncommitted after the code gained those quantities; the quantities common to both runs
 were identical. Output: `analysis/exploratory_drdid_diagnostic.yaml` and `_meta.json`. Results:
 paper draft section 6.2, Tables 4–5.
+
+## 20. Power report after the freeze (rules 9 and 10.2; post-freeze, supplementary)
+
+Added 2026-10-31 (docs/decisions.md, "Paper 3 power discussion"). Rules 9 and 10 of
+docs/econometrics_standards.md date from 2026-10-29, after the freeze and the frozen run, so this
+is a reporting addition: no estimate, label, design or frozen code changes, no outcome is read and
+no regression is fitted. Code `src/ailabor/analysis/p3_power.py` ("PW"); run
+`python -m ailabor.analysis.p3_power` from a checkout that holds the dry-run replications in
+`data/interim/p3/dryrun/` and `dryrun_late/` (or point `P3_DRYRUN_DIR` and `P3_DRYRUN_LATE_DIR` at
+them); about 5 s on one core.
+
+| Item | What the code does | Function | Output | Test (`tests/estimators/test_p3_power.py`) |
+|---|---|---|---|---|
+| Power curve, rule 10.2 | two-sided t-test, t(G − 1), noncentral t with noncentrality θ/SE (normal limit where scipy's noncentral t returns NaN far in the tail) | `PW.power` | `power/rule10_achieved_power.yaml` | `test_power_at_zero_is_alpha_and_mde_near_2_8_se` |
+| MDE at 80% | root of power(θ) = 0.80; also the normal approximation (z<sub>1−α/2</sub> + z<sub>0.80</sub>) SE | `PW.mde`, `PW.mde_normal` | same | `test_mde_against_simulated_t_statistics` (noncentral-t draws), `test_mde_against_simulated_cluster_regression` (clustered linear probability model, statsmodels CR1, rejection at the MDE = 80% within 4 MC SEs) |
+| Probability of *no change of practical size* | 90% interval inside ±Δ with β̂ ~ N(θ, SE²); 0 when t<sub>0.95</sub> SE ≥ Δ; the SE that gives it 80% at θ = 0 | `PW.p_no_change`, `PW.se_for_equivalence` | same | `test_equivalence_probability_against_simulation` |
+| Type S and type M | Gelman and Carlin (2014), normal, closed form | `PW.retrodesign` | same | `test_retrodesign_against_simulation` |
+| Per estimate | the above from SE and G only (never β), at the frozen α and at the family's strictest step α/m; Δ = 3 pp only for H1–H3 and κ, κ − λ (frozen margins) | `PW.achieved`, `PW.rule10` | same | `test_achieved_uses_se_and_clusters_only` |
+| Rule 9 | from the stored replications: detection (raw p < 0.05, as stored), label shares, coverage, median 90%/95% widths in Δ, empirical type S/M among detections, each rate with MC SE √(p(1 − p)/n); analytic curve over 0, ½Δ, …, 2Δ and MDE at the null replications' SEs with t(397); the probe seed 40 of the late run and the old weeks outcome dropped | `PW.load_replications`, `PW.rule9` | `power/rule9_from_dryrun.json` | `test_rule9_on_stored_replication_layout` |
+| Figure inputs | tidy CSVs for `p3_power` | `PW.curves`, `PW.figure_inputs` | `figures/data/power_*.csv` | `tests/figures/test_paper_figures.py::test_p3_power_figure_runs_headless` |
+
+Inputs: `findings_corrected.yaml` (the corrections run; H1–H3 SEs equal the frozen ones to machine
+precision) for SE and G of H1–H3, κ, κ − λ (BH 10%, m = 3), the secondary outcomes (BH 10%, m = 4),
+heterogeneity (BH 10% per outcome, m = 9) and the exposure measures (BH 10%, m = 30). Observed power
+at the point estimate is not computed anywhere (rule 8.1). The figure is drawn by
+`analysis/figures/make_power_figure.R` (house style; presentation only). Not computed, and why:
+`rule9_from_dryrun.json`, key `not_computable_from_stored_outputs`. Rules 10.1, 10.3 and 10.4: the
+author decided them on 2026-10-31 (`rule10_proposal.md`); rule 10.1 with its θ = 0 false-alarm rate
+is section 21.
+
+## 21. Planted effects in the real data (rule 10.1; author decisions D1–D5 of 2026-10-31; post-freeze, supplementary)
+
+Design committed before any real-data run (docs/decisions.md, 2026-10-31, "author decisions on the
+rule 10 proposal"). Code and tests are listed below once written; results in RESULTS.md and the
+paper's Appendix M.10.
+
+**Design of the planted-effect run (fixed before any real-data run; post-freeze, supplementary).**
+
+- **Sample and estimator.** The frozen primary sample and equation (1) exactly as the corrections
+  run uses them: `p3_run.real_sample()`, `p3_dws.prepare(·, "primary")`, `p3_dws.fit` with the three
+  confirmatory outcomes together (CR3 by lost occupation, `DWSUPPWT`, the frozen fixed effects),
+  `p3_dws.tidy` (t(G − 1)) and `p3_dws.decide` with Δ = 3 pp and **raw p** (no Romano–Wolf per
+  draw). No frozen code is changed; the new module only calls it.
+- **Draws and seeds.** 500 draws, b = 0, …, 499; draw b uses `numpy.random.default_rng([20261031,
+  101, b])`, consumed in a fixed order: (1) the permutation, (2) the sign, (3) one uniform per row
+  of the primary sample for each outcome in the order employed, ρ, long spell. The timing probe uses
+  draws 9000 and 9001 and is discarded.
+- **Permutation (removes the real signal).** In each draw the primary standardized exposure E is
+  permuted across the lost occupations of the primary sample (one value per occupation, shuffled
+  among occupations, as in the dry run's `perm` scenario); E × Post is recomputed. The true change is
+  then zero by construction, with the real outcomes, missingness, weights, fixed effects and
+  clusters unchanged.
+- **Grid and sign.** θ ∈ {0, ½Δ, Δ, 1½Δ, 2Δ} = {0, 1.5, 3, 4.5, 6} pp per sd. One sign s ∈ {−1, +1}
+  (probability ½ each) per draw, shared by the grid points and the three outcomes. The same
+  permutation and the same uniforms are used at every grid point of a draw (common random numbers),
+  so θ = 0 is the permuted real data itself.
+- **Flip calibration.** For worker i with a non-missing outcome Y<sub>i</sub> ∈ {0, 1}, the target
+  shift in Pr(Y<sub>i</sub> = 1) is τ<sub>i</sub> = s θ E<sub>i</sub> Post<sub>i</sub>. With Ȳ the
+  `DWSUPPWT`-weighted mean of Y over post-period rows with a non-missing Y in the primary sample:
+  if τ<sub>i</sub> > 0 and Y<sub>i</sub> = 0, Y<sub>i</sub> becomes 1 when U<sub>i</sub> <
+  q<sub>i</sub> = min(1, τ<sub>i</sub> / (1 − Ȳ)); if τ<sub>i</sub> < 0 and Y<sub>i</sub> = 1,
+  Y<sub>i</sub> becomes 0 when U<sub>i</sub> < q<sub>i</sub> = min(1, |τ<sub>i</sub>| / Ȳ); other
+  rows are unchanged. Because the permuted E is independent of Y, the expected change at each E is
+  τ<sub>i</sub> (before the cap at 1). The cap keeps every flip probability in [0, 1]; the share of
+  rows at the cap is recorded per draw, grid point and outcome. The outcome stays binary.
+- **ρ and long spell.** Both are 0/1 with missing values (ρ missing without the lost-job wage; long
+  spell missing for losses under two years before the survey or an unknown weeks answer). Each
+  outcome is planted on its own non-missing rows; missing values stay missing. ρ is planted
+  independently of employment, as the dry run simulated the outcomes independently, so a planted
+  ρ = 1 can occur for a worker not employed; the ρ regression uses ρ alone, so this does not affect
+  it.
+- **Recorded per draw, grid point and outcome:** b, the seed, s, θ, the planted shift sθ, β̂, SE,
+  90% and 95% intervals, raw p, the label, N, G, the capped share, and the realized planted slope
+  (weighted least squares of Y<sub>planted</sub> − Y<sub>real</sub> on E × Post with an intercept, no
+  fixed effects), plus run time. Checkpoint: one parquet file per draw in
+  `data/interim/p3/planted/`, skipped on resume; a run JSON with the commit, seeds, cores and times.
+- **Reported, whatever it shows:** by outcome and θ, the detection rate (raw p < 0.05) and each
+  label's share with Monte Carlo SEs; the θ = 0 detection rate as the false-alarm rate (rule 10.3,
+  D2); among detections, the wrong-sign share and the median and mean of |β̂| / θ; the mean of
+  sβ̂ − θ and the 95% coverage of sθ; set beside the dry run (rule 9) and the analytic
+  achieved-precision curve at the real SE (rule 10.2). No family power (D4).
+- **Compute.** Timing probe first; the full run only if the projection is under about 6 hours wall.
+  Cores 0, 1, 5–9, 15–19 only (taskset), at least 3 idle cores before starting, stop if
+  MemAvailable < 40 GB; tmux, logs in `logs/`.
+
+**Code and tests.** `src/ailabor/analysis/p3_planted.py` ("PL"; commit 2a9d976 for the run, the
+summary gained the unsigned θ = 0 mean afterwards). `PL.permute_exposure` (occupation-level
+shuffle), `PL.post_mean` (weighted post-period Ȳ), `PL.plant` (flips, cap, capped share),
+`PL.realized_slope`, `PL.draw` (one draw: permutation, sign, uniforms, every grid point, the frozen
+fit), `PL.frozen_fit` (`p3_dws.fit` + `tidy`), `PL.real_primary` (`p3_run.real_sample` +
+`p3_dws.prepare(·, "primary")`), `PL.run_draws` (checkpoint per draw, stops below 40 GB
+MemAvailable), `PL.summarize_rows` / `PL.summarize` (detection and label shares with MC SEs,
+wrong sign and exaggeration among detections, signed and unsigned mean estimates, 95% coverage,
+capped share, realized slope; writes `power/rule10_planted.json` and
+`figures/data/power_planted.csv`). Tests in `tests/estimators/test_p3_planted.py` on simulated data:
+the flip shift equals τ (and by exposure level), the cap and missing values; the permutation is by
+occupation; draws are reproducible with one sign and an unplanted θ = 0; a planted θ is recovered
+and θ = 0 rejects near 5% with a weighted LPM with occupation effects.
+
+**Run.** 2026-10-31, 20:35–22:19 UTC, code 2a9d976; timing probe first (draws 9000–9001, 94 s per
+draw on an idle core, 1.2 GB peak; discarded). 12 workers, one per core (0, 1, 5–9, 15–19), at
+about 115 s per draw; the workers on cores 0 and 1 ran at about 200 s per draw and were stopped
+after 23 and 24 draws, and their 37 remaining draws (same seeds) ran on cores 5–9 and 15–19. Logs:
+`logs/p3_planted_run.log`, `p3_planted_w*.log`, `p3_planted_r*.log`. The flip cap was never
+reached. Results: RESULTS.md and the paper's Appendix M.10 (Table M10.4).
