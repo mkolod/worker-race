@@ -26,6 +26,7 @@ Code (all under `src/ailabor/` unless stated):
 - `analysis/p3_run.py` — the real-data runner and the deviation-1 rerun ("RUN")
 - `analysis/p3_dryrun.py` — simulated outcomes, Monte Carlo and minimum detectable effects ("DR")
 - `analysis/p3_validation.py` — the blinded validation subsample of §8 ("V")
+- `analysis/p3_power.py` — power report added after the freeze, rules 9 and 10.2 ("PW"; section 20)
 - `R/p3_reference.R` — fixest cross-check, HonestDiD, DRDID, the occupation-frailty duration model
 - `R/p3_leebounds.R` — Lee-type bounds with Semenova's `basic_lee_bound`
 - `config/p3_prereg.yaml` — every code and cut-off fixed in advance; `config/dws_coding.yaml`,
@@ -747,3 +748,31 @@ An earlier run at 3b6a0e0 had no outcome-regression coefficients or dropped-row 
 discarded uncommitted after the code gained those quantities; the quantities common to both runs
 were identical. Output: `analysis/exploratory_drdid_diagnostic.yaml` and `_meta.json`. Results:
 paper draft section 6.2, Tables 4–5.
+
+## 20. Power report after the freeze (rules 9 and 10.2; post-freeze, supplementary)
+
+Added 2026-10-31 (docs/decisions.md, "Paper 3 power discussion"). Rules 9 and 10 of
+docs/econometrics_standards.md date from 2026-10-29, after the freeze and the frozen run, so this
+is a reporting addition: no estimate, label, design or frozen code changes, no outcome is read and
+no regression is fitted. Code `src/ailabor/analysis/p3_power.py` ("PW"); run
+`python -m ailabor.analysis.p3_power` from a checkout that holds the dry-run replications in
+`data/interim/p3/dryrun/` and `dryrun_late/` (or point `P3_DRYRUN_DIR` and `P3_DRYRUN_LATE_DIR` at
+them); about 5 s on one core.
+
+| Item | What the code does | Function | Output | Test (`tests/estimators/test_p3_power.py`) |
+|---|---|---|---|---|
+| Power curve, rule 10.2 | two-sided t-test, t(G − 1), noncentral t with noncentrality θ/SE (normal limit where scipy's noncentral t returns NaN far in the tail) | `PW.power` | `power/rule10_achieved_power.yaml` | `test_power_at_zero_is_alpha_and_mde_near_2_8_se` |
+| MDE at 80% | root of power(θ) = 0.80; also the normal approximation (z<sub>1−α/2</sub> + z<sub>0.80</sub>) SE | `PW.mde`, `PW.mde_normal` | same | `test_mde_against_simulated_t_statistics` (noncentral-t draws), `test_mde_against_simulated_cluster_regression` (clustered linear probability model, statsmodels CR1, rejection at the MDE = 80% within 4 MC SEs) |
+| Probability of *no change of practical size* | 90% interval inside ±Δ with β̂ ~ N(θ, SE²); 0 when t<sub>0.95</sub> SE ≥ Δ; the SE that gives it 80% at θ = 0 | `PW.p_no_change`, `PW.se_for_equivalence` | same | `test_equivalence_probability_against_simulation` |
+| Type S and type M | Gelman and Carlin (2014), normal, closed form | `PW.retrodesign` | same | `test_retrodesign_against_simulation` |
+| Per estimate | the above from SE and G only (never β), at the frozen α and at the family's strictest step α/m; Δ = 3 pp only for H1–H3 and κ, κ − λ (frozen margins) | `PW.achieved`, `PW.rule10` | same | `test_achieved_uses_se_and_clusters_only` |
+| Rule 9 | from the stored replications: detection (raw p < 0.05, as stored), label shares, coverage, median 90%/95% widths in Δ, empirical type S/M among detections, each rate with MC SE √(p(1 − p)/n); analytic curve over 0, ½Δ, …, 2Δ and MDE at the null replications' SEs with t(397); the probe seed 40 of the late run and the old weeks outcome dropped | `PW.load_replications`, `PW.rule9` | `power/rule9_from_dryrun.json` | `test_rule9_on_stored_replication_layout` |
+| Figure inputs | tidy CSVs for `p3_power` | `PW.curves`, `PW.figure_inputs` | `figures/data/power_*.csv` | `tests/figures/test_paper_figures.py::test_p3_power_figure_runs_headless` |
+
+Inputs: `findings_corrected.yaml` (the corrections run; H1–H3 SEs equal the frozen ones to machine
+precision) for SE and G of H1–H3, κ, κ − λ (BH 10%, m = 3), the secondary outcomes (BH 10%, m = 4),
+heterogeneity (BH 10% per outcome, m = 9) and the exposure measures (BH 10%, m = 30). Observed power
+at the point estimate is not computed anywhere (rule 8.1). The figure is drawn by
+`analysis/figures/make_power_figure.R` (house style; presentation only). Not computed, and why:
+`rule9_from_dryrun.json`, key `not_computable_from_stored_outputs`. Rules 10.1, 10.3 and 10.4 need
+design choices and are proposed, not run: `rule10_proposal.md`.

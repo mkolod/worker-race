@@ -1,0 +1,1300 @@
+{
+ "employed": {
+  "empirical": {
+   "minus": {
+    "true_in_delta": -1.0,
+    "detect": {
+     "rate": 0.37524950099800397,
+     "mc_se": 0.021631891930677376,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.37524950099800397,
+      "mc_se": 0.021631891930677376,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.015968063872255488,
+      "mc_se": 0.005600307378295528,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.6087824351297405,
+      "mc_se": 0.021803256628661165,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9620758483033932,
+     "mc_se": 0.008533824962606995,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9181636726546906,
+     "mc_se": 0.012246563970588245,
+     "reps": 501
+    },
+    "median_width90_in_delta": 1.9916221706680832,
+    "median_width95_in_delta": 2.3751586654174615,
+    "median_se": 0.01811267168867002,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 188
+    },
+    "type_m_empirical_median": 1.5036035895641557,
+    "type_m_empirical_mean_abs": 1.5667754480755949
+   },
+   "minus2": {
+    "true_in_delta": -2.0,
+    "detect": {
+     "rate": 0.9201596806387226,
+     "mc_se": 0.012109434698354252,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.9201596806387226,
+      "mc_se": 0.012109434698354252,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.07984031936127745,
+      "mc_se": 0.012109434698354252,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9600798403193613,
+     "mc_se": 0.008746432467104444,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9241516966067864,
+     "mc_se": 0.01182839189499258,
+     "reps": 501
+    },
+    "median_width90_in_delta": 1.9979283119546942,
+    "median_width95_in_delta": 2.3826792114039606,
+    "median_se": 0.01817002245952855,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 461
+    },
+    "type_m_empirical_median": 1.0289641477446119,
+    "type_m_empirical_mean_abs": 1.0503667315519476
+   },
+   "null": {
+    "true_in_delta": 0.0,
+    "detect": {
+     "rate": 0.03792415169660679,
+     "mc_se": 0.008533824962606995,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.03792415169660679,
+      "mc_se": 0.008533824962606995,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.059880239520958084,
+      "mc_se": 0.010600210561298009,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.9021956087824351,
+      "mc_se": 0.013271214499196578,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9620758483033932,
+     "mc_se": 0.008533824962606995,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9021956087824351,
+     "mc_se": 0.013271214499196578,
+     "reps": 501
+    },
+    "median_width90_in_delta": 1.9845350765732896,
+    "median_width95_in_delta": 2.3667067746925103,
+    "median_se": 0.01804821859588152
+   },
+   "perm": {
+    "true_in_delta": 0.0,
+    "detect": {
+     "rate": 0.04590818363273453,
+     "mc_se": 0.00935020811708967,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.04590818363273453,
+      "mc_se": 0.00935020811708967,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.16167664670658682,
+      "mc_se": 0.016447904125825148,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.7924151696606786,
+      "mc_se": 0.018119880710168366,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9540918163672655,
+     "mc_se": 0.009350208117089668,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9041916167664671,
+     "mc_se": 0.013149617826137452,
+     "reps": 501
+    },
+    "median_width90_in_delta": 1.8288092116547445,
+    "median_width95_in_delta": 2.180992012656677,
+    "median_se": 0.016631980362423
+   },
+   "plus": {
+    "true_in_delta": 1.0,
+    "detect": {
+     "rate": 0.36327345309381237,
+     "mc_se": 0.02148693384571284,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.36327345309381237,
+      "mc_se": 0.02148693384571284,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.015968063872255488,
+      "mc_se": 0.005600307378295528,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.6207584830339321,
+      "mc_se": 0.021677061322410287,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9540918163672655,
+     "mc_se": 0.009350208117089668,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9121756487025948,
+     "mc_se": 0.01264526250836176,
+     "reps": 501
+    },
+    "median_width90_in_delta": 1.9962931963294712,
+    "median_width95_in_delta": 2.3807292135060636,
+    "median_se": 0.018155152012247506,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 182
+    },
+    "type_m_empirical_median": 1.5290053091282287,
+    "type_m_empirical_mean_abs": 1.5630639489519316
+   },
+   "plus2": {
+    "true_in_delta": 2.0,
+    "detect": {
+     "rate": 0.9281437125748503,
+     "mc_se": 0.011537750361246818,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.9281437125748503,
+      "mc_se": 0.011537750361246818,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.0718562874251497,
+      "mc_se": 0.011537750361246817,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9560878243512974,
+     "mc_se": 0.009154244511255778,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9181636726546906,
+     "mc_se": 0.012246563970588245,
+     "reps": 501
+    },
+    "median_width90_in_delta": 1.987246343882697,
+    "median_width95_in_delta": 2.3699401641069495,
+    "median_se": 0.01807287603109125,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 465
+    },
+    "type_m_empirical_median": 1.0270504688613646,
+    "type_m_empirical_mean_abs": 1.0380457416145759
+   },
+   "stress": {
+    "true_in_delta": 0.0,
+    "detect": {
+     "rate": 0.047619047619047616,
+     "mc_se": 0.009485941343923759,
+     "reps": 504
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.047619047619047616,
+      "mc_se": 0.009485941343923759,
+      "reps": 504
+     },
+     "no change of practical size": {
+      "rate": 0.01984126984126984,
+      "mc_se": 0.006211802937859595,
+      "reps": 504
+     },
+     "inconclusive": {
+      "rate": 0.9325396825396826,
+      "mc_se": 0.01117229984321259,
+      "reps": 504
+     }
+    },
+    "cover95": {
+     "rate": 0.9523809523809523,
+     "mc_se": 0.009485941343923764,
+     "reps": 504
+    },
+    "cover90": {
+     "rate": 0.8968253968253969,
+     "mc_se": 0.013549556634400332,
+     "reps": 504
+    },
+    "median_width90_in_delta": 2.1651455718100205,
+    "median_width95_in_delta": 2.5820983229212384,
+    "median_se": 0.019690768398715676
+   },
+   "stress_plus": {
+    "true_in_delta": 1.0,
+    "detect": {
+     "rate": 0.3055555555555556,
+     "mc_se": 0.020518640287683295,
+     "reps": 504
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.3055555555555556,
+      "mc_se": 0.020518640287683295,
+      "reps": 504
+     },
+     "no change of practical size": {
+      "rate": 0.003968253968253968,
+      "mc_se": 0.002800406336976366,
+      "reps": 504
+     },
+     "inconclusive": {
+      "rate": 0.6904761904761905,
+      "mc_se": 0.020592359735772302,
+      "reps": 504
+     }
+    },
+    "cover95": {
+     "rate": 0.9603174603174603,
+     "mc_se": 0.00869544623193011,
+     "reps": 504
+    },
+    "cover90": {
+     "rate": 0.9126984126984127,
+     "mc_se": 0.012573594477623316,
+     "reps": 504
+    },
+    "median_width90_in_delta": 2.14953880069815,
+    "median_width95_in_delta": 2.563486078996925,
+    "median_se": 0.019548833685679876,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 154
+    },
+    "type_m_empirical_median": 1.6104315446760933,
+    "type_m_empirical_mean_abs": 1.6928272750350244
+   }
+  },
+  "analytic_at_stored_se": {
+   "alpha_0.05": {
+    "power_curve": [
+     {
+      "theta_in_delta": 0.0,
+      "power": 0.05000000000000006,
+      "mc_se": 6.206335383118183e-19
+     },
+     {
+      "theta_in_delta": 0.5,
+      "power": 0.13285740766490983,
+      "mc_se": 0.0008484267939472927
+     },
+     {
+      "theta_in_delta": 1.0,
+      "power": 0.3836414086321729,
+      "mc_se": 0.0031232588691910593
+     },
+     {
+      "theta_in_delta": 1.5,
+      "power": 0.6943825177455546,
+      "mc_se": 0.004221069931566108
+     },
+     {
+      "theta_in_delta": 2.0,
+      "power": 0.8983350098828035,
+      "mc_se": 0.0029077418881866325
+     }
+    ],
+    "mde80_median": 0.05068628582811613,
+    "type_s_m": {
+     "0.5x": {
+      "power": 0.1332700547956326,
+      "type_s": 0.02173543957684749,
+      "type_m": 2.991551765433779
+     },
+     "1.0x": {
+      "power": 0.38515817566300753,
+      "type_s": 0.0005710515388725136,
+      "type_m": 1.618137918605065
+     }
+    }
+   },
+   "strictest_0.0167": {
+    "power_curve": [
+     {
+      "theta_in_delta": 0.0,
+      "power": 0.016666666666666635,
+      "mc_se": 0.0
+     },
+     {
+      "theta_in_delta": 0.5,
+      "power": 0.060168103090989605,
+      "mc_se": 0.0004856061162001469
+     },
+     {
+      "theta_in_delta": 1.0,
+      "power": 0.23424180322747223,
+      "mc_se": 0.00252557225629401
+     },
+     {
+      "theta_in_delta": 1.5,
+      "power": 0.5347965919248713,
+      "mc_se": 0.004763922700716106
+     },
+     {
+      "theta_in_delta": 2.0,
+      "power": 0.8055454160292965,
+      "mc_se": 0.00436962332715239
+     }
+    ],
+    "mde80_median": 0.058608538014390914,
+    "type_s_m": {
+     "0.5x": {
+      "power": 0.06052100509032401,
+      "type_s": 0.011953148921706533,
+      "type_m": 3.437316936176976
+     },
+     "1.0x": {
+      "power": 0.2360796434022856,
+      "type_s": 0.0001843538547768557,
+      "type_m": 1.8125716903653537
+     }
+    }
+   },
+   "p_no_change_at_0": 0.06405398091977552
+  }
+ },
+ "rho": {
+  "empirical": {
+   "minus": {
+    "true_in_delta": -1.0,
+    "detect": {
+     "rate": 0.3073852295409182,
+     "mc_se": 0.020614296058754818,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.3073852295409182,
+      "mc_se": 0.020614296058754818,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.6926147704590818,
+      "mc_se": 0.020614296058754818,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9600798403193613,
+     "mc_se": 0.008746432467104444,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9181636726546906,
+     "mc_se": 0.012246563970588245,
+     "reps": 501
+    },
+    "median_width90_in_delta": 2.3041509169844057,
+    "median_width95_in_delta": 2.748033308812856,
+    "median_se": 0.02095095787539189,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 154
+    },
+    "type_m_empirical_median": 1.67159200080549,
+    "type_m_empirical_mean_abs": 1.7603701178553062
+   },
+   "minus2": {
+    "true_in_delta": -2.0,
+    "detect": {
+     "rate": 0.8043912175648703,
+     "mc_se": 0.017721846564267976,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.8043912175648703,
+      "mc_se": 0.017721846564267976,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.19560878243512975,
+      "mc_se": 0.01772184656426798,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9640718562874252,
+     "mc_se": 0.008314827220122242,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9201596806387226,
+     "mc_se": 0.012109434698354252,
+     "reps": 501
+    },
+    "median_width90_in_delta": 2.2786959013644768,
+    "median_width95_in_delta": 2.7176745201222845,
+    "median_se": 0.020719503001477402,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 403
+    },
+    "type_m_empirical_median": 1.078853376905681,
+    "type_m_empirical_mean_abs": 1.0989137865674394
+   },
+   "null": {
+    "true_in_delta": 0.0,
+    "detect": {
+     "rate": 0.04590818363273453,
+     "mc_se": 0.00935020811708967,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.04590818363273453,
+      "mc_se": 0.00935020811708967,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.9540918163672655,
+      "mc_se": 0.009350208117089668,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9540918163672655,
+     "mc_se": 0.009350208117089668,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9101796407185628,
+     "mc_se": 0.012774152290719272,
+     "reps": 501
+    },
+    "median_width90_in_delta": 2.3029499090223715,
+    "median_width95_in_delta": 2.746600933068936,
+    "median_se": 0.020940037467776607
+   },
+   "perm": {
+    "true_in_delta": 0.0,
+    "detect": {
+     "rate": 0.043912175648702596,
+     "mc_se": 0.009154244511255773,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.043912175648702596,
+      "mc_se": 0.009154244511255773,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.033932135728542916,
+      "mc_se": 0.008088920232381678,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.9221556886227545,
+      "mc_se": 0.011970070340602759,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9560878243512974,
+     "mc_se": 0.009154244511255778,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9241516966067864,
+     "mc_se": 0.01182839189499258,
+     "reps": 501
+    },
+    "median_width90_in_delta": 2.0721692058974694,
+    "median_width95_in_delta": 2.4713615576687813,
+    "median_se": 0.018841617284453233
+   },
+   "plus": {
+    "true_in_delta": 1.0,
+    "detect": {
+     "rate": 0.25149700598802394,
+     "mc_se": 0.019384040906128594,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.25149700598802394,
+      "mc_se": 0.019384040906128594,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.001996007984031936,
+      "mc_se": 0.001994014965078577,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.7465069860279441,
+      "mc_se": 0.01943484461754767,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9540918163672655,
+     "mc_se": 0.009350208117089668,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9121756487025948,
+     "mc_se": 0.01264526250836176,
+     "reps": 501
+    },
+    "median_width90_in_delta": 2.282872001003578,
+    "median_width95_in_delta": 2.7226551230960645,
+    "median_se": 0.02075747503142445,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 126
+    },
+    "type_m_empirical_median": 1.734475892570086,
+    "type_m_empirical_mean_abs": 1.7883631746783282
+   },
+   "plus2": {
+    "true_in_delta": 2.0,
+    "detect": {
+     "rate": 0.812375249500998,
+     "mc_se": 0.01744233175708254,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.812375249500998,
+      "mc_se": 0.01744233175708254,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.18762475049900199,
+      "mc_se": 0.017442331757082544,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9620758483033932,
+     "mc_se": 0.008533824962606995,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9041916167664671,
+     "mc_se": 0.013149617826137452,
+     "reps": 501
+    },
+    "median_width90_in_delta": 2.285951381891588,
+    "median_width95_in_delta": 2.72632773029744,
+    "median_se": 0.02078547492448328,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 407
+    },
+    "type_m_empirical_median": 1.0585246839111835,
+    "type_m_empirical_mean_abs": 1.087472952139105
+   },
+   "stress": {
+    "true_in_delta": 0.0,
+    "detect": {
+     "rate": 0.02976190476190476,
+     "mc_se": 0.007569274485956113,
+     "reps": 504
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.02976190476190476,
+      "mc_se": 0.007569274485956113,
+      "reps": 504
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 504
+     },
+     "inconclusive": {
+      "rate": 0.9702380952380952,
+      "mc_se": 0.007569274485956114,
+      "reps": 504
+     }
+    },
+    "cover95": {
+     "rate": 0.9702380952380952,
+     "mc_se": 0.007569274485956114,
+     "reps": 504
+    },
+    "cover90": {
+     "rate": 0.9246031746031746,
+     "mc_se": 0.011760856527638723,
+     "reps": 504
+    },
+    "median_width90_in_delta": 2.4689402840613552,
+    "median_width95_in_delta": 2.94456846904373,
+    "median_se": 0.0224493384990275
+   },
+   "stress_plus": {
+    "true_in_delta": 1.0,
+    "detect": {
+     "rate": 0.25793650793650796,
+     "mc_se": 0.019487748787319535,
+     "reps": 504
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.25793650793650796,
+      "mc_se": 0.019487748787319535,
+      "reps": 504
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 504
+     },
+     "inconclusive": {
+      "rate": 0.7420634920634921,
+      "mc_se": 0.019487748787319535,
+      "reps": 504
+     }
+    },
+    "cover95": {
+     "rate": 0.9761904761904762,
+     "mc_se": 0.006790900538951783,
+     "reps": 504
+    },
+    "cover90": {
+     "rate": 0.9246031746031746,
+     "mc_se": 0.011760856527638723,
+     "reps": 504
+    },
+    "median_width90_in_delta": 2.476639876223109,
+    "median_width95_in_delta": 2.9537513465925964,
+    "median_se": 0.022519348596825143,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 130
+    },
+    "type_m_empirical_median": 1.751037998000658,
+    "type_m_empirical_mean_abs": 1.8358091656221496
+   }
+  },
+  "analytic_at_stored_se": {
+   "alpha_0.05": {
+    "power_curve": [
+     {
+      "theta_in_delta": 0.0,
+      "power": 0.05000000000000006,
+      "mc_se": 6.206335383118183e-19
+     },
+     {
+      "theta_in_delta": 0.5,
+      "power": 0.11123486036920832,
+      "mc_se": 0.0006062104074245744
+     },
+     {
+      "theta_in_delta": 1.0,
+      "power": 0.301220538244419,
+      "mc_se": 0.002393985796311703
+     },
+     {
+      "theta_in_delta": 1.5,
+      "power": 0.5724424788396997,
+      "mc_se": 0.003991568878459586
+     },
+     {
+      "theta_in_delta": 2.0,
+      "power": 0.8057667357434735,
+      "mc_se": 0.0037246380308857447
+     }
+    ],
+    "mde80_median": 0.05880761686836972,
+    "type_s_m": {
+     "0.5x": {
+      "power": 0.11153905813740625,
+      "type_s": 0.03557221599312022,
+      "type_m": 3.4326289524064024
+     },
+     "1.0x": {
+      "power": 0.30242118398756385,
+      "type_s": 0.0015180028013121714,
+      "type_m": 1.8280428150377916
+     }
+    }
+   },
+   "strictest_0.0167": {
+    "power_curve": [
+     {
+      "theta_in_delta": 0.0,
+      "power": 0.016666666666666635,
+      "mc_se": 0.0
+     },
+     {
+      "theta_in_delta": 0.5,
+      "power": 0.048039504174395,
+      "mc_se": 0.0003324007179271628
+     },
+     {
+      "theta_in_delta": 1.0,
+      "power": 0.17047897183642854,
+      "mc_se": 0.0017548800428628167
+     },
+     {
+      "theta_in_delta": 1.5,
+      "power": 0.4041543992109257,
+      "mc_se": 0.003940338214266351
+     },
+     {
+      "theta_in_delta": 2.0,
+      "power": 0.6717670660478797,
+      "mc_se": 0.004818256946082791
+     }
+    ],
+    "mde80_median": 0.06799923080696178,
+    "type_s_m": {
+     "0.5x": {
+      "power": 0.04828880023446933,
+      "type_s": 0.02123539557631884,
+      "type_m": 3.9558628252758608
+     },
+     "1.0x": {
+      "power": 0.17179708393762758,
+      "type_s": 0.0005595263443202228,
+      "type_m": 2.063636894880618
+     }
+    }
+   },
+   "p_no_change_at_0": 0.004625094606724333
+  }
+ },
+ "long_spell": {
+  "empirical": {
+   "minus": {
+    "true_in_delta": -1.0,
+    "detect": {
+     "rate": 0.16766467065868262,
+     "mc_se": 0.01668979805225773,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.16766467065868262,
+      "mc_se": 0.01668979805225773,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.8323353293413174,
+      "mc_se": 0.01668979805225773,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9620758483033932,
+     "mc_se": 0.008533824962606995,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9201596806387226,
+     "mc_se": 0.012109434698354252,
+     "reps": 501
+    },
+    "median_width90_in_delta": 3.1599513282453837,
+    "median_width95_in_delta": 3.7690542870603894,
+    "median_se": 0.028723693094649318,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 84
+    },
+    "type_m_empirical_median": 2.2675552276416084,
+    "type_m_empirical_mean_abs": 2.3452517597392153
+   },
+   "minus2": {
+    "true_in_delta": -2.0,
+    "detect": {
+     "rate": 0.564870259481038,
+     "mc_se": 0.0221495483900228,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.564870259481038,
+      "mc_se": 0.0221495483900228,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.4351297405189621,
+      "mc_se": 0.022149548390022804,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9580838323353293,
+     "mc_se": 0.00895310498810885,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9161676646706587,
+     "mc_se": 0.012381532420302035,
+     "reps": 501
+    },
+    "median_width90_in_delta": 3.171222190830613,
+    "median_width95_in_delta": 3.7824976880919228,
+    "median_se": 0.028826144292209338,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 283
+    },
+    "type_m_empirical_median": 1.2591912364642206,
+    "type_m_empirical_mean_abs": 1.3122079589710722
+   },
+   "null": {
+    "true_in_delta": 0.0,
+    "detect": {
+     "rate": 0.02594810379241517,
+     "mc_se": 0.007102724970036955,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.02594810379241517,
+      "mc_se": 0.007102724970036955,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.9740518962075848,
+      "mc_se": 0.007102724970036958,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9740518962075848,
+     "mc_se": 0.007102724970036958,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9341317365269461,
+     "mc_se": 0.011082131717021307,
+     "reps": 501
+    },
+    "median_width90_in_delta": 3.156151827348943,
+    "median_width95_in_delta": 3.7645224055043625,
+    "median_se": 0.02868915594950829
+   },
+   "perm": {
+    "true_in_delta": 0.0,
+    "detect": {
+     "rate": 0.0499001996007984,
+     "mc_se": 0.009727850595418508,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.0499001996007984,
+      "mc_se": 0.009727850595418508,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.9500998003992016,
+      "mc_se": 0.009727850595418506,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9500998003992016,
+     "mc_se": 0.009727850595418506,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9121756487025948,
+     "mc_se": 0.01264526250836176,
+     "reps": 501
+    },
+    "median_width90_in_delta": 2.851146145895299,
+    "median_width95_in_delta": 3.4007247226144304,
+    "median_se": 0.025916679833218395
+   },
+   "plus": {
+    "true_in_delta": 1.0,
+    "detect": {
+     "rate": 0.1656686626746507,
+     "mc_se": 0.016610036938859183,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.1656686626746507,
+      "mc_se": 0.016610036938859183,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.8343313373253493,
+      "mc_se": 0.016610036938859183,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9560878243512974,
+     "mc_se": 0.009154244511255778,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9301397205588823,
+     "mc_se": 0.01138860136771973,
+     "reps": 501
+    },
+    "median_width90_in_delta": 3.136605797723823,
+    "median_width95_in_delta": 3.7412087404820356,
+    "median_se": 0.02851148417616404,
+    "type_s_empirical": {
+     "rate": 0.012048192771084338,
+     "mc_se": 0.011975393356738475,
+     "reps": 83
+    },
+    "type_m_empirical_median": 2.0464806731962297,
+    "type_m_empirical_mean_abs": 2.1805766210113773
+   },
+   "plus2": {
+    "true_in_delta": 2.0,
+    "detect": {
+     "rate": 0.5588822355289421,
+     "mc_se": 0.022182912375864398,
+     "reps": 501
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.5588822355289421,
+      "mc_se": 0.022182912375864398,
+      "reps": 501
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 501
+     },
+     "inconclusive": {
+      "rate": 0.4411177644710579,
+      "mc_se": 0.022182912375864398,
+      "reps": 501
+     }
+    },
+    "cover95": {
+     "rate": 0.9520958083832335,
+     "mc_se": 0.009541314726556234,
+     "reps": 501
+    },
+    "cover90": {
+     "rate": 0.9221556886227545,
+     "mc_se": 0.011970070340602759,
+     "reps": 501
+    },
+    "median_width90_in_delta": 3.10575844225544,
+    "median_width95_in_delta": 3.7044153391617876,
+    "median_se": 0.028231084296793944,
+    "type_s_empirical": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "reps": 280
+    },
+    "type_m_empirical_median": 1.235256631405794,
+    "type_m_empirical_mean_abs": 1.2855737957646067
+   },
+   "stress": {
+    "true_in_delta": 0.0,
+    "detect": {
+     "rate": 0.03968253968253968,
+     "mc_se": 0.008695446231930113,
+     "reps": 504
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.03968253968253968,
+      "mc_se": 0.008695446231930113,
+      "reps": 504
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 504
+     },
+     "inconclusive": {
+      "rate": 0.9603174603174603,
+      "mc_se": 0.00869544623193011,
+      "reps": 504
+     }
+    },
+    "cover95": {
+     "rate": 0.9603174603174603,
+     "mc_se": 0.00869544623193011,
+     "reps": 504
+    },
+    "cover90": {
+     "rate": 0.9265873015873016,
+     "mc_se": 0.011617521841555411,
+     "reps": 504
+    },
+    "median_width90_in_delta": 3.283698769129399,
+    "median_width95_in_delta": 3.916654922047268,
+    "median_se": 0.02984854697496981
+   },
+   "stress_plus": {
+    "true_in_delta": 1.0,
+    "detect": {
+     "rate": 0.13095238095238096,
+     "mc_se": 0.015026686240010509,
+     "reps": 504
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.13095238095238096,
+      "mc_se": 0.015026686240010509,
+      "reps": 504
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "reps": 504
+     },
+     "inconclusive": {
+      "rate": 0.8690476190476191,
+      "mc_se": 0.015026686240010507,
+      "reps": 504
+     }
+    },
+    "cover95": {
+     "rate": 0.9662698412698413,
+     "mc_se": 0.008041612400778787,
+     "reps": 504
+    },
+    "cover90": {
+     "rate": 0.9305555555555556,
+     "mc_se": 0.01132334237319043,
+     "reps": 504
+    },
+    "median_width90_in_delta": 3.2933448725529457,
+    "median_width95_in_delta": 3.9281603801019447,
+    "median_se": 0.029936229247737936,
+    "type_s_empirical": {
+     "rate": 0.015151515151515152,
+     "mc_se": 0.015036292831784037,
+     "reps": 66
+    },
+    "type_m_empirical_median": 2.290317891148103,
+    "type_m_empirical_mean_abs": 2.351224657492726
+   }
+  },
+  "analytic_at_stored_se": {
+   "alpha_0.05": {
+    "power_curve": [
+     {
+      "theta_in_delta": 0.0,
+      "power": 0.05000000000000006,
+      "mc_se": 6.206335383118183e-19
+     },
+     {
+      "theta_in_delta": 0.5,
+      "power": 0.08214655946268,
+      "mc_se": 0.00033349740658760975
+     },
+     {
+      "theta_in_delta": 1.0,
+      "power": 0.18273857336616417,
+      "mc_se": 0.001385113530986527
+     },
+     {
+      "theta_in_delta": 1.5,
+      "power": 0.34881095296230763,
+      "mc_se": 0.0028981971176277603
+     },
+     {
+      "theta_in_delta": 2.0,
+      "power": 0.5488644958545621,
+      "mc_se": 0.004030865337074603
+     }
+    ],
+    "mde80_median": 0.08057009897674898,
+    "type_s_m": {
+     "0.5x": {
+      "power": 0.08230502673315493,
+      "type_s": 0.08191941483367743,
+      "type_m": 4.643626190236821
+     },
+     "1.0x": {
+      "power": 0.1833979114020317,
+      "type_s": 0.008431997212511233,
+      "type_m": 2.4198613013434063
+     }
+    }
+   },
+   "strictest_0.0167": {
+    "power_curve": [
+     {
+      "theta_in_delta": 0.0,
+      "power": 0.016666666666666635,
+      "mc_se": 0.0
+     },
+     {
+      "theta_in_delta": 0.5,
+      "power": 0.03257103200886791,
+      "mc_se": 0.0001722231539032851
+     },
+     {
+      "theta_in_delta": 1.0,
+      "power": 0.09002576626711176,
+      "mc_se": 0.0008705670312758348
+     },
+     {
+      "theta_in_delta": 1.5,
+      "power": 0.20662577900683782,
+      "mc_se": 0.0022768846162273325
+     },
+     {
+      "theta_in_delta": 2.0,
+      "power": 0.38125011759473953,
+      "mc_se": 0.003930340316485252
+     }
+    ],
+    "mde80_median": 0.09316318273406689,
+    "type_s_m": {
+     "0.5x": {
+      "power": 0.03269292748718951,
+      "type_s": 0.05685705716529165,
+      "type_m": 5.377441562901197
+     },
+     "1.0x": {
+      "power": 0.09064031226344907,
+      "type_s": 0.003980884769827612,
+      "type_m": 2.7641291990997447
+     }
+    }
+   },
+   "p_no_change_at_0": 0.0
+  }
+ },
+ "not_computable_from_stored_outputs": {
+  "empirical power at 1/2 Delta and 3/2 Delta": "no scenario was run there; the analytic curve at the stored SEs is given instead",
+  "Romano-Wolf detection per replication": "not run in the dry run; raw p < 0.05 is stored",
+  "family power (rule 9.6)": "H3 (long spell) was simulated in separate replications (seeds 21-23) from H1 and H2 (seeds 11-13), so no replication holds all three; and Romano-Wolf was not run per replication",
+  "stress power on the real layout (rule 9.5, second part)": "the dry run used the real layout already; rule 10.2 below gives the power at the real SEs",
+  "acceleration (kappa)": "one simulated replication only (report_simulated.json)",
+  "forecasts (rule 9.7)": "not applicable"
+ }
+}

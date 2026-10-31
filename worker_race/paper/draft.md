@@ -15,7 +15,9 @@ Every number below is read from the committed outputs of the preregistered analy
 for the author-approved corrections run, RESULTS.md, METHODS.md, FIGURES.md) and the frozen
 preregistration (`preregistration/p3_worker_race.md`, tag `prereg-p3-v1`). Appendix M also reads
 the dry-run outputs (`analysis/dryrun/`), the simulated-data test files, the decision log and the
-commit history, each cited where used. Nothing was re-estimated for this draft. Units are percentage points (pp) per standard deviation (sd) of the
+commit history, each cited where used. Nothing was re-estimated for this draft. The power report
+added after the freeze (the last part of section 9 and Appendix M.10) reads `analysis/power/`,
+which is computed from the stored dry-run replications and the stored standard errors only. Units are percentage points (pp) per standard deviation (sd) of the
 lost occupation's AI exposure unless stated.
 
 ---
@@ -31,8 +33,9 @@ re-employed at survey is −1.5 pp (95% CI −5.0 to +1.9), in the share re-empl
 their lost real weekly wage −1.1 pp (−5.2 to +3.0), and in the share with a jobless spell over 26
 weeks +1.5 pp (−3.2 to +6.1); Romano–Wolf p-values are 0.67–0.70. All three are *inconclusive*
 under the preregistered rule: each interval contains zero and also reaches past the preregistered
-margin of ±3 pp. The design could detect changes of about 5–9 pp with 80% power, so the data rule
-out large changes in either direction but cannot tell a 3 pp worsening from none. The
+margin of ±3 pp. The design could detect changes of about 5–9 pp with 80% power (5–7 pp at the
+precision the data delivered), so the data rule out large changes in either direction but cannot
+tell a 3 pp worsening from none. The
 acceleration test (does the gap widen from one post-2022 loss cohort to the next?) is likewise
 uninformative relative to ±3 pp per year. Robustness checks, alternative O\*NET-based exposure
 measures, heterogeneity by age, education, sex and tenure, earnings quantiles and hazard models
@@ -138,7 +141,9 @@ hashes), the simulation settings (data-generating processes, replications, seeds
 every scenario and candidate, passed or failed, with Monte Carlo spreads and run times; the first
 dry run with the original H3 and why that H3 was replaced; the power calculation; the approaches
 dropped; what the dry run did not catch; the simulated-data tests behind the two exploratory
-checks of section 6.2; and a list of what the rule asks for but the repository does not record.
+checks of section 6.2; a list of what the rule asks for but the repository does not record; and
+(M.10, added after the freeze and supplementary) the power report that the program's later rules
+require, computed from the stored dry-run replications and the real standard errors.
 
 ---
 
@@ -973,7 +978,8 @@ frozen number or label changed.
 
 ## 8. Limitations
 
-- **Power.** The design has 17–38% power at Δ = 3 pp and MDEs of 5–9 pp per sd (section 3.3). It
+- **Power.** The design has 17–38% power at Δ = 3 pp and MDEs of 5–9 pp per sd (section 3.3); at
+  the precision the data delivered, 25–40% and 5.0–6.6 pp (section 9, added after the freeze). It
   can rule out large changes; it cannot distinguish a change of Δ from none. Every confirmatory
   result is *inconclusive*, as the preregistration said a true null usually would be. The
   acceleration test has MDEs of 5–16 pp per loss year and rests, for long spells, on two cohorts.
@@ -1044,7 +1050,9 @@ post-2022 penalty larger than about 5 pp per sd in re-employment and ρ, and lar
 in long spells (95%); they rule out an advantage larger than about 2–3 pp in re-employment and ρ.
 A worsening of Δ is inside every interval. The point estimates lean toward slightly worse
 outcomes for the exposed, but a lean that size is what sampling noise produces routinely at these
-SEs.
+SEs. Set against what the study could detect (the last part of this section), the three
+*inconclusive* labels are what a change of Δ or less would usually produce here: at the precision
+the data delivered, a true change of 3 pp per sd would have been flagged in only 25–40% of samples.
 
 *Agrees and differs.* The aggregate DWS shows a large fall in earnings recovery between the
 January 2024 and January 2026 waves: about 49% of re-employed full-time workers earned as much as
@@ -1074,7 +1082,10 @@ the age differences are descriptive and the joint age test gives p 0.81 for ρ.
 cohort to the next, and they cannot exclude widening of Δ per year in ρ or long spells; only κ for
 re-employment has a 90% interval inside ±3 pp per year, and κ − λ does not. Program decision A11
 framed this as the test of whether capability compounds faster than workers adjust. Three cohorts
-observed one to three years after loss are not enough to answer it; the next DWS waves are.
+observed one to three years after loss are not enough to answer it; the next DWS waves are. At the
+precision achieved, the test could pick up a widening of about 4.5 pp per loss year in
+re-employment or ρ, but in long spells only one of about 14 pp per year (the last part of this
+section).
 
 **Where workers go back to (secondary, corrections run).** The clearest secondary pattern is the
 competing-risks result: after 2022, more exposed displaced workers who found work did so more
@@ -1124,6 +1135,88 @@ program's revisit policy with its fixed number of looks) would narrow the interv
 acceleration test more than three cohorts; a design with administrative earnings would remove the
 selection problem the bounds show to be large. Both are outside this preregistration.
 
+### What size of change could this study have detected?
+
+*Added after the freeze; supplementary.* The program adopted its power rules (econometric
+standards, rules 9 and 10) on 2026-10-29, four days after the frozen run, so this part changes no
+estimate, interval or label (docs/decisions.md, 2026-10-31). Every power number below comes from a
+standard error, from the dry run or from the real data, and never from a point estimate: power
+computed at the estimate itself ("observed power") is not reported, because it adds nothing to the
+p-value. Appendix M.10 has the tables, and Figure 6 the curves.
+
+The study could detect changes of about 5 to 7 pp per sd of exposure, not changes of 3. From the
+real standard errors alone, a two-sided test at 5% would have caught a true post-2022 change, four
+times in five, if it were at least 5.0 pp in re-employment, 5.9 pp in keeping pace (ρ) and 6.6 pp
+in long spells: 1.65, 1.96 and 2.21 times the margin Δ. That ignores the Romano–Wolf adjustment of
+the test of record; at its strictest step (5%/3) the thresholds are 5.7, 6.8 and 7.7 pp. A true change of
+exactly Δ would have been flagged in 40%, 30% and 25% of samples at 5% per test, and in 24%, 17%
+and 13% at the strictest step. A true change of 2Δ would have been flagged in 92%, 82% and 72%. So
+the three *inconclusive* labels do not mean that the gap held still. They mean that a change of about
+5–7 pp or more would probably have been flagged, while a change of 3 pp could easily have been
+missed; the 90% confidence intervals already say the same directly.
+
+The other label, *no change of practical size*, was out of reach. It needs the whole 90%
+confidence interval inside ±3 pp, a zone 2Δ wide, and the real 90% intervals are 1.94Δ, 2.30Δ and
+2.59Δ wide. Even if the true change were exactly zero, re-employment would have earned that label
+in about 4% of samples, and ρ and long spells never. To make the label likely (80%) under a true
+zero, each standard error would have to be about 1.0 pp. If the variance falls in proportion to
+1/N (an approximation), that takes roughly 3, 4 and 5 times as many displaced workers, spread
+across periods and occupations like the current sample. Later DWS waves add only post-2022 losses, so they cannot get there on their own: the program's revisit
+policy finds the label "not reachable" at the 2028 look as well (docs/revisit_policy.md).
+
+The data were a little more precise than the frozen design assumed. The dry run's simulated
+standard errors were 1.83, 2.12 and 2.91 pp, against 1.76, 2.09 and 2.36 pp in the real data, so
+the achieved MDEs sit at or below the preregistered 5.1–5.4, 5.9–6.2 and 8.2–8.9 pp. The gain is
+largest for long spells, where the simulated outcome was noisier than the real one.
+
+A result that clears the bar at this precision tends to overstate the truth. If the true change
+were Δ, the estimates that reached p < 0.05 would on average be 1.6, 1.8 and 2.0 times too large
+(the exaggeration ratio of Gelman and Carlin 2014, from the real standard errors), and the dry run
+gives the same picture (median ratios of 1.5, 1.7 and 2.1–2.3 among its detections at ±Δ). The risk of
+a detected estimate having the wrong sign is small at Δ (under 1%) and grows to 2–5% at ½Δ. This
+is a general caution for any estimate in this paper that stands out at this precision, secondary
+ones included.
+
+*Agrees and differs.* Ioannidis, Stanley and Doucouliagos (2017) survey 159 empirical economics
+literatures and find a median statistical power of 18% or less, with significant results
+"typically" exaggerated by a factor of two. Our power at Δ, 25–40%, is above that median but far
+from the conventional 80%, and our exaggeration ratios at Δ (1.6–2.0) agree with their factor of
+two. The yardsticks differ: they measure power against a meta-analytic estimate of the true
+effect in each literature, while ours is set against a margin fixed before any outcome was seen.
+
+The secondary tests have the same limits, and some much tighter ones. The acceleration test (κ,
+Benjamini–Hochberg family at 10%) could detect a widening of 4.4 pp per loss year in
+re-employment and 4.6 pp in ρ (1.47Δ and 1.53Δ per year), but only one of 13.6 pp in long spells
+(4.5Δ), which rest on two post-2022 cohorts; κ − λ, the contrast the preregistration reads, needs 4.9, 5.1 and
+13.3 pp. Among the four secondary outcomes, the MDEs at 10% per test are 7.4 log points for log
+replacement, 5.5 pp for full-time re-employment, 4.2 pp for returning to the same occupation and
+1.5 weeks for weeks without work; the preregistration gives these outcomes no margin. Within the
+nine heterogeneity groups the MDEs run from 5.2 to 12.8 pp in re-employment, 6.1 to 14.0 pp in ρ
+and 10.2 to 29.8 pp in long spells. The largest group estimate, −6.6 pp in ρ for ages 20–34,
+lies well below that group's MDE of 10.4 pp: the group could reliably detect only changes about
+1.6 times as large. For the eight other Eloundou-rubric, AIOE and SML exposure measures, the MDEs are 3.9–4.9 pp per sd
+of the measure in re-employment, 4.5–5.3 pp in ρ and 6.0–9.5 pp in long spells.
+
+Three further checks of the same rule would use the real outcomes again: planting an effect of
+known size in the real data to see how often the frozen method recovers it, placebo tests that
+give a false-alarm rate in the data's own noise, and bounds on how large a departure from parallel
+trends would overturn a finding. Each needs design choices made after the results were seen, so
+none was run. A proposal with options is in `analysis/rule10_proposal.md` for the author's
+decision. Until then, the frozen placebo checks and the Rambachan–Roth intervals of section 4.1
+stand as reported.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/p3_power-dark.png">
+  <img alt="Figure 6. Probability of detecting a true post-2022 change, by size, from the real standard errors, with the dry run's detection rates" src="../figures/p3_power-light.png" width="800">
+</picture>
+
+*Figure 6 (`p3_power`; added after the freeze, supplementary).* Probability that the two-sided
+test flags a true change of a given size, from each confirmatory estimate's real CR3 standard error
+and t(G − 1); strong line at 5% per test, faint line at 5%/3, the strictest Romano–Wolf step.
+Circles: share of the stored dry-run replications with p < 0.05 at true changes of 0, ±Δ and ±2Δ,
+with 95% Monte Carlo intervals; their standard errors were simulated. Dashed line: 80%; vertical
+line: MDE. Grey: changes smaller than Δ = 3 pp.
+
 ---
 
 ## 10. Conclusion
@@ -1168,6 +1261,7 @@ docs/research_notes. Items marked [cite?] still need checking, with the reason g
 - Fine, Jason P., and Robert J. Gray (1999). A proportional hazards model for the subdistribution of a competing risk. *Journal of the American Statistical Association* 94(446): 496–509. doi:10.1080/01621459.1999.10474144
 - Firpo, Sergio, Nicole M. Fortin, and Thomas Lemieux (2009). Unconditional quantile regressions. *Econometrica* 77(3): 953–973. doi:10.3982/ECTA6822
 - Gathmann, Christina, and Uta Schönberg (2010). How general is human capital? A task-based approach. *Journal of Labor Economics* 28(1): 1–49. doi:10.1086/649786
+- Gelman, Andrew, and John Carlin (2014). Beyond power calculations: assessing type S (sign) and type M (magnitude) errors. *Perspectives on Psychological Science* 9(6): 641–651. doi:10.1177/1745691614551642 <!-- added 2026-10-31 (post-freeze power report); checked on Crossref -->
 - Gillen, Ben, Erik Snowberg, and Leeat Yariv (2019). Experimenting with measurement error: techniques with applications to the Caltech Cohort Study. *Journal of Political Economy* 127(4): 1826–1863. doi:10.1086/701681
 - Gimbel, Martha, Molly Kinder, Joshua Kendall, and Maddie Lee (2025). Evaluating the impact of AI on the labor market: current state of affairs. The Budget Lab at Yale, 1 October 2025.
 - Guo, Angela W., Pawel M. Krolikowski, and Meifeng Yang (2023). Job loss consequences and the pandemic recession. Federal Reserve Bank of Cleveland *Economic Commentary* 2023-02, 3 February 2023. doi:10.26509/frbc-ec-202302 <!-- added (author decision 2026-10-28, follow-up search) -->
@@ -1175,6 +1269,7 @@ docs/research_notes. Items marked [cite?] still need checking, with the reason g
 - Hyman, Benjamin G., Benjamin Lahey, Karen Ni, and Laura Pilossoph (2025). How retrainable are AI-exposed workers? NBER WP 34174, August 2025, revised August 2026. <!-- citation fix (author decision 2026-10-28, prior-art audit) -->
 - Hyman, Benjamin, Till von Wachter, Roozbeh Moghadam, and Swapnil Motghare. AI and the future of work: the labor market impacts of AI. California Policy Lab research project; results "Forthcoming" (project page read 2026-10-28): https://capolicylab.org/topics/labor/ai-and-the-future-of-work-the-labor-market-impacts-of-ai/ <!-- added (author decision 2026-10-28, follow-up search) -->
 - Imbens, Guido W., and Charles F. Manski (2004). Confidence intervals for partially identified parameters. *Econometrica* 72(6): 1845–1857. doi:10.1111/j.1468-0262.2004.00555.x
+- Ioannidis, John P. A., T. D. Stanley, and Hristos Doucouliagos (2017). The power of bias in economics research. *Economic Journal* 127(605): F236–F265. doi:10.1111/ecoj.12461 <!-- added 2026-10-31 (post-freeze power report); checked on Crossref, abstract on OpenAlex -->
 - Jacobson, Louis S., Robert J. LaLonde, and Daniel G. Sullivan (1993). Earnings losses of displaced workers. *American Economic Review* 83(4): 685–709.
 - Kambourov, Gueorgui, and Iourii Manovskii (2009). Occupational specificity of human capital. *International Economic Review* 50(1): 63–115. doi:10.1111/j.1468-2354.2008.00524.x
 - Kane, Thomas J., Cecilia Elena Rouse, and Douglas Staiger (1999). Estimating returns to schooling when schooling is misreported. NBER WP 7235. doi:10.3386/w7235
@@ -1300,7 +1395,8 @@ section 1). The guarded loader refuses outcome columns without the tag (METHODS.
 was done so that the findings could not steer the methods. Sections M.6 to M.8 cover what came after
 the real data were seen; each is labelled.
 
-This appendix copies numbers from the files cited; nothing in it was re-estimated or recomputed.
+This appendix copies numbers from the files cited; nothing in it was re-estimated or recomputed,
+except M.10 (added after the freeze), which computes power from stored outputs as it describes.
 Paths are relative to the repository root; `analysis/` is `papers/p3_worker_race/analysis/`. Commit
 times are as git records them (−0700 unless marked Z for UTC). Raw outputs: `analysis/dryrun/`
 (README.md, `mc_summary.csv`, `mde.csv`, `report_simulated.json`) and METHODS.md sections 13, 15
@@ -1616,6 +1712,109 @@ The rule asks for these; the repository does not record them:
   (M.7, M.8), and the numbers behind the finding that contribution shares miss influence through
   the fits;
 - how the κ MDEs were computed (no committed function).
+
+### M.10 Power report added after the freeze (supplementary)
+
+**Status.** Post-freeze and supplementary: rules 9 and 10 of the econometric standards (author
+decisions of 2026-10-29) were adopted four days after the frozen run, and this report was computed
+on 2026-10-31 (docs/decisions.md, "Paper 3 power discussion"). It changes no estimate, interval,
+label, design or code of the analysis, and no new simulation was run. Code:
+`ailabor.analysis.p3_power` (METHODS.md section 20), with simulated-data tests in
+`tests/estimators/test_p3_power.py`; outputs `analysis/power/rule9_from_dryrun.json` and
+`analysis/power/rule10_achieved_power.yaml`; figure `p3_power` (Figure 6). It also supplies two
+items M.9 lists as unrecorded: Monte Carlo SEs of the pre-freeze rejection and label rates
+(computed now from the stored replications), and a committed function for κ's MDE (from the real
+SE, not the design one).
+
+**Rule 9, from the stored dry-run replications.** The inputs are the per-replication files that the
+dry run wrote before the freeze (501 replications per scenario; 504 under stress) and the late −2Δ
+run (501). Detection means raw p < 0.05, as stored: the dry run did not run Romano–Wolf in each
+replication. Points marked "analytic" are not simulated. They average the closed-form power of the
+t-test over the standard errors of the 501 null replications, with t(397) as in the dry run.
+
+*Table M10.1. Detection rate by true change (Monte Carlo SE in brackets, pp).*
+
+| Outcome | 0 | ½Δ (analytic) | +Δ / −Δ | 1½Δ (analytic) | +2Δ / −2Δ | MDE at 80%: design (analytic) |
+|---|---|---|---|---|---|---|
+| Employed at survey | 3.8% (0.9) | 13% | 36% / 38% (2.1–2.2) | 69% | 93% / 92% (1.2) | 5.1 pp (5.1) |
+| Kept pace (ρ) | 4.6% (0.9) | 11% | 25% / 31% (1.9–2.1) | 57% | 81% / 80% (1.7–1.8) | 5.9 pp (5.9) |
+| Long jobless spell | 2.6% (0.7) | 8% | 17% / 17% (1.7) | 35% | 56% / 56% (2.2) | 8.2 pp (8.1) |
+
+At the strictest Romano–Wolf step (5%/3) the analytic curve gives 23%, 17% and 9% at Δ and MDEs of
+5.9, 6.8 and 9.3 pp.
+
+*Table M10.2. Labels, wrong sign, exaggeration and interval width in the dry run.*
+
+| Outcome | *No change of practical size* at 0 (equivalence power) | *Inconclusive* at 0 / ±Δ / ±2Δ | Wrong sign among detections at ±Δ | Median exaggeration among detections at ±Δ | ½Δ, analytic: wrong sign; mean exaggeration | Median 90% / 95% interval width (coverage) | Detection at +Δ under stress |
+|---|---|---|---|---|---|---|---|
+| Employed | 6.0% | 90% / 61–62% / 7–8% | 0 of 370 | 1.5 | 2.2%; 3.0 | 1.98Δ / 2.37Δ (90%, 96%) | 31% (2.1) |
+| ρ | 0% | 95% / 69–75% / 19–20% | 0 of 280 | 1.7 | 3.6%; 3.4 | 2.30Δ / 2.75Δ (91%, 95%) | 26% (1.9) |
+| Long spell | 0% | 97% / 83% / 44% | 1 of 167 (0.6%) | 2.1–2.3 | 8.2%; 4.6 | 3.16Δ / 3.76Δ (93%, 97%) | 13% (1.5) |
+
+*No change of practical size* was reached in at most 2% of runs at ±Δ and never at ±2Δ; the rest
+of each row is *change detected* (raw p). Widths and coverage are from the null scenario. Under the
+other planted scenarios the median widths differ from these by at most 0.05Δ; they are up to 0.19Δ
+wider under stress and up to 0.31Δ narrower with permuted exposure.
+
+*Not computable from the stored outputs:* empirical detection at ½Δ and 1½Δ (no scenario was run
+there; the analytic points stand in); detection with Romano–Wolf in each replication; family power
+(rule 9.6), because long spells were simulated in separate replications (seeds 21–23) from
+employment and ρ (seeds 11–13), so no replication holds all three, and Romano–Wolf was not run per
+replication; power on the real layout under stress (rule 9.5, second part; the dry run already used
+the real layout, and the achieved precision below replaces it); any rule 9 number for κ (one
+simulated replication only). Rule 9.7 (forecasts) does not apply.
+
+**Rule 10.2, achieved precision from the real standard errors.** For each estimate: the power of
+the two-sided t-test with t(G − 1) against a true change θ, from the stored CR3 standard error and
+G alone; the MDE at 80% by root-finding (close to 2.80 × SE at 5%); and the probability of the label
+*no change of practical size* at θ, which needs the 90% interval inside ±Δ:
+
+```math
+\text{power}(\theta) = \Pr\!\left(|T| > t_{1-\alpha/2,\,G-1}\right),\quad T \sim t_{G-1}\!\left(\theta/\mathrm{SE}\right)
+```
+
+```math
+\Pr(\text{no change} \mid \theta) = \Phi\!\left(\frac{h-\theta}{\mathrm{SE}}\right) - \Phi\!\left(\frac{-h-\theta}{\mathrm{SE}}\right),\qquad h = \Delta - t_{0.95,\,G-1}\,\mathrm{SE}
+```
+
+T is noncentral t with noncentrality θ/SE, and the second probability is 0 when h ≤ 0. α is the
+frozen level: 5% for H1–H3 (Romano–Wolf) and 10% for the Benjamini–Hochberg families, each also at
+the family's strictest step (α/m: 5%/3 for H1–H3, 10%/3 for κ). Power at the point estimate is not
+computed.
+
+*Table M10.3. Achieved precision.* SE and MDE in pp (κ: pp per loss year); power at 5% (H1–H3) or
+10% (κ) per test, strictest step in brackets.
+
+| Estimate | SE | G − 1 | MDE at 80% (in Δ) | MDE, strictest step (in Δ) | Power at ½Δ | Power at Δ | Power at 2Δ | *No change* at θ = 0 | Exaggeration at Δ | 90% width |
+|---|---|---|---|---|---|---|---|---|---|---|
+| H1 employed | 1.76 | 339 | 4.95 (1.65) | 5.73 (1.91) | 14% (6%) | 40% (24%) | 92% (84%) | 4.2% | 1.6 | 1.94Δ |
+| H2 ρ | 2.09 | 317 | 5.87 (1.96) | 6.79 (2.26) | 11% (5%) | 30% (17%) | 82% (68%) | 0 | 1.8 | 2.30Δ |
+| H3 long spell | 2.36 | 279 | 6.62 (2.21) | 7.66 (2.55) | 10% (4%) | 25% (13%) | 72% (56%) | 0 | 2.0 | 2.59Δ |
+| κ employed | 1.77 | 339 | 4.40 (1.47) | 5.26 (1.75) | 22% (10%) | 52% (33%) | 96% (90%) | 4.0% | 1.4 | 1.94Δ |
+| κ ρ | 1.84 | 317 | 4.59 (1.53) | 5.49 (1.83) | 21% (10%) | 49% (31%) | 95% (87%) | 0 | 1.5 | 2.03Δ |
+| κ long spell | 5.46 | 279 | 13.61 (4.54) | 16.28 (5.43) | 11% (4%) | 15% (6%) | 30% (15%) | 0 | 3.9 | 6.01Δ |
+| κ − λ employed | 1.98 | 339 | 4.94 (1.65) | 5.91 (1.97) | 20% (9%) | 45% (27%) | 92% (81%) | 0 | 1.6 | 2.18Δ |
+| κ − λ ρ | 2.04 | 317 | 5.09 (1.70) | 6.08 (2.03) | 19% (8%) | 43% (25%) | 90% (79%) | 0 | 1.6 | 2.24Δ |
+| κ − λ long spell | 5.35 | 279 | 13.34 (4.45) | 15.96 (5.32) | 11% (4%) | 15% (6%) | 30% (16%) | 0 | 3.8 | 5.89Δ |
+
+Exaggeration: mean ratio of |estimate| to the true change among estimates that clear the per-test
+level, normal approximation (Gelman and Carlin 2014). For κ the "no change" column applies the
+preregistration's guard (90% interval inside ±Δ per year). An SE of 1.02 pp would give the H1–H3
+equivalence label an 80% chance under a true zero.
+
+*Secondary families* (BH at 10%; MDE at 10% per test, strictest step 10%/m in brackets; no margin
+is frozen for these, so no Δ ratio): log replacement 7.4 log points (9.2), full-time re-employment
+5.5 pp (6.8), same occupation 4.2 pp (5.3), weeks without work 1.5 weeks (1.8), with m = 4;
+heterogeneity, nine groups per outcome (m = 9): 5.2–12.8 pp (7.0–17.5) in re-employment, 6.1–14.0
+(8.3–19.1) in ρ, 10.2–29.8 (13.9–40.9) in long spells; exposure measures (m = 30), per sd of each
+measure: 3.8–4.9 pp in re-employment, 4.5–5.3 in ρ and 6.0–9.5 in long spells, the Webb rows
+included **[Webb: not for publication until permission]**. Every row is in
+`analysis/power/rule10_achieved_power.yaml`.
+
+**Rules 10.1, 10.3 and 10.4 (planted effects in the real data, placebo false-alarm rates,
+sensitivity bounds)** are not computed. Each needs design choices made after the results were
+seen; `analysis/rule10_proposal.md` sets out options for the author. Rule 10.5 (replication at the
+looks) is the revisit policy's 2028 and 2030 DWS looks.
 
 ---
 

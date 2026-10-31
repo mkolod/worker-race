@@ -311,3 +311,19 @@ re-estimated.
 
    Both are left as run.
    *Resolved:* both left as run and disclosed as limitations in the paper.
+
+## Power report added after the freeze (2026-10-31; supplementary)
+
+Rules 9 and 10.2 of docs/econometrics_standards.md (2026-10-29) postdate the freeze; this section
+changes no estimate or label (docs/decisions.md, "Paper 3 power discussion"; METHODS.md
+section 20). From each real CR3 SE and G alone, never from β (observed power is not computed):
+
+| | SE | MDE at 80%, 5% per test (in Δ) | MDE at 5%/3, strictest Romano–Wolf step (in Δ) | Power at Δ (strictest) | P(*no change of practical size*) if the truth is 0 |
+|---|---|---|---|---|---|
+| H1 employed | 1.76 | 4.95 (1.65) | 5.73 (1.91) | 40% (24%) | 4.2% |
+| H2 ρ | 2.09 | 5.87 (1.96) | 6.79 (2.26) | 30% (17%) | 0 |
+| H3 long spell | 2.36 | 6.62 (2.21) | 7.66 (2.55) | 25% (13%) | 0 |
+
+κ (BH 10%): MDE 4.40, 4.59 and 13.61 pp per loss year; κ − λ: 4.94, 5.09 and 13.34. All rows,
+the secondary families and the rule 9 numbers from the stored dry-run replications:
+`power/rule10_achieved_power.yaml`, `power/rule9_from_dryrun.json`, and the paper's Appendix M.10.
