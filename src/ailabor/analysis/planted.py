@@ -178,11 +178,14 @@ def summarize_rows(m: pd.DataFrame) -> dict:
              "median_se": float(g.se.median()),
              "capped_share_max": float(g.capped_share.max()),
              "realized_slope_mean_signed": float((g.realized_slope * g.sign).mean())}
+        sb = g.beta * g.sign       # at theta = 0 this is the common-random-numbers baseline
+        r["mean_signed_estimate"] = float(sb.mean())
+        r["mean_signed_estimate_mc_se"] = float(sb.std(ddof=1) / np.sqrt(len(g)))
+        r["median_abs_estimate"] = float(g.beta.abs().median())
+        r["mean_estimate_unsigned"] = float(g.beta.mean())
+        r["mean_estimate_unsigned_mc_se"] = float(g.beta.std(ddof=1) / np.sqrt(len(g)))
         if mult > 0:
             th = g.theta.iloc[0]
-            sb = g.beta * g.sign
-            r["mean_signed_estimate"] = float(sb.mean())
-            r["mean_signed_estimate_mc_se"] = float(sb.std(ddof=1) / np.sqrt(len(g)))
             r["cover95_planted"] = _rate((g.lo95 <= g.planted) & (g.planted <= g.hi95))
             dg = g[det]
             if len(dg):

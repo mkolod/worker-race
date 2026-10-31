@@ -83,6 +83,9 @@ for 3 pp. Labels appear only beside the numbers, never as the headline.
    estimate (rule 10.2): strong line at 5% per test, faint line at 5%/3 (the strictest Romano–Wolf
    step), MDE at 80% marked. Circles: detection rates (raw p < 0.05) of the stored dry-run
    replications at 0, ±Δ (pooled) and ±2Δ (pooled), with 95% Monte Carlo intervals (rule 9).
+   Diamonds (shifted right): detection rates when changes of 0, ½Δ, Δ, 1½Δ and 2Δ are planted in
+   the real outcomes with exposure permuted, 500 draws (rule 10.1; `figures/data/power_planted.csv`
+   from `python -m ailabor.analysis.p3_planted summarize`; METHODS.md section 21).
    Drawn by `make_power_figure.R` from `figures/data/power_*.csv`, which
    `python -m ailabor.analysis.p3_power` writes (METHODS.md section 20).
 

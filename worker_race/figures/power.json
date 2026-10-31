@@ -12,21 +12,24 @@
     "layer7": 9,
     "layer8": 9,
     "layer9": 2,
-    "layer10": 1
+    "layer10": 15,
+    "layer11": 15,
+    "layer12": 1,
+    "layer13": 1
   },
   "rasterised_layers": [],
   "raster_dpi": null,
-  "vector_pdf_bytes": 36186,
-  "vector_render_s": 0.093,
-  "final_pdf_bytes": 36186,
-  "final_render_s": 0.093,
+  "vector_pdf_bytes": 37579,
+  "vector_render_s": 0.104,
+  "final_pdf_bytes": 37579,
+  "final_render_s": 0.104,
   "thresholds": {
     "max_marks": 30000,
     "max_pdf_bytes": 1000000,
     "max_render_s": 0.5
   },
   "width_in": 6.5,
-  "height_in": 3.9,
+  "height_in": 4.15,
   "png_px": 1600,
   "min_text_pt": 8,
   "font": "Source Sans 3",
@@ -44,13 +47,13 @@
   "png_quantized": {
     "p3_power-dark.png": {
       "colors": 256,
-      "bytes_before": 191448,
-      "bytes_after": 78901
+      "bytes_before": 214483,
+      "bytes_after": 88749
     },
     "p3_power-light.png": {
       "colors": 256,
-      "bytes_before": 184798,
-      "bytes_after": 79500
+      "bytes_before": 207380,
+      "bytes_after": 88684
     }
   }
 }

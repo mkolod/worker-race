@@ -2,7 +2,8 @@
 
 **Decided 2026-10-31: the author chose every recommendation (D1a–D1d (a), D2 (a), D3 (a), D4 (a),
 D5 (a); docs/decisions.md).** The design as fixed before the run is at the end of this file. The
-text below is the proposal as written.
+text below is the proposal as written. **Run 2026-10-31** (METHODS.md section 21; results in
+RESULTS.md and the paper's Appendix M.10). Nothing remains for the author to decide here.
 
 **Status when written: proposal only, nothing here had been run.** Written 2026-10-31 with the post-freeze power
 report (docs/decisions.md, "Paper 3 power discussion"). Paper 3 was frozen (tag `prereg-p3-v1`,

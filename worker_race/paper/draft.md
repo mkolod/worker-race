@@ -143,7 +143,8 @@ dry run with the original H3 and why that H3 was replaced; the power calculation
 dropped; what the dry run did not catch; the simulated-data tests behind the two exploratory
 checks of section 6.2; a list of what the rule asks for but the repository does not record; and
 (M.10, added after the freeze and supplementary) the power report that the program's later rules
-require, computed from the stored dry-run replications and the real standard errors.
+require, computed from the stored dry-run replications, the real standard errors and changes of
+known size planted in the real outcomes.
 
 ---
 
@@ -1139,10 +1140,11 @@ selection problem the bounds show to be large. Both are outside this preregistra
 
 *Added after the freeze; supplementary.* The program adopted its power rules (econometric
 standards, rules 9 and 10) on 2026-10-29, four days after the frozen run, so this part changes no
-estimate, interval or label (docs/decisions.md, 2026-10-31). Every power number below comes from a
-standard error, from the dry run or from the real data, and never from a point estimate: power
-computed at the estimate itself ("observed power") is not reported, because it adds nothing to the
-p-value. Appendix M.10 has the tables, and Figure 6 the curves.
+estimate, interval or label (docs/decisions.md, 2026-10-31). Every power number below comes from
+standard errors (of the dry run or of the real data) or from effects planted in the real data, and
+never from the study's own point estimates: power computed at the estimate itself ("observed
+power") is not reported, because it adds nothing to the p-value. Appendix M.10 has the tables, and
+Figure 6 the curves.
 
 The study could detect changes of about 5 to 7 pp per sd of exposure, not changes of 3. From the
 real standard errors alone, a two-sided test at 5% would have caught a true post-2022 change, four
@@ -1197,25 +1199,41 @@ lies well below that group's MDE of 10.4 pp: the group could reliably detect onl
 1.6 times as large. For the eight other Eloundou-rubric, AIOE and SML exposure measures, the MDEs are 3.9–4.9 pp per sd
 of the measure in re-employment, 4.5–5.3 pp in ρ and 6.0–9.5 pp in long spells.
 
-Three further checks of the same rule would use the real outcomes again: planting an effect of
-known size in the real data to see how often the frozen method recovers it, placebo tests that
-give a false-alarm rate in the data's own noise, and bounds on how large a departure from parallel
-trends would overturn a finding. Each needs design choices made after the results were seen, so
-none was run. A proposal with options is in `analysis/rule10_proposal.md` for the author's
-decision. Until then, the frozen placebo checks and the Rambachan–Roth intervals of section 4.1
-stand as reported.
+Planting changes of known size in the real outcomes gives the same picture. In 500 draws,
+exposure was shuffled across lost occupations, which sets the true change to zero while keeping
+the real outcomes, missingness, weights and clusters; a change of known size was then planted by
+flipping outcomes at random, and the frozen method was run on the result (design fixed by the
+author on 2026-10-31 before the run; Appendix M.10). With nothing planted, the test flagged a
+change in 4.0%, 3.2% and 4.2% of draws, close to its nominal 5%, so in the data's own noise and
+dependence false alarms run at about the promised rate. A planted change of Δ was flagged in 42%,
+39% and 20% of draws, and one of 2Δ in 97%, 93% and 63%. On average the estimates moved by the
+planted amount (to within 0.06 pp), and the flagged estimates at Δ overstated the change by a
+median factor of 1.4, 1.5 and 2.2. These rates sit near the curves from the real standard errors:
+above them for re-employment and ρ and below for long spells, because with shuffled exposure the
+standard errors were 1.58, 1.80 and 2.72 pp instead of 1.76, 2.09 and 2.36. The label *no change of
+practical size* came up at a true zero in 20% of draws for re-employment, 3% for ρ and none for long
+spells. Either way, a true change of Δ was more likely to go unflagged than flagged.
+
+Two other parts of the rule need no new computation. The sensitivity analysis is the frozen
+Rambachan–Roth grid of section 4.1. For any statement relative to ±3 pp its breakdown point is
+already M̄ = 0, because even under exact parallel trends the 95% confidence interval for the average
+post-period effect crosses −Δ or +Δ. And the chance that all three confirmatory tests flag a change
+of Δ together is at most the smallest single-test power, 25% (13% at the strictest Romano–Wolf
+step), so the family had little power at Δ; it was not computed further.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/p3_power-dark.png">
-  <img alt="Figure 6. Probability of detecting a true post-2022 change, by size, from the real standard errors, with the dry run's detection rates" src="../figures/p3_power-light.png" width="800">
+  <img alt="Figure 6. Probability of detecting a true post-2022 change, by size, from the real standard errors, with the dry run's detection rates and the rates for effects planted in the real data" src="../figures/p3_power-light.png" width="800">
 </picture>
 
 *Figure 6 (`p3_power`; added after the freeze, supplementary).* Probability that the two-sided
 test flags a true change of a given size, from each confirmatory estimate's real CR3 standard error
 and t(G − 1); strong line at 5% per test, faint line at 5%/3, the strictest Romano–Wolf step.
 Circles: share of the stored dry-run replications with p < 0.05 at true changes of 0, ±Δ and ±2Δ,
-with 95% Monte Carlo intervals; their standard errors were simulated. Dashed line: 80%; vertical
-line: MDE. Grey: changes smaller than Δ = 3 pp.
+with 95% Monte Carlo intervals; their standard errors were simulated. Diamonds (shifted right):
+share of 500 draws with p < 0.05 when a change of 0, ½Δ, Δ, 1½Δ or 2Δ is planted in the real
+outcomes with exposure shuffled across occupations. Dashed line: 80%; vertical line: MDE. Grey:
+changes smaller than Δ = 3 pp.
 
 ---
 
@@ -1423,6 +1441,8 @@ and 19.
 | 2026-10-28 22:31Z | 774b3e8 | DRDID diagnostic run on real outcomes, 92 s | `analysis/exploratory_drdid_diagnostic_meta.json` |
 | 2026-10-29 20:29Z | 225e7a4 | Late −2Δ scenario: design note and driver committed before the run (13:29 −0700); timing probe | `analysis/dryrun/minus2_late.md`, `minus2_late_probe.json` |
 | 2026-10-29 20:31–21:40Z | 225e7a4 | Late −2Δ run, simulated outcomes only, 4,130 s wall (M.2) | `analysis/dryrun/minus2_late_run.json` |
+| 2026-10-31 | af5cde3 | After the freeze, supplementary: author decisions D1–D5 and the planted-effect design committed before the run (M.10) | docs/decisions.md 2026-10-31; METHODS.md section 21 |
+| 2026-10-31 20:35–22:19Z | 2a9d976 | Planted effects in the real data, 500 draws (M.10, Table M10.4) | `analysis/power/rule10_planted.json`; `logs/p3_planted_run.log` |
 
 ### M.2 Dry run of the confirmatory estimator (section 13 of the preregistration)
 
@@ -1718,7 +1738,9 @@ The rule asks for these; the repository does not record them:
 **Status.** Post-freeze and supplementary: rules 9 and 10 of the econometric standards (author
 decisions of 2026-10-29) were adopted four days after the frozen run, and this report was computed
 on 2026-10-31 (docs/decisions.md, "Paper 3 power discussion"). It changes no estimate, interval,
-label, design or code of the analysis, and no new simulation was run. Code:
+label, design or code of the analysis. Rule 9 and rule 10.2 use stored outputs only; the planted
+run of rule 10.1 (below) used the real outcomes again, on a design the author fixed on 2026-10-31
+before the run. Code:
 `ailabor.analysis.p3_power` (METHODS.md section 20), with simulated-data tests in
 `tests/estimators/test_p3_power.py`; outputs `analysis/power/rule9_from_dryrun.json` and
 `analysis/power/rule10_achieved_power.yaml`; figure `p3_power` (Figure 6). It also supplies two
@@ -1811,10 +1833,65 @@ measure: 3.8–4.9 pp in re-employment, 4.5–5.3 in ρ and 6.0–9.5 in long sp
 included **[Webb: not for publication until permission]**. Every row is in
 `analysis/power/rule10_achieved_power.yaml`.
 
-**Rules 10.1, 10.3 and 10.4 (planted effects in the real data, placebo false-alarm rates,
-sensitivity bounds)** are not computed. Each needs design choices made after the results were
-seen; `analysis/rule10_proposal.md` sets out options for the author. Rule 10.5 (replication at the
-looks) is the revisit policy's 2028 and 2030 DWS looks.
+**Rule 10.1, planted effects in the real data (rule 10.3's false-alarm rate is its θ = 0 point).**
+Author decisions D1–D5 of 2026-10-31; the design was committed (af5cde3) and the code with its
+simulated-data tests (2a9d976) before the run (METHODS.md section 21;
+`analysis/rule10_proposal.md`). The sample, equation (1), CR3, t(G − 1), raw p and the frozen labels
+are those of the corrections run (no Romano–Wolf per draw). In draw b = 0, …, 499
+(`default_rng([20261031, 101, b])`), exposure is permuted across the lost occupations, one sign s is
+drawn and, for each θ ∈ {0, ½Δ, Δ, 1½Δ, 2Δ}, the target shift τ<sub>i</sub> = sθE<sub>i</sub>Post<sub>i</sub>
+is planted by flipping a 0 to 1 with probability min(1, τ<sub>i</sub>/(1 − Ȳ)) (τ<sub>i</sub> > 0) or a 1 to 0
+with probability min(1, |τ<sub>i</sub>|/Ȳ) (τ<sub>i</sub> < 0), Ȳ the weighted post-period mean; missing values
+stay missing. The cap at 1 was never reached. The realized planted slope averaged θ to within
+0.06 pp. Run 2026-10-31, 20:35–22:19 UTC (1 h 44 min wall, about 23 s per grid point and 115 s
+per draw on one core; peak memory 1.2 GB per worker): 12 workers on cores 0, 1, 5–9 and 15–19.
+The two workers on cores 0 and 1 ran at about 200 s per draw and were stopped after 23 and 24
+draws; their remaining 37 draws, with the same seeds, ran on cores 5–9 and 15–19 (logged in
+`logs/p3_planted_run.log`). All 500 draws are reported. Output `analysis/power/rule10_planted.json`;
+draws in `data/interim/p3/planted/`.
+
+*Table M10.4. Planted effects in the real data, 500 draws per row.* Detection is raw p < 0.05 (MC SE
+in brackets, pp). "Real-SE curve" is the rule 10.2 power at that θ from the real SE. "Recovered" is
+the mean of sβ̂ at θ minus its mean at θ = 0 (the common baseline of each draw; at θ = 0 the
+baseline itself), in pp. Coverage is of the planted sθ (at θ = 0, of zero) by the 95% interval.
+
+| Outcome | θ | Detection | Real-SE curve | *No change* | *Inconclusive* | Wrong sign among detections | Median exaggeration among detections | Recovered | 95% coverage | Median SE |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Employed | 0 | 4.0% (0.9) | 5% | 19.8% | 76.2% | — | — | −0.17 (baseline) | 96.0% | 1.58 |
+| Employed | ½Δ | 12.4% (1.5) | 14% | 16.6% | 71.0% | 0 of 62 | 2.46 | 1.51 | 96.4% | 1.58 |
+| Employed | Δ | 41.6% (2.2) | 40% | 3.4% | 55.0% | 0 of 208 | 1.37 | 3.04 | 94.8% | 1.58 |
+| Employed | 1½Δ | 77.2% (1.9) | 72% | 0.4% | 22.4% | 0 of 386 | 1.05 | 4.52 | 95.8% | 1.59 |
+| Employed | 2Δ | 96.8% (0.8) | 92% | 0 | 3.2% | 0 of 484 | 0.98 | 6.02 | 96.8% | 1.59 |
+| ρ | 0 | 3.2% (0.8) | 5% | 3.2% | 93.6% | — | — | −0.02 (baseline) | 96.8% | 1.80 |
+| ρ | ½Δ | 11.2% (1.4) | 11% | 4.2% | 84.6% | 1 of 56 | 2.69 | 1.51 | 96.6% | 1.80 |
+| ρ | Δ | 39.0% (2.2) | 30% | 0.8% | 60.2% | 0 of 195 | 1.48 | 3.03 | 96.4% | 1.79 |
+| ρ | 1½Δ | 70.6% (2.0) | 57% | 0.2% | 29.2% | 0 of 353 | 1.13 | 4.53 | 97.2% | 1.78 |
+| ρ | 2Δ | 93.0% (1.1) | 82% | 0 | 7.0% | 0 of 465 | 1.02 | 6.04 | 96.8% | 1.79 |
+| Long spell | 0 | 4.2% (0.9) | 5% | 0 | 95.8% | — | — | +0.29 (baseline) | 95.8% | 2.74 |
+| Long spell | ½Δ | 10.2% (1.4) | 10% | 0 | 89.8% | 1 of 51 | 3.89 | 1.51 | 96.4% | 2.73 |
+| Long spell | Δ | 20.0% (1.8) | 25% | 0 | 80.0% | 1 of 100 | 2.17 | 2.98 | 97.2% | 2.71 |
+| Long spell | 1½Δ | 38.6% (2.2) | 48% | 0 | 61.4% | 0 of 193 | 1.53 | 4.45 | 96.4% | 2.71 |
+| Long spell | 2Δ | 62.6% (2.2) | 72% | 0 | 37.4% | 0 of 313 | 1.25 | 6.00 | 96.4% | 2.70 |
+
+Read beside Table M10.1 (dry run) and M10.3 (real-SE curve). The detection rates agree with the
+dry run at Δ and 2Δ for re-employment (41.6% and 96.8% against 36–38% and 92–93%) and long spells
+(20.0% and 62.6% against 17% and 56%), and are higher for ρ (39.0% and 93.0% against 25–31% and
+80–81%). They differ from the real-SE curve in the direction of the permuted fits' standard errors
+(1.58, 1.80 and 2.72 pp, against real SEs of 1.76, 2.09 and 2.36): shuffled exposure is estimated
+more precisely than the real exposure for re-employment and ρ, and less precisely for long spells.
+Which of the two is the better guide to the real test is not settled by this run; the real-SE
+curve is the one the paper quotes. At θ = 0 the estimates average −0.04, +0.05 and −0.07 pp
+(each within one Monte Carlo SE of zero), so the permuted null is centred. Multiplied by each draw's
+sign they average −0.17, −0.02 and +0.29 pp (2.6, 0.2 and 2.6 Monte Carlo SEs from zero), a chance
+pairing of signs and permutations that is common to every θ of a draw; net of it, the planted
+increments are recovered to within 0.06 pp.
+
+**Rules 10.3 to 10.5 otherwise, and family power.** No other placebo was added (D2). Sensitivity
+(D3): the frozen Rambachan–Roth grid stands, and the breakdown point for any statement relative to
+±Δ is M̄ = 0, because the 95% interval of the HonestDiD target under exact parallel trends
+([−4.7, 3.4], [−6.3, 3.8], [−3.7, 10.8]) already crosses −Δ or +Δ. Family power (D4) is not
+computed; it is at most the smallest single-test power at Δ, 25% at 5% per test and 13% at 5%/3.
+Rule 10.5 (replication at the looks) is the revisit policy's 2028 and 2030 DWS looks.
 
 ---
 

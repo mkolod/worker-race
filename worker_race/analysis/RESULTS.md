@@ -327,3 +327,17 @@ section 20). From each real CR3 SE and G alone, never from β (observed power is
 κ (BH 10%): MDE 4.40, 4.59 and 13.61 pp per loss year; κ − λ: 4.94, 5.09 and 13.34. All rows,
 the secondary families and the rule 9 numbers from the stored dry-run replications:
 `power/rule10_achieved_power.yaml`, `power/rule9_from_dryrun.json`, and the paper's Appendix M.10.
+
+### Planted effects in the real data (rule 10.1; author decisions of 2026-10-31; supplementary)
+
+500 draws, exposure permuted across lost occupations, changes planted by calibrated flips, frozen
+equation (1), raw p < 0.05 (METHODS.md section 21). Detection rate (Monte Carlo SE about 1–2 pp):
+
+| | θ = 0 (false alarm) | ½Δ | Δ | 1½Δ | 2Δ | Median exaggeration among detections at Δ | Wrong sign among all detections |
+|---|---|---|---|---|---|---|---|
+| employed | 4.0% | 12.4% | 41.6% | 77.2% | 96.8% | 1.37 | 0 of 1,140 |
+| ρ | 3.2% | 11.2% | 39.0% | 70.6% | 93.0% | 1.48 | 1 of 1,069 |
+| long spell | 4.2% | 10.2% | 20.0% | 38.6% | 62.6% | 2.17 | 2 of 657 |
+
+*No change of practical size* at θ = 0: 19.8%, 3.2%, 0. The planted increments are recovered to
+within 0.06 pp. All rows, labels and coverage: `power/rule10_planted.json`; paper Table M10.4.

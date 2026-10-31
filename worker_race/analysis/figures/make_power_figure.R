@@ -22,6 +22,8 @@ outcome_name <- c(employed = "Employed at survey", rho = "Kept pace with lost wa
 
 cu <- rd("power_curves.csv")
 dr <- rd("power_dryrun.csv")
+pl <- rd("power_planted.csv")  # planted effects in the real data (rule 10.1)
+green <- AIL_OKABE_ITO[["green"]]
 md <- rd("power_mde.csv")
 strip <- stats::setNames(sprintf("%s\nSE %s pp; MDE %s pp (%s Δ)", outcome_name[md$outcome],
                                  pp(md$se_pp, 2), pp(md$mde80_pp), pp(md$mde80_in_delta, 2)),
@@ -29,6 +31,9 @@ strip <- stats::setNames(sprintf("%s\nSE %s pp; MDE %s pp (%s Δ)", outcome_name
 lev <- strip[outcome_order]
 cu$panel <- factor(strip[cu$outcome], levels = lev)
 dr$panel <- factor(strip[dr$outcome], levels = lev)
+pl$panel <- factor(strip[pl$outcome], levels = lev)
+pl$lo <- pmax(0, pl$detect - 1.96 * pl$mc_se)
+pl$hi <- pmin(1, pl$detect + 1.96 * pl$mc_se)
 md$panel <- factor(strip[md$outcome], levels = lev)
 dr$lo <- pmax(0, dr$detect - 1.96 * dr$mc_se)
 dr$hi <- pmin(1, dr$detect + 1.96 * dr$mc_se)
@@ -38,6 +43,7 @@ power_fig <- function(mode) {
   c_main <- ail_col(blue, mode)
   c_strict <- ail_mix(c_main, m$paper, if (mode == "dark") 0.6 else 0.45)
   c_dry <- ail_col(verm, mode)
+  c_pl <- ail_col(green, mode)
   ref <- ail_mix(m$ink, m$paper, 0.5)
   main <- cu[cu$level == "per-test 5%", ]
   strict <- cu[cu$level != "per-test 5%", ]
@@ -46,6 +52,8 @@ power_fig <- function(mode) {
                     colour = c(c_main, c_strict))
   dlab <- data.frame(panel = factor(unname(lev[1]), levels = lev), x = 3.25, y = 0.27,
                      label = "dry run", colour = c_dry)
+  plab <- data.frame(panel = factor(unname(lev[1]), levels = lev), x = 4.75, y = 0.17,
+                     label = "planted in\nreal data", colour = c_pl)
   ggplot() +
     ail_margin(DELTA, mode, axis = "x") +
     geom_hline(yintercept = 0.8, colour = ref, linewidth = 0.3, linetype = "22") +
@@ -59,6 +67,12 @@ power_fig <- function(mode) {
                colour = c_dry, stroke = 0.9) +
     geom_text(data = lab, aes(x, y, label = label), colour = lab$colour, hjust = 0, vjust = 1,
               size = 8, size.unit = "pt", family = ail_font(), lineheight = 0.9) +
+    geom_linerange(data = pl, aes(x = theta_pp + 0.25, ymin = lo, ymax = hi), colour = c_pl,
+                   linewidth = ail_lw(1.4)) +
+    geom_point(data = pl, aes(theta_pp + 0.25, detect), shape = 23, size = 1.6, fill = m$paper,
+               colour = c_pl, stroke = 0.9) +
+    geom_text(data = plab, aes(x, y, label = label), colour = plab$colour, hjust = 0, vjust = 1,
+              size = 8, size.unit = "pt", family = ail_font(), lineheight = 0.9) +
     geom_text(data = dlab, aes(x, y, label = label), colour = dlab$colour, hjust = 0, size = 8,
               size.unit = "pt", family = ail_font()) +
     facet_wrap(~panel, ncol = 3) +
@@ -70,13 +84,14 @@ power_fig <- function(mode) {
          subtitle = "Probability of detecting a true post-2022 change, from each estimate's real standard error",
          x = "True change, pp per sd of exposure (either sign)", y = "Probability of detection",
          caption = cap(
-           "Post-freeze and supplementary (rules 9 and 10.2, added 2026-10-31). Curves: two-sided t-test, t(G − 1), from the real CR3 SE alone,",
+           "Post-freeze and supplementary (rules 9, 10.1 and 10.2, added 2026-10-31). Curves: two-sided t-test, t(G − 1), from the real CR3 SE alone,",
            "never the estimate. Strong line: 5% per test; faint line: 5%/3, the strictest Romano–Wolf step. Dashed: 80%; vertical: MDE at 5% per test.",
            "Circles: detection (raw p < 0.05) in the stored dry-run replications, ± pooled, 95% Monte Carlo intervals; their SEs were simulated.",
+           "Diamonds (shifted right): effects planted in the real outcomes, exposure permuted, 500 draws, raw p < 0.05, 95% MC intervals.",
            "Grey: changes smaller than Δ = 3 pp (prereg. §2). N 5,902 / 4,623 / 2,933 in 340 / 318 / 280 lost occupations.")) +
     theme_ailabor(mode) + theme(panel.spacing = unit(10, "pt"))
 }
 
-s <- ail_save(power_fig, "p3_power", out, height = 3.9)
+s <- ail_save(power_fig, "p3_power", out, height = 4.15)
 cat(sprintf("%-22s %-6s pdf %5.0f KB  max marks %d\n", "p3_power", s$path, s$final_pdf_bytes / 1024,
             max(unlist(s$marks_per_layer))))

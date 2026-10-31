@@ -27,6 +27,7 @@ Code (all under `src/ailabor/` unless stated):
 - `analysis/p3_dryrun.py` — simulated outcomes, Monte Carlo and minimum detectable effects ("DR")
 - `analysis/p3_validation.py` — the blinded validation subsample of §8 ("V")
 - `analysis/p3_power.py` — power report added after the freeze, rules 9 and 10.2 ("PW"; section 20)
+- `analysis/p3_planted.py` — planted effects in the real data, rule 10.1 ("PL"; section 21)
 - `R/p3_reference.R` — fixest cross-check, HonestDiD, DRDID, the occupation-frailty duration model
 - `R/p3_leebounds.R` — Lee-type bounds with Semenova's `basic_lee_bound`
 - `config/p3_prereg.yaml` — every code and cut-off fixed in advance; `config/dws_coding.yaml`,
@@ -774,8 +775,9 @@ precision) for SE and G of H1–H3, κ, κ − λ (BH 10%, m = 3), the secondary
 heterogeneity (BH 10% per outcome, m = 9) and the exposure measures (BH 10%, m = 30). Observed power
 at the point estimate is not computed anywhere (rule 8.1). The figure is drawn by
 `analysis/figures/make_power_figure.R` (house style; presentation only). Not computed, and why:
-`rule9_from_dryrun.json`, key `not_computable_from_stored_outputs`. Rules 10.1, 10.3 and 10.4 need
-design choices and are proposed, not run: `rule10_proposal.md`.
+`rule9_from_dryrun.json`, key `not_computable_from_stored_outputs`. Rules 10.1, 10.3 and 10.4: the
+author decided them on 2026-10-31 (`rule10_proposal.md`); rule 10.1 with its θ = 0 false-alarm rate
+is section 21.
 
 ## 21. Planted effects in the real data (rule 10.1; author decisions D1–D5 of 2026-10-31; post-freeze, supplementary)
 
@@ -831,3 +833,24 @@ paper's Appendix M.10.
 - **Compute.** Timing probe first; the full run only if the projection is under about 6 hours wall.
   Cores 0, 1, 5–9, 15–19 only (taskset), at least 3 idle cores before starting, stop if
   MemAvailable < 40 GB; tmux, logs in `logs/`.
+
+**Code and tests.** `src/ailabor/analysis/p3_planted.py` ("PL"; commit 2a9d976 for the run, the
+summary gained the unsigned θ = 0 mean afterwards). `PL.permute_exposure` (occupation-level
+shuffle), `PL.post_mean` (weighted post-period Ȳ), `PL.plant` (flips, cap, capped share),
+`PL.realized_slope`, `PL.draw` (one draw: permutation, sign, uniforms, every grid point, the frozen
+fit), `PL.frozen_fit` (`p3_dws.fit` + `tidy`), `PL.real_primary` (`p3_run.real_sample` +
+`p3_dws.prepare(·, "primary")`), `PL.run_draws` (checkpoint per draw, stops below 40 GB
+MemAvailable), `PL.summarize_rows` / `PL.summarize` (detection and label shares with MC SEs,
+wrong sign and exaggeration among detections, signed and unsigned mean estimates, 95% coverage,
+capped share, realized slope; writes `power/rule10_planted.json` and
+`figures/data/power_planted.csv`). Tests in `tests/estimators/test_p3_planted.py` on simulated data:
+the flip shift equals τ (and by exposure level), the cap and missing values; the permutation is by
+occupation; draws are reproducible with one sign and an unplanted θ = 0; a planted θ is recovered
+and θ = 0 rejects near 5% with a weighted LPM with occupation effects.
+
+**Run.** 2026-10-31, 20:35–22:19 UTC, code 2a9d976; timing probe first (draws 9000–9001, 94 s per
+draw on an idle core, 1.2 GB peak; discarded). 12 workers, one per core (0, 1, 5–9, 15–19), at
+about 115 s per draw; the workers on cores 0 and 1 ran at about 200 s per draw and were stopped
+after 23 and 24 draws, and their 37 remaining draws (same seeds) ran on cores 5–9 and 15–19. Logs:
+`logs/p3_planted_run.log`, `p3_planted_w*.log`, `p3_planted_r*.log`. The flip cap was never
+reached. Results: RESULTS.md and the paper's Appendix M.10 (Table M10.4).
