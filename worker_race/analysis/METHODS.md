@@ -776,3 +776,58 @@ at the point estimate is not computed anywhere (rule 8.1). The figure is drawn b
 `analysis/figures/make_power_figure.R` (house style; presentation only). Not computed, and why:
 `rule9_from_dryrun.json`, key `not_computable_from_stored_outputs`. Rules 10.1, 10.3 and 10.4 need
 design choices and are proposed, not run: `rule10_proposal.md`.
+
+## 21. Planted effects in the real data (rule 10.1; author decisions D1–D5 of 2026-10-31; post-freeze, supplementary)
+
+Design committed before any real-data run (docs/decisions.md, 2026-10-31, "author decisions on the
+rule 10 proposal"). Code and tests are listed below once written; results in RESULTS.md and the
+paper's Appendix M.10.
+
+**Design of the planted-effect run (fixed before any real-data run; post-freeze, supplementary).**
+
+- **Sample and estimator.** The frozen primary sample and equation (1) exactly as the corrections
+  run uses them: `p3_run.real_sample()`, `p3_dws.prepare(·, "primary")`, `p3_dws.fit` with the three
+  confirmatory outcomes together (CR3 by lost occupation, `DWSUPPWT`, the frozen fixed effects),
+  `p3_dws.tidy` (t(G − 1)) and `p3_dws.decide` with Δ = 3 pp and **raw p** (no Romano–Wolf per
+  draw). No frozen code is changed; the new module only calls it.
+- **Draws and seeds.** 500 draws, b = 0, …, 499; draw b uses `numpy.random.default_rng([20261031,
+  101, b])`, consumed in a fixed order: (1) the permutation, (2) the sign, (3) one uniform per row
+  of the primary sample for each outcome in the order employed, ρ, long spell. The timing probe uses
+  draws 9000 and 9001 and is discarded.
+- **Permutation (removes the real signal).** In each draw the primary standardized exposure E is
+  permuted across the lost occupations of the primary sample (one value per occupation, shuffled
+  among occupations, as in the dry run's `perm` scenario); E × Post is recomputed. The true change is
+  then zero by construction, with the real outcomes, missingness, weights, fixed effects and
+  clusters unchanged.
+- **Grid and sign.** θ ∈ {0, ½Δ, Δ, 1½Δ, 2Δ} = {0, 1.5, 3, 4.5, 6} pp per sd. One sign s ∈ {−1, +1}
+  (probability ½ each) per draw, shared by the grid points and the three outcomes. The same
+  permutation and the same uniforms are used at every grid point of a draw (common random numbers),
+  so θ = 0 is the permuted real data itself.
+- **Flip calibration.** For worker i with a non-missing outcome Y<sub>i</sub> ∈ {0, 1}, the target
+  shift in Pr(Y<sub>i</sub> = 1) is τ<sub>i</sub> = s θ E<sub>i</sub> Post<sub>i</sub>. With Ȳ the
+  `DWSUPPWT`-weighted mean of Y over post-period rows with a non-missing Y in the primary sample:
+  if τ<sub>i</sub> > 0 and Y<sub>i</sub> = 0, Y<sub>i</sub> becomes 1 when U<sub>i</sub> <
+  q<sub>i</sub> = min(1, τ<sub>i</sub> / (1 − Ȳ)); if τ<sub>i</sub> < 0 and Y<sub>i</sub> = 1,
+  Y<sub>i</sub> becomes 0 when U<sub>i</sub> < q<sub>i</sub> = min(1, |τ<sub>i</sub>| / Ȳ); other
+  rows are unchanged. Because the permuted E is independent of Y, the expected change at each E is
+  τ<sub>i</sub> (before the cap at 1). The cap keeps every flip probability in [0, 1]; the share of
+  rows at the cap is recorded per draw, grid point and outcome. The outcome stays binary.
+- **ρ and long spell.** Both are 0/1 with missing values (ρ missing without the lost-job wage; long
+  spell missing for losses under two years before the survey or an unknown weeks answer). Each
+  outcome is planted on its own non-missing rows; missing values stay missing. ρ is planted
+  independently of employment, as the dry run simulated the outcomes independently, so a planted
+  ρ = 1 can occur for a worker not employed; the ρ regression uses ρ alone, so this does not affect
+  it.
+- **Recorded per draw, grid point and outcome:** b, the seed, s, θ, the planted shift sθ, β̂, SE,
+  90% and 95% intervals, raw p, the label, N, G, the capped share, and the realized planted slope
+  (weighted least squares of Y<sub>planted</sub> − Y<sub>real</sub> on E × Post with an intercept, no
+  fixed effects), plus run time. Checkpoint: one parquet file per draw in
+  `data/interim/p3/planted/`, skipped on resume; a run JSON with the commit, seeds, cores and times.
+- **Reported, whatever it shows:** by outcome and θ, the detection rate (raw p < 0.05) and each
+  label's share with Monte Carlo SEs; the θ = 0 detection rate as the false-alarm rate (rule 10.3,
+  D2); among detections, the wrong-sign share and the median and mean of |β̂| / θ; the mean of
+  sβ̂ − θ and the 95% coverage of sθ; set beside the dry run (rule 9) and the analytic
+  achieved-precision curve at the real SE (rule 10.2). No family power (D4).
+- **Compute.** Timing probe first; the full run only if the projection is under about 6 hours wall.
+  Cores 0, 1, 5–9, 15–19 only (taskset), at least 3 idle cores before starting, stop if
+  MemAvailable < 40 GB; tmux, logs in `logs/`.
