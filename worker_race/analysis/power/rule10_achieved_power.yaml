@@ -1,0 +1,1072 @@
+confirmatory:
+- outcome: employed
+  hypothesis: H1
+  n: 5902
+  clusters: 340
+  se: 0.017620752957192794
+  df: 339
+  alpha: 0.05
+  alpha_strictest: 0.016666666666666666
+  mde80: 0.049506379409849255
+  mde80_strictest: 0.0572559646273023
+  mde80_normal_approx: 0.0493660410168917
+  delta: 0.03
+  mde80_in_delta: 1.6502126469949752
+  mde80_strictest_in_delta: 1.9085321542434102
+  power_grid:
+  - theta_in_delta: 0.0
+    power: 0.05000000000000005
+    power_strictest: 0.016666666666666614
+  - theta_in_delta: 0.5
+    power: 0.1357477658182615
+    power_strictest: 0.06160995821331748
+  - theta_in_delta: 1.0
+    power: 0.3966918732935012
+    power_strictest: 0.24241266125147723
+  - theta_in_delta: 1.5
+    power: 0.7212678197981474
+    power_strictest: 0.5592358918297754
+  - theta_in_delta: 2.0
+    power: 0.9244205346953269
+    power_strictest: 0.8405418216171717
+  p_no_change_grid:
+  - theta_in_delta: 0.0
+    p: 0.04240912729249696
+  - theta_in_delta: 0.5
+    p: 0.02952908073485827
+  - theta_in_delta: 1.0
+    p: 0.009968311045091223
+  - theta_in_delta: 1.5
+    p: 0.0016314506195267064
+  - theta_in_delta: 2.0
+    p: 0.00012945128901493497
+  type_s_m:
+    0.5x:
+      power: 0.1362484860435566
+      type_s: 0.018111042138464845
+      type_m: 2.8902503393546928
+    1.0x:
+      power: 0.3985498220630008
+      type_s: 0.0003133408751777522
+      type_m: 1.5688672618603428
+  interval90_width_in_delta: 1.937532069074192
+  interval95_width_in_delta: 2.3106521664408275
+- outcome: rho
+  hypothesis: H2
+  n: 4623
+  clusters: 318
+  se: 0.020888128156718706
+  df: 317
+  alpha: 0.05
+  alpha_strictest: 0.016666666666666666
+  mde80: 0.058697831008947106
+  mde80_strictest: 0.06789284588790638
+  mde80_normal_approx: 0.058519871077912414
+  delta: 0.03
+  mde80_in_delta: 1.9565943669649035
+  mde80_strictest_in_delta: 2.263094862930213
+  power_grid:
+  - theta_in_delta: 0.0
+    power: 0.05000000000000001
+    power_strictest: 0.016666666666666625
+  - theta_in_delta: 0.5
+    power: 0.11047136707717152
+    power_strictest: 0.04750460509073888
+  - theta_in_delta: 1.0
+    power: 0.29906505778223685
+    power_strictest: 0.16752825671621718
+  - theta_in_delta: 1.5
+    power: 0.5745189550810673
+    power_strictest: 0.4015360752873327
+  - theta_in_delta: 2.0
+    power: 0.8169415712745041
+    power_strictest: 0.679204157534206
+  p_no_change_grid:
+  - theta_in_delta: 0.0
+    p: 0.0
+  - theta_in_delta: 0.5
+    p: 0.0
+  - theta_in_delta: 1.0
+    p: 0.0
+  - theta_in_delta: 1.5
+    p: 0.0
+  - theta_in_delta: 2.0
+    p: 0.0
+  type_s_m:
+    0.5x:
+      power: 0.11084778156398725
+      type_s: 0.033400119146749986
+      type_m: 3.3900316024278268
+    1.0x:
+      power: 0.3005708436933606
+      type_s: 0.0011367001255605698
+      type_m: 1.8063247891317318
+  interval90_width_in_delta: 2.2972410107760255
+  interval95_width_in_delta: 2.7397922460068425
+- outcome: long_spell
+  hypothesis: H3
+  n: 2933
+  clusters: 280
+  se: 0.023562431869412745
+  df: 279
+  alpha: 0.05
+  alpha_strictest: 0.016666666666666666
+  mde80: 0.06624038766850873
+  mde80_strictest: 0.07663265549308605
+  mde80_normal_approx: 0.06601216082814067
+  delta: 0.03
+  mde80_in_delta: 2.2080129222836247
+  mde80_strictest_in_delta: 2.5544218497695352
+  power_grid:
+  - theta_in_delta: 0.0
+    power: 0.05000000000000003
+    power_strictest: 0.016666666666666597
+  - theta_in_delta: 0.5
+    power: 0.0972330782806209
+    power_strictest: 0.04038377525960882
+  - theta_in_delta: 1.0
+    power: 0.24536307615844635
+    power_strictest: 0.1299347088835973
+  - theta_in_delta: 1.5
+    power: 0.477440183315852
+    power_strictest: 0.3106755976628635
+  - theta_in_delta: 2.0
+    power: 0.7182662249411692
+    power_strictest: 0.555420200016849
+  p_no_change_grid:
+  - theta_in_delta: 0.0
+    p: 0.0
+  - theta_in_delta: 0.5
+    p: 0.0
+  - theta_in_delta: 1.0
+    p: 0.0
+  - theta_in_delta: 1.5
+    p: 0.0
+  - theta_in_delta: 2.0
+    p: 0.0
+  type_s_m:
+    0.5x:
+      power: 0.09756625849843022
+      type_s: 0.048254158050034884
+      type_m: 3.799943542522168
+    1.0x:
+      power: 0.2467320117865702
+      type_s: 0.0024808616000156587
+      type_m: 2.0050211415936188
+  interval90_width_in_delta: 2.592391306933527
+  interval95_width_in_delta: 3.0921813869349046
+acceleration_kappa:
+- outcome: employed
+  clusters: 340
+  se: 0.01765737830356658
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.03333333333333333
+  mde80: 0.043991358060428254
+  mde80_strictest: 0.05261240664255103
+  mde80_normal_approx: 0.043904627254587034
+  delta: 0.03
+  mde80_in_delta: 1.4663786020142753
+  mde80_strictest_in_delta: 1.7537468880850342
+  power_grid:
+  - theta_in_delta: 0.0
+    power: 0.10000000000000007
+    power_strictest: 0.03333333333333344
+  - theta_in_delta: 0.5
+    power: 0.219051892116363
+    power_strictest: 0.10149714055642249
+  - theta_in_delta: 1.0
+    power: 0.5206603534162284
+    power_strictest: 0.33195234982406596
+  - theta_in_delta: 1.5
+    power: 0.815571968354725
+    power_strictest: 0.6598128052354306
+  - theta_in_delta: 2.0
+    power: 0.9596266507964201
+    power_strictest: 0.8959130564036519
+  p_no_change_grid:
+  - theta_in_delta: 0.0
+    p: 0.0395951654684874
+  - theta_in_delta: 0.5
+    p: 0.02760992971053816
+  - theta_in_delta: 1.0
+    p: 0.009361266862991123
+  - theta_in_delta: 1.5
+    p: 0.0015432982469565362
+  - theta_in_delta: 2.0
+    p: 0.00012371163769444373
+  type_s_m:
+    0.5x:
+      power: 0.21951413471114492
+      type_s: 0.028742023570535867
+      type_m: 2.597108388216086
+    1.0x:
+      power: 0.5220064117272829
+      type_s: 0.0007913829134283331
+      type_m: 1.4492575270577346
+  interval90_width_in_delta: 1.9415592967024637
+  interval95_width_in_delta: 2.3154549371368827
+- outcome: rho
+  clusters: 318
+  se: 0.01842032472033887
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.03333333333333333
+  mde80: 0.045898535256578894
+  mde80_strictest: 0.054898497242627166
+  mde80_normal_approx: 0.04580167433981849
+  delta: 0.03
+  mde80_in_delta: 1.5299511752192965
+  mde80_strictest_in_delta: 1.8299499080875723
+  power_grid:
+  - theta_in_delta: 0.0
+    power: 0.10000000000000012
+    power_strictest: 0.033333333333333444
+  - theta_in_delta: 0.5
+    power: 0.20962412310007042
+    power_strictest: 0.09562492489762535
+  - theta_in_delta: 1.0
+    power: 0.4926813073557514
+    power_strictest: 0.3067889235722913
+  - theta_in_delta: 1.5
+    power: 0.7860988838573851
+    power_strictest: 0.6202683343182952
+  - theta_in_delta: 2.0
+    power: 0.9458036608264179
+    power_strictest: 0.8681260769735899
+  p_no_change_grid:
+  - theta_in_delta: 0.0
+    p: 0.0
+  - theta_in_delta: 0.5
+    p: 0.0
+  - theta_in_delta: 1.0
+    p: 0.0
+  - theta_in_delta: 1.5
+    p: 0.0
+  - theta_in_delta: 2.0
+    p: 0.0
+  type_s_m:
+    0.5x:
+      power: 0.21008087968924444
+      type_s: 0.03314391797180476
+      type_m: 2.6988369846873423
+    1.0x:
+      power: 0.49406144237610683
+      type_s: 0.0010750522254011543
+      type_m: 1.4959187890248717
+  interval90_width_in_delta: 2.025836162143752
+  interval95_width_in_delta: 2.4161027000152484
+- outcome: long_spell
+  clusters: 280
+  se: 0.054611692195717196
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.03333333333333333
+  mde80: 0.13611750863949948
+  mde80_strictest: 0.16284010874892624
+  mde80_normal_approx: 0.13579059973534663
+  delta: 0.03
+  mde80_in_delta: 4.5372502879833165
+  mde80_strictest_in_delta: 5.428003624964208
+  power_grid:
+  - theta_in_delta: 0.0
+    power: 0.1000000000000001
+    power_strictest: 0.03333333333333341
+  - theta_in_delta: 0.5
+    power: 0.11271180900786529
+    power_strictest: 0.03999624376706243
+  - theta_in_delta: 1.0
+    power: 0.15051195738304315
+    power_strictest: 0.060680894295644
+  - theta_in_delta: 1.5
+    power: 0.21211148912218736
+    power_strictest: 0.09713654714680169
+  - theta_in_delta: 2.0
+    power: 0.294617704652451
+    power_strictest: 0.15124307691018996
+  p_no_change_grid:
+  - theta_in_delta: 0.0
+    p: 0.0
+  - theta_in_delta: 0.5
+    p: 0.0
+  - theta_in_delta: 1.0
+    p: 0.0
+  - theta_in_delta: 1.5
+    p: 0.0
+  - theta_in_delta: 2.0
+    p: 0.0
+  type_s_m:
+    0.5x:
+      power: 0.11277351464647786
+      type_s: 0.24349044730869554
+      type_m: 7.591428518373686
+    1.0x:
+      power: 0.1507552889369922
+      type_s: 0.09360202870907168
+      type_m: 3.8902230470430292
+  interval90_width_in_delta: 6.008500179002759
+  interval95_width_in_delta: 7.166885788891352
+acceleration_kappa_minus_lambda:
+- outcome: employed
+  clusters: 340
+  se: 0.019838154634688066
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.03333333333333333
+  mde80: 0.04942451528132183
+  mde80_strictest: 0.05911030735900331
+  mde80_normal_approx: 0.04932707277834722
+  delta: 0.03
+  mde80_in_delta: 1.6474838427107277
+  mde80_strictest_in_delta: 1.9703435786334436
+  power_grid:
+  - theta_in_delta: 0.0
+    power: 0.10000000000000007
+    power_strictest: 0.03333333333333344
+  - theta_in_delta: 0.5
+    power: 0.19487719319966001
+    power_strictest: 0.08662926180025834
+  - theta_in_delta: 1.0
+    power: 0.44686019684596723
+    power_strictest: 0.2674861162620974
+  - theta_in_delta: 1.5
+    power: 0.7320791659378647
+    power_strictest: 0.5528034196295908
+  - theta_in_delta: 2.0
+    power: 0.9152151200401394
+    power_strictest: 0.8122769760082933
+  p_no_change_grid:
+  - theta_in_delta: 0.0
+    p: 0.0
+  - theta_in_delta: 0.5
+    p: 0.0
+  - theta_in_delta: 1.0
+    p: 0.0
+  - theta_in_delta: 1.5
+    p: 0.0
+  - theta_in_delta: 2.0
+    p: 0.0
+  type_s_m:
+    0.5x:
+      power: 0.19524856807429625
+      type_s: 0.04187373174722901
+      type_m: 2.888208110942679
+    1.0x:
+      power: 0.44804521939414704
+      type_s: 0.001778297923122338
+      type_m: 1.5841219145305823
+  interval90_width_in_delta: 2.181351778175343
+  interval95_width_in_delta: 2.6014254382993665
+- outcome: rho
+  clusters: 318
+  se: 0.020412248154991135
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.03333333333333333
+  mde80: 0.05086187707502381
+  mde80_strictest: 0.06083507028599153
+  mde80_normal_approx: 0.050754541884170744
+  delta: 0.03
+  mde80_in_delta: 1.6953959025007939
+  mde80_strictest_in_delta: 2.0278356761997176
+  power_grid:
+  - theta_in_delta: 0.0
+    power: 0.10000000000000012
+    power_strictest: 0.033333333333333444
+  - theta_in_delta: 0.5
+    power: 0.18969813921468306
+    power_strictest: 0.08350170243336558
+  - theta_in_delta: 1.0
+    power: 0.43018065482980294
+    power_strictest: 0.2536415785732811
+  - theta_in_delta: 1.5
+    power: 0.710611966828224
+    power_strictest: 0.5273687398818419
+  - theta_in_delta: 2.0
+    power: 0.9011774778313386
+    power_strictest: 0.788393028571657
+  p_no_change_grid:
+  - theta_in_delta: 0.0
+    p: 0.0
+  - theta_in_delta: 0.5
+    p: 0.0
+  - theta_in_delta: 1.0
+    p: 0.0
+  - theta_in_delta: 1.5
+    p: 0.0
+  - theta_in_delta: 2.0
+    p: 0.0
+  type_s_m:
+    0.5x:
+      power: 0.19007428152367672
+      type_s: 0.04557805006475575
+      type_m: 2.9649877839021372
+    1.0x:
+      power: 0.4314028479682583
+      type_s: 0.0021351253122129017
+      type_m: 1.620288314617535
+  interval90_width_in_delta: 2.2449045329463875
+  interval95_width_in_delta: 2.677373424704104
+- outcome: long_spell
+  clusters: 280
+  se: 0.05353866465268636
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.03333333333333333
+  mde80: 0.1334430294211028
+  mde80_strictest: 0.1596405755579105
+  mde80_normal_approx: 0.13312254372495022
+  delta: 0.03
+  mde80_in_delta: 4.448100980703427
+  mde80_strictest_in_delta: 5.321352518597017
+  power_grid:
+  - theta_in_delta: 0.0
+    power: 0.1000000000000001
+    power_strictest: 0.03333333333333341
+  - theta_in_delta: 0.5
+    power: 0.11322538991181388
+    power_strictest: 0.04026856239266959
+  - theta_in_delta: 1.0
+    power: 0.1525363613850693
+    power_strictest: 0.06182512116350963
+  - theta_in_delta: 1.5
+    power: 0.21652080821191058
+    power_strictest: 0.09987538460014783
+  - theta_in_delta: 2.0
+    power: 0.30200185584949385
+    power_strictest: 0.1563812290812247
+  p_no_change_grid:
+  - theta_in_delta: 0.0
+    p: 0.0
+  - theta_in_delta: 0.5
+    p: 0.0
+  - theta_in_delta: 1.0
+    p: 0.0
+  - theta_in_delta: 1.5
+    p: 0.0
+  - theta_in_delta: 2.0
+    p: 0.0
+  type_s_m:
+    0.5x:
+      power: 0.11328958306326871
+      type_s: 0.23932577032603314
+      type_m: 7.445250417463806
+    1.0x:
+      power: 0.15278932314382865
+      type_s: 0.08979789995544037
+      type_m: 3.8180319199426265
+  interval90_width_in_delta: 5.890443295482837
+  interval95_width_in_delta: 7.026068584002767
+secondary_outcomes:
+- outcome: log_repl
+  clusters: 280
+  se: 0.029558252076372582
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.025
+  mde80: 0.07367278819991728
+  mde80_strictest: 0.09154140651077955
+  mde80_normal_approx: 0.07349585070894317
+- outcome: fulltime
+  clusters: 248
+  se: 0.02186665961301829
+  df: 247
+  alpha: 0.1
+  alpha_strictest: 0.025
+  mde80: 0.05451900780547087
+  mde80_strictest: 0.06776047924882805
+  mde80_normal_approx: 0.05437089941141388
+- outcome: same_occ
+  clusters: 340
+  se: 0.016977130442331106
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.025
+  mde80: 0.042296597563202816
+  mde80_strictest: 0.05253574105804649
+  mde80_normal_approx: 0.042213208048699546
+- outcome: weeks_reemp
+  clusters: 307
+  se: 0.586453333575178
+  df: 306
+  alpha: 0.1
+  alpha_strictest: 0.025
+  mde80: 1.4613978576705628
+  mde80_strictest: 1.8155099025106503
+  mde80_normal_approx: 1.458201470805402
+heterogeneity:
+- outcome: employed
+  group: age_20_34
+  clusters: 217
+  se: 0.029908499483737448
+  df: 216
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.07459880238559526
+  mde80_strictest: 0.10187624369257987
+  mde80_normal_approx: 0.07436673208231975
+- outcome: employed
+  group: age_35_54
+  clusters: 244
+  se: 0.0342550207034414
+  df: 243
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.08541013787174041
+  mde80_strictest: 0.11658396657032918
+  mde80_normal_approx: 0.08517424782584941
+- outcome: employed
+  group: age_55_64
+  clusters: 165
+  se: 0.051346564473629
+  df: 164
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.12819854715972023
+  mde80_strictest: 0.17531937971147782
+  mde80_normal_approx: 0.12767194173797308
+- outcome: employed
+  group: college
+  clusters: 216
+  se: 0.04137431848053209
+  df: 215
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.10319875322545055
+  mde80_strictest: 0.14093679333093062
+  mde80_normal_approx: 0.10287620277317255
+- outcome: employed
+  group: no_college
+  clusters: 257
+  se: 0.020695522381182274
+  df: 256
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.05159407683587821
+  mde80_strictest: 0.07041146043228873
+  mde80_normal_approx: 0.05145889612622951
+- outcome: employed
+  group: female
+  clusters: 219
+  se: 0.03049159314107932
+  df: 218
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.07605097540236298
+  mde80_strictest: 0.10385522907511063
+  mde80_normal_approx: 0.07581657980263154
+- outcome: employed
+  group: male
+  clusters: 268
+  se: 0.02283186486273025
+  df: 267
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.05691376398313405
+  mde80_strictest: 0.07765951973044748
+  mde80_normal_approx: 0.05677085800006883
+- outcome: employed
+  group: tenure_3plus
+  clusters: 245
+  se: 0.03113875600247476
+  df: 244
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.07763927368700003
+  mde80_strictest: 0.10597512412516161
+  mde80_normal_approx: 0.07742573398815633
+- outcome: employed
+  group: tenure_under3
+  clusters: 266
+  se: 0.023998116269843533
+  df: 265
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.059822068243616716
+  mde80_strictest: 0.08163011833646869
+  mde80_normal_approx: 0.059670712804907204
+- outcome: rho
+  group: age_20_34
+  clusters: 196
+  se: 0.041647384707613345
+  df: 195
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.10391361030225921
+  mde80_strictest: 0.14197731365946134
+  mde80_normal_approx: 0.10355517508206835
+- outcome: rho
+  group: age_35_54
+  clusters: 228
+  se: 0.03724248693871213
+  df: 227
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.09287730005927879
+  mde80_strictest: 0.1268114007870182
+  mde80_normal_approx: 0.09260250751651551
+- outcome: rho
+  group: age_55_64
+  clusters: 152
+  se: 0.054394988678821185
+  df: 151
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.13585830731282134
+  mde80_strictest: 0.1858875373137736
+  mde80_normal_approx: 0.1352517718883975
+- outcome: rho
+  group: college
+  clusters: 196
+  se: 0.05592563754815834
+  df: 195
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.13953901179831738
+  mde80_strictest: 0.19065235043027143
+  mde80_normal_approx: 0.13905769182229438
+- outcome: rho
+  group: no_college
+  clusters: 238
+  se: 0.02441163211473921
+  df: 237
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.06087132979273267
+  mde80_strictest: 0.08309694106914062
+  mde80_normal_approx: 0.06069890955766881
+- outcome: rho
+  group: female
+  clusters: 203
+  se: 0.03890680162392366
+  df: 202
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.09706388160699168
+  mde80_strictest: 0.13259614899349934
+  mde80_normal_approx: 0.09674078414129555
+- outcome: rho
+  group: male
+  clusters: 243
+  se: 0.03128496659031414
+  df: 242
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.07800562278046344
+  mde80_strictest: 0.10647859331779712
+  mde80_normal_approx: 0.07778928293916144
+- outcome: rho
+  group: tenure_3plus
+  clusters: 225
+  se: 0.034208873543064074
+  df: 224
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.08531533912551537
+  mde80_strictest: 0.11649307800766355
+  mde80_normal_approx: 0.08505950407168661
+- outcome: rho
+  group: tenure_under3
+  clusters: 245
+  se: 0.030336845020479467
+  df: 244
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.07563984293906663
+  mde80_strictest: 0.10324596513603798
+  mde80_normal_approx: 0.0754318024910466
+- outcome: long_spell
+  group: age_20_34
+  clusters: 148
+  se: 0.07268846048760251
+  df: 147
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.18157088829556203
+  mde80_strictest: 0.24847628561878565
+  mde80_normal_approx: 0.18073802965264382
+- outcome: long_spell
+  group: age_35_54
+  clusters: 187
+  se: 0.046327743803766676
+  df: 186
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.11561103330789974
+  mde80_strictest: 0.15799675491490392
+  mde80_normal_approx: 0.11519277031288025
+- outcome: long_spell
+  group: age_55_64
+  clusters: 119
+  se: 0.11927523371603226
+  df: 118
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.29828227867613255
+  mde80_strictest: 0.40884683169514263
+  mde80_normal_approx: 0.29657487011808487
+- outcome: long_spell
+  group: college
+  clusters: 155
+  se: 0.0841096312378457
+  df: 154
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.21005585360005039
+  mde80_strictest: 0.28737265584692295
+  mde80_normal_approx: 0.20913648360087997
+- outcome: long_spell
+  group: no_college
+  clusters: 201
+  se: 0.04075522307845087
+  df: 200
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.10167871369751252
+  mde80_strictest: 0.13890686354072018
+  mde80_normal_approx: 0.10133683761963137
+- outcome: long_spell
+  group: female
+  clusters: 169
+  se: 0.04629532689783825
+  df: 168
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.11557552019235945
+  mde80_strictest: 0.15803477204144153
+  mde80_normal_approx: 0.11511216649123324
+- outcome: long_spell
+  group: male
+  clusters: 207
+  se: 0.04677481209866029
+  df: 206
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.11668519131972133
+  mde80_strictest: 0.15938571113959327
+  mde80_normal_approx: 0.11630439438907071
+- outcome: long_spell
+  group: tenure_3plus
+  clusters: 189
+  se: 0.04578040980090716
+  df: 188
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.11424070646540951
+  mde80_strictest: 0.156115550002301
+  mde80_normal_approx: 0.11383183807445987
+- outcome: long_spell
+  group: tenure_under3
+  clusters: 200
+  se: 0.04633578833660759
+  df: 199
+  alpha: 0.1
+  alpha_strictest: 0.011111111111111112
+  mde80: 0.11560344018071914
+  mde80_strictest: 0.15793368828435955
+  mde80_normal_approx: 0.11521277284155385
+exposure_measures:
+- outcome: employed
+  measure: exp_eloundou_gpt4_beta
+  clusters: 340
+  se: 0.017400755146083587
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.043352010530271316
+  mde80_strictest: 0.0661401255799508
+  mde80_normal_approx: 0.043266540224877185
+- outcome: employed
+  measure: exp_eloundou_human_alpha
+  clusters: 340
+  se: 0.019709169021787674
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.049103162236481715
+  mde80_strictest: 0.07491438752133171
+  mde80_normal_approx: 0.049006353294501065
+- outcome: employed
+  measure: exp_eloundou_gpt4_alpha
+  clusters: 340
+  se: 0.016757470084837345
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.04174933866258573
+  mde80_strictest: 0.06369500441266006
+  mde80_normal_approx: 0.041667028091937515
+- outcome: employed
+  measure: exp_eloundou_human_gamma
+  clusters: 340
+  se: 0.015968803807602183
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.03978446596203148
+  mde80_strictest: 0.06069729045259972
+  mde80_normal_approx: 0.03970602922024893
+- outcome: employed
+  measure: exp_eloundou_gpt4_gamma
+  clusters: 340
+  se: 0.016735281084867923
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.04169405728242407
+  mde80_strictest: 0.06361066420833268
+  mde80_normal_approx: 0.04161185570133337
+- outcome: employed
+  measure: exp_elotask_pre2022_human_beta
+  clusters: 340
+  se: 0.01741784396615549
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.04339458538989595
+  mde80_strictest: 0.06620508004290832
+  mde80_normal_approx: 0.043309031146381995
+- outcome: employed
+  measure: exp_aioe
+  clusters: 340
+  se: 0.0157015848437161
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.03911872018036723
+  mde80_strictest: 0.05968159339345528
+  mde80_normal_approx: 0.039041595984290814
+- outcome: employed
+  measure: exp_sml
+  clusters: 340
+  se: 0.018028528236788702
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.04491603608033455
+  mde80_strictest: 0.06852628587623515
+  mde80_normal_approx: 0.044827482233029146
+- outcome: employed
+  measure: exp_webb_pct_ai
+  clusters: 338
+  se: 0.01806099402741701
+  df: 337
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.044997455970811874
+  mde80_strictest: 0.06865229783782752
+  mde80_normal_approx: 0.044908207605253485
+- outcome: employed
+  measure: exp_webb_ai
+  clusters: 340
+  se: 0.015353996125151903
+  df: 339
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.038252742258093546
+  mde80_strictest: 0.058360411565252575
+  mde80_normal_approx: 0.03817732537377905
+- outcome: rho
+  measure: exp_eloundou_gpt4_beta
+  clusters: 318
+  se: 0.02079900675736687
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.05182557633746554
+  mde80_strictest: 0.0790920130042938
+  mde80_normal_approx: 0.051716207426069555
+- outcome: rho
+  measure: exp_eloundou_human_alpha
+  clusters: 318
+  se: 0.020063765486469813
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.04999355122896682
+  mde80_strictest: 0.07629612410260447
+  mde80_normal_approx: 0.049888048489564026
+- outcome: rho
+  measure: exp_eloundou_gpt4_alpha
+  clusters: 318
+  se: 0.019967493688915296
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.049753667591660944
+  mde80_strictest: 0.07593003305061559
+  mde80_normal_approx: 0.049648671085167226
+- outcome: rho
+  measure: exp_eloundou_human_gamma
+  clusters: 318
+  se: 0.020266492460492336
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.05049869276723505
+  mde80_strictest: 0.07706703036042524
+  mde80_normal_approx: 0.050392124014021204
+- outcome: rho
+  measure: exp_eloundou_gpt4_gamma
+  clusters: 318
+  se: 0.02080413980338968
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.05183836651882382
+  mde80_strictest: 0.0791115323470934
+  mde80_normal_approx: 0.05172897061596319
+- outcome: rho
+  measure: exp_elotask_pre2022_human_beta
+  clusters: 318
+  se: 0.02126199048497763
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.05297920827759639
+  mde80_strictest: 0.08085259298929702
+  mde80_normal_approx: 0.05286740482560558
+- outcome: rho
+  measure: exp_aioe
+  clusters: 318
+  se: 0.02013033268127959
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.05015941892045949
+  mde80_strictest: 0.07654925799014888
+  mde80_normal_approx: 0.05005356614599416
+- outcome: rho
+  measure: exp_sml
+  clusters: 318
+  se: 0.01794001867594465
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.044701740724057165
+  mde80_strictest: 0.0682201898853905
+  mde80_normal_approx: 0.044607405435074354
+- outcome: rho
+  measure: exp_webb_pct_ai
+  clusters: 316
+  se: 0.020561843022935705
+  df: 315
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.05123532478606805
+  mde80_strictest: 0.0781935573702107
+  mde80_normal_approx: 0.051126505762578385
+- outcome: rho
+  measure: exp_webb_ai
+  clusters: 318
+  se: 0.01879953211116259
+  df: 317
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.04684341891425186
+  mde80_strictest: 0.07148864633567482
+  mde80_normal_approx: 0.046744563984026724
+- outcome: long_spell
+  measure: exp_eloundou_gpt4_beta
+  clusters: 280
+  se: 0.02849471461804306
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.0710219626467777
+  mde80_strictest: 0.10845760045870387
+  mde80_normal_approx: 0.0708513915555808
+- outcome: long_spell
+  measure: exp_eloundou_human_alpha
+  clusters: 280
+  se: 0.025311355133829216
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.06308756353418085
+  mde80_strictest: 0.09634098389723567
+  mde80_normal_approx: 0.06293604822607121
+- outcome: long_spell
+  measure: exp_eloundou_gpt4_alpha
+  clusters: 280
+  se: 0.03822252370291176
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.09526814663989809
+  mde80_strictest: 0.14548393482308355
+  mde80_normal_approx: 0.09503934429308757
+- outcome: long_spell
+  measure: exp_eloundou_human_gamma
+  clusters: 280
+  se: 0.024546475579692414
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.06118113113605499
+  mde80_strictest: 0.0934296720208545
+  mde80_normal_approx: 0.06103419444338095
+- outcome: long_spell
+  measure: exp_eloundou_gpt4_gamma
+  clusters: 280
+  se: 0.027874127360040985
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.0694751731580007
+  mde80_strictest: 0.10609549907322338
+  mde80_normal_approx: 0.06930831693979689
+- outcome: long_spell
+  measure: exp_elotask_pre2022_human_beta
+  clusters: 280
+  se: 0.02389590092708694
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.05955959923809983
+  mde80_strictest: 0.09095343154304443
+  mde80_normal_approx: 0.05941655692478305
+- outcome: long_spell
+  measure: exp_aioe
+  clusters: 280
+  se: 0.026357788202361183
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.06569575706416872
+  mde80_strictest: 0.10032395481570036
+  mde80_normal_approx: 0.06553797774419734
+- outcome: long_spell
+  measure: exp_sml
+  clusters: 280
+  se: 0.02670749877296898
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.06656739699514608
+  mde80_strictest: 0.10165503567934757
+  mde80_normal_approx: 0.06640752428647326
+- outcome: long_spell
+  measure: exp_webb_pct_ai
+  clusters: 279
+  se: 0.03079366425437315
+  df: 278
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.07675267750214562
+  mde80_strictest: 0.11721123183789556
+  mde80_normal_approx: 0.07656767203192726
+- outcome: long_spell
+  measure: exp_webb_ai
+  clusters: 280
+  se: 0.026275526942073475
+  df: 279
+  alpha: 0.1
+  alpha_strictest: 0.0033333333333333335
+  mde80: 0.06549072408757134
+  mde80_strictest: 0.10001084906885899
+  mde80_normal_approx: 0.06533343718849689
+equivalence_se_needed:
+  employed: 0.010235720208715895
+  rho: 0.010234624680169
+  long_spell: 0.010232324864713288

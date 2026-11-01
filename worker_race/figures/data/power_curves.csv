@@ -1,0 +1,727 @@
+outcome,level,theta_pp,power
+employed,per-test 5%,0.0,0.05
+employed,per-test 5%,0.075,0.050206
+employed,per-test 5%,0.15,0.050826
+employed,per-test 5%,0.225,0.051859
+employed,per-test 5%,0.3,0.053308
+employed,per-test 5%,0.375,0.055175
+employed,per-test 5%,0.45,0.057462
+employed,per-test 5%,0.525,0.060172
+employed,per-test 5%,0.6,0.063309
+employed,per-test 5%,0.675,0.066877
+employed,per-test 5%,0.75,0.07088
+employed,per-test 5%,0.825,0.075322
+employed,per-test 5%,0.9,0.080208
+employed,per-test 5%,0.975,0.085542
+employed,per-test 5%,1.05,0.091329
+employed,per-test 5%,1.125,0.097572
+employed,per-test 5%,1.2,0.104275
+employed,per-test 5%,1.275,0.111442
+employed,per-test 5%,1.35,0.119076
+employed,per-test 5%,1.425,0.127177
+employed,per-test 5%,1.5,0.135748
+employed,per-test 5%,1.575,0.144788
+employed,per-test 5%,1.65,0.154298
+employed,per-test 5%,1.725,0.164274
+employed,per-test 5%,1.8,0.174715
+employed,per-test 5%,1.875,0.185615
+employed,per-test 5%,1.95,0.196969
+employed,per-test 5%,2.025,0.208769
+employed,per-test 5%,2.1,0.221008
+employed,per-test 5%,2.175,0.233674
+employed,per-test 5%,2.25,0.246755
+employed,per-test 5%,2.325,0.260239
+employed,per-test 5%,2.4,0.27411
+employed,per-test 5%,2.475,0.288351
+employed,per-test 5%,2.55,0.302944
+employed,per-test 5%,2.625,0.31787
+employed,per-test 5%,2.7,0.333107
+employed,per-test 5%,2.775,0.348632
+employed,per-test 5%,2.85,0.364422
+employed,per-test 5%,2.925,0.38045
+employed,per-test 5%,3.0,0.396692
+employed,per-test 5%,3.075,0.413119
+employed,per-test 5%,3.15,0.429702
+employed,per-test 5%,3.225,0.446414
+employed,per-test 5%,3.3,0.463224
+employed,per-test 5%,3.375,0.480101
+employed,per-test 5%,3.45,0.497016
+employed,per-test 5%,3.525,0.513938
+employed,per-test 5%,3.6,0.530836
+employed,per-test 5%,3.675,0.54768
+employed,per-test 5%,3.75,0.564439
+employed,per-test 5%,3.825,0.581084
+employed,per-test 5%,3.9,0.597585
+employed,per-test 5%,3.975,0.613915
+employed,per-test 5%,4.05,0.630046
+employed,per-test 5%,4.125,0.645952
+employed,per-test 5%,4.2,0.661607
+employed,per-test 5%,4.275,0.676987
+employed,per-test 5%,4.35,0.692072
+employed,per-test 5%,4.425,0.706838
+employed,per-test 5%,4.5,0.721268
+employed,per-test 5%,4.575,0.735343
+employed,per-test 5%,4.65,0.749047
+employed,per-test 5%,4.725,0.762366
+employed,per-test 5%,4.8,0.775288
+employed,per-test 5%,4.875,0.787802
+employed,per-test 5%,4.95,0.799899
+employed,per-test 5%,5.025,0.811571
+employed,per-test 5%,5.1,0.822814
+employed,per-test 5%,5.175,0.833624
+employed,per-test 5%,5.25,0.843999
+employed,per-test 5%,5.325,0.853937
+employed,per-test 5%,5.4,0.863441
+employed,per-test 5%,5.475,0.872514
+employed,per-test 5%,5.55,0.881158
+employed,per-test 5%,5.625,0.88938
+employed,per-test 5%,5.7,0.897186
+employed,per-test 5%,5.775,0.904584
+employed,per-test 5%,5.85,0.911583
+employed,per-test 5%,5.925,0.918191
+employed,per-test 5%,6.0,0.924421
+employed,per-test 5%,6.075,0.930282
+employed,per-test 5%,6.15,0.935787
+employed,per-test 5%,6.225,0.940947
+employed,per-test 5%,6.3,0.945777
+employed,per-test 5%,6.375,0.950289
+employed,per-test 5%,6.45,0.954496
+employed,per-test 5%,6.525,0.958412
+employed,per-test 5%,6.6,0.96205
+employed,per-test 5%,6.675,0.965424
+employed,per-test 5%,6.75,0.968548
+employed,per-test 5%,6.825,0.971435
+employed,per-test 5%,6.9,0.974098
+employed,per-test 5%,6.975,0.97655
+employed,per-test 5%,7.05,0.978803
+employed,per-test 5%,7.125,0.980871
+employed,per-test 5%,7.2,0.982765
+employed,per-test 5%,7.275,0.984496
+employed,per-test 5%,7.35,0.986076
+employed,per-test 5%,7.425,0.987515
+employed,per-test 5%,7.5,0.988823
+employed,per-test 5%,7.575,0.99001
+employed,per-test 5%,7.65,0.991086
+employed,per-test 5%,7.725,0.992059
+employed,per-test 5%,7.8,0.992937
+employed,per-test 5%,7.875,0.993729
+employed,per-test 5%,7.95,0.994441
+employed,per-test 5%,8.025,0.99508
+employed,per-test 5%,8.1,0.995653
+employed,per-test 5%,8.175,0.996165
+employed,per-test 5%,8.25,0.996623
+employed,per-test 5%,8.325,0.997031
+employed,per-test 5%,8.4,0.997394
+employed,per-test 5%,8.475,0.997716
+employed,per-test 5%,8.55,0.998002
+employed,per-test 5%,8.625,0.998255
+employed,per-test 5%,8.7,0.998479
+employed,per-test 5%,8.775,0.998676
+employed,per-test 5%,8.85,0.998849
+employed,per-test 5%,8.925,0.999002
+employed,per-test 5%,9.0,0.999135
+employed,"strictest step, 5%/3",0.0,0.016667
+employed,"strictest step, 5%/3",0.075,0.016764
+employed,"strictest step, 5%/3",0.15,0.017058
+employed,"strictest step, 5%/3",0.225,0.017549
+employed,"strictest step, 5%/3",0.3,0.01824
+employed,"strictest step, 5%/3",0.375,0.019134
+employed,"strictest step, 5%/3",0.45,0.020236
+employed,"strictest step, 5%/3",0.525,0.021549
+employed,"strictest step, 5%/3",0.6,0.023081
+employed,"strictest step, 5%/3",0.675,0.024839
+employed,"strictest step, 5%/3",0.75,0.026829
+employed,"strictest step, 5%/3",0.825,0.02906
+employed,"strictest step, 5%/3",0.9,0.03154
+employed,"strictest step, 5%/3",0.975,0.03428
+employed,"strictest step, 5%/3",1.05,0.03729
+employed,"strictest step, 5%/3",1.125,0.040579
+employed,"strictest step, 5%/3",1.2,0.044159
+employed,"strictest step, 5%/3",1.275,0.04804
+employed,"strictest step, 5%/3",1.35,0.052235
+employed,"strictest step, 5%/3",1.425,0.056755
+employed,"strictest step, 5%/3",1.5,0.06161
+employed,"strictest step, 5%/3",1.575,0.066813
+employed,"strictest step, 5%/3",1.65,0.072374
+employed,"strictest step, 5%/3",1.725,0.078305
+employed,"strictest step, 5%/3",1.8,0.084615
+employed,"strictest step, 5%/3",1.875,0.091316
+employed,"strictest step, 5%/3",1.95,0.098415
+employed,"strictest step, 5%/3",2.025,0.105921
+employed,"strictest step, 5%/3",2.1,0.113842
+employed,"strictest step, 5%/3",2.175,0.122185
+employed,"strictest step, 5%/3",2.25,0.130956
+employed,"strictest step, 5%/3",2.325,0.140157
+employed,"strictest step, 5%/3",2.4,0.149793
+employed,"strictest step, 5%/3",2.475,0.159866
+employed,"strictest step, 5%/3",2.55,0.170375
+employed,"strictest step, 5%/3",2.625,0.181319
+employed,"strictest step, 5%/3",2.7,0.192696
+employed,"strictest step, 5%/3",2.775,0.204501
+employed,"strictest step, 5%/3",2.85,0.216728
+employed,"strictest step, 5%/3",2.925,0.229368
+employed,"strictest step, 5%/3",3.0,0.242413
+employed,"strictest step, 5%/3",3.075,0.25585
+employed,"strictest step, 5%/3",3.15,0.269667
+employed,"strictest step, 5%/3",3.225,0.283849
+employed,"strictest step, 5%/3",3.3,0.298379
+employed,"strictest step, 5%/3",3.375,0.313238
+employed,"strictest step, 5%/3",3.45,0.328408
+employed,"strictest step, 5%/3",3.525,0.343867
+employed,"strictest step, 5%/3",3.6,0.359591
+employed,"strictest step, 5%/3",3.675,0.375556
+employed,"strictest step, 5%/3",3.75,0.391738
+employed,"strictest step, 5%/3",3.825,0.40811
+employed,"strictest step, 5%/3",3.9,0.424644
+employed,"strictest step, 5%/3",3.975,0.441311
+employed,"strictest step, 5%/3",4.05,0.458083
+employed,"strictest step, 5%/3",4.125,0.474931
+employed,"strictest step, 5%/3",4.2,0.491823
+employed,"strictest step, 5%/3",4.275,0.50873
+employed,"strictest step, 5%/3",4.35,0.525621
+employed,"strictest step, 5%/3",4.425,0.542466
+employed,"strictest step, 5%/3",4.5,0.559236
+employed,"strictest step, 5%/3",4.575,0.5759
+employed,"strictest step, 5%/3",4.65,0.592429
+employed,"strictest step, 5%/3",4.725,0.608795
+employed,"strictest step, 5%/3",4.8,0.624971
+employed,"strictest step, 5%/3",4.875,0.64093
+employed,"strictest step, 5%/3",4.95,0.656647
+employed,"strictest step, 5%/3",5.025,0.672097
+employed,"strictest step, 5%/3",5.1,0.687259
+employed,"strictest step, 5%/3",5.175,0.70211
+employed,"strictest step, 5%/3",5.25,0.71663
+employed,"strictest step, 5%/3",5.325,0.730803
+employed,"strictest step, 5%/3",5.4,0.744611
+employed,"strictest step, 5%/3",5.475,0.758039
+employed,"strictest step, 5%/3",5.55,0.771075
+employed,"strictest step, 5%/3",5.625,0.783707
+employed,"strictest step, 5%/3",5.7,0.795926
+employed,"strictest step, 5%/3",5.775,0.807724
+employed,"strictest step, 5%/3",5.85,0.819095
+employed,"strictest step, 5%/3",5.925,0.830035
+employed,"strictest step, 5%/3",6.0,0.840542
+employed,"strictest step, 5%/3",6.075,0.850614
+employed,"strictest step, 5%/3",6.15,0.860252
+employed,"strictest step, 5%/3",6.225,0.869458
+employed,"strictest step, 5%/3",6.3,0.878237
+employed,"strictest step, 5%/3",6.375,0.886592
+employed,"strictest step, 5%/3",6.45,0.89453
+employed,"strictest step, 5%/3",6.525,0.902058
+employed,"strictest step, 5%/3",6.6,0.909184
+employed,"strictest step, 5%/3",6.675,0.915918
+employed,"strictest step, 5%/3",6.75,0.922271
+employed,"strictest step, 5%/3",6.825,0.928252
+employed,"strictest step, 5%/3",6.9,0.933874
+employed,"strictest step, 5%/3",6.975,0.939148
+employed,"strictest step, 5%/3",7.05,0.944087
+employed,"strictest step, 5%/3",7.125,0.948705
+employed,"strictest step, 5%/3",7.2,0.953014
+employed,"strictest step, 5%/3",7.275,0.957028
+employed,"strictest step, 5%/3",7.35,0.96076
+employed,"strictest step, 5%/3",7.425,0.964224
+employed,"strictest step, 5%/3",7.5,0.967433
+employed,"strictest step, 5%/3",7.575,0.970401
+employed,"strictest step, 5%/3",7.65,0.973141
+employed,"strictest step, 5%/3",7.725,0.975666
+employed,"strictest step, 5%/3",7.8,0.977988
+employed,"strictest step, 5%/3",7.875,0.980121
+employed,"strictest step, 5%/3",7.95,0.982075
+employed,"strictest step, 5%/3",8.025,0.983863
+employed,"strictest step, 5%/3",8.1,0.985497
+employed,"strictest step, 5%/3",8.175,0.986985
+employed,"strictest step, 5%/3",8.25,0.98834
+employed,"strictest step, 5%/3",8.325,0.989571
+employed,"strictest step, 5%/3",8.4,0.990687
+employed,"strictest step, 5%/3",8.475,0.991697
+employed,"strictest step, 5%/3",8.55,0.992609
+employed,"strictest step, 5%/3",8.625,0.993432
+employed,"strictest step, 5%/3",8.7,0.994173
+employed,"strictest step, 5%/3",8.775,0.994839
+employed,"strictest step, 5%/3",8.85,0.995436
+employed,"strictest step, 5%/3",8.925,0.995971
+employed,"strictest step, 5%/3",9.0,0.996449
+rho,per-test 5%,0.0,0.05
+rho,per-test 5%,0.075,0.050147
+rho,per-test 5%,0.15,0.050587
+rho,per-test 5%,0.225,0.051322
+rho,per-test 5%,0.3,0.052352
+rho,per-test 5%,0.375,0.053678
+rho,per-test 5%,0.45,0.055301
+rho,per-test 5%,0.525,0.057224
+rho,per-test 5%,0.6,0.059447
+rho,per-test 5%,0.675,0.061973
+rho,per-test 5%,0.75,0.064805
+rho,per-test 5%,0.825,0.067944
+rho,per-test 5%,0.9,0.071394
+rho,per-test 5%,0.975,0.075156
+rho,per-test 5%,1.05,0.079234
+rho,per-test 5%,1.125,0.08363
+rho,per-test 5%,1.2,0.088347
+rho,per-test 5%,1.275,0.093388
+rho,per-test 5%,1.35,0.098754
+rho,per-test 5%,1.425,0.104448
+rho,per-test 5%,1.5,0.110471
+rho,per-test 5%,1.575,0.116826
+rho,per-test 5%,1.65,0.123514
+rho,per-test 5%,1.725,0.130536
+rho,per-test 5%,1.8,0.137891
+rho,per-test 5%,1.875,0.145581
+rho,per-test 5%,1.95,0.153604
+rho,per-test 5%,2.025,0.16196
+rho,per-test 5%,2.1,0.170646
+rho,per-test 5%,2.175,0.179661
+rho,per-test 5%,2.25,0.189
+rho,per-test 5%,2.325,0.198661
+rho,per-test 5%,2.4,0.208639
+rho,per-test 5%,2.475,0.218929
+rho,per-test 5%,2.55,0.229524
+rho,per-test 5%,2.625,0.240417
+rho,per-test 5%,2.7,0.251601
+rho,per-test 5%,2.775,0.263068
+rho,per-test 5%,2.85,0.274808
+rho,per-test 5%,2.925,0.28681
+rho,per-test 5%,3.0,0.299065
+rho,per-test 5%,3.075,0.31156
+rho,per-test 5%,3.15,0.324283
+rho,per-test 5%,3.225,0.33722
+rho,per-test 5%,3.3,0.350358
+rho,per-test 5%,3.375,0.363682
+rho,per-test 5%,3.45,0.377177
+rho,per-test 5%,3.525,0.390827
+rho,per-test 5%,3.6,0.404617
+rho,per-test 5%,3.675,0.418528
+rho,per-test 5%,3.75,0.432544
+rho,per-test 5%,3.825,0.446648
+rho,per-test 5%,3.9,0.460821
+rho,per-test 5%,3.975,0.475046
+rho,per-test 5%,4.05,0.489304
+rho,per-test 5%,4.125,0.503576
+rho,per-test 5%,4.2,0.517845
+rho,per-test 5%,4.275,0.532092
+rho,per-test 5%,4.35,0.546299
+rho,per-test 5%,4.425,0.560447
+rho,per-test 5%,4.5,0.574519
+rho,per-test 5%,4.575,0.588497
+rho,per-test 5%,4.65,0.602364
+rho,per-test 5%,4.725,0.616103
+rho,per-test 5%,4.8,0.629698
+rho,per-test 5%,4.875,0.643133
+rho,per-test 5%,4.95,0.656393
+rho,per-test 5%,5.025,0.669464
+rho,per-test 5%,5.1,0.682331
+rho,per-test 5%,5.175,0.694982
+rho,per-test 5%,5.25,0.707404
+rho,per-test 5%,5.325,0.719586
+rho,per-test 5%,5.4,0.731517
+rho,per-test 5%,5.475,0.743187
+rho,per-test 5%,5.55,0.754587
+rho,per-test 5%,5.625,0.76571
+rho,per-test 5%,5.7,0.776548
+rho,per-test 5%,5.775,0.787095
+rho,per-test 5%,5.85,0.797346
+rho,per-test 5%,5.925,0.807296
+rho,per-test 5%,6.0,0.816942
+rho,per-test 5%,6.075,0.82628
+rho,per-test 5%,6.15,0.83531
+rho,per-test 5%,6.225,0.84403
+rho,per-test 5%,6.3,0.85244
+rho,per-test 5%,6.375,0.860541
+rho,per-test 5%,6.45,0.868333
+rho,per-test 5%,6.525,0.87582
+rho,per-test 5%,6.6,0.883004
+rho,per-test 5%,6.675,0.889889
+rho,per-test 5%,6.75,0.896477
+rho,per-test 5%,6.825,0.902775
+rho,per-test 5%,6.9,0.908787
+rho,per-test 5%,6.975,0.914519
+rho,per-test 5%,7.05,0.919977
+rho,per-test 5%,7.125,0.925167
+rho,per-test 5%,7.2,0.930096
+rho,per-test 5%,7.275,0.934772
+rho,per-test 5%,7.35,0.939201
+rho,per-test 5%,7.425,0.943391
+rho,per-test 5%,7.5,0.947351
+rho,per-test 5%,7.575,0.951087
+rho,per-test 5%,7.65,0.954609
+rho,per-test 5%,7.725,0.957924
+rho,per-test 5%,7.8,0.961039
+rho,per-test 5%,7.875,0.963965
+rho,per-test 5%,7.95,0.966708
+rho,per-test 5%,8.025,0.969277
+rho,per-test 5%,8.1,0.971679
+rho,per-test 5%,8.175,0.973923
+rho,per-test 5%,8.25,0.976016
+rho,per-test 5%,8.325,0.977966
+rho,per-test 5%,8.4,0.979781
+rho,per-test 5%,8.475,0.981467
+rho,per-test 5%,8.55,0.983032
+rho,per-test 5%,8.625,0.984483
+rho,per-test 5%,8.7,0.985826
+rho,per-test 5%,8.775,0.987067
+rho,per-test 5%,8.85,0.988214
+rho,per-test 5%,8.925,0.989271
+rho,per-test 5%,9.0,0.990244
+rho,"strictest step, 5%/3",0.0,0.016667
+rho,"strictest step, 5%/3",0.075,0.016736
+rho,"strictest step, 5%/3",0.15,0.016945
+rho,"strictest step, 5%/3",0.225,0.017294
+rho,"strictest step, 5%/3",0.3,0.017784
+rho,"strictest step, 5%/3",0.375,0.018417
+rho,"strictest step, 5%/3",0.45,0.019194
+rho,"strictest step, 5%/3",0.525,0.02012
+rho,"strictest step, 5%/3",0.6,0.021196
+rho,"strictest step, 5%/3",0.675,0.022426
+rho,"strictest step, 5%/3",0.75,0.023815
+rho,"strictest step, 5%/3",0.825,0.025366
+rho,"strictest step, 5%/3",0.9,0.027083
+rho,"strictest step, 5%/3",0.975,0.028973
+rho,"strictest step, 5%/3",1.05,0.031041
+rho,"strictest step, 5%/3",1.125,0.033291
+rho,"strictest step, 5%/3",1.2,0.03573
+rho,"strictest step, 5%/3",1.275,0.038365
+rho,"strictest step, 5%/3",1.35,0.041201
+rho,"strictest step, 5%/3",1.425,0.044245
+rho,"strictest step, 5%/3",1.5,0.047505
+rho,"strictest step, 5%/3",1.575,0.050985
+rho,"strictest step, 5%/3",1.65,0.054695
+rho,"strictest step, 5%/3",1.725,0.058639
+rho,"strictest step, 5%/3",1.8,0.062826
+rho,"strictest step, 5%/3",1.875,0.067262
+rho,"strictest step, 5%/3",1.95,0.071953
+rho,"strictest step, 5%/3",2.025,0.076907
+rho,"strictest step, 5%/3",2.1,0.082129
+rho,"strictest step, 5%/3",2.175,0.087626
+rho,"strictest step, 5%/3",2.25,0.093402
+rho,"strictest step, 5%/3",2.325,0.099465
+rho,"strictest step, 5%/3",2.4,0.105817
+rho,"strictest step, 5%/3",2.475,0.112465
+rho,"strictest step, 5%/3",2.55,0.119412
+rho,"strictest step, 5%/3",2.625,0.126662
+rho,"strictest step, 5%/3",2.7,0.134217
+rho,"strictest step, 5%/3",2.775,0.14208
+rho,"strictest step, 5%/3",2.85,0.150252
+rho,"strictest step, 5%/3",2.925,0.158735
+rho,"strictest step, 5%/3",3.0,0.167528
+rho,"strictest step, 5%/3",3.075,0.176631
+rho,"strictest step, 5%/3",3.15,0.186043
+rho,"strictest step, 5%/3",3.225,0.195762
+rho,"strictest step, 5%/3",3.3,0.205783
+rho,"strictest step, 5%/3",3.375,0.216104
+rho,"strictest step, 5%/3",3.45,0.22672
+rho,"strictest step, 5%/3",3.525,0.237625
+rho,"strictest step, 5%/3",3.6,0.248812
+rho,"strictest step, 5%/3",3.675,0.260274
+rho,"strictest step, 5%/3",3.75,0.272003
+rho,"strictest step, 5%/3",3.825,0.283989
+rho,"strictest step, 5%/3",3.9,0.296223
+rho,"strictest step, 5%/3",3.975,0.308694
+rho,"strictest step, 5%/3",4.05,0.32139
+rho,"strictest step, 5%/3",4.125,0.334297
+rho,"strictest step, 5%/3",4.2,0.347405
+rho,"strictest step, 5%/3",4.275,0.360697
+rho,"strictest step, 5%/3",4.35,0.37416
+rho,"strictest step, 5%/3",4.425,0.387778
+rho,"strictest step, 5%/3",4.5,0.401536
+rho,"strictest step, 5%/3",4.575,0.415417
+rho,"strictest step, 5%/3",4.65,0.429405
+rho,"strictest step, 5%/3",4.725,0.443482
+rho,"strictest step, 5%/3",4.8,0.45763
+rho,"strictest step, 5%/3",4.875,0.471833
+rho,"strictest step, 5%/3",4.95,0.486071
+rho,"strictest step, 5%/3",5.025,0.500328
+rho,"strictest step, 5%/3",5.1,0.514584
+rho,"strictest step, 5%/3",5.175,0.528821
+rho,"strictest step, 5%/3",5.25,0.543022
+rho,"strictest step, 5%/3",5.325,0.557167
+rho,"strictest step, 5%/3",5.4,0.571241
+rho,"strictest step, 5%/3",5.475,0.585224
+rho,"strictest step, 5%/3",5.55,0.5991
+rho,"strictest step, 5%/3",5.625,0.612853
+rho,"strictest step, 5%/3",5.7,0.626465
+rho,"strictest step, 5%/3",5.775,0.639921
+rho,"strictest step, 5%/3",5.85,0.653206
+rho,"strictest step, 5%/3",5.925,0.666305
+rho,"strictest step, 5%/3",6.0,0.679204
+rho,"strictest step, 5%/3",6.075,0.691891
+rho,"strictest step, 5%/3",6.15,0.704352
+rho,"strictest step, 5%/3",6.225,0.716577
+rho,"strictest step, 5%/3",6.3,0.728554
+rho,"strictest step, 5%/3",6.375,0.740273
+rho,"strictest step, 5%/3",6.45,0.751726
+rho,"strictest step, 5%/3",6.525,0.762903
+rho,"strictest step, 5%/3",6.6,0.773798
+rho,"strictest step, 5%/3",6.675,0.784405
+rho,"strictest step, 5%/3",6.75,0.794717
+rho,"strictest step, 5%/3",6.825,0.804731
+rho,"strictest step, 5%/3",6.9,0.814442
+rho,"strictest step, 5%/3",6.975,0.823847
+rho,"strictest step, 5%/3",7.05,0.832945
+rho,"strictest step, 5%/3",7.125,0.841734
+rho,"strictest step, 5%/3",7.2,0.850215
+rho,"strictest step, 5%/3",7.275,0.858386
+rho,"strictest step, 5%/3",7.35,0.86625
+rho,"strictest step, 5%/3",7.425,0.873809
+rho,"strictest step, 5%/3",7.5,0.881064
+rho,"strictest step, 5%/3",7.575,0.88802
+rho,"strictest step, 5%/3",7.65,0.89468
+rho,"strictest step, 5%/3",7.725,0.901049
+rho,"strictest step, 5%/3",7.8,0.907131
+rho,"strictest step, 5%/3",7.875,0.912932
+rho,"strictest step, 5%/3",7.95,0.918458
+rho,"strictest step, 5%/3",8.025,0.923716
+rho,"strictest step, 5%/3",8.1,0.928711
+rho,"strictest step, 5%/3",8.175,0.933452
+rho,"strictest step, 5%/3",8.25,0.937945
+rho,"strictest step, 5%/3",8.325,0.942197
+rho,"strictest step, 5%/3",8.4,0.946217
+rho,"strictest step, 5%/3",8.475,0.950012
+rho,"strictest step, 5%/3",8.55,0.953591
+rho,"strictest step, 5%/3",8.625,0.956961
+rho,"strictest step, 5%/3",8.7,0.96013
+rho,"strictest step, 5%/3",8.775,0.963107
+rho,"strictest step, 5%/3",8.85,0.9659
+rho,"strictest step, 5%/3",8.925,0.968516
+rho,"strictest step, 5%/3",9.0,0.970965
+long_spell,per-test 5%,0.0,0.05
+long_spell,per-test 5%,0.075,0.050115
+long_spell,per-test 5%,0.15,0.050461
+long_spell,per-test 5%,0.225,0.051038
+long_spell,per-test 5%,0.3,0.051846
+long_spell,per-test 5%,0.375,0.052887
+long_spell,per-test 5%,0.45,0.05416
+long_spell,per-test 5%,0.525,0.055667
+long_spell,per-test 5%,0.6,0.057409
+long_spell,per-test 5%,0.675,0.059388
+long_spell,per-test 5%,0.75,0.061605
+long_spell,per-test 5%,0.825,0.064061
+long_spell,per-test 5%,0.9,0.066758
+long_spell,per-test 5%,0.975,0.069698
+long_spell,per-test 5%,1.05,0.072883
+long_spell,per-test 5%,1.125,0.076314
+long_spell,per-test 5%,1.2,0.079994
+long_spell,per-test 5%,1.275,0.083924
+long_spell,per-test 5%,1.35,0.088106
+long_spell,per-test 5%,1.425,0.092542
+long_spell,per-test 5%,1.5,0.097233
+long_spell,per-test 5%,1.575,0.102181
+long_spell,per-test 5%,1.65,0.107388
+long_spell,per-test 5%,1.725,0.112854
+long_spell,per-test 5%,1.8,0.118581
+long_spell,per-test 5%,1.875,0.12457
+long_spell,per-test 5%,1.95,0.13082
+long_spell,per-test 5%,2.025,0.137333
+long_spell,per-test 5%,2.1,0.144108
+long_spell,per-test 5%,2.175,0.151145
+long_spell,per-test 5%,2.25,0.158444
+long_spell,per-test 5%,2.325,0.166003
+long_spell,per-test 5%,2.4,0.173821
+long_spell,per-test 5%,2.475,0.181895
+long_spell,per-test 5%,2.55,0.190225
+long_spell,per-test 5%,2.625,0.198806
+long_spell,per-test 5%,2.7,0.207636
+long_spell,per-test 5%,2.775,0.216711
+long_spell,per-test 5%,2.85,0.226027
+long_spell,per-test 5%,2.925,0.23558
+long_spell,per-test 5%,3.0,0.245363
+long_spell,per-test 5%,3.075,0.255372
+long_spell,per-test 5%,3.15,0.2656
+long_spell,per-test 5%,3.225,0.276042
+long_spell,per-test 5%,3.3,0.286688
+long_spell,per-test 5%,3.375,0.297533
+long_spell,per-test 5%,3.45,0.308567
+long_spell,per-test 5%,3.525,0.319783
+long_spell,per-test 5%,3.6,0.331171
+long_spell,per-test 5%,3.675,0.342722
+long_spell,per-test 5%,3.75,0.354426
+long_spell,per-test 5%,3.825,0.366272
+long_spell,per-test 5%,3.9,0.37825
+long_spell,per-test 5%,3.975,0.390349
+long_spell,per-test 5%,4.05,0.402557
+long_spell,per-test 5%,4.125,0.414864
+long_spell,per-test 5%,4.2,0.427256
+long_spell,per-test 5%,4.275,0.439723
+long_spell,per-test 5%,4.35,0.45225
+long_spell,per-test 5%,4.425,0.464827
+long_spell,per-test 5%,4.5,0.47744
+long_spell,per-test 5%,4.575,0.490077
+long_spell,per-test 5%,4.65,0.502724
+long_spell,per-test 5%,4.725,0.51537
+long_spell,per-test 5%,4.8,0.528001
+long_spell,per-test 5%,4.875,0.540604
+long_spell,per-test 5%,4.95,0.553167
+long_spell,per-test 5%,5.025,0.565677
+long_spell,per-test 5%,5.1,0.578123
+long_spell,per-test 5%,5.175,0.590491
+long_spell,per-test 5%,5.25,0.60277
+long_spell,per-test 5%,5.325,0.614948
+long_spell,per-test 5%,5.4,0.627014
+long_spell,per-test 5%,5.475,0.638957
+long_spell,per-test 5%,5.55,0.650766
+long_spell,per-test 5%,5.625,0.662431
+long_spell,per-test 5%,5.7,0.673942
+long_spell,per-test 5%,5.775,0.68529
+long_spell,per-test 5%,5.85,0.696465
+long_spell,per-test 5%,5.925,0.70746
+long_spell,per-test 5%,6.0,0.718266
+long_spell,per-test 5%,6.075,0.728876
+long_spell,per-test 5%,6.15,0.739283
+long_spell,per-test 5%,6.225,0.749481
+long_spell,per-test 5%,6.3,0.759463
+long_spell,per-test 5%,6.375,0.769225
+long_spell,per-test 5%,6.45,0.778761
+long_spell,per-test 5%,6.525,0.788068
+long_spell,per-test 5%,6.6,0.797142
+long_spell,per-test 5%,6.675,0.805979
+long_spell,per-test 5%,6.75,0.814578
+long_spell,per-test 5%,6.825,0.822937
+long_spell,per-test 5%,6.9,0.831053
+long_spell,per-test 5%,6.975,0.838926
+long_spell,per-test 5%,7.05,0.846556
+long_spell,per-test 5%,7.125,0.853943
+long_spell,per-test 5%,7.2,0.861087
+long_spell,per-test 5%,7.275,0.867989
+long_spell,per-test 5%,7.35,0.874651
+long_spell,per-test 5%,7.425,0.881074
+long_spell,per-test 5%,7.5,0.887262
+long_spell,per-test 5%,7.575,0.893216
+long_spell,per-test 5%,7.65,0.89894
+long_spell,per-test 5%,7.725,0.904437
+long_spell,per-test 5%,7.8,0.909711
+long_spell,per-test 5%,7.875,0.914765
+long_spell,per-test 5%,7.95,0.919604
+long_spell,per-test 5%,8.025,0.924233
+long_spell,per-test 5%,8.1,0.928656
+long_spell,per-test 5%,8.175,0.932878
+long_spell,per-test 5%,8.25,0.936904
+long_spell,per-test 5%,8.325,0.94074
+long_spell,per-test 5%,8.4,0.94439
+long_spell,per-test 5%,8.475,0.947861
+long_spell,per-test 5%,8.55,0.951157
+long_spell,per-test 5%,8.625,0.954284
+long_spell,per-test 5%,8.7,0.957249
+long_spell,per-test 5%,8.775,0.960056
+long_spell,per-test 5%,8.85,0.962711
+long_spell,per-test 5%,8.925,0.965221
+long_spell,per-test 5%,9.0,0.96759
+long_spell,"strictest step, 5%/3",0.0,0.016667
+long_spell,"strictest step, 5%/3",0.075,0.016721
+long_spell,"strictest step, 5%/3",0.15,0.016885
+long_spell,"strictest step, 5%/3",0.225,0.017159
+long_spell,"strictest step, 5%/3",0.3,0.017543
+long_spell,"strictest step, 5%/3",0.375,0.018038
+long_spell,"strictest step, 5%/3",0.45,0.018646
+long_spell,"strictest step, 5%/3",0.525,0.019369
+long_spell,"strictest step, 5%/3",0.6,0.020208
+long_spell,"strictest step, 5%/3",0.675,0.021166
+long_spell,"strictest step, 5%/3",0.75,0.022244
+long_spell,"strictest step, 5%/3",0.825,0.023446
+long_spell,"strictest step, 5%/3",0.9,0.024775
+long_spell,"strictest step, 5%/3",0.975,0.026233
+long_spell,"strictest step, 5%/3",1.05,0.027825
+long_spell,"strictest step, 5%/3",1.125,0.029553
+long_spell,"strictest step, 5%/3",1.2,0.031422
+long_spell,"strictest step, 5%/3",1.275,0.033435
+long_spell,"strictest step, 5%/3",1.35,0.035597
+long_spell,"strictest step, 5%/3",1.425,0.037912
+long_spell,"strictest step, 5%/3",1.5,0.040384
+long_spell,"strictest step, 5%/3",1.575,0.043018
+long_spell,"strictest step, 5%/3",1.65,0.045819
+long_spell,"strictest step, 5%/3",1.725,0.04879
+long_spell,"strictest step, 5%/3",1.8,0.051938
+long_spell,"strictest step, 5%/3",1.875,0.055267
+long_spell,"strictest step, 5%/3",1.95,0.058781
+long_spell,"strictest step, 5%/3",2.025,0.062485
+long_spell,"strictest step, 5%/3",2.1,0.066385
+long_spell,"strictest step, 5%/3",2.175,0.070484
+long_spell,"strictest step, 5%/3",2.25,0.074787
+long_spell,"strictest step, 5%/3",2.325,0.079299
+long_spell,"strictest step, 5%/3",2.4,0.084024
+long_spell,"strictest step, 5%/3",2.475,0.088966
+long_spell,"strictest step, 5%/3",2.55,0.094129
+long_spell,"strictest step, 5%/3",2.625,0.099517
+long_spell,"strictest step, 5%/3",2.7,0.105133
+long_spell,"strictest step, 5%/3",2.775,0.110979
+long_spell,"strictest step, 5%/3",2.85,0.11706
+long_spell,"strictest step, 5%/3",2.925,0.123378
+long_spell,"strictest step, 5%/3",3.0,0.129935
+long_spell,"strictest step, 5%/3",3.075,0.136732
+long_spell,"strictest step, 5%/3",3.15,0.143771
+long_spell,"strictest step, 5%/3",3.225,0.151054
+long_spell,"strictest step, 5%/3",3.3,0.15858
+long_spell,"strictest step, 5%/3",3.375,0.166349
+long_spell,"strictest step, 5%/3",3.45,0.174363
+long_spell,"strictest step, 5%/3",3.525,0.182618
+long_spell,"strictest step, 5%/3",3.6,0.191115
+long_spell,"strictest step, 5%/3",3.675,0.199852
+long_spell,"strictest step, 5%/3",3.75,0.208825
+long_spell,"strictest step, 5%/3",3.825,0.218032
+long_spell,"strictest step, 5%/3",3.9,0.22747
+long_spell,"strictest step, 5%/3",3.975,0.237134
+long_spell,"strictest step, 5%/3",4.05,0.24702
+long_spell,"strictest step, 5%/3",4.125,0.257123
+long_spell,"strictest step, 5%/3",4.2,0.267438
+long_spell,"strictest step, 5%/3",4.275,0.277957
+long_spell,"strictest step, 5%/3",4.35,0.288675
+long_spell,"strictest step, 5%/3",4.425,0.299584
+long_spell,"strictest step, 5%/3",4.5,0.310676
+long_spell,"strictest step, 5%/3",4.575,0.321943
+long_spell,"strictest step, 5%/3",4.65,0.333376
+long_spell,"strictest step, 5%/3",4.725,0.344966
+long_spell,"strictest step, 5%/3",4.8,0.356704
+long_spell,"strictest step, 5%/3",4.875,0.36858
+long_spell,"strictest step, 5%/3",4.95,0.380582
+long_spell,"strictest step, 5%/3",5.025,0.3927
+long_spell,"strictest step, 5%/3",5.1,0.404924
+long_spell,"strictest step, 5%/3",5.175,0.417241
+long_spell,"strictest step, 5%/3",5.25,0.42964
+long_spell,"strictest step, 5%/3",5.325,0.442108
+long_spell,"strictest step, 5%/3",5.4,0.454635
+long_spell,"strictest step, 5%/3",5.475,0.467206
+long_spell,"strictest step, 5%/3",5.55,0.479811
+long_spell,"strictest step, 5%/3",5.625,0.492436
+long_spell,"strictest step, 5%/3",5.7,0.505068
+long_spell,"strictest step, 5%/3",5.775,0.517695
+long_spell,"strictest step, 5%/3",5.85,0.530305
+long_spell,"strictest step, 5%/3",5.925,0.542884
+long_spell,"strictest step, 5%/3",6.0,0.55542
+long_spell,"strictest step, 5%/3",6.075,0.567901
+long_spell,"strictest step, 5%/3",6.15,0.580315
+long_spell,"strictest step, 5%/3",6.225,0.59265
+long_spell,"strictest step, 5%/3",6.3,0.604893
+long_spell,"strictest step, 5%/3",6.375,0.617033
+long_spell,"strictest step, 5%/3",6.45,0.62906
+long_spell,"strictest step, 5%/3",6.525,0.640962
+long_spell,"strictest step, 5%/3",6.6,0.652728
+long_spell,"strictest step, 5%/3",6.675,0.664349
+long_spell,"strictest step, 5%/3",6.75,0.675815
+long_spell,"strictest step, 5%/3",6.825,0.687117
+long_spell,"strictest step, 5%/3",6.9,0.698245
+long_spell,"strictest step, 5%/3",6.975,0.709192
+long_spell,"strictest step, 5%/3",7.05,0.71995
+long_spell,"strictest step, 5%/3",7.125,0.730511
+long_spell,"strictest step, 5%/3",7.2,0.740868
+long_spell,"strictest step, 5%/3",7.275,0.751016
+long_spell,"strictest step, 5%/3",7.35,0.760948
+long_spell,"strictest step, 5%/3",7.425,0.77066
+long_spell,"strictest step, 5%/3",7.5,0.780147
+long_spell,"strictest step, 5%/3",7.575,0.789404
+long_spell,"strictest step, 5%/3",7.65,0.798428
+long_spell,"strictest step, 5%/3",7.725,0.807217
+long_spell,"strictest step, 5%/3",7.8,0.815767
+long_spell,"strictest step, 5%/3",7.875,0.824078
+long_spell,"strictest step, 5%/3",7.95,0.832147
+long_spell,"strictest step, 5%/3",8.025,0.839974
+long_spell,"strictest step, 5%/3",8.1,0.847558
+long_spell,"strictest step, 5%/3",8.175,0.8549
+long_spell,"strictest step, 5%/3",8.25,0.862
+long_spell,"strictest step, 5%/3",8.325,0.868859
+long_spell,"strictest step, 5%/3",8.4,0.875479
+long_spell,"strictest step, 5%/3",8.475,0.881862
+long_spell,"strictest step, 5%/3",8.55,0.888009
+long_spell,"strictest step, 5%/3",8.625,0.893925
+long_spell,"strictest step, 5%/3",8.7,0.899612
+long_spell,"strictest step, 5%/3",8.775,0.905072
+long_spell,"strictest step, 5%/3",8.85,0.910311
+long_spell,"strictest step, 5%/3",8.925,0.915332
+long_spell,"strictest step, 5%/3",9.0,0.920139
