@@ -18,7 +18,12 @@ def test_sector_groups_and_unknown():
     assert s.tolist() == ["construction", "retail", "unknown_or_other", "unknown_or_other"]
 
 
-def test_load_refuses_outcomes_before_freeze(monkeypatch):
+def test_load_refuses_outcomes_before_freeze(monkeypatch, tmp_path):
+    # load() reads the panel's schema before the freeze check; a schema-only stand-in for the
+    # gitignored data/processed/p3/dws_person.parquet lets the guard run without the real data
+    panel = tmp_path / "dws_person.parquet"
+    pd.DataFrame({c: pd.Series(dtype=float) for c in a.PREDETERMINED + a.OUTCOMES}).to_parquet(panel)
+    monkeypatch.setattr(a, "PANEL", panel)
     monkeypatch.setattr(a, "frozen", lambda: False)
     with pytest.raises(PermissionError):
         a.load(real_outcomes=True)
