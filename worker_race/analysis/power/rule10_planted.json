@@ -1,0 +1,692 @@
+{
+ "draws": 500,
+ "seed": [
+  20261031,
+  101
+ ],
+ "grid_mult": [
+  0.0,
+  0.5,
+  1.0,
+  1.5,
+  2.0
+ ],
+ "detection": "raw p < 0.05 (no Romano-Wolf per draw, decision D1d)",
+ "by_outcome": {
+  "employed": {
+   "0": {
+    "theta": 0.0,
+    "draws": 500,
+    "detect": {
+     "rate": 0.04,
+     "mc_se": 0.008763560920082658,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.04,
+      "mc_se": 0.008763560920082658,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.198,
+      "mc_se": 0.01782111107647332,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.762,
+      "mc_se": 0.01904499934365974,
+      "n": 500
+     }
+    },
+    "median_se": 0.015768589883805147,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.0,
+    "mean_signed_estimate": -0.0017306292514785908,
+    "mean_signed_estimate_mc_se": 0.0006579706717247034,
+    "median_abs_estimate": 0.01049624759576155,
+    "mean_estimate_unsigned": -0.00040191377244494107,
+    "mean_estimate_unsigned_mc_se": 0.0006622717324380647,
+    "cover95_zero": {
+     "rate": 0.96,
+     "mc_se": 0.008763560920082661,
+     "n": 500
+    }
+   },
+   "0.5": {
+    "theta": 0.015,
+    "draws": 500,
+    "detect": {
+     "rate": 0.124,
+     "mc_se": 0.014739335127474372,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.124,
+      "mc_se": 0.014739335127474372,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.166,
+      "mc_se": 0.016639951923007473,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.71,
+      "mc_se": 0.020292855885754475,
+      "n": 500
+     }
+    },
+    "median_se": 0.015803404006452193,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.015042335979852139,
+    "mean_signed_estimate": 0.013359269315565218,
+    "mean_signed_estimate_mc_se": 0.0006615397145755053,
+    "median_abs_estimate": 0.014131133796216121,
+    "mean_estimate_unsigned": -0.001904595472514915,
+    "mean_estimate_unsigned_mc_se": 0.0008877053291149908,
+    "cover95_planted": {
+     "rate": 0.964,
+     "mc_se": 0.008331146379700699,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "n": 62
+    },
+    "exaggeration_median": 2.4602587848501045,
+    "exaggeration_mean": 2.5268756547678093
+   },
+   "1": {
+    "theta": 0.03,
+    "draws": 500,
+    "detect": {
+     "rate": 0.416,
+     "mc_se": 0.02204286732709699,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.416,
+      "mc_se": 0.02204286732709699,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.034,
+      "mc_se": 0.008104813384649889,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.55,
+      "mc_se": 0.022248595461286987,
+      "n": 500
+     }
+    },
+    "median_se": 0.01576730214517737,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.030172756190233862,
+    "mean_signed_estimate": 0.028626210089273914,
+    "mean_signed_estimate_mc_se": 0.000675756391701185,
+    "median_abs_estimate": 0.027919687325261948,
+    "mean_estimate_unsigned": -0.0037941931269472504,
+    "mean_estimate_unsigned_mc_se": 0.0014387499489263496,
+    "cover95_planted": {
+     "rate": 0.948,
+     "mc_se": 0.009929350431926557,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "n": 208
+    },
+    "exaggeration_median": 1.3702664846846018,
+    "exaggeration_mean": 1.4216583225753407
+   },
+   "1.5": {
+    "theta": 0.045,
+    "draws": 500,
+    "detect": {
+     "rate": 0.772,
+     "mc_se": 0.018762515822778138,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.772,
+      "mc_se": 0.018762515822778138,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.004,
+      "mc_se": 0.002822764602300376,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.224,
+      "mc_se": 0.018645321128905237,
+      "n": 500
+     }
+    },
+    "median_se": 0.0158797401779086,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.044938125468527435,
+    "mean_signed_estimate": 0.0434465398710995,
+    "mean_signed_estimate_mc_se": 0.0006781292460893692,
+    "median_abs_estimate": 0.04294523547106953,
+    "mean_estimate_unsigned": -0.005204071152618888,
+    "mean_estimate_unsigned_mc_se": 0.0020465471425514096,
+    "cover95_planted": {
+     "rate": 0.958,
+     "mc_se": 0.00897061870775924,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "n": 386
+    },
+    "exaggeration_median": 1.0532936149955767,
+    "exaggeration_mean": 1.0913814580229724
+   },
+   "2": {
+    "theta": 0.06,
+    "draws": 500,
+    "detect": {
+     "rate": 0.968,
+     "mc_se": 0.007870959280799264,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.968,
+      "mc_se": 0.007870959280799264,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.032,
+      "mc_se": 0.007870959280799261,
+      "n": 500
+     }
+    },
+    "median_se": 0.01585870211968877,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.059888407442517305,
+    "mean_signed_estimate": 0.058500479297849954,
+    "mean_signed_estimate_mc_se": 0.0006740602260504377,
+    "median_abs_estimate": 0.058073903292929045,
+    "mean_estimate_unsigned": -0.00662800679560699,
+    "mean_estimate_unsigned_mc_se": 0.002687870714881472,
+    "cover95_planted": {
+     "rate": 0.968,
+     "mc_se": 0.007870959280799264,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "n": 484
+    },
+    "exaggeration_median": 0.9800147132147315,
+    "exaggeration_mean": 0.9918354165912795
+   }
+  },
+  "long_spell": {
+   "0": {
+    "theta": 0.0,
+    "draws": 500,
+    "detect": {
+     "rate": 0.042,
+     "mc_se": 0.008970618707759236,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.042,
+      "mc_se": 0.008970618707759236,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.958,
+      "mc_se": 0.00897061870775924,
+      "n": 500
+     }
+    },
+    "median_se": 0.02738074426685274,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.0,
+    "mean_signed_estimate": 0.0029050889842189252,
+    "mean_signed_estimate_mc_se": 0.0011035721111226774,
+    "median_abs_estimate": 0.018261293849189727,
+    "mean_estimate_unsigned": -0.0007047652375540529,
+    "mean_estimate_unsigned_mc_se": 0.001110760521193512,
+    "cover95_zero": {
+     "rate": 0.958,
+     "mc_se": 0.00897061870775924,
+     "n": 500
+    }
+   },
+   "0.5": {
+    "theta": 0.015,
+    "draws": 500,
+    "detect": {
+     "rate": 0.102,
+     "mc_se": 0.013534843922262273,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.102,
+      "mc_se": 0.013534843922262273,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.898,
+      "mc_se": 0.013534843922262271,
+      "n": 500
+     }
+    },
+    "median_se": 0.027257774372021835,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.015346242946280024,
+    "mean_signed_estimate": 0.017968942677034777,
+    "mean_signed_estimate_mc_se": 0.0010885361030351143,
+    "median_abs_estimate": 0.02176245101906779,
+    "mean_estimate_unsigned": -0.0021113677920514234,
+    "mean_estimate_unsigned_mc_se": 0.0013501989313351227,
+    "cover95_planted": {
+     "rate": 0.964,
+     "mc_se": 0.008331146379700699,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0196078431372549,
+     "mc_se": 0.019414657705424988,
+     "n": 51
+    },
+    "exaggeration_median": 3.8898153838641267,
+    "exaggeration_mean": 3.98012113017457
+   },
+   "1": {
+    "theta": 0.03,
+    "draws": 500,
+    "detect": {
+     "rate": 0.2,
+     "mc_se": 0.01788854381999832,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.2,
+      "mc_se": 0.01788854381999832,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.8,
+      "mc_se": 0.017888543819998316,
+      "n": 500
+     }
+    },
+    "median_se": 0.027072841938198998,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.030168173272578768,
+    "mean_signed_estimate": 0.03270317541363393,
+    "mean_signed_estimate_mc_se": 0.0010702621532281192,
+    "median_abs_estimate": 0.033429856474247996,
+    "mean_estimate_unsigned": -0.003454946095825481,
+    "mean_estimate_unsigned_mc_se": 0.0018068818050480653,
+    "cover95_planted": {
+     "rate": 0.972,
+     "mc_se": 0.0073778045514909145,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.01,
+     "mc_se": 0.0099498743710662,
+     "n": 100
+    },
+    "exaggeration_median": 2.166776150672548,
+    "exaggeration_mean": 2.180036871711205
+   },
+   "1.5": {
+    "theta": 0.045,
+    "draws": 500,
+    "detect": {
+     "rate": 0.386,
+     "mc_se": 0.0217717247823869,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.386,
+      "mc_se": 0.0217717247823869,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.614,
+      "mc_se": 0.0217717247823869,
+      "n": 500
+     }
+    },
+    "median_se": 0.027123810454927566,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.04500199178793994,
+    "mean_signed_estimate": 0.04744029626906443,
+    "mean_signed_estimate_mc_se": 0.0010621864537604566,
+    "median_abs_estimate": 0.04728177274662164,
+    "mean_estimate_unsigned": -0.005339359351566569,
+    "mean_estimate_unsigned_mc_se": 0.0023624758348373396,
+    "cover95_planted": {
+     "rate": 0.964,
+     "mc_se": 0.008331146379700699,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "n": 193
+    },
+    "exaggeration_median": 1.532753340075465,
+    "exaggeration_mean": 1.5714074934163655
+   },
+   "2": {
+    "theta": 0.06,
+    "draws": 500,
+    "detect": {
+     "rate": 0.626,
+     "mc_se": 0.021639038795658184,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.626,
+      "mc_se": 0.021639038795658184,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.374,
+      "mc_se": 0.021639038795658184,
+      "n": 500
+     }
+    },
+    "median_se": 0.027048888902757903,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.06060696721489872,
+    "mean_signed_estimate": 0.06291953959231339,
+    "mean_signed_estimate_mc_se": 0.0010801103565430813,
+    "median_abs_estimate": 0.06256194309031299,
+    "mean_estimate_unsigned": -0.0073123461110495705,
+    "mean_estimate_unsigned_mc_se": 0.0029988476777017092,
+    "cover95_planted": {
+     "rate": 0.964,
+     "mc_se": 0.008331146379700699,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "n": 313
+    },
+    "exaggeration_median": 1.2495790952538464,
+    "exaggeration_mean": 1.2826476456048013
+   }
+  },
+  "rho": {
+   "0": {
+    "theta": 0.0,
+    "draws": 500,
+    "detect": {
+     "rate": 0.032,
+     "mc_se": 0.007870959280799261,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.032,
+      "mc_se": 0.007870959280799261,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.032,
+      "mc_se": 0.007870959280799261,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.936,
+      "mc_se": 0.01094568408095172,
+      "n": 500
+     }
+    },
+    "median_se": 0.01799607776047414,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.0,
+    "mean_signed_estimate": -0.00016659092061348395,
+    "mean_signed_estimate_mc_se": 0.000714566756671696,
+    "median_abs_estimate": 0.011356686020002168,
+    "mean_estimate_unsigned": 0.000538605365817464,
+    "mean_estimate_unsigned_mc_se": 0.0007141987901516085,
+    "cover95_zero": {
+     "rate": 0.968,
+     "mc_se": 0.007870959280799264,
+     "n": 500
+    }
+   },
+   "0.5": {
+    "theta": 0.015,
+    "draws": 500,
+    "detect": {
+     "rate": 0.112,
+     "mc_se": 0.014103616557464968,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.112,
+      "mc_se": 0.014103616557464968,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.042,
+      "mc_se": 0.008970618707759236,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.846,
+      "mc_se": 0.016142118820031033,
+      "n": 500
+     }
+    },
+    "median_se": 0.017987835866727375,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.014918892583813468,
+    "mean_signed_estimate": 0.014946335556798886,
+    "mean_signed_estimate_mc_se": 0.0007282214412350759,
+    "median_abs_estimate": 0.016418171323136797,
+    "mean_estimate_unsigned": -0.0010347510920492645,
+    "mean_estimate_unsigned_mc_se": 0.0009878471602791355,
+    "cover95_planted": {
+     "rate": 0.966,
+     "mc_se": 0.008104813384649892,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.017857142857142856,
+     "mc_se": 0.017696985874377052,
+     "n": 56
+    },
+    "exaggeration_median": 2.689936455090063,
+    "exaggeration_mean": 2.7511761803131867
+   },
+   "1": {
+    "theta": 0.03,
+    "draws": 500,
+    "detect": {
+     "rate": 0.39,
+     "mc_se": 0.02181284025522582,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.39,
+      "mc_se": 0.02181284025522582,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.008,
+      "mc_se": 0.003983967871356395,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.602,
+      "mc_se": 0.02189045454073533,
+      "n": 500
+     }
+    },
+    "median_se": 0.01792589517812413,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.030079983059937625,
+    "mean_signed_estimate": 0.030144997550561374,
+    "mean_signed_estimate_mc_se": 0.0007361675471453284,
+    "median_abs_estimate": 0.029731194383643973,
+    "mean_estimate_unsigned": -0.0022702491958620334,
+    "mean_estimate_unsigned_mc_se": 0.0015338506640799503,
+    "cover95_planted": {
+     "rate": 0.964,
+     "mc_se": 0.008331146379700699,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "n": 195
+    },
+    "exaggeration_median": 1.4774908821098194,
+    "exaggeration_mean": 1.5388998900090294
+   },
+   "1.5": {
+    "theta": 0.045,
+    "draws": 500,
+    "detect": {
+     "rate": 0.706,
+     "mc_se": 0.020374690181693564,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.706,
+      "mc_se": 0.020374690181693564,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.002,
+      "mc_se": 0.0019979989989987483,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.292,
+      "mc_se": 0.0203340109176719,
+      "n": 500
+     }
+    },
+    "median_se": 0.01784143040108573,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.045120124265557254,
+    "mean_signed_estimate": 0.04512000763036852,
+    "mean_signed_estimate_mc_se": 0.0007311231235145388,
+    "median_abs_estimate": 0.04458196917383722,
+    "mean_estimate_unsigned": -0.004078011210417847,
+    "mean_estimate_unsigned_mc_se": 0.0021403279593337167,
+    "cover95_planted": {
+     "rate": 0.972,
+     "mc_se": 0.0073778045514909145,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "n": 353
+    },
+    "exaggeration_median": 1.1282829036342992,
+    "exaggeration_mean": 1.1754574386597734
+   },
+   "2": {
+    "theta": 0.06,
+    "draws": 500,
+    "detect": {
+     "rate": 0.93,
+     "mc_se": 0.011410521460476728,
+     "n": 500
+    },
+    "labels": {
+     "change detected": {
+      "rate": 0.93,
+      "mc_se": 0.011410521460476728,
+      "n": 500
+     },
+     "no change of practical size": {
+      "rate": 0.0,
+      "mc_se": 0.0,
+      "n": 500
+     },
+     "inconclusive": {
+      "rate": 0.07,
+      "mc_se": 0.011410521460476731,
+      "n": 500
+     }
+    },
+    "median_se": 0.017859665229769457,
+    "capped_share_max": 0.0,
+    "realized_slope_mean_signed": 0.06007553575045488,
+    "mean_signed_estimate": 0.060236287078838845,
+    "mean_signed_estimate_mc_se": 0.0007324992763994956,
+    "median_abs_estimate": 0.0595561227570493,
+    "mean_estimate_unsigned": -0.005895954059482834,
+    "mean_estimate_unsigned_mc_se": 0.002781771845837835,
+    "cover95_planted": {
+     "rate": 0.968,
+     "mc_se": 0.007870959280799264,
+     "n": 500
+    },
+    "wrong_sign": {
+     "rate": 0.0,
+     "mc_se": 0.0,
+     "n": 465
+    },
+    "exaggeration_median": 1.0166841289782775,
+    "exaggeration_mean": 1.041574028819753
+   }
+  }
+ }
+}
