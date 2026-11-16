@@ -406,6 +406,29 @@ def c18_topcode(s: pd.DataFrame) -> list[dict]:
     return rows
 
 
+# --- C19 (v3.1): top-coded pairs as unknown keeping pace ------------------------------------------
+
+TOPOUT = OUT / "postfreeze_v31_topcode.yaml"
+
+
+def c19_topcode(s: pd.DataFrame) -> dict:
+    d = s[s.rho.notna()].copy()
+    unknown = ((d.employed == 1) & d.pair_topcoded.astype(bool)).to_numpy()
+    base = d.rho.to_numpy(float)
+    ai = v2.reg_weights(d)
+    lo, hi = v2.coef_bound_fills(base, unknown, ai)
+    out = {"n": len(d), "n_topcoded_unknown": int(unknown.sum())}
+    fills = {"as_run": base, "all_topcoded_not_kept_pace": np.where(unknown, 0.0, base),
+             "all_topcoded_kept_pace": np.where(unknown, 1.0, base),
+             "coef_lower_bound": lo, "coef_upper_bound": hi}
+    for name, y in fills.items():
+        r = a.tidy(a.fit(d.assign(rb=y), ["rb"]))
+        if abs(float(np.sum(ai * y)) - r["beta"]) > 1e-8:
+            raise RuntimeError(f"C19 {name}: closed form != fit")
+        out[name] = r
+    return out
+
+
 # --- R: C12 Fine-Gray + PH, C15 HonestDiD -------------------------------------------------------
 
 def run_r(t: pd.DataFrame) -> dict:
@@ -432,6 +455,12 @@ def main(cmd: str) -> None:
     _, s, c = v2.real_sample()
     meta = {"code_commit": v2.git("rev-parse", "HEAD"), "cores": sorted(os.sched_getaffinity(0)),
             "run_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t0))}
+    if cmd == "topcode":
+        res = {"label": "post-freeze C19 (author decision 2026-11-16); no verdict",
+               "C19_topcode": c19_topcode(s), **meta, "seconds": round(time.time() - t0, 1)}
+        TOPOUT.write_text(yaml.safe_dump(v2.plain(res), sort_keys=False, width=100))
+        print(f"wrote {TOPOUT}")
+        return
     if cmd == "rwsim":
         res = {"label": "post-freeze C11 joint-null simulation (2026-11-16)", **rwsim(s), **meta}
         res["seconds"] = round(time.time() - t0, 1)
