@@ -380,7 +380,7 @@ def laus_state() -> pd.DataFrame:
             if not (sid.startswith("LASST") and sid.endswith("03")):
                 continue
             for o in ser["data"]:
-                if o["period"].startswith("M") and o["period"] != "M13":
+                if o["period"].startswith("M") and o["period"] != "M13" and o["value"] != "-":
                     rows.append({"fips": int(sid[5:7]), "year": int(o["year"]),
                                  "month": int(o["period"][1:]), "ur": float(o["value"])})
     return pd.DataFrame(rows).drop_duplicates(["fips", "year", "month"])
