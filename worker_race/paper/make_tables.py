@@ -961,5 +961,23 @@ tc = [x["share_topcoded"] for x in V3["C18_topcode"]]
 mac("tcRange", f"{100 * min(tc):.1f}--{100 * max(tc):.1f}\\%")
 mac("vThreeCommit", V3["code_commit"][:7])
 
+# C19 (v3.1): top-coded pairs as unknown keeping pace
+TC = yaml.safe_load((AN / "postfreeze_v31_topcode.yaml").read_text())["C19_topcode"]
+rows = []
+for k, nm, mn in (("as_run", "As run (capped earnings)", "Run"),
+                  ("all_topcoded_not_kept_pace", "All top-coded pairs set to not kept pace", "No"),
+                  ("all_topcoded_kept_pace", "All top-coded pairs set to kept pace", "Yes"),
+                  ("coef_lower_bound", "Lower bound on $\\beta$ (sign of weight)", "Lo"),
+                  ("coef_upper_bound", "Upper bound on $\\beta$ (sign of weight)", "Hi")):
+    r = TC[k]
+    rows.append(f"{nm} & {pp(r['beta'], sign=True)} & {ci(r['ci95'])} & {intc(r['n'])} \\\\")
+    mac(f"tcb{mn}", pp(r["beta"], sign=True))
+    mac(f"tcb{mn}ci", cito(r["ci95"]))
+write("c19_topcode.tex", rows)
+mac("tcbN", intc(TC["n_topcoded_unknown"]))
+top = {(x["post"], x["tercile"]): x for x in V3["C18_topcode"]}
+mac("tcTopPre", f"{100 * top[(0, 3)]['share_topcoded']:.0f}")
+mac("tcTopPost", f"{100 * top[(1, 3)]['share_topcoded']:.0f}")
+
 (OUT / "macros.tex").write_text("% Written by make_tables.py; do not edit.\n" + "\n".join(MACROS) + "\n")
 print(f"wrote {len(MACROS)} macros and tables to {OUT}")

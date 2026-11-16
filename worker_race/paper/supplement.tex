@@ -36,7 +36,7 @@
 \title{Supplement to ``The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind
 after ChatGPT?''\\[4pt]\large Draft, not for circulation (Webb permission pending)}
 \author{Marek Kolodziej}
-\date{Version 3 (draft), 16 November 2026}
+\date{Version 3.1 (draft), 16 November 2026}
 
 \begin{document}
 \maketitle
@@ -465,6 +465,19 @@ tercile and period (count / $N$). Keeping pace measures recovery in capped earni
  & Bottom & Middle & Top \\
 \midrule
 \tabinput{tables/c18_topcode.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{C19 (v3.1): the keeping-pace $\beta$ (pp per sd, main H2 sample) when the \tcbN{} top-coded earnings
+pairs are treated as unknown: uniform fills and the sign-of-weight bounds, each with its CR3 95\% interval.}\label{tab:c19}
+\begin{tabular}{lrlr}
+\toprule
+Treatment of top-coded pairs & $\hat\beta$ & 95\% CI & $N$ \\
+\midrule
+\tabinput{tables/c19_topcode.tex}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -981,7 +994,8 @@ the closed-form CR3 comparison's coverage and run time, and how the design MDEs 
 \item Numerical results of the simulated-data tests behind the exploratory checks, beyond their pass/fail
 assertions.
 \item The occupation of the first job back for people with several jobs since the loss (not asked).
-\item An allocation sensitivity for current earnings: the extract has no allocation flags for DWWEEKC.
+\item An allocation sensitivity for current earnings: allocated earnings were not separately tested, because the
+extract has no allocation flags for DWWEEKC.
 \end{itemize}
 
 \end{document}

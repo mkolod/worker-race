@@ -49,7 +49,7 @@ Table~\ref{tab:status} and Section~\ref{sec:disclose}. Repository: github.com/mk
 permission is obtained (requested 12 November 2026; no reply yet). AI disclosure: the author used an AI
 assistant (Claude, Anthropic) for coding and drafting, and reviewed all content, for which they are
 responsible.}}
-\date{Version 3 (draft), 16 November 2026}
+\date{Version 3.1 (draft), 16 November 2026}
 
 \externaldocument[S-]{supplement}
 \begin{document}
@@ -256,9 +256,12 @@ deflated by the CPI-U: lost-job earnings by the loss year's average, and current
 the survey year, after capping both at the lowest common nominal top code. Because the cap is nominal, its
 real value falls with inflation, so a person top-coded at both dates is measured as below the old real wage
 even if true pay rose. Keeping pace is therefore recovery in \emph{capped} earnings. Top-coded pairs are
-\tcRange{} of the employed with both wages, by exposure tercile and period (C18; \suppt{tab:topcode}).
-Current earnings are a Census recode that is allocated when missing. The extract has no allocation flags, so an
-allocation sensitivity is not possible without a new extract. Keeping pace is missing for
+\tcRange{} of the employed with both wages, by exposure tercile and period, and the share rises from \tcTopPre\% to
+\tcTopPost\% in the most exposed third (C18; \suppt{tab:topcode}). Treating the \tcbN{} top-coded pairs as unknown
+(C19, the sign-of-weight logic of C1) bounds the keeping-pace $\beta$ between \tcbLo{} and \tcbHi{} pp, against
+\tcbRun{} as run. Setting all of them to kept pace gives \tcbYes, and setting all to not kept pace gives \tcbNo{}
+(\suppt{tab:c19}). Current earnings are a Census recode that is allocated when missing. The extract has no
+allocation flags, so allocated earnings were not separately tested. Keeping pace is missing for
 the \cbNmiss{} people (21\%) without lost-job earnings. That includes \cbNmissNon{} people who are not
 employed and therefore cannot be keeping pace; the frozen definition drops them all the same
 (Section~\ref{sec:robust} shows what this does). The long spell needs a loss at least two calendar years
@@ -1081,8 +1084,8 @@ year and elapsed time are tightly linked.
 \item \emph{Other changes after 2022.} Industry-by-year effects do not absorb occupation-specific demand
 changes. The tightness check is exploratory.
 \item \emph{What was not run.} The plan's optional nonlinear checks with average marginal effects have no
-code and are not reported. The Lee bounds are withdrawn from interpretation (Section~\ref{sec:bounds}). An
-allocation sensitivity for current earnings needs allocation flags the extract lacks.
+code and are not reported. The Lee bounds are withdrawn from interpretation (Section~\ref{sec:bounds}).
+Allocated current earnings were not separately tested, because the extract has no allocation flags.
 \item \emph{Licensing.} Results using Webb's scores cannot be published without his permission.
 \end{itemize}
 
