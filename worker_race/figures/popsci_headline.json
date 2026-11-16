@@ -39,13 +39,13 @@
   "png_quantized": {
     "p3_popsci_headline-dark.png": {
       "colors": 256,
-      "bytes_before": 84784,
-      "bytes_after": 37083
+      "bytes_before": 37077,
+      "bytes_after": 37077
     },
     "p3_popsci_headline-light.png": {
       "colors": 256,
-      "bytes_before": 80851,
-      "bytes_after": 36624
+      "bytes_before": 36628,
+      "bytes_after": 36628
     }
   }
 }

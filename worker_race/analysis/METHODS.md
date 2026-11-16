@@ -952,3 +952,21 @@ recoded.
   group × period. It re-runs DRDID without the top 1%, 2.5% and 5% of comparison weights, ranked by weight
   relative to the cell mean, with SEs clustered by lost occupation from the influence function and t(G−1)
   intervals.
+
+### 23.1 v2.1 additions (author decisions 2026-11-16)
+
+- **C10** (`V2.c10_fulltime`, `python -m ailabor.analysis.p3_v2_postfreeze fulltime`, output
+  `postfreeze_v21_fulltime.yaml`). Unknown hours means an employed person with `fulltime` missing (3,143). It
+  reports two uniform fills (all set to not full time, all set to full time), the sign-of-weight coefficient
+  bounds of C1 (`coef_bound_fills`, closed form checked against the fit to 1e-8), and the frozen estimate
+  as run. Equation (1), weights, CR3. Cores 5–6.
+- **Figures.** `make_figures.R` draws the main-text versions of the headline, event-study and
+  exposure-measure figures with 95% intervals only. A lone 95% line uses the ink and width of the house 90%
+  line so it stays legible. It also draws `*_nested` versions with the house 50/90/95% intervals, which go in
+  supplement section S13. The robustness figure (supplement) stays nested.
+- **R from a worktree.** The R scripts run under renv (`.Rprofile` sources `renv/activate.R`). A git
+  worktree has its own empty `renv/library`, so calls from a worktree fail with "there is no package
+  called 'arrow'". Set `RENV_PATHS_LIBRARY` to the main checkout's library, e.g.
+  `RENV_PATHS_LIBRARY=~/ai-labor-program/renv/library P3_DATA_ROOT=~/ai-labor-program taskset -c 5,6
+  python -m ailabor.analysis.p3_v2_postfreeze`. The Python entry points pass the environment on to
+  `Rscript`. A failed call leaves an empty `renv/library/<platform>` directory in the worktree; delete it.

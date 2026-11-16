@@ -1,0 +1,56 @@
+{
+  "figure": "p3_exposure_measures_nested",
+  "path": "vector",
+  "reasons": [],
+  "marks_per_layer": {
+    "layer1": 12,
+    "layer2": 12,
+    "layer3": 36,
+    "layer4": 36,
+    "layer5": 36,
+    "layer6": 36,
+    "layer7": 3,
+    "layer8": 3,
+    "layer9": 3,
+    "layer10": 3
+  },
+  "rasterised_layers": [],
+  "raster_dpi": null,
+  "vector_pdf_bytes": 34270,
+  "vector_render_s": 0.107,
+  "final_pdf_bytes": 34270,
+  "final_render_s": 0.107,
+  "thresholds": {
+    "max_marks": 30000,
+    "max_pdf_bytes": 1000000,
+    "max_render_s": 0.5
+  },
+  "width_in": 6.5,
+  "height_in": 6.4,
+  "png_px": 1600,
+  "min_text_pt": 8,
+  "font": "Source Sans 3",
+  "files": {
+    "pdf": "p3_exposure_measures_nested.pdf",
+    "png_light": "p3_exposure_measures_nested-light.png",
+    "png_dark": "p3_exposure_measures_nested-dark.png"
+  },
+  "versions": {
+    "R": "4.6.1",
+    "ggplot2": "4.0.3",
+    "ggdist": "3.3.3",
+    "ggrastr": "1.0.2"
+  },
+  "png_quantized": {
+    "p3_exposure_measures_nested-dark.png": {
+      "colors": 256,
+      "bytes_before": 182970,
+      "bytes_after": 76223
+    },
+    "p3_exposure_measures_nested-light.png": {
+      "colors": 256,
+      "bytes_before": 176548,
+      "bytes_after": 76216
+    }
+  }
+}

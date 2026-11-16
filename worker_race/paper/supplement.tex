@@ -36,7 +36,7 @@
 \title{Supplement to ``The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind
 after ChatGPT?''\\[4pt]\large Draft, not for circulation (Webb permission pending)}
 \author{Marek Kolodziej}
-\date{Version 2 (draft), 16 November 2026}
+\date{Version 2.1 (draft), 16 November 2026}
 
 \begin{document}
 \maketitle
@@ -716,6 +716,32 @@ Waves & Outcome & SE & marginal & RW & marginal & marginal & any & all & any & a
 
 \FloatBarrier
 %--------------------------------------------------------------------------------------------------
+\section{Main-text figures with nested intervals}\label{sec:nested}
+
+The main text shows 95\% intervals only (author decision of 16 November 2026). These are the same
+estimates with the house-style nested 50\%, 90\% and 95\% intervals (thick to thin).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/p3_headline_margin_nested.pdf}
+\caption{Main-text Figure~\ref{M-fig:headline} with nested 50/90/95\% intervals; the printed labels give
+the 95\% interval.}\label{fig:nested}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/p3_event_study_nested.pdf}
+\caption{Main-text Figure~\ref{M-fig:es} with nested 50/90/95\% intervals.}\label{fig:nestedes}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/p3_exposure_measures_nested.pdf}
+\caption{Main-text Figure~\ref{M-fig:measures} with nested 50/90/95\% intervals.}\label{fig:nestedms}
+\end{figure}
+
+\FloatBarrier
+%--------------------------------------------------------------------------------------------------
 \section{Timeline}\label{sec:timeline}
 
 \begin{table}[!htbp]
@@ -739,6 +765,7 @@ When & Commit & What \\
 2026-10-29 & 225e7a4 & Late $-2\Delta$ scenario, simulated outcomes only \\
 2026-10-31 & af5cde3, 2a9d976 & Power report; planted-effect design committed, then run (500 draws) \\
 2026-11-16 & \vTwoCommit & Post-freeze C1--C9 logged, then run \\
+2026-11-16 & \vTwoOneCommit & Post-freeze C10 (full-time hours) logged, then run \\
 \bottomrule
 \end{tabularx}
 \end{table}

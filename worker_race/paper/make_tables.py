@@ -797,5 +797,14 @@ mac("essSurvRange", f"{100 * min(x['kish_ess_survey_only'] / x['n'] for x in sh)
 mac("vTwoCommit", json.loads((AN / "postfreeze_v2_meta.json").read_text())["code_commit"][:7])
 
 
+# C10 (v2.1): full-time re-employment with unknown hours
+FT = yaml.safe_load((AN / "postfreeze_v21_fulltime.yaml").read_text())["C10_fulltime"]
+for k, nm in (("all_unknown_not_full_time", "No"), ("all_unknown_full_time", "Yes"),
+              ("coef_lower_bound", "Lo"), ("coef_upper_bound", "Hi")):
+    mac(f"ft{nm}", pp(FT[k]["beta"], sign=True))
+    mac(f"ft{nm}ci", cito(FT[k]["ci95"]))
+mac("ftRegion", cito(FT["coef_conservative_95_region"]))
+mac("vTwoOneCommit", yaml.safe_load((AN / "postfreeze_v21_fulltime.yaml").read_text())["code_commit"][:7])
+
 (OUT / "macros.tex").write_text("% Written by make_tables.py; do not edit.\n" + "\n".join(MACROS) + "\n")
 print(f"wrote {len(MACROS)} macros and tables to {OUT}")

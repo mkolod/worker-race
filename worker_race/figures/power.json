@@ -47,12 +47,12 @@
   "png_quantized": {
     "p3_power-dark.png": {
       "colors": 256,
-      "bytes_before": 88749,
+      "bytes_before": 88739,
       "bytes_after": 88739
     },
     "p3_power-light.png": {
       "colors": 256,
-      "bytes_before": 88684,
+      "bytes_before": 88690,
       "bytes_after": 88690
     }
   }

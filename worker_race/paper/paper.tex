@@ -1,4 +1,4 @@
-% Paper 3, manuscript draft v2 (2026-11-16), main text. Revision of v1 (same date) after three outside
+% Paper 3, manuscript draft v2.1 (2026-11-16), main text (v2.1: author decisions of 2026-11-16 on v2). Revision of v1 (same date) after three outside
 % critiques (paper, supplement, plain-language version); the author approved the revision items and the
 % post-freeze analyses C1-C9 on 2026-11-16 (docs/decisions.md).
 % Render (from this directory):
@@ -49,7 +49,7 @@ Table~\ref{tab:status} and Section~\ref{sec:disclose}. Repository: github.com/mk
 permission is obtained (requested 12 November 2026; no reply yet). AI disclosure: the author used an AI
 assistant (Claude, Anthropic) for coding and drafting, and reviewed all content, for which they are
 responsible.}}
-\date{Version 2 (draft), 16 November 2026}
+\date{Version 2.1 (draft), 16 November 2026}
 
 \externaldocument[S-]{supplement}
 \begin{document}
@@ -283,7 +283,12 @@ The full-time outcome needs a word. The DWS hours item for the current job is ou
 unanswered, for \ftMissHours{} of the 4,245 employed people in the main sample, and the code leaves
 full-time status missing for them while coding every non-employed person 0. Its estimation sample is
 therefore all non-employed people plus the quarter of employed people with hours. That is not the
-population the label suggests, so we report the frozen estimate but do not interpret it.
+population the label suggests, so we report the frozen estimate (\sFt{} pp) but flag it as not
+interpretable. A post-freeze check (C10, author decision of 16 November) fills the unknown hours. Setting
+all of them to not full time gives \ftNo{} pp (95\% \ftNoci), and setting all to full time gives \ftYes{} pp
+(\ftYesci). As with the missing lost wage, uniform fills are not bounds on $\beta$. The valid bounds, with
+each unknown set according to the sign of its regression weight, are \ftLo{} and \ftHi{} pp, so the data
+say almost nothing about this outcome.
 
 %==================================================================================================
 \section{Design}\label{sec:design}
@@ -420,9 +425,8 @@ Outcome & $\hat\beta$ & SE & 90\% CI & 95\% CI & $p$ & RW $p$ & $N$ & $G$ & 90\%
 \centering
 \includegraphics[width=0.86\textwidth]{../figures/p3_headline_margin.pdf}
 \caption{Confirmatory estimates (top) and the change in the gap per post-2022 loss year relative to its
-pre-2022 slope (bottom, Section~\ref{sec:accel}). Bands are nested 50/90/95\% intervals; the numbers
-printed beside each estimate are 95\% intervals. Grey: the margin $\pm\Delta$ the author fixed in
-advance.}\label{fig:headline}
+pre-2022 slope (bottom, Section~\ref{sec:accel}), with 95\% intervals (nested 50/90/95\% version:
+\suppf{fig:nested}). Grey: the margin $\pm\Delta$ the author fixed in advance.}\label{fig:headline}
 \end{figure}
 
 \paragraph{In workers.} Consider 100 displaced workers, and compare a lost occupation one sd more
@@ -467,7 +471,7 @@ next wave, not a finding.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.86\textwidth]{../figures/p3_event_study.pdf}
-\caption{Event-study coefficients by loss year, with nested 50/90/95\% intervals. Reference year 2019;
+\caption{Event-study coefficients by loss year, with 95\% intervals (nested version in the supplement). Reference year 2019;
 2020--2022 not in the sample; no 2025 cohort for long spells.}\label{fig:es}
 \end{figure}
 
@@ -600,7 +604,7 @@ disagreement reaches outcomes.
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.86\textwidth]{../figures/p3_exposure_measures.pdf}
-\caption{Post-2022 change by exposure measure and placebo treatment, with nested 50/90/95\% intervals.
+\caption{Post-2022 change by exposure measure and placebo treatment, with 95\% intervals (nested version in the supplement).
 Rows using Webb's scores\W{} are not for publication until his permission.}\label{fig:measures}
 \end{figure}
 
@@ -989,6 +993,8 @@ the least exposed, and the tercile estimators disagree in sign.
 loss.
 \item \emph{Measurement.} Exposure is measured with error (blind-rating $\kappa$ 0.27--0.36), and the
 measures disagree in outcomes.
+\item \emph{Full-time outcome.} Its sample is selected by the hours universe; valid bounds (C10) span
+\ftLo{} to \ftHi{} pp, so the frozen estimate is not interpreted.
 \item \emph{Missing lost wages.} Valid bounds for keeping pace (C1) are much wider than the two imputation
 scenarios.
 \item \emph{Destination.} The occupation is observed at the survey, not at the first return, for people with
