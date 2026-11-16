@@ -1,0 +1,341 @@
+% Paper 3, manuscript draft v1 (2026-11-16), supplement. Render with paper.tex (see its header).
+% Tables in tables/ are written by make_tables.py from the stored findings files; nothing is re-estimated.
+\documentclass[11pt]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,array}
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\usepackage{xurl}
+\usepackage[section]{placeins}
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
+\input{tables/macros.tex}
+\newcommand{\W}{\textsuperscript{W}}
+\newcommand{\pf}{\textsuperscript{PF}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\externaldocument[M-]{paper}
+
+\title{Supplement to ``The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind
+after ChatGPT?''\\[4pt]\large Draft, not for circulation (Webb permission pending)}
+\author{Marek Kolodziej}
+\date{Version 1 (draft), 16 November 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Every number below is read from the committed outputs in
+\texttt{papers/p3\_worker\_race/analysis/} (the frozen run \texttt{findings.yaml}, deviation 1, the
+corrections run \texttt{findings\_corrected.yaml}, the exploratory files, the dry-run and power
+outputs) by \texttt{paper/make\_tables.py}, or copied from the decision log and
+\texttt{analysis/METHODS.md}, which maps each method to its code and tests. Units are pp per sd of
+the lost occupation's exposure unless stated; CR3 standard errors clustered by lost occupation;
+$t(G-1)$. Rows marked \W{} use Webb's scores and are not for publication until his permission.
+
+%--------------------------------------------------------------------------------------------------
+\section{Event study}\label{sec:es}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Event-study coefficients by loss year (reference 2019): estimate [95\% CI], $p$.}\label{tab:es}
+\begin{tabular}{llll}
+\toprule
+Loss year & Re-employed & Kept pace & Long spell \\
+\midrule
+\tabinput{tables/event_study.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+%--------------------------------------------------------------------------------------------------
+\section{Robustness checks}\label{sec:robust}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Preregistered robustness checks: estimate [95\% CI], $p$. Item 11 is shown as corrected by
+deviation 1; the frozen run's item 11 repeated the main estimate for keeping pace (\frozenEleven).}\label{tab:robust}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{5.6cm}lll}
+\toprule
+Check & Re-employed & Kept pace & Long spell \\
+\midrule
+\tabinput{tables/robustness.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/p3_robustness.pdf}
+\caption{Robustness checks and the placebo date against $\pm\Delta$, with 90\% and 95\% intervals.}\label{fig:robust}
+\end{figure}
+
+%--------------------------------------------------------------------------------------------------
+\section{All exposure measures}\label{sec:measures}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Post-2022 change by exposure measure: estimate [95\% CI], $p$, Benjamini--Hochberg $q$ over
+the 30 measure $\times$ outcome estimates. AIOE correlates 0.88 with the primary measure; Webb's AI
+score has Spearman 0.08 with it.}\label{tab:measures}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{p{4.2cm}lll}
+\toprule
+Measure & Re-employed & Kept pace & Long spell \\
+\midrule
+\tabinput{tables/measures.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+%--------------------------------------------------------------------------------------------------
+\section{Balance and heterogeneity}\label{sec:balance}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Balance: tercile $\times$ post contrasts of covariates (the design's fixed effects except
+covariate effects; weighted; CR3). These are the primary balance statistics (author decision of
+28 October 2026); the means are in Table~\ref{tab:means}.}\label{tab:balance}
+\begin{tabular}{lrrrlr}
+\toprule
+Covariate & Middle vs bottom & $p$ & Top vs bottom & 90\% CI & $p$ \\
+\midrule
+\tabinput{tables/balance.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Weighted covariate means by exposure tercile, pre $\to$ post.}\label{tab:means}
+\begin{tabular}{llll}
+\toprule
+Covariate & Bottom & Middle & Top \\
+\midrule
+\tabinput{tables/balance_means.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Heterogeneity: within-group estimates [95\% CI], $p$, Benjamini--Hochberg $q$ per outcome
+over nine groups. Between-group differences (descriptive) all have $p \geq \hetdpmin$ and $q \geq
+\hetdqmin$.}\label{tab:het}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llll}
+\toprule
+Group & Re-employed & Kept pace & Long spell \\
+\midrule
+\tabinput{tables/heterogeneity.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+%--------------------------------------------------------------------------------------------------
+\section{Measurement error}\label{sec:oriv}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{ORIV (Eloundou human $\beta$ and SML instrument each other): estimate (SE), first-stage $F$,
+cluster-robust Anderson--Rubin sets, and the correlation of the two measures across people
+(unweighted; the weighted values differ in the third decimal).}\label{tab:oriv}
+\begin{tabular}{lrrllr}
+\toprule
+Outcome & ORIV & First-stage $F$ & AR 90\% & AR 95\% & Corr. \\
+\midrule
+\tabinput{tables/oriv.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+%--------------------------------------------------------------------------------------------------
+\section{Exploratory analyses}\label{sec:explore}
+
+Both analyses here were designed, and their code tested on simulated data with planted effects,
+before their real-data runs but after the preregistered results had been seen. They are exploratory
+and carry no verdict.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Exploratory: split by Eloundou et al.'s GPT-4 automation rubric at its employment-weighted
+median. Within-split estimates with 90\% CIs; the difference with 90\% and 95\% CIs.}\label{tab:a9}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lllrllrl}
+\toprule
+Outcome & Low automation & High automation & High $-$ low & 90\% CI & 95\% CI & $p$ & $N$ low / high \\
+\midrule
+\tabinput{tables/a9.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Exploratory: tercile contrasts on DRDID's own samples, regression difference-in-differences
+with adjustment added step by step, against DRDID (pp). S0 none; S1 DRDID's four covariates; S2 +
+lost-occupation effects; S3 + industry $\times$ loss year instead; S4 both; S5 the full fixed effects
+of equation~(\ref{M-eq:main}). CR3 by lost occupation. Intervals and $p$ for every cell are in
+\path{analysis/exploratory_drdid_fe.yaml}; no difference between columns is tested.}\label{tab:s0s5}
+\begin{tabular}{llrrrrrrr}
+\toprule
+Contrast & Outcome & S0 & S1 & S2 & S3 & S4 & S5 & DRDID \\
+\midrule
+\tabinput{tables/s0s5.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Diagnostic of DRDID's scores, weights and components.}\label{sec:drdiddiag} Run on
+28 October 2026 (commit 774b3e8, one core, 92 s) on DRDID's own sample file, with DRDID's covariates,
+weights and specification; it first reproduced all six stored DRDID estimates exactly. Results, from
+\path{analysis/exploratory_drdid_diagnostic.yaml}:
+\begin{itemize}
+\item Propensity scores lie between 0.19 and 0.95; none is trimmed.
+\item The reweighting turns a comparison tercile that is 9--14\% college graduates into one resembling
+the top tercile (56--65\%). In the top-vs-bottom contrast this cuts the comparison cells' Kish
+effective sample size to 15--20\% of their $N$ (66--74\% with survey weights alone); in the
+post-period, 105 (re-employed), 74 (kept pace) and 33 (long spell).
+\item The outcome-regression-only estimator, which uses no propensity weights, already has DRDID's
+sign in all six cells (top vs bottom: re-employed $+5.8$, long spell $-4.9$). The unnormalized
+Horvitz--Thompson estimator has the opposite sign for re-employment, with standard errors of 10--12 pp.
+\item DRDID's outcome regression lets covariate effects change between periods. Among bottom-tercile
+displaced workers, college graduates' re-employment fell 14.2 pp more than non-graduates' between
+the periods (from 125 and 80 college-educated comparison workers), and their share of long spells
+rose 15.1 pp more.
+\item Dropping the 1\% (21 people) and 5\% (102 people) most heavily weighted comparison workers, all
+college graduates, moves top-vs-bottom re-employment from $+7.1$ to $+0.9$ and $-2.3$, and long
+spells to $-2.9$ and $+13.8$. Leaving out one lost occupation at a time never changes the sign of the
+re-employment or long-spell estimates.
+\end{itemize}
+
+%--------------------------------------------------------------------------------------------------
+\section{The dry run on simulated outcomes}\label{sec:dryrun}
+
+Design and pass criteria committed before any simulation (commit 721e11a, 24 October 2026). Outcomes
+are Bernoulli with probability $\mathrm{clip}_{[0.01,0.99]}(b_y + m\Delta\,E_iP_i + u_o + v_{k\ell})$,
+$u\sim N(0,0.05^2)$, $v\sim N(0,0.03^2)$, base rates 0.65, 0.35 and 0.30, on the real covariates,
+exposure, weights, clusters and missingness. ``Permuted'' shuffles exposure across occupations;
+``stress'' adds occupation $\times$ post (sd 0.05) and occupation $\times$ loss-year (sd 0.03)
+shocks the fixed effects do not absorb. Seeds 11--13, 21--23 and 31--36 (the late $-2\Delta$ run:
+41--45). About 40 s per replication under full load; 1 h 25 min on 15 processes for the first run.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Dry run, every scenario (\texttt{dryrun/mc\_summary.csv}; the late $-2\Delta$ run from
+\texttt{minus2\_late\_summary.csv}, whose Monte Carlo SEs are 0.8--0.9 pp for coverage and 1.2--2.2
+pp for rejection). Mean, sd and mean SE in pp; coverage, rejection (raw $p<0.05$) and the share
+labelled ``no change of practical size'' in \%. Monte Carlo SEs of rates were not stored for the
+runs before the freeze.}\label{tab:dryrun}
+\begin{tabular}{llrrrrrrr}
+\toprule
+True change & Outcome & Reps & Mean $\hat\beta$ & sd $\hat\beta$ & Mean SE & Cover 95 & Reject & No change \\
+\midrule
+\tabinput{tables/dryrun.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Against the criteria: mean estimates lie within 0.15 pp of the truth in every cell (largest bias 2.0
+Monte Carlo SEs, permuted $\times$ kept pace, from clipping); permuted exposure rejects in 4.4--5.0\%;
+coverage is 95.0--97.6\%, with three cells above the 97\% bound (0.9741, 0.9702, 0.9762), all on the
+conservative side. The first dry run, with weeks without work as the third outcome ($\Delta=2$ weeks),
+passed every criterion with power of 93--94\% at its margin; it was replaced because weeks are asked
+only of people who worked again, not because of the simulation.
+
+%--------------------------------------------------------------------------------------------------
+\section{Timeline}\label{sec:timeline}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Commits and runs (times as git records them, $-$0700 unless marked Z).}\label{tab:timeline}
+\begin{tabularx}{\textwidth}{llX}
+\toprule
+When & Commit & What \\
+\midrule
+2026-10-24 17:00 & 721e11a & Plan first draft: dry-run design and pass criteria \\
+2026-10-24 19:14 & 6e29b88 & Analysis code; first dry run (five scenarios $\times$ 501); acceleration test added \\
+2026-10-24 19:17 & c5479ea & Margin kept at 3 pp; bounds for the missing lost wage \\
+2026-10-24 21:35 & d3d2453 & Third outcome redefined as the long spell; re-run; stress scenarios; closed-form CR3 rejected \\
+2026-10-24 22:22 & 46cff87 & Lee-type bounds with estimator tests \\
+2026-10-24 23:38 & 77b6f65 & One analysis function for dry and real runs; final simulated pass \\
+2026-10-25 07:45 & f42aef1 & Freeze: tag \texttt{prereg-p3-v1} \\
+2026-10-25 15:00Z & f42aef1 & Frozen run on real outcomes \\
+2026-10-28 & 8376b70 & Corrections run (18 items, author-approved) \\
+2026-10-28 22:01Z & 2509204 & Exploratory S0--S5 run (165 s) \\
+2026-10-28 22:31Z & 774b3e8 & Exploratory DRDID diagnostic run (92 s) \\
+2026-10-29 & 225e7a4 & Late $-2\Delta$ scenario, simulated outcomes only \\
+2026-10-31 & af5cde3, 2a9d976 & Power report; planted-effect design committed, then run (500 draws) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%--------------------------------------------------------------------------------------------------
+\section{The corrections run}\label{sec:corrections}
+
+Each item implements the frozen text; the full list is in \texttt{analysis/METHODS.md} sections
+17--18 and the decision log (28 October 2026). Author choices where the text was ambiguous: the
+acceleration family is $\kappa$ ($\kappa-\lambda$ secondary); heterogeneity within groups,
+Benjamini--Hochberg per outcome, differences descriptive; balance contrasts primary, means beside;
+ORIV correlation unweighted; Manski support and Imbens--Manski intervals accepted (not preregistered);
+DRDID as run; the 88 re-employed people without a recorded occupation a third competing event.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{What the corrections changed or added.}\label{tab:corr}
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+Item & Frozen run & Corrections run \\
+\midrule
+H1--H3 & as Table~\ref{M-tab:conf} & identical to machine precision \\
+Multiplicity families & not computed (``not adjusted'') & Benjamini--Hochberg $q$ for secondary outcomes, measures, acceleration \\
+Clusters in two tests & before singleton removal & after; $p$ equal to two decimals \\
+Acceleration statement & ``no acceleration detected'' (not a preregistered label) & withdrawn; intervals, $p$, $q$ \\
+COVID-years check & one pooled term & one term per year \\
+Missing-wage check & repeated the main estimate & as deviation 1 \\
+DRDID & top vs bottom only, analytic SE & middle vs bottom added; clustered SE \\
+ORIV & no Anderson--Rubin sets; wrong correlation & sets added; correlation corrected \\
+Balance & continuous exposure $\times$ post & tercile contrasts and means \\
+Duration & lower-end censoring & upper-end censoring and competing risks added \\
+Manski & unweighted bounds on keeping pace (not preregistered) & weighted bounds on log replacement \\
+Automation split & no code & run, exploratory \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%--------------------------------------------------------------------------------------------------
+\section{What the record does not contain}\label{sec:missing}
+
+The manuscript computes nothing new; these items are missing from the stored outputs and are
+reported here rather than computed.
+\begin{itemize}
+\item Rambachan--Roth intervals at 90\% (HonestDiD stored 95\% only), so Figure~\ref{M-fig:hd} has no
+90\% band.
+\item The plan's optional nonlinear checks with average marginal effects (no code; not run).
+\item Within-layer Lee bounds (same vs different occupation); the Lee bounds for weeks drop 247 people
+with a missing selection indicator.
+\item The power of the pre-trend test in this sample, and the family power of H1--H3 (only its upper
+bound is stated).
+\item For the dry-run runs before the freeze: Monte Carlo SEs of coverage and rejection rates, a numeric
+threshold for ``within simulation error'', which seed went with which scenario, the closed-form CR3
+comparison's coverage and run time, and how the design MDEs for acceleration were computed (no
+committed function; from one replication).
+\item Numerical results and run times of the simulated-data tests behind the two exploratory checks,
+beyond their pass/fail assertions.
+\item Six figures drawing only stored numbers (competing risks, tercile estimators, balance,
+heterogeneity, bounds, automation split) were proposed in the earlier draft and not made; two more
+(Rambachan--Roth at 50\% and 90\%, cumulative incidence curves) would need new computation.
+\end{itemize}
+
+\end{document}

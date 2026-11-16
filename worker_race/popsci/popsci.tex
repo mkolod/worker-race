@@ -1,0 +1,135 @@
+% Paper 3, plain-language version, draft v1 (16 November 2026), in the format of the Paper 3b, Paper 12
+% and Paper 1 plain-language versions. Every number comes from the manuscript (../paper/paper.tex) and
+% its tables (../paper/make_tables.py, from the stored findings files); nothing here is a new analysis.
+% Figures are the committed manuscript figures (../figures/), not redrawn.
+% Render (from this directory):
+%   B=<scratch build dir>; ~/.local/bin/tectonic -X compile popsci.tex --outdir $B
+% then copy $B/popsci.pdf to ~/ai-labor-papers/p3_worker_race_v1_popsci.pdf. PDFs are never committed.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{fontspec}
+\setmainfont{Source Sans 3}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf,labelsep=period}
+\usepackage{enumitem}
+\setlist{itemsep=4pt,topsep=4pt}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{4pt}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\definecolor{ink}{HTML}{1B1B1B}
+\definecolor{accent}{HTML}{0072B2}
+\definecolor{muted}{HTML}{4A4A4A}
+\definecolor{boxbg}{HTML}{F2F5F8}
+\linespread{1.1}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1.5em}
+
+\begin{document}
+
+{\Huge\bfseries\color{ink} When AI-exposed workers lose their jobs, do they get back on their feet?\par}
+\vspace{8pt}
+{\Large\color{muted} No visible change since ChatGPT, but the survey cannot yet rule out a moderate
+setback\par}
+\vspace{10pt}
+{\large Marek Kolodziej}\quad{\color{muted}Version 1 (draft), 16 November 2026}\\[2pt]
+{\small\color{muted} A plain-language version of \emph{The Worker Race: Did Workers Displaced from
+AI-Exposed Occupations Fall Behind after ChatGPT?} Draft, not for circulation (permission to use one
+data source is pending).\par}
+
+\vspace{4pt}
+\section*{In brief}
+
+People who lost jobs in occupations that AI can do much of have, so far, found their way back to
+work about as well, compared with other laid-off workers, as they did before ChatGPT. That is the
+answer through job losses in 2025, from the government survey of displaced workers taken in January
+2026. But the survey is small, and it can only see large changes. A setback of about 5 or more
+workers in every 100 would probably have shown up; a setback of about 3 in 100, which would matter,
+could be there and not be seen.
+
+\section*{The question}
+
+Losing a job is costly: experienced workers who lose their jobs in mass layoffs often earn much less
+for years. If AI makes some occupations' skills worth less, people laid off from those occupations
+might find it harder to get back to work, and harder to get back to their old pay. This study asks
+whether that started to happen after ChatGPT arrived in November 2022. It compares laid-off workers
+from more and less AI-exposed occupations, before (job losses in 2015--2019) and after (2023--2025),
+on three things: are they working again, are they earning at least as much as before (after
+inflation), and did they go more than six months without work?
+
+The study's methods were tried out on made-up data with known answers and then locked in before
+anyone looked at the real results, so the findings could not steer the choice of methods.
+
+\section*{What the survey shows}
+
+For every 100 laid-off workers, coming from an occupation that is one step more exposed to AI (one
+standard deviation, a large difference) went with about 1.5 fewer working again after 2022, relative
+to before, about 1 fewer back at their old pay, and about 1.5 more with a long stretch without work.
+These leanings are small and could easily be chance. The ranges the data allow (95\% confidence)
+run from 5 fewer to 2 more working again, from 5 fewer to 3 more back at their old pay, and from
+3 fewer to 6 more with long jobless spells (Figure 1).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/p3_headline_margin.pdf}
+\caption{Top: the change after 2022, per 100 workers and per step of AI exposure, with the ranges the
+data allow (thick to thin: 50\%, 90\%, 95\%). Grey: the 3-in-100 change the study set in advance as
+the size that matters. Bottom: whether the gap grows from one year's job losers to the next.}
+\end{figure}
+
+There is no sign that the gap is growing from one year's job losers to the next, though the test can
+only see fast growth. Checks with other ways of measuring AI exposure mostly agree. One measure,
+built from patents rather than from language models, points to a larger setback of about 4 in 100;
+results from that measure await its author's permission before publication.
+
+One pattern stands out among the secondary results: after 2022, laid-off workers from more exposed
+occupations who found work went back to their \emph{old} occupation more often, and switched less.
+This was not one of the main tests and could be chance, but it is worth watching.
+
+\section*{How sure are we, and what follows}
+
+\begin{center}
+\fcolorbox{muted}{boxbg}{\begin{minipage}{0.94\textwidth}
+\vspace{4pt}
+{\bfseries\color{ink} What the study could and could not see}\par\vspace{2pt}
+\small
+The survey reaches about 6,000 laid-off workers in this comparison. With that many, a true setback of
+3 in 100 would have been spotted only about a quarter to two-fifths of the time; a setback of 5 to 7
+in 100 would usually have been spotted (Figure 2). So ``no visible change'' is not ``no change''. The
+comparison also assumes that, without AI, exposed and less exposed workers' recovery would have moved
+in step; the data can check that only weakly.
+\vspace{4pt}
+\end{minipage}}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{../figures/p3_power.pdf}
+\caption{How likely the study was to spot a true change of a given size (horizontal axis, per 100
+workers per step of exposure). Grey: changes smaller than the 3-in-100 that matters.}
+\end{figure}
+
+For decision makers, this is neither an alarm nor an all-clear. The survey gives no evidence yet for
+steering re-employment help toward AI-exposed occupations, and no reassurance that it will not be
+needed. The next surveys of displaced workers, in January 2028 and 2030, are where a setback of the
+size that matters would first become visible.
+
+\section*{Sources and methods note}
+
+{\small The study's plan and decision rules were recorded in its code repository before the main
+analysis; that record is internal, not independently time-stamped. Corrections and later checks are
+labelled as such in the full paper. Results that use Michael Webb's patent-based exposure scores are
+not for publication until he gives permission (requested 12 November 2026). The author used an AI
+assistant (Claude, Anthropic) for coding and drafting; all content was reviewed by the author, who is
+responsible for it. Data: IPUMS CPS (Displaced Worker Supplements) and Census public-use files.
+\href{https://github.com/mkolod/ai-labor-program/tree/main/papers/p3_worker_race/paper}{Full paper and
+supplement (github.com/mkolod/ai-labor-program, papers/p3\_worker\_race/paper)}; Zenodo archive
+pending, not yet deposited.\par}
+
+\end{document}

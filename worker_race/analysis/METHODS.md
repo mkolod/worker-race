@@ -854,3 +854,35 @@ about 115 s per draw; the workers on cores 0 and 1 ran at about 200 s per draw a
 after 23 and 24 draws, and their 37 remaining draws (same seeds) ran on cores 5–9 and 15–19. Logs:
 `logs/p3_planted_run.log`, `p3_planted_w*.log`, `p3_planted_r*.log`. The flip cap was never
 reached. Results: RESULTS.md and the paper's Appendix M.10 (Table M10.4).
+
+## 22. Manuscript v1 (paper/, popsci/; 2026-11-16): what each table and figure reads
+
+Presentation only: no estimate is computed. `paper/make_tables.py` reads the stored outputs and writes
+`paper/tables/*.tex` (table rows) and `paper/tables/macros.tex` (numbers in the text); its only
+arithmetic is unit scaling, rounding, exp() of stored hazard-ratio interval ends, and a check that the
+frozen and corrected confirmatory estimates agree (largest difference 6e-14) and that deviation 1's
+item 11 equals the corrections run's.
+
+| Manuscript item | Stored output | Code that produced it | Tests |
+|---|---|---|---|
+| Table 2 (confirmatory), abstract, sections 1, 5, 12 | `findings_corrected.yaml` `confirmatory` (= `findings.yaml`) | `p3_dws.fit`/`tidy`/`decide` via `p3_run` and `p3_corrections` (sections 5–6, 18) | `tests/unit/test_p3_analysis.py::test_decide_rule`, `tests/estimators/test_p3_fwl_weighted.py`, `tests/crosscheck/test_p3_fixest.py` |
+| Figure 2, Table S1 (event study, pre-trends) | `event_study` | section 7 | `test_p3_analysis.py`, `test_p3_corrections.py` (cluster count) |
+| Table 3, Figure 3 (Rambachan–Roth) | `secondary.r_reference.honestdid` | `R/p3_reference.R` (section 7) | none specific to Paper 3 (the R package is the reference implementation; it loads in `tests/unit/test_environment.py`); a gap to note |
+| Table 4 (placebos), Table S2, Figure S1 (robustness) | `placebo_date`, `placebo_treatments`, `robustness`; `findings_deviation1.yaml` | sections 9, 3 | `test_p3_analysis.py::test_robustness_item11_fills_missing_rho` |
+| Table 5, Figure 1 lower panel (acceleration) | `acceleration` | section 8, 18.1 | `test_p3_corrections.py` |
+| Tables 6, S3, Figure 4 (exposure measures; Webb rows) | `by_measure` | section 10, 18.1 | `test_p3_analysis.py`, `test_p3_corrections.py` |
+| Table 7 (secondary outcomes), RIF | `secondary.secondary_outcomes`, `rif_log_repl` | section 11 | `test_p3_corrections.py` |
+| Table 8 (level effects, DRDID) | `secondary.level_effects`, `r_reference.drdid` | sections 11, 18.3; `R/p3_corrections.R` | `test_p3_corrections_r.py` |
+| Tables S4–S5 (balance), S6 (heterogeneity) | `secondary.balance`, `heterogeneity`, `heterogeneity_differences` | sections 11, 18.5 | `test_p3_corrections.py` |
+| Table S7 (ORIV), misclassification bounds | `secondary.oriv`, `misclassification` | sections 10, 18.2 | `test_p3_corrections.py` |
+| Lee and Manski bounds (section 8.6) | `secondary.lee_bounds`, `manski_log_repl` | `R/p3_leebounds.R`, section 11, 18.2 | `test_p3_leebounds.py`, `test_p3_corrections.py` |
+| Duration, Table 9 (Fine–Gray) | `secondary.duration*`, `r_reference.fine_gray` | sections 11, 18.2; `R/p3_corrections.R` | `test_p3_corrections_r.py` |
+| Table S8 (automation split, exploratory) | `exploratory.automation_split_a9` | section 18.2 | `test_p3_corrections.py` |
+| Table S9 and the diagnostic bullets (exploratory) | `exploratory_drdid_fe.yaml`, `exploratory_drdid_diagnostic.yaml` | `p3_explore_drdid`, `R/p3_drdid_diagnostic.R` (section 19) | `test_p3_explore_drdid.py`, `test_p3_drdid_diagnostic.py` |
+| Table 10, Figure 5 (power, post-freeze) | `power/rule10_achieved_power.yaml`, `power/rule10_planted.json`, `power/rule9_from_dryrun.json` | `p3_power`, `p3_planted` (sections 20–21) | `test_p3_power.py`, `test_p3_planted.py` |
+| Table S10 (dry run), appendix A | `dryrun/mc_summary.csv`, `dryrun/minus2_late_summary.csv` | `p3_dryrun` (section 15) | — (simulation itself) |
+| Validation numbers (section 3) | `validation/agreement.json` | `p3_validation` | `test_p3_analysis.py::test_validation_reads_the_page_export` |
+
+Figures are the committed files in `../figures/` (section 14; `analysis/figures/make_figures.R`,
+`make_power_figure.R`); none was redrawn for the manuscript. Missing from the stored outputs and
+therefore not reported: see supplement section S11.
