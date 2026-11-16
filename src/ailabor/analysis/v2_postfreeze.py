@@ -469,5 +469,48 @@ def main() -> None:
     print(f"wrote {FINDINGS} in {res['seconds']} s")
 
 
+
+
+# --- C10 (v2.1, author decision 2026-11-16): full-time re-employment with unknown hours ----------
+
+FULLTIME_OUT = OUT / "postfreeze_v21_fulltime.yaml"
+
+
+def c10_fulltime(s: pd.DataFrame) -> dict:
+    d = s.copy()
+    unknown = ((d.employed == 1) & d.fulltime.isna()).to_numpy()
+    base = d.fulltime.fillna(0.0).to_numpy()
+    ai = reg_weights(d)
+    lo, hi = coef_bound_fills(base, unknown, ai)
+    out = {"n_unknown_hours_employed": int(unknown.sum()), "n_employed": int((d.employed == 1).sum())}
+    fills = {"all_unknown_not_full_time": np.where(unknown, 0.0, base),
+             "all_unknown_full_time": np.where(unknown, 1.0, base),
+             "coef_lower_bound": lo, "coef_upper_bound": hi}
+    for name, y in fills.items():
+        r = a.tidy(a.fit(d.assign(ft_b=y), ["ft_b"]))
+        if name.startswith("coef") and abs(float(np.sum(ai * y)) - r["beta"]) > 1e-8:
+            raise RuntimeError(f"C10 {name}: closed form != fit")
+        out[name] = r
+    out["coef_conservative_95_region"] = (out["coef_lower_bound"]["ci95"][0],
+                                          out["coef_upper_bound"]["ci95"][1])
+    out["frozen_as_run"] = a.tidy(a.fit(d[d.fulltime.notna()], ["fulltime"]))
+    return out
+
+
+def fulltime_main() -> None:
+    dirty = git("status", "--porcelain", "--", "src/ailabor/analysis")
+    if dirty:
+        raise SystemExit(f"uncommitted changes; commit first:\n{dirty}")
+    use_data_root()
+    t0 = time.time()
+    _, s, _ = real_sample()
+    res = {"label": "post-freeze C10 (author decision 2026-11-16; docs/decisions.md); no verdict",
+           "C10_fulltime": c10_fulltime(s), "code_commit": git("rev-parse", "HEAD"),
+           "cores": sorted(os.sched_getaffinity(0)), "seconds": round(time.time() - t0, 1)}
+    FULLTIME_OUT.write_text(yaml.safe_dump(plain(res), sort_keys=False, width=100))
+    print(f"wrote {FULLTIME_OUT}")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    fulltime_main() if sys.argv[1:] == ["fulltime"] else main()
