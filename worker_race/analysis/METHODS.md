@@ -886,3 +886,69 @@ item 11 equals the corrections run's.
 Figures are the committed files in `../figures/` (section 14; `analysis/figures/make_figures.R`,
 `make_power_figure.R`); none was redrawn for the manuscript. Missing from the stored outputs and
 therefore not reported: see supplement section S11.
+
+## 23. Post-freeze analyses C1–C9 for manuscript v2 (author approval 2026-11-16)
+
+These analyses were logged in docs/decisions.md (2026-11-16, "Paper 3 v2: code check …") before any of them
+ran. They are labeled post-freeze; none replaces a preregistered estimate and none carries a verdict. Code:
+`analysis/p3_v2_postfreeze.py` ("V2") and `R/p3_v2_postfreeze.R`. Output: `postfreeze_v2.yaml` and
+`postfreeze_v2_meta.json`. The entry point refuses to run with uncommitted changes in `src/ailabor/analysis`
+or its R script, so the meta file names the code commit. `P3_DATA_ROOT` points the data paths (panel,
+interim, raw) at a checkout that holds the data; code and R scripts always come from the running checkout.
+Run on cores 5–6 (`taskset -c 5,6`), single-threaded BLAS. Tests: `tests/estimators/test_p3_v2_postfreeze.py`.
+
+**Code check (before revising).** The missing-wage rows of robustness item 11 are uniform fills (the frozen
+text, coded as written), not coefficient bounds. H3 codes "never worked since the loss" from DWWKSUN = 999
+among the non-employed, and the first return from the weeks item. The Fine–Gray cause and `same_occ` use
+the survey occupation. The dry run applies the real lost-wage and two-year masks, but no outcome-side
+non-response. `fulltime` is NaN for employed people whose DWHRSWKC is out of universe or non-response: the
+nullable `>=` with pd.NA propagates (3,143 of 4,245 employed). This is stated in manuscript v2 and not
+recoded.
+
+- **C1** (`V2.reg_weights`, `V2.coef_bound_fills`, `V2.c1_bounds`). a_i = w_i x̃_i / Σ w x̃², where x̃ is
+  `fwl_weighted(d, ["EP"])` divided by √w. Then
+
+```math
+\hat\beta=\sum_i a_i Y_i,\qquad
+\hat\beta_{\text{lo}}=\sum_{i\,\text{known}} a_iY_i+\sum_{i\,\text{unknown}} a_i\,1[a_i<0],\qquad
+\hat\beta_{\text{hi}}=\sum_{i\,\text{known}} a_iY_i+\sum_{i\,\text{unknown}} a_i\,1[a_i>0]
+```
+
+  "Unknown" means employed with DWWEEKL missing. The non-employed with DWWEEKL missing keep ρ = 0. Each
+  filled outcome is refit with pyfixest, the fit is checked against Σ a_i y_i to 1e-8, and CR3 intervals
+  are reported for it. The conservative region is [lo.ci95[0], hi.ci95[1]]. The logical-fill estimate drops
+  the unknown rows. The uniform item-11 fills are recomputed for the record.
+- **C2/C8** (`V2.incidence_outcomes`, `V2.c2_incidence`, `V2.one_job_subsample`). Losses with s ≥ 2. The
+  indicators `ci_{any,same,different}_{13,26,39}` are 1 if first re-employed within h weeks (weeks ≤ h), in
+  the same or a different survey occupation (`occ_cause` 1/2), 0 otherwise (never re-employed: 0), and
+  missing if the weeks are non-response. Each is fit with equation (1), and weighted levels are given by
+  tercile × period. The horizon 52 is the lowest top code, so it is not used. C8 keeps never-re-employed
+  people plus re-employed people with DWJOBSINCE = 1. It re-runs `same_occ`, the incidence indicators, and
+  Fine–Gray (both causes, lower-end censoring, the full right-hand side of R/p3_reference.R). The whole-sample
+  Fine–Gray re-run must reproduce the stored coefficients (checked in `paper/make_tables.py`).
+- **C3** (`V2.c3_composition`). Sample flow steps as in `p3_dws.prepare`; per-outcome observed counts, N and
+  G after singleton removal; the reasons outcomes are missing; tercile × period counts and weighted shares by
+  loss year, wave and DWREAS; loss-year × wave counts; DWJOBSINCE among the re-employed.
+- **C4** (`V2.augment`, `V2.info`, `V2.stepdown_rw`, `V2.c4_power`). k future waves, each a copy of the
+  YEAR = 2026 rows with YEAR and loss year shifted by 2k, post = 1, and each outcome's availability mask kept.
+  The projected SE is SE_now · √(I_now / I_aug), where I = Σ (√w x̃)² is recomputed with the fixed effects
+  on the augmented design. The correlation of the three β̂ comes from cluster-summed scores
+  ψ_g = Σ_{i∈g} X_i(Y_i − β̂X_i)/ΣX² on each outcome's FWL transform. The FWL β̂ is checked against the
+  stored estimate. There are 200,000 multivariate-normal draws (seed 20261116). Detection, marginal: |t| > t(G−1).
+  Detection, RW: the step-down max-|t| rule with null max distributions from separate null draws. The test
+  checks that rule against pyfixest's `_get_rwolf_pval`. Equivalence: the 90% interval inside ±Δ at a true
+  zero. The SE needed for 80% equivalence probability is Δ/(t₀.₉₅ + z₀.₉). The "now" marginal power must match
+  the stored power report within 0.02 (checked in `paper/make_tables.py`).
+- **C5** (`V2.c5_mcse`). From `dryrun/mc_summary.csv`: √(p(1−p)/R) for coverage, rejection and the
+  no-change share; bias = bias_over_mcse · sd/√R; MCSE of the mean = sd/√R.
+- **C6.** Nothing is computed; `paper/make_tables.py` tabulates `secondary.heterogeneity_differences` of the
+  corrections run.
+- **C7** (`V2.laus_state`, `V2.c7_tightness`). LAUS statewide unemployment rates (LASST…03, from the pull
+  `bls_p9_laus/2026-11-10`): the annual mean over the loss year, and December of the year before the survey.
+  Each is joined on STATEFIP (state of residence at the survey) and centered at its weighted mean. Equation
+  (1) plus E × centered rate, with β with and without the term on the same sample.
+- **C9** (`R/p3_v2_postfreeze.R` `drdid_trim`). It sources `R/p3_drdid_diagnostic.R` and reproduces each
+  stored DRDID ATT, checked to 1e-10 against the in-file reimplementation. It reports the Kish ESS by
+  group × period. It re-runs DRDID without the top 1%, 2.5% and 5% of comparison weights, ranked by weight
+  relative to the cell mean, with SEs clustered by lost occupation from the influence function and t(G−1)
+  intervals.

@@ -141,6 +141,28 @@ def build(out: Path) -> dict[str, pd.DataFrame]:
                       source=SOURCE))
     tables["robustness"] = pd.DataFrame(rb)
 
+    # Plain-language version: the three outcomes, 95% only, recoded so that left = worse recovery
+    # (H3 shown as "back at work within six months" = 1 - long spell, so its sign flips).
+    plain = []
+    lab = {"employed": "Working at the survey",
+           "rho": "Working and earning at least the old weekly pay",
+           "long_spell": "Back at work within six months"}
+    for r in d["confirmatory"]:
+        x = row(r, outcome=r["outcome"])
+        sgn = -1.0 if r["outcome"] == "long_spell" else 1.0
+        lo, hi = sorted((sgn * x["lower_0.95"], sgn * x["upper_0.95"]))
+        plain.append({"outcome": r["outcome"], "label": lab[r["outcome"]], "estimate": sgn * x["estimate"],
+                      "lower_0.95": lo, "upper_0.95": hi})
+    tables["popsci_headline"] = pd.DataFrame(plain)
+    pw = yaml.safe_load((PAPER / "analysis" / "power" / "rule10_achieved_power.yaml").read_text())
+    rows = []
+    for r in pw["confirmatory"]:
+        g = {x["theta_in_delta"]: x["power"] for x in r["power_grid"]}
+        for th, size in ((1.0, "3 in 100"), (2.0, "6 in 100")):
+            rows.append({"outcome": r["outcome"], "label": lab[r["outcome"]], "size": size,
+                         "power": 100 * g[th]})
+    tables["popsci_power"] = pd.DataFrame(rows)
+
     out.mkdir(parents=True, exist_ok=True)
     for name, t in tables.items():
         t.to_csv(out / f"{name}.csv", index=False, float_format="%.10g")

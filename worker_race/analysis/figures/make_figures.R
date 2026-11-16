@@ -31,16 +31,16 @@ outcome_short <- c(employed = "H1 employed at survey", rho = "H2 ρ, kept pace w
                    long_spell = "H3 long jobless spell")
 outcome_tiny <- c(employed = "H1 employed", rho = "H2 ρ (kept pace)", long_spell = "H3 long spell")
 LEVEL_NOTE <- "Intervals: 50%, 90%, 95% (thick to thin), CR3 SEs by lost occupation, t(G − 1)."
-DELTA_NOTE <- "Grey: ±Δ = 3 pp, preregistered (prereg. §2, A2; kept by D1)."
+DELTA_NOTE <- "Grey: ±Δ = 3 pp, the margin the author fixed in advance."
 SAMPLE_NOTE <- "5,961 displaced workers (DWS), losses 2015–19 vs 2023–25, 398 lost occupations."
 
 # ---- 1. Headline: H1-H3 and acceleration κ − λ against ±Δ ------------------------------------
 conf <- rd("confirmatory.csv")
 acc <- rd("acceleration.csv")
-conf$ylab <- sprintf("%s\nβ %s %s, p %s (RW %s)\nlabel: %s", conf$label, pp(conf$estimate),
-                     ci(conf$lower_0.9, conf$upper_0.9), pv(conf$p), pv(conf$p_rw), conf$decision)
-acc$ylab <- sprintf("%s\nκ − λ %s %s, p %s (BH q %s)", outcome_short[acc$outcome],
-                    pp(acc$estimate), ci(acc$lower_0.9, acc$upper_0.9), pv(acc$p), pv(acc$q_bh))
+conf$ylab <- sprintf("%s\nβ %s, 95%% %s, p %s (RW %s)\nlabel: %s", conf$label, pp(conf$estimate),
+                     ci(conf$lower_0.95, conf$upper_0.95), pv(conf$p), pv(conf$p_rw), conf$decision)
+acc$ylab <- sprintf("%s\nκ − λ %s, 95%% %s, p %s (BH q %s)", outcome_short[acc$outcome],
+                    pp(acc$estimate), ci(acc$lower_0.95, acc$upper_0.95), pv(acc$p), pv(acc$q_bh))
 conf$y <- factor(conf$ylab, levels = rev(conf$ylab))
 acc$y <- factor(acc$ylab, levels = rev(acc$ylab))
 panel_iv <- function(d, mode, title, xlab) {
@@ -57,10 +57,9 @@ headline <- function(mode) {
                 "pp per sd of exposure, per loss year")
   (a / b) + plot_annotation(
     title = "Paper 3: headline estimates against the preregistered margin",
-    caption = cap(paste(LEVEL_NOTE, "90% interval in the label."),
+    caption = cap(paste(LEVEL_NOTE, "The label gives the 95% interval."),
                   paste(DELTA_NOTE, "RW: Romano–Wolf adjusted p."),
-                  "BH q: Benjamini–Hochberg over the three κ − λ (§7). Corrections run (2026-10-28);",
-                  "G counted after singleton removal for every interval, κ − λ included.",
+                  "BH q: Benjamini–Hochberg over the three κ − λ.",
                   paste(SAMPLE_NOTE, "N 5,902 / 4,623 / 2,933.")),
     theme = theme_ailabor(mode))
 }
@@ -114,7 +113,7 @@ honestdid <- function(mode) {
     labs(title = "Paper 3: how far the causal reading rests on parallel trends",
          subtitle = "95% intervals for the average post-period event-study coefficient (HonestDiD, relative magnitudes)",
          x = "pp per sd of exposure", y = NULL,
-         caption = cap("95% intervals only (HonestDiD's default level; C-LF, ΔRM). M̄ = 1, the preregistered primary (§9), is thicker.",
+         caption = cap("95% intervals only (HonestDiD's default level; C-LF, ΔRM). M̄ = 1, the preregistered primary, is thicker.",
                        paste(DELTA_NOTE, "Target: average of the 2023–25 event-study terms, not β."),
                        SAMPLE_NOTE)) +
     theme_ailabor(mode) + theme(panel.grid.major.y = element_blank())
@@ -140,8 +139,8 @@ measures <- function(mode) {
     labs(title = "Paper 3: the post-2022 change by exposure measure",
          x = "pp per sd of that measure", y = NULL,
          caption = cap(LEVEL_NOTE, DELTA_NOTE,
-                       "Vermillion: primary measure (the H1–H3 estimate). The other measures are secondary, one",
-                       "Benjamini–Hochberg family of 10 measures × 3 outcomes (§7; q in RESULTS.md). Placebo treatments: §9 (AIOE is also one).",
+                       "Vermillion: primary measure (the H1–H3 estimate). The ten alternatives form one",
+                       "Benjamini–Hochberg family of 10 measures × 3 outcomes (q in the supplement). AIOE is also a placebo.",
                        "Row groups: Same rubric (Eloundou variants); O*NET: other O*NET-based; Independent sources; Placebo treatments.",
                        n_range(ms))) +
     theme_ailabor(mode) +
@@ -160,23 +159,38 @@ clean <- function(s) sub("^([0-9]+) ", "\\1. ", s)
 rb$y <- factor(clean(rb$check), levels = rev(clean(clev)))
 rb$y <- droplevels(rb$y)
 rb$panel <- factor(outcome_tiny[rb$outcome], levels = outcome_tiny[outcome_order])
+rb$y <- factor(sub("lower bound", "all-low scenario", sub("upper bound", "all-high scenario", as.character(rb$y))),
+               levels = sub("lower bound", "all-low scenario", sub("upper bound", "all-high scenario", levels(rb$y))))
+is_ter <- grepl("^9\\. ", as.character(rb$y))
 robustness <- function(mode) {
-  main <- rb[rb$check == "Main estimate", ]
-  ggplot() +
+  per_sd <- rb[!is_ter, ]
+  per_sd$y <- droplevels(per_sd$y)
+  main <- per_sd[per_sd$check == "Main estimate", ]
+  a <- ggplot() +
     ail_margin(DELTA, mode, axis = "x") +
-    ail_pointintervals(rb[rb$check != "Main estimate", ], blue, mode, x = "y", horizontal = TRUE,
+    ail_pointintervals(per_sd[per_sd$check != "Main estimate", ], blue, mode, x = "y", horizontal = TRUE,
                        point_size = 1.5) +
     ail_pointintervals(main, verm, mode, x = "y", horizontal = TRUE, point_size = 1.5) +
     facet_wrap(~panel, ncol = 3) +
-    labs(title = "Paper 3: robustness items (prereg. §10) and the placebo date (§9)",
-         x = "pp per sd of exposure", y = NULL,
-         caption = cap(LEVEL_NOTE, DELTA_NOTE,
-                       "Item 9 is a top-vs-bottom tercile contrast (pp), not per sd.",
-                       "Vermillion: main estimate. Item 7 is for ρ only. Item 11 (ρ) fills the missing ρ on the whole sample (deviation 1).",
-                       "Item 1: one E × year term for each COVID year (corrections run). Placebo date: break at 2018.",
-                       n_range(rb))) +
-    theme_ailabor(mode) + theme(panel.grid.major.y = element_blank(),
-                                panel.spacing = unit(10, "pt"))
+    labs(subtitle = "Per-sd estimates (pp per sd of exposure) against ±Δ", x = "pp per sd of exposure", y = NULL) +
+    theme_ailabor(mode) + theme(panel.grid.major.y = element_blank(), panel.spacing = unit(10, "pt"))
+  ter <- rb[is_ter, ]
+  ter$y <- factor("9. Top vs bottom tercile")
+  b <- ggplot() +
+    geom_vline(xintercept = 0, colour = ink_mix(mode, 0.5), linewidth = 0.3) +
+    ail_pointintervals(ter, blue, mode, x = "y", horizontal = TRUE, point_size = 1.5) +
+    facet_wrap(~panel, ncol = 3) +
+    labs(subtitle = "Item 9: top vs bottom third of exposure, in pp (different units; no per-sd margin)",
+         x = "pp, top vs bottom tercile", y = NULL) +
+    theme_ailabor(mode) + theme(panel.grid.major.y = element_blank(), panel.spacing = unit(10, "pt"),
+                                strip.text = element_blank())
+  (a / b) + plot_layout(heights = c(5, 1)) + plot_annotation(
+    title = "Paper 3: robustness items and the placebo date",
+    caption = cap(LEVEL_NOTE, DELTA_NOTE,
+                  "Vermillion: main estimate. Item 7 is for ρ only. Item 11 (ρ): two imputation scenarios for the missing lost wage, not bounds.",
+                  "Item 1: one E × year term for each COVID year. Placebo date: break at 2018.",
+                  n_range(rb)),
+    theme = theme_ailabor(mode))
 }
 
 figs <- list(
@@ -184,7 +198,7 @@ figs <- list(
   p3_event_study = list(event_study, 3.8),
   p3_honestdid = list(honestdid, 5.0),
   p3_exposure_measures = list(measures, 6.4),
-  p3_robustness = list(robustness, 4.8)
+  p3_robustness = list(robustness, 5.6)
 )
 for (nm in names(figs)) {
   s <- ail_save(figs[[nm]][[1]], nm, out, height = figs[[nm]][[2]])

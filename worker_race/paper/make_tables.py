@@ -9,9 +9,11 @@ successors, never re-estimated:
 - ../analysis/exploratory_drdid_fe.yaml   exploratory S0-S5 check (2026-10-28)
 - ../analysis/power/*.yaml|json           post-freeze power report and planted effects (2026-10-31)
 - ../analysis/dryrun/*.csv                dry run on simulated outcomes (before the freeze; -2 Delta late)
+- ../analysis/postfreeze_v2.yaml          post-freeze analyses C1-C9 for manuscript v2 (2026-11-16)
 
 The only arithmetic is unit scaling (x100 for percentage points), rounding, exp() of stored
-hazard-ratio interval ends, and the largest absolute frozen-vs-corrected difference of the three
+hazard-ratio interval ends, t(G - 1) intervals of stored estimates and SEs where only the SE is
+stored (C9 trims, between-group differences carry stored intervals), and the largest absolute frozen-vs-corrected difference of the three
 confirmatory estimates (a check that the two records agree). Writes tables/*.tex (rows only; table
 environments and headers are in paper.tex and supplement.tex) and tables/macros.tex.
 
@@ -37,6 +39,7 @@ EXPL = yaml.safe_load((AN / "exploratory_drdid_fe.yaml").read_text())
 POW = yaml.safe_load((AN / "power" / "rule10_achieved_power.yaml").read_text())
 PLANT = json.loads((AN / "power" / "rule10_planted.json").read_text())
 RULE9 = json.loads((AN / "power" / "rule9_from_dryrun.json").read_text())
+PF = yaml.safe_load((AN / "postfreeze_v2.yaml").read_text())
 
 OUTS = ["employed", "rho", "long_spell"]
 TAG = {"employed": "Emp", "rho": "Rho", "long_spell": "Ls"}
@@ -85,6 +88,7 @@ def intc(n: int) -> str:
 
 def mac(name: str, val) -> None:
     assert name.isalpha(), name
+    assert not any(m.startswith(f"\\newcommand{{\\{name}}}") for m in MACROS), f"duplicate macro {name}"
     MACROS.append(f"\\newcommand{{\\{name}}}{{{val}}}")
 
 
@@ -424,8 +428,8 @@ RNAME = {
     "8 long tenure": "8. Tenure $\\geq$ 3 years",
     "9 terciles (top vs bottom)": "9. Top vs bottom tercile (not per sd)",
     "10 no 2022 wave": "10. January 2022 wave dropped",
-    "11 missing wage, lower bound": "11. Missing lost wage, lower fill (deviation 1)",
-    "11 missing wage, upper bound": "11. Missing lost wage, upper fill (deviation 1)",
+    "11 missing wage, lower bound": "11. Missing lost wage, all-low scenario (deviation 1)",
+    "11 missing wage, upper bound": "11. Missing lost wage, all-high scenario (deviation 1)",
 }
 rows = ["Main estimate & " + " & ".join(f"{pp(r['beta'], sign=True)} {ci(r['ci95'])}, {pv(r['p'])}" for r in F["confirmatory"]) + " \\\\", "\\midrule"]
 for chk, nm in RNAME.items():
@@ -509,6 +513,289 @@ for i, o in enumerate(OUTS):
         f"{pp(float(r['mean_se']), 2)} & {100 * float(r['cover95']):.1f} & {100 * float(r['reject05']):.1f} & {100 * float(r['share_no_change']):.1f} \\\\"
     )
 write("dryrun.tex", rows)
+
+# ------------------------------------------------------------------ v2: post-freeze C1-C9 (2026-11-16)
+
+HOR = {13: "A", 26: "B", 39: "C"}
+KIND = {"any": "Any", "same": "Same", "different": "Diff"}
+
+
+# C1: missing lost wage
+c1 = PF["C1_missing_wage_bounds"]
+mac("cbNmiss", intc(c1["n_missing"]))
+mac("cbNmissEmp", intc(c1["n_missing_employed"]))
+mac("cbNmissNon", intc(c1["n_missing_not_employed"]))
+for k, nm in (("lower", "Lo"), ("upper", "Hi"), ("logical_fill", "Lf"), ("uniform_all_low", "Ulo"),
+              ("uniform_all_high", "Uhi")):
+    r = c1[k]
+    mac(f"cb{nm}", pp(r["beta"], sign=True))
+    mac(f"cb{nm}ci", cito(r["ci95"]))
+    mac(f"cb{nm}n", intc(r["n"]))
+mac("cbRegion", cito(c1["conservative_95_region"]))
+rows = []
+for k, nm in (("uniform_all_low", "All-low scenario (item 11): every missing $\\rho$ set to 0"),
+              ("uniform_all_high", "All-high scenario (item 11): every missing $\\rho$ set to \\emph{employed}"),
+              ("lower", "Lower bound on $\\beta$: unknown $\\rho$ set to 0 where $a_i>0$, 1 where $a_i<0$"),
+              ("upper", "Upper bound on $\\beta$: the reverse"),
+              ("logical_fill", "Logical fill only: not employed $\\to 0$; employed with no lost wage dropped")):
+    r = c1[k]
+    rows.append(f"{nm} & {pp(r['beta'], sign=True)} & {ci(r['ci95'])} & {intc(r['n'])} & {r['clusters']} \\\\")
+rows.append("\\midrule")
+rows.append(f"Conservative 95\\% region for $\\beta$ (lower bound's lower end to upper bound's upper end) & \\multicolumn{{4}}{{l}}{{{ci(c1['conservative_95_region'])}}} \\\\")
+write("c1_bounds.tex", rows)
+
+# C2 and C8: cumulative incidence
+def inc_rows(block, label):
+    out = []
+    for h, hk in HOR.items():
+        cells = []
+        for k in ("any", "same", "different"):
+            r = block["estimates"][f"ci_{k}_{h}"]
+            cells.append(f"{pp(r['beta'], sign=True)} {ci(r['ci95'])}, {pv(r['p'])}")
+        out.append(f"{label if h == 13 else ''} & {h} weeks & " + " & ".join(cells) + " \\\\")
+    return out
+
+
+c2 = PF["C2_cumulative_incidence"]
+c8 = PF["C8_one_job"]
+rows = inc_rows(c2, "All displaced") + ["\\midrule"] + inc_rows(c8["incidence"], "One job since loss, or none (C8)")
+write("c2_incidence.tex", rows)
+for tagp, block in (("", c2), ("o", c8["incidence"])):
+    for h, hk in HOR.items():
+        for k, kn in KIND.items():
+            r = block["estimates"][f"ci_{k}_{h}"]
+            mac(f"ci{tagp}{kn}{hk}", pp(r["beta"], sign=True))
+            mac(f"ci{tagp}{kn}{hk}ci", cito(r["ci95"]))
+            mac(f"ci{tagp}{kn}{hk}p", pv(r["p"]))
+mac("ciN", intc(c2["n"]))
+mac("ciNo", intc(c8["incidence"]["n"]))
+rows = []
+for per in (0, 1):
+    for ter in (1, 2, 3):
+        r = next(x for x in c2["levels"] if x["post"] == per and x["tercile"] == ter)
+        rows.append(f"{'Pre (2015--19)' if per == 0 and ter == 1 else ('Post (2023--24)' if ter == 1 else '')} & "
+                    f"{['bottom', 'middle', 'top'][ter - 1]} & {intc(r['n'])} & "
+                    + " & ".join(f"{pp(r[f'ci_{k}_26'])}" for k in ("any", "same", "different"))
+                    + " & " + " & ".join(f"{pp(r[f'ci_{k}_39'])}" for k in ("any", "same", "different")) + " \\\\")
+write("c2_levels.tex", rows)
+fgc = c8["fine_gray"]
+rows = []
+for smp, sl in (("all", "All (reproduces Table~\\ref{M-tab:fg})"), ("one_job", "One job since loss, or none")):
+    for cause, cn in (("same", "same occupation"), ("different", "different occupation")):
+        r = fgc[smp][cause]
+        rows.append(f"{sl if cause == 'same' else ''} & {cn} & {r['shr']:.2f} & "
+                    f"{math.exp(r['ci95'][0]):.2f}--{math.exp(r['ci95'][1]):.2f} & {pv(r['p'])} & {intc(r['people'])} & {intc(r['events'])} \\\\")
+        if smp == "one_job":
+            mac(f"fgo{'S' if cause == 'same' else 'D'}", f"{r['shr']:.2f}")
+            mac(f"fgo{'S' if cause == 'same' else 'D'}ci", f"{math.exp(r['ci95'][0]):.2f}--{math.exp(r['ci95'][1]):.2f}")
+write("c8_finegray.tex", rows)
+stored_fg = F["secondary"]["r_reference"]["fine_gray"]["lower"]
+for cause in ("same", "different"):
+    assert abs(fgc["all"][cause]["coef_EP"] - stored_fg[cause]["coef_EP"]) < 1e-8, "C8 Fine-Gray does not reproduce"
+mac("soOne", pp(c8["same_occ"]["beta"], sign=True))
+mac("soOneci", cito(c8["same_occ"]["ci95"]))
+mac("oneN", intc(c8["n"]))
+mac("oneNre", intc(c8["n_reemployed_kept"]))
+
+# C3: composition
+c3 = PF["C3_composition"]
+rows = [f"{r['step']} & {intc(r['n'])} \\\\" for r in c3["flow"]]
+write("c3_flow.tex", rows)
+ONAME = {"employed": "H1 re-employed at survey", "rho": "H2 kept pace", "long_spell": "H3 long spell",
+         "log_repl": "Log replacement", "fulltime": "Re-employed full time", "same_occ": "Same occupation",
+         "weeks_reemp": "Weeks without work"}
+WHY = {"employed": "---",
+       "rho": f"{intc(c3['missing']['rho_missing_lost_wage'])} without a lost wage ({intc(c3['missing']['rho_missing_lost_wage_employed'])} employed)",
+       "long_spell": f"{intc(c3['missing']['long_spell_loss_under_2_years'])} lost under 2 years before the survey; {intc(c3['missing']['long_spell_weeks_nonresponse'])} weeks non-response",
+       "log_repl": f"{intc(c3['missing']['log_repl_not_employed'])} not employed; {intc(c3['missing']['log_repl_employed_missing_wage'])} employed without both wages",
+       "fulltime": f"{intc(c3['missing']['fulltime_employed_hours_missing'])} employed with hours out of universe or non-response",
+       "same_occ": "---",
+       "weeks_reemp": f"{intc(c3['missing']['weeks_never_reemployed'])} never worked again; {intc(c3['missing']['weeks_nonresponse'])} weeks non-response"}
+rows = []
+for y, nm in ONAME.items():
+    r = c3["outcomes"][y]
+    rows.append(f"{nm} & {intc(r['observed'])} & {WHY[y]} & {intc(r['n_after_singletons'])} & {r['clusters']} \\\\")
+write("c3_outcomes.tex", rows)
+mac("ftMissHours", intc(c3["missing"]["fulltime_employed_hours_missing"]))
+xt = c3["loss_year_by_wave"]
+waves = sorted({int(w) for r in xt.values() for w in r})
+rows = []
+for ly in sorted(xt, key=int):
+    rows.append(f"{ly} & " + " & ".join(intc(xt[ly].get(w, xt[ly].get(str(w), 0))) or "" for w in waves) + " \\\\")
+write("c3_crosstab.tex", rows)
+mac("xtWaves", " & ".join(str(w) for w in waves))
+REASON = {1: "Plant closed or moved", 2: "Insufficient work", 3: "Position or shift abolished"}
+
+
+def share_rows(key, keys, labels):
+    out = []
+    for v, lab in zip(keys, labels, strict=True):
+        cells = []
+        for per in (0, 1):
+            for ter in (1, 2, 3):
+                r = next((x for x in c3[key] if x["post"] == per and x["tercile"] == ter and int(x[key.removeprefix("by_").replace("loss_year", "loss_year").replace("wave", "YEAR").replace("reason", "DWREAS")]) == v), None)
+                cells.append("" if r is None else f"{intc(r['n'])} ({100 * r['weighted_share']:.0f})")
+        out.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+    return out
+
+
+rows = (["\\multicolumn{7}{l}{\\emph{Loss year}} \\\\"] + share_rows("by_loss_year", [2015, 2016, 2017, 2018, 2019, 2023, 2024, 2025], [str(x) for x in (2015, 2016, 2017, 2018, 2019, 2023, 2024, 2025)])
+        + ["\\multicolumn{7}{l}{\\emph{Survey wave (January)}} \\\\"] + share_rows("by_wave", [2018, 2020, 2022, 2024, 2026], [str(x) for x in (2018, 2020, 2022, 2024, 2026)])
+        + ["\\multicolumn{7}{l}{\\emph{Reason for the loss}} \\\\"] + share_rows("by_reason", [1, 2, 3], [REASON[k] for k in (1, 2, 3)]))
+write("c3_composition.tex", rows)
+js = c3["jobs_since_among_reemployed"]
+mac("jsTwoPlus", intc(sum(v for k, v in js.items() if float(k) >= 2)))
+mac("jsOne", intc(js.get("1.0", 0)))
+
+# C4: future-wave power
+c4 = PF["C4_future_power"]
+ys = c4["outcomes"]
+rows = []
+SCNAME = {"now (waves through January 2026)": "Now (through Jan.\\ 2026)", "+ January 2028": "+ Jan.\\ 2028",
+          "+ January 2028 and 2030": "+ Jan.\\ 2028 and 2030"}
+for sname, sc in c4["scenarios"].items():
+    d1 = sc["detect_1delta"]
+    d2 = sc["detect_2delta"]
+    eq = sc["equivalence_at_0"]
+    for i, y in enumerate(ys):
+        rows.append(
+            f"{SCNAME[sname] if i == 0 else ''} & {SHORT[y]} & {pp(sc['se'][y], 2)} & {100 * d1['marginal'][y]:.0f} & {100 * d1['marginal_rw'][y]:.0f} & "
+            f"{100 * d2['marginal'][y]:.0f} & {100 * eq['marginal'][y]:.0f} & "
+            + (f"{100 * d1['any_rw']:.0f} & {100 * d1['all_rw']:.0f} & {100 * d2['any_rw']:.0f} & {100 * d2['all_rw']:.0f} & {100 * eq['all_three']:.1f}" if i == 0 else " & & & ")
+            + " \\\\")
+    rows.append("\\midrule")
+write("c4_power.tex", rows[:-1])
+two = c4["scenarios"]["+ January 2028 and 2030"]
+one = c4["scenarios"]["+ January 2028"]
+now = c4["scenarios"]["now (waves through January 2026)"]
+for y in ys:
+    t = TAG[y]
+    mac(f"fpTwo{t}", f"{100 * two['detect_1delta']['marginal'][y]:.0f}")
+    mac(f"fpOne{t}", f"{100 * one['detect_1delta']['marginal'][y]:.0f}")
+    mac(f"fpNow{t}", f"{100 * now['detect_1delta']['marginal'][y]:.0f}")
+    mac(f"fpSe{t}", pp(two["se"][y], 2))
+    mac(f"fpEq{t}", f"{100 * two['equivalence_at_0']['marginal'][y]:.0f}")
+    mac(f"fpSeNeed{t}", pp(two["equivalence_at_0"]["se_needed"][y], 2))
+mac("fpTwoAny", f"{100 * two['detect_1delta']['any_rw']:.0f}")
+mac("fpTwoAll", f"{100 * two['detect_1delta']['all_rw']:.0f}")
+mac("fpNowAny", f"{100 * now['detect_1delta']['any_rw']:.0f}")
+mac("fpNowAll", f"{100 * now['detect_1delta']['all_rw']:.0f}")
+mac("fpTwoAllTwo", f"{100 * two['detect_2delta']['all_rw']:.0f}")
+mac("fpTwoEqAll", f"{100 * two['equivalence_at_0']['all_three']:.1f}")
+R_ = c4["correlation"]
+mac("fpCorr", f"{num(min(R_[0][1], R_[0][2], R_[1][2]), 2)} to {num(max(R_[0][1], R_[0][2], R_[1][2]), 2)}")
+# check: the 'now' marginal power reproduces the stored power report at Delta (within MC error)
+for r in POW["confirmatory"]:
+    pg = {g["theta_in_delta"]: g for g in r["power_grid"]}
+    assert abs(now["detect_1delta"]["marginal"][r["outcome"]] - pg[1.0]["power"]) < 0.01, "C4 'now' power off"
+
+# C5: Monte Carlo SEs of the dry-run rates
+c5 = {(r["scenario"] if isinstance(r["scenario"], str) else "null", r["outcome"]): r for r in PF["C5_mc_se"]}  # pandas read the scenario "null" as NaN
+mcmax = max(r["mcse_cover95"] for r in PF["C5_mc_se"])
+mac("mcCovSe", f"{100 * min(r['mcse_cover95'] for r in PF['C5_mc_se']):.1f}--{100 * mcmax:.1f}")
+pr = c5[("perm", "rho")]
+mac("permRhoBias", pp(pr["bias_from_ratio"], 3, True))
+mac("permRhoMcse", pp(pr["mcse_mean"], 3))
+mac("maxAbsBias", pp(max(abs(r["bias_from_ratio"]) for r in PF["C5_mc_se"]), 3))
+over = [r for r in PF["C5_mc_se"] if r["cover95"] > 0.97]
+mac("overCells", "; ".join(f"{100 * r['cover95']:.1f}\\% ($\\pm${100 * r['mcse_cover95']:.1f})" for r in over))
+rows = []
+for s, sn in SCN.items():
+    for o in OUTS:
+        r = c5[(s, o)]
+        rows.append(f"{sn if o == 'employed' else ''} & {SHORT[o]} & {pp(r['bias_from_ratio'], 3, True)} & {pp(r['mcse_mean'], 3)} & "
+                    f"{100 * r['cover95']:.1f} ({100 * r['mcse_cover95']:.1f}) & {100 * r['reject05']:.1f} ({100 * r['mcse_reject05']:.1f}) & "
+                    f"{100 * r['share_no_change']:.1f} ({100 * r['mcse_share_no_change']:.1f}) \\\\")
+write("c5_mcse.tex", rows)
+
+# C6: between-group differences (stored, corrections run)
+HD = F["secondary"]["heterogeneity_differences"]
+DNAME = {"age_35_54 - age_20_34": "Age 35--54 minus 20--34", "age_55_64 - age_20_34": "Age 55--64 minus 20--34",
+         "college - no_college": "College minus no college", "female - male": "Female minus male",
+         "tenure_3plus - tenure_under3": "Tenure $\\geq$3 minus $<$3 years", "joint (all groups equal)": "Age, joint $F$ (three groups equal)"}
+rows = []
+for dn, lab in DNAME.items():
+    cells = []
+    for o in OUTS:
+        r = next(x for x in HD if x["outcome"] == o and x["difference"] == dn)
+        if "joint" in dn:
+            cells.append(f"$F$ {r['F']:.2f}, {pv(r['p'])}")
+        else:
+            cells.append(f"{pp(r['beta'], sign=True)} {ci(r['ci95'])}, {pv(r['p'])}, $q$ {r['q_bh']:.2f}")
+    rows.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+write("c6_hetdiff.tex", rows)
+
+# C7: tightness
+c7 = PF["C7_tightness"]
+rows = []
+for var, lab in (("ur_loss", "Loss year"), ("ur_survey", "Dec.\\ before survey")):
+    v = c7[var]
+    for i, o in enumerate(OUTS):
+        r = v[o]
+        rows.append(f"{lab if i == 0 else (f'(pre {v["ur_mean_pre"]:.1f}\\%, post {v["ur_mean_post"]:.1f}\\%)' if i == 1 else '')} & {SHORT[o]} & "
+                    f"{pp(r['beta_same_sample_without']['beta'], sign=True)} {ci(r['beta_same_sample_without']['ci95'])} & "
+                    f"{pp(r['beta']['beta'], sign=True)} {ci(r['beta']['ci95'])} & "
+                    f"{pp(r['interaction']['beta'], 2, True)} {ci(r['interaction']['ci95'], 100, 2)}, {pv(r['interaction']['p'])} & {intc(r['beta']['n'])} \\\\")
+        mac(f"ti{'L' if var == 'ur_loss' else 'S'}{TAG[o]}", pp(r["beta"]["beta"], sign=True))
+        mac(f"ti{'L' if var == 'ur_loss' else 'S'}{TAG[o]}ci", cito(r["beta"]["ci95"]))
+        mac(f"tx{'L' if var == 'ur_loss' else 'S'}{TAG[o]}", pp(r["interaction"]["beta"], 2, True))
+        mac(f"tx{'L' if var == 'ur_loss' else 'S'}{TAG[o]}ci", cito(r["interaction"]["ci95"], 100, 2))
+    rows.append("\\midrule")
+write("c7_tightness.tex", rows[:-1])
+mac("tiPre", f"{c7['ur_loss']['ur_mean_pre']:.1f}")
+mac("tiPost", f"{c7['ur_loss']['ur_mean_post']:.1f}")
+
+# C9: DRDID ESS and trims
+c9 = PF["C9_drdid"]
+rows = []
+for dk, cname in (("T2_vs_T1", "Middle vs bottom"), ("T3_vs_T1", "Top vs bottom")):
+    for o in OUTS:
+        r = c9[dk][o]
+        e = r["ess"]
+        b = r["base"]
+        cells = [f"{pp(b['att'], sign=True)} {ci(b['ci95'])}"]
+        for tr in r["trim_controls"]:
+            cells.append("---" if tr.get("att") is None else f"{pp(tr['att'], sign=True)} {ci(tr['ci95'])}")
+        ess = f"{e['cont_pre']['kish_ess']:.0f}/{e['cont_pre']['n']}, {e['cont_post']['kish_ess']:.0f}/{e['cont_post']['n']}"
+        rows.append(f"{cname if o == 'employed' else ''} & {SHORT[o]} & {ess} & " + " & ".join(cells) + " \\\\")
+        if dk == "T3_vs_T1" and o == "employed":
+            for tr, nm in zip(r["trim_controls"], ("One", "TwoHalf", "Five"), strict=True):
+                mac(f"trim{nm}", pp(tr["att"], sign=True))
+                mac(f"trim{nm}ci", cito(tr["ci95"]))
+            mac("essContPost", f"{e['cont_post']['kish_ess']:.0f}")
+            mac("nContPost", intc(e["cont_post"]["n"]))
+write("c9_drdid.tex", rows)
+
+# Manski bounds in log points x 100 (units as the Lee bounds), and the misclassification table
+mk = F["secondary"]["manski_log_repl"]
+def big(x, sign=False):
+    s = f"{x:+,.0f}" if sign else f"{x:,.0f}"
+    return s.replace(",", "{,}").replace("-", "$-$")
+
+
+mac("manSuppH", f"{big(100 * mk['support'][0])} to {big(100 * mk['support'][1], True)}")
+mac("manChangeH", f"{big(100 * mk['estimate']['change_l'])} to {big(100 * mk['estimate']['change_u'], True)}")
+mac("manCiH", f"{big(100 * mk['change_ci95'][0])} to {big(100 * mk['change_ci95'][1], True)}")
+rows = []
+for r in F["secondary"]["misclassification"]:
+    o = r["outcome"]
+    b = r["bounds"]
+    rows.append(f"{NAME[o]} & {pp(r['ols_one_report'], sign=True)} ({pp(r['ols_se'])}) & {pp(r['ols_agreeing_reports'], sign=True)} & "
+                f"{pp(r['iv_second_report'], sign=True)} ({pp(r['iv_se'])}) & {r['first_stage_F']:.0f} & {100 * r['share_reports_agree']:.0f}\\% & "
+                + ("none (signs differ)" if b is None else f"{pp(b[0], sign=True)}, {pp(b[1], sign=True)}") + " \\\\")
+write("misclass.tex", rows)
+
+# misc v2 macros
+ex = c3["excluded_at_loss_year_step"]
+mac("xcCovid", intc(ex["loss_years_2020_2022"]))
+mac("xcOther", intc(ex["loss_year_unknown_or_out_of_range"]))
+wq = next(x for x in F["by_measure"]["long_spell"] if x["measure"] == "exp_webb_ai")["q_bh"]
+mac("webbLsq", f"{wq:.4f}")
+sh = [c9["T3_vs_T1"][o]["ess"][cell] for o in OUTS for cell in ("cont_pre", "cont_post")]
+mac("essShareRange", f"{100 * min(x['kish_ess'] / x['n'] for x in sh):.0f}--{100 * max(x['kish_ess'] / x['n'] for x in sh):.0f}\\%")
+mac("essSurvRange", f"{100 * min(x['kish_ess_survey_only'] / x['n'] for x in sh):.0f}--{100 * max(x['kish_ess_survey_only'] / x['n'] for x in sh):.0f}\\%")
+mac("vTwoCommit", json.loads((AN / "postfreeze_v2_meta.json").read_text())["code_commit"][:7])
+
 
 (OUT / "macros.tex").write_text("% Written by make_tables.py; do not edit.\n" + "\n".join(MACROS) + "\n")
 print(f"wrote {len(MACROS)} macros and tables to {OUT}")

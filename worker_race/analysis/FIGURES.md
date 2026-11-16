@@ -96,3 +96,14 @@ for 3 pp. Labels appear only beside the numbers, never as the headline.
 
 Not drawn, because the numbers are not stored: 50% and 90% Rambachan–Roth intervals (HonestDiD
 stored 95% only).
+
+## Manuscript v2 changes (2026-11-16)
+
+- `p3_headline_margin`: the labels give 95% intervals (the bands stay nested 50/90/95%), and internal rule
+  references are moved out of the artwork.
+- `p3_robustness`: item 9 (top vs bottom tercile, pp) is drawn in its own panel without the per-sd margin.
+  Item 11's rows are labeled as all-low and all-high imputation scenarios, not bounds.
+- `p3_popsci_headline`, `p3_popsci_power` (`make_popsci_figures.R`): plain-language figures with 95% ranges
+  only. H3 is shown as "back at work within six months" (1 − long spell) so that left means worse recovery
+  in every row. The power figure is three rows of detection chances at 3 and 6 per 100, from
+  `power/rule10_achieved_power.yaml`.

@@ -1,0 +1,4 @@
+outcome,label,estimate,lower_0.95,upper_0.95
+employed,Working at the survey,-1.549379472,-5.015357721,1.916598778
+rho,Working and earning at least the old weekly pay,-1.125994452,-5.235682821,2.983693917
+long_spell,Back at work within six months,-1.472441926,-6.110714006,3.165830154

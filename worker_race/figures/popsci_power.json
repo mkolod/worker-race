@@ -1,0 +1,49 @@
+{
+  "figure": "p3_popsci_power",
+  "path": "vector",
+  "reasons": [],
+  "marks_per_layer": {
+    "layer1": 6,
+    "layer2": 6,
+    "layer3": 6
+  },
+  "rasterised_layers": [],
+  "raster_dpi": null,
+  "vector_pdf_bytes": 21588,
+  "vector_render_s": 0.054,
+  "final_pdf_bytes": 21588,
+  "final_render_s": 0.054,
+  "thresholds": {
+    "max_marks": 30000,
+    "max_pdf_bytes": 1000000,
+    "max_render_s": 0.5
+  },
+  "width_in": 6.5,
+  "height_in": 2.8,
+  "png_px": 1600,
+  "min_text_pt": 8,
+  "font": "Source Sans 3",
+  "files": {
+    "pdf": "p3_popsci_power.pdf",
+    "png_light": "p3_popsci_power-light.png",
+    "png_dark": "p3_popsci_power-dark.png"
+  },
+  "versions": {
+    "R": "4.6.1",
+    "ggplot2": "4.0.3",
+    "ggdist": "3.3.3",
+    "ggrastr": "1.0.2"
+  },
+  "png_quantized": {
+    "p3_popsci_power-dark.png": {
+      "colors": 256,
+      "bytes_before": 95719,
+      "bytes_after": 40329
+    },
+    "p3_popsci_power-light.png": {
+      "colors": 256,
+      "bytes_before": 93735,
+      "bytes_after": 39863
+    }
+  }
+}
