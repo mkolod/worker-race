@@ -75,10 +75,14 @@ def build(out: Path) -> dict[str, pd.DataFrame]:
     d = yaml.safe_load(FINDINGS.read_text())
     tables: dict[str, pd.DataFrame] = {}
 
-    # Confirmatory H1-H3.
+    # Confirmatory H1-H3. Romano-Wolf p and label from the corrected bootstrap (v3, C11); the
+    # defective v1-v2.1 values stay in findings_corrected.yaml as provenance.
+    rw = {r["outcome"]: r for r in yaml.safe_load(
+        (PAPER / "analysis" / "postfreeze_v3.yaml").read_text())["C11_rw"]["rows"]}
     tables["confirmatory"] = pd.DataFrame([
         row(r, outcome=r["outcome"], label=OUTCOMES[r["outcome"]], hypothesis=r["hypothesis"],
-            p_rw=r["p_rw"], decision=r["decision"], family="Confirmatory (Romano–Wolf)")
+            p_rw=rw[r["outcome"]]["p_rw_corrected"], decision=rw[r["outcome"]]["label_corrected"],
+            family="Confirmatory (Romano–Wolf, corrected)")
         for r in d["confirmatory"]])
 
     # Acceleration κ − λ (secondary, BH family over the three outcomes).

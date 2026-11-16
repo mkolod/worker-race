@@ -970,3 +970,56 @@ recoded.
   `RENV_PATHS_LIBRARY=~/ai-labor-program/renv/library P3_DATA_ROOT=~/ai-labor-program taskset -c 5,6
   python -m ailabor.analysis.p3_v2_postfreeze`. The Python entry points pass the environment on to
   `Rscript`. A failed call leaves an empty `renv/library/<platform>` directory in the worktree; delete it.
+
+## 24. Post-freeze analyses C11–C18 for manuscript v3 (author approval 2026-11-16)
+
+These were logged in docs/decisions.md before they ran. Code: `analysis/p3_v3_postfreeze.py` ("V3"; `run` and
+`rwsim`) and `R/p3_v3_postfreeze.R`. Output: `postfreeze_v3.yaml` and `postfreeze_v3_rwsim.yaml`. Tests:
+`tests/estimators/test_p3_v3_rw.py`.
+
+- **C11, corrected Romano–Wolf** (`V3.Outcome`, `rw_corrected`, `holm`).
+  - The sample per outcome is pyfixest's after singleton removal (`drop_singletons`, checked against pyfixest N).
+  - x̃ and ũ are E×Post and y demeaned by the FE with the weights (`demean` = pyfixest's weighted demean);
+    ũ is the restricted residual under β = 0.
+  - Each draw uses one Rademacher vector over the union of the outcomes' lost occupations; each outcome
+    selects its own entries.
+  - The bootstrap outcome is re-demeaned (the FE are re-estimated in every draw).
+  - The statistic is t = β̂/SE_CRV1, with factor G/(G−1), the same in the original and the bootstrap.
+  - Step-down adjusted p comes from pyfixest's `_get_rwolf_pval` ((count+1)/(B+1)); B = 999, seed 20261116.
+  - Holm uses the raw CR3 t(G−1) p.
+  - Checks: brute-force pyfixest re-estimation (exact β*, t* up to the ssc factor); pyfixest `wildboottest`
+    WCR11 (single outcome, within MC error); shared multipliers across outcomes.
+  - The old pyfixest `rwolf` values remain in `findings_corrected.yaml` (provenance) and in the v3 table.
+  - `rwsim` runs 500 joint-null replications with B = 199:
+    - employed ~ Bern(0.71 + u_o);
+    - ρ = employed × Bern(0.55 + u_o);
+    - long spell ~ Bern(0.25 − u_o) if employed, else Bern(0.9);
+    - u_o ~ N(0, 0.06²) shared across outcomes;
+    - the real masks; β = 0.
+  - It reports the familywise rejection rate for: the corrected RW, the position-aligned RW (an emulation of
+    the old defect: the seed is restarted per outcome and draws are mapped by sorted position), Holm on the
+    CRV1 t(G−1) p, and no correction.
+- **C12, duration** (`V3.duration_sample`, `c12_duration`; R Fine–Gray).
+  - Sample: s ≥ 2, people never re-employed or with a weeks answer. Raw DWWKSUN is used before the cap.
+  - Coding: event if w < 52, at time w + 0.5; otherwise censored at 52.
+  - Cloglog on 4-week intervals k = ⌊w/4⌋ (0–12), with the PH check EP × 1[k ≥ 7].
+  - Fine–Gray is the same as R/p3_corrections.R, with `cox.zph` (KM transform) on the finegray-weighted
+    coxph.
+  - Cumulative incidence: w ≤ h for h = 13, 26, 39, and w < 52.
+- **C13.** `bound_endpoints` (C1's sign fills) is recomputed in each leave-one-occupation-out sample. The
+  jackknife SE is √((G−1)/G Σ(θ_g − θ̄)²), and the Imbens–Manski c uses `p3_dws.imbens_manski_c`.
+- **C14.**
+  - `REDUCED_FE` drops educ_g, married and STATEFIP.
+  - Standardization multiplies DWSUPPWT by pooled share/cell share, where the cell is reason × age group
+    (20–34/35–54/55–64) × sex within each tercile × period.
+  - The by-reason analysis fits equation (1) on each DWREAS subsample.
+  - Variation: Σ w x̃² over the weighted total sum of squares of E×Post, and the top-10 occupation share of
+    Σ w x̃².
+  - Leave-one-occupation-out β uses `beta_fast` (FWL, FE re-estimated).
+  - Two-way CRV1 clustering is by lost_occ2010 + STATEFIP.
+- **C15.** HonestDiD relative magnitudes with M̄ ∈ {1, 4}, from the stored event-study input
+  (`data/interim/p3/corrected/r/event_study.json`).
+- **C17.** Between-group differences as in `p3_dws.heterogeneity_differences`, plus Post × 1[group] and
+  E × 1[group] for every non-reference group.
+- **C18.** The weighted share of `pair_topcoded` among the employed with ρ observed, by tercile × period.
+- **R from a worktree:** see 23.1 (`RENV_PATHS_LIBRARY`).

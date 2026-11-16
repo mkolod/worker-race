@@ -48,7 +48,7 @@ power_fig <- function(mode) {
   main <- cu[cu$level == "per-test 5%", ]
   strict <- cu[cu$level != "per-test 5%", ]
   lab <- data.frame(panel = factor(unname(lev[1]), levels = lev), x = c(0.35, 5.5), y = c(0.74, 0.56),
-                    label = c("5% per test", "5%/3, the\nstrictest\nRomano–Wolf\nstep"),
+                    label = c("5% per test", "5%/3, the\nBonferroni\nbenchmark"),
                     colour = c(c_main, c_strict))
   dlab <- data.frame(panel = factor(unname(lev[1]), levels = lev), x = 3.25, y = 0.27,
                      label = "dry run", colour = c_dry)
@@ -85,7 +85,7 @@ power_fig <- function(mode) {
          x = "True change, pp per sd of exposure (either sign)", y = "Probability of detection",
          caption = cap(
            "Post-freeze and supplementary (rules 9, 10.1 and 10.2, added 2026-10-31). Curves: two-sided t-test, t(G − 1), from the real CR3 SE alone,",
-           "never the estimate. Strong line: 5% per test; faint line: 5%/3, the strictest Romano–Wolf step. Dashed: 80%; vertical: MDE at 5% per test.",
+           "never the estimate. Strong line: 5% per test; faint line: 5%/3, the Bonferroni benchmark. Dashed: 80%; vertical: MDE at 5% per test.",
            "Circles: detection (raw p < 0.05) in the stored dry-run replications, ± pooled, 95% Monte Carlo intervals; their SEs were simulated.",
            "Diamonds (shifted right): effects planted in the real outcomes, exposure permuted, 500 draws, raw p < 0.05, 95% MC intervals.",
            "Grey: changes smaller than Δ = 3 pp (prereg. §2). N 5,902 / 4,623 / 2,933 in 340 / 318 / 280 lost occupations.")) +

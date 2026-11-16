@@ -1,4 +1,4 @@
-% Paper 3, manuscript draft v2 (2026-11-16), supplement. Render with paper.tex (see its header).
+% Paper 3, manuscript draft v3 (2026-11-16), supplement. Render with paper.tex (see its header).
 % Tables in tables/ are written by make_tables.py from the stored findings files; nothing is re-estimated.
 \documentclass[11pt]{article}
 \usepackage[margin=2.3cm]{geometry}
@@ -36,7 +36,7 @@
 \title{Supplement to ``The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind
 after ChatGPT?''\\[4pt]\large Draft, not for circulation (Webb permission pending)}
 \author{Marek Kolodziej}
-\date{Version 2.1 (draft), 16 November 2026}
+\date{Version 3 (draft), 16 November 2026}
 
 \begin{document}
 \maketitle
@@ -46,8 +46,9 @@ assumptions, uncertainty method and analysis timing of every headline or highlig
 the repository. Every number is read by \texttt{paper/make\_tables.py} from committed outputs in
 \path{papers/p3_worker_race/analysis/}: the frozen run \texttt{findings.yaml}, deviation 1, the
 corrections run \path{findings_corrected.yaml}, the exploratory files, the dry-run and power outputs,
-and the post-freeze v2 analyses \texttt{postfreeze\_v2.yaml} (C1--C9, logged in the decision record on
-16 November 2026 before they ran). Units are pp per sd of the lost occupation's exposure unless stated.
+the post-freeze v2 analyses \texttt{postfreeze\_v2.yaml} (C1--C9) and \texttt{postfreeze\_v21\_fulltime.yaml} (C10),
+and the v3 analyses \texttt{postfreeze\_v3.yaml} and \texttt{postfreeze\_v3\_rwsim.yaml} (C11--C18), each logged in
+the decision record on 16 November 2026 before it ran. Units are pp per sd of the lost occupation's exposure unless stated.
 Standard errors are CR3, clustered by lost occupation, with $t(G-1)$. Rows marked \W{} use Webb's scores
 and are not for publication until his permission. References to the main paper say ``main-text''.
 
@@ -159,24 +160,59 @@ binary outcomes. Variance: CR3, the leave-one-cluster-out jackknife over lost oc
 Intervals and $p$ use $t(G-1)$ with $G$ after singleton removal. Target: the change in the exposure
 gradient among the displaced population of Section~\ref{sec:sample}, weighted.
 
-\paragraph{Romano--Wolf (H1--H3).} For each outcome, on that outcome's own sample, $Y$ and
-$E\times\mathrm{Post}$ are demeaned by the fixed effects with the survey weights and multiplied by
-$\sqrt{w}$ (the weighted Frisch--Waugh--Lovell transform), so OLS without fixed effects reproduces the
-weighted $\hat\beta$. The nuisance fixed effects are partialled out once, before the bootstrap, and not
-re-estimated in each draw. pyfixest's \texttt{rwolf} then runs 999 wild cluster bootstrap draws per
-outcome (WCR11: Rademacher weights, null imposed, studentized by the CRV1 standard error of the
-transformed regression) and applies the step-down max-$|t|$ rule. The seed (20261024) is reset for every
-outcome, so draw $b$ uses the same Rademacher sequence in each. That sequence is applied to each
-outcome's sorted list of lost occupations. The three samples contain different occupation sets (398,
-381 and 355 before singleton removal), so draws are aligned by position in those lists, not by occupation
-identity. The joint dependence of the three statistics is therefore approximated, and the adjusted $p$
-may not have exact familywise properties. The dry run calibrates marginal raw $p$, not the family rule
-(Section~\ref{sec:dryrun}).
+\paragraph{Romano--Wolf (H1--H3), corrected in v3 (C11).} Versions 1--2.1 used pyfixest's \texttt{rwolf} on
+each outcome's weighted FWL transform. That routine resets the seed for every outcome and applies draw $b$'s
+Rademacher sequence to each outcome's own sorted list of lost occupations. The three samples contain
+different occupation sets, so the same occupation received different multipliers across outcomes in the
+same draw, and the max statistic did not reproduce the joint cluster dependence. This was an implementation
+defect. Those p-values are kept only as provenance (Table~\ref{tab:rw}). The corrected procedure works as
+follows. For each outcome $y$, on its own sample after singleton removal, let $\tilde x$ and $\tilde u_y$ be
+$E\times\mathrm{Post}$ and $y$ residualized on the fixed effects with the weights; $\tilde u_y$ is the
+restricted residual under $\beta=0$. In draw $b$, one Rademacher multiplier $v_{bg}$ is drawn for each
+occupation $g$ in the \emph{union} of the three samples, and each outcome uses the entries of its own
+occupations. The bootstrap outcome $y^*_b=(y-\tilde u_y)+v_{b,g(i)}\tilde u_{y,i}$ (WCR, null imposed) is
+residualized on the fixed effects again, so the fixed effects are re-estimated in every draw, and then
+\begin{equation*}
+\hat\beta^*_b=\frac{\sum_i w_i\tilde x_i\tilde y^*_{bi}}{\sum_i w_i\tilde x_i^2},\qquad
+t^*_b=\frac{\hat\beta^*_b}{\sqrt{\tfrac{G}{G-1}\sum_g\bigl(\sum_{i\in g}w_i\tilde x_i e^*_{bi}\bigr)^2}\big/\sum_i w_i\tilde x_i^2},
+\end{equation*}
+with $e^*_b$ the unrestricted bootstrap residual; the original $t$ is studentized the same way (CRV1). The
+step-down max-$|t|$ rule over H1--H3 uses $B=999$ (seed 20261116), with adjusted $p=(\#\{\max^*\geq|t|\}+1)/(B+1)$.
+Each draw reproduces a brute-force weighted pyfixest re-estimation exactly (same $\hat\beta^*$; $t^*$ up to
+a constant small-sample factor), and single-outcome p-values agree with pyfixest's \texttt{wildboottest}
+(WCR11) within Monte Carlo error (\texttt{tests/estimators/test\_p3\_v3\_rw.py}). Holm's step-down on the raw
+CR3 $t(G-1)$ p-values is reported beside it as a benchmark. A joint-null simulation calibrates the family
+rule (Table~\ref{tab:rw}). It uses correlated, logically compatible outcomes on the real design: $\rho=0$
+when not employed, and a long spell is likely when not employed. The outcomes share occupation shocks, the
+real missingness masks apply, and the true $\beta$ is 0.
+
+\paragraph{Detection, equivalence and precedence.} Familywise protection applies to detection only (the
+Romano--Wolf rule over H1--H3). The \emph{no change of practical size} label uses an individual 90\% interval per
+outcome (TOST at 5\% each); it does not control the familywise rate of claiming equivalence for any selected
+outcome. If both conditions held, the frozen rule gives precedence to \emph{change detected}; we report the
+two as separate dimensions. None arises here.
 
 \paragraph{Event study and Rambachan--Roth.} Equation (1) with $E\times1[\ell=j]$ for each loss year
 $j\neq2019$; joint $F$ of the 2015--2018 terms with $(4, G-1)$ degrees of freedom. HonestDiD (relative
 magnitudes, C-LF) on the equal-weight average of the post-period coefficients, with their CR3 covariance.
-Its target is that average, not $\beta$.
+Its target is that average, not $\beta$. Event time is indexed ordinally: the seven coefficients
+(2015--2018, 2023--2025) are passed as four pre and three post periods, so the 2018$\to$2019 and
+2019$\to$2023 steps each count as one step, although the second spans four calendar years. $\bar M=1$
+therefore lets the 2019$\to$2023 change be as large as the largest \emph{annual} pre-period change. A
+gap-aware alternative lets that step reach four annual changes. It is implemented conservatively as
+$\bar M=4$ for every post step (C15, Table~\ref{tab:hdgap}).
+
+\paragraph{Acceleration.} $Y_i=\beta\,E_oP_\ell+\kappa\,E_oP_\ell(\ell-2024)+\lambda\,E_o(1-P_\ell)(\ell-2017)
++\sum_{k}\phi_kE_o1[s_i=k]+\text{FE of equation (1)}+\varepsilon_i$, with the lowest $s$ as the reference.
+$\kappa-\lambda$ is the plan's acceleration contrast. In the post-period, the long-spell cohorts (2023, 2024)
+are all observed in January 2026, so their differences also encode elapsed time and recall
+(Table~\ref{tab:crosstab}). ``Capability compounds'' motivates the question; a linear cohort slope does not
+test that mechanism.
+
+\paragraph{Heterogeneity.} Within-group: equation (1) on each group's subsample. Between-group (as stored):
+$E\times\mathrm{Post}\times1[\text{group}]$ plus the group as an extra fixed effect, \emph{without}
+$\mathrm{Post}\times\text{group}$ or $E\times\text{group}$. The v3 re-estimate (C17, Table~\ref{tab:hetdiff})
+adds both lower-order terms, so a group-specific post-period shift cannot load onto the triple interaction.
 
 \paragraph{DRDID.} \texttt{DRDID::drdid} for repeated cross-sections (``improved'', locally efficient
 doubly robust; Sant'Anna and Zhao, 2020, in the main-text references), tercile $k$ against tercile 1. Treatment is tercile membership, and
@@ -193,44 +229,63 @@ the full covariate set. Standard errors are clustered by lost occupation from th
 is instrumented by $E^{B}\times\mathrm{Post}$ (SML); in copy 2 the roles are reversed. One coefficient is
 estimated by 2SLS on the stacked weighted FWL transform, with fixed effects partialled out per copy and
 errors clustered by lost occupation. The first-stage $F$ is linearmodels' statistic. Anderson--Rubin sets
-invert the cluster-robust $t$ test of the instrument in the regression of $Y-\beta_0X$ on $Z$. The implied
-reliability is $\hat\beta^{OLS}_A/\hat\beta^{ORIV}$, a ratio of two noisy coefficients with no interval.
-ORIV assumes the two measures are repeated measurements of one latent exposure with errors that are
-classical and independent of each other.
+invert the cluster-robust $t$ test of the instrument in the regression of $Y-\beta_0X$ on $Z$.
+\emph{Scale.} Suppose each standardized proxy is $X_j=\lambda_jL+e_j$ with latent exposure $L$ (variance 1)
+and classical errors independent of each other, of $L$ and of the outcome given the controls. If
+$Y=\theta L\cdot\mathrm{Post}+\dots$, then OLS on $X_A$ estimates $\theta\lambda_A$, and IV with $X_B$
+estimates $\theta/\lambda_A$: an effect per unit of $X_A$'s signal, not per sd of $L$, which is
+$\theta=\lambda_A\cdot\mathrm{IV}$. The stacked estimator imposes $\theta/\lambda_A=\theta/\lambda_B$, that is,
+equal loadings. The ratio OLS/IV $=\lambda_A^2$ is a reliability only under these equal-scale classical-error
+assumptions. Outside $[0,1]$, the ratio signals that they fail, or that the two small coefficients are noisy.
 
-\paragraph{Misclassification bounds.} Top-versus-bottom tercile $\times$ Post. OLS on the primary report is
-attenuated toward zero, and IV using SML's tercile as a second report is biased away from zero, if the two
-reports' errors are independent of each other and of the outcome and the misclassification rates sum to less
-than one (Kane, Rouse and Staiger, 1999; Black, Berger and Scott, 2000; main-text references). OLS on the subsample where the reports agree tightens the side near zero.
-The reported endpoints are point bounds under those assumptions, not confidence bounds.
+\paragraph{Misclassification bounds.} The sample is people whose primary-measure tercile is the top or the
+bottom (the middle tercile is dropped). The treatment report is top $\times$ Post. The second report is
+SML-top $\times$ Post, so SML's middle and bottom are both coded ``not top''; this is not the symmetric
+binary-report design. The bounds need the two reports' errors to be independent of each other and of the
+outcome conditional on true exposure and the covariates, and misclassification rates summing to less
+than one. Under those conditions OLS is attenuated and IV is biased away from zero. For keeping pace, the IV
+end lies nearer zero than the agreeing-report OLS. That is an \emph{ordering failure}: the conditions do not
+hold, or sampling error dominates. The two numbers are not an identified interval. With IV standard errors
+of 9.5--17.4 pp, these results are weak evidence in any case.
 
-\paragraph{Lee and Manski bounds.} Lee-type bounds trim the selected group within age $\times$ college cells
-(top versus bottom tercile, by period), weighted, with 999 cluster-bootstrap draws for the 95\% region.
-Manski bounds set the outcome of each non-selected person to the ends of an assumed support, the observed
-range among the selected, and use Imbens--Manski intervals. For log replacement, ``latent'' means the
-replacement a non-employed person would have had if employed; it is not observed and has no logical bound.
+\paragraph{Lee bounds: withdrawn from interpretation (v3).} The Lee-type bounds trim the selected group within
+age $\times$ college cells, by period. Identifying a recovery change for one stable always-employed population
+would need a monotone-selection direction established by cell, a link between the two periods' always-selected
+populations, and a rule for cells with reversed selection ordering. It would also need age and college to be
+valid strata even though they are measured after the loss. None of these is established here. The weeks
+version also drops 247 people with a missing selection indicator: they were not employed at the survey but
+had worked since the loss. The estimates stay in the record as provenance and are not interpreted.
 
-\paragraph{Duration and competing risks.} Person-period data on a 4-week grid to 52 weeks. A re-employed
-person exits at $\lfloor w/4\rfloor$. A person never re-employed is censored at the lower end of the time
-since the loss, $(s-1)\cdot52+2$ weeks (upper end $s\cdot52+2$ as a sensitivity), capped at 52 weeks; with
-$s=1$ that is 2 weeks, so such people contribute almost nothing. Grouped-duration hazard: complementary
-log-log with interval, sector, loss-year and years-since dummies. Fine--Gray: \texttt{survival::finegray}
-and \texttt{coxph} with case weights, Efron ties and errors clustered by lost occupation. The causes are
-return in the same survey occupation, a different one, or one not recorded (a third competing event).
-Re-employment after 52 weeks and non-re-employment are censored, and people censored at time 0 are left out.
-The risk set for each cause keeps people who experienced a competing event, with inverse-probability-of-
-censoring weights. The model assumes proportional subdistribution hazards; this was not tested. The
-subdistribution hazard ratio describes the cumulative-incidence curve of one cause under the model. It is
-not a ratio of probabilities, and not an effect among the re-employed. Cumulative incidence at common
-horizons (C2) uses the losses with $s\geq2$, so nobody is censored before 54 weeks. It is an equation-(1)
-regression of indicators for returning within $h$ weeks, giving absolute pp per sd.
+\paragraph{Manski bounds.} These set the outcome of each non-selected person to the ends of an assumed support,
+the observed range among the selected, and use Imbens--Manski intervals. For log replacement, ``latent'' means
+the replacement a non-employed person would have had if employed. It is not observed and has no logical bound.
+
+\paragraph{Duration and competing risks (v3, C12).} The primary sample is losses with $s\geq2$ (2015--2019 and
+2023--2024), with a common 52-week window. Everyone in it had at least 54 weeks between the loss and the survey,
+so no censoring depends on whether the person returned. Raw coding uses DWWKSUN \emph{before} the 52-week cap.
+A return after $w<52$ weeks is an event at $w$. A value $w\geq52$, which includes the top codes (52 in 2018 and
+2020, 77 in 2022, 54 in 2024 and 2026, meaning that many weeks or more), is no return within the window and is
+censored at 52. People never re-employed are censored at 52, and weeks non-response is dropped (\duDroppedWeeksNonresponse{} people;
+main-text Table~\ref{M-tab:dur}). Events at week 0 are kept. On the continuous scale, an event's time is $w+0.5$, so nothing
+falls at time 0. For the grouped hazard, an event at $w$ falls in interval $\lfloor w/4\rfloor$ ($[4k,4k+4)$;
+weeks 0--3 are interval 0), and a censored person contributes intervals 0--12. The grouped hazard is a
+complementary log-log with interval, sector, loss-year and years-since dummies; its proportional-hazards check
+adds $E\times\mathrm{Post}\times1[\text{week}\geq28]$. Fine--Gray (\texttt{survival::finegray}, \texttt{coxph},
+case weights, Efron ties, errors clustered by occupation) models return in the same survey occupation, a
+different one, or one not recorded (a competing event). The proportional-subdistribution-hazards check is
+\texttt{cox.zph} on the finegray-weighted fit. Cumulative incidence at 13, 26, 39 and $<52$ weeks uses the same
+sample (``within $h$'' means $w\leq h$; for 52, $w<52$). The full-sample results of versions 1--2.1, which
+censored never-re-employed people with $s=1$ at 2 weeks, depended on event status and are now diagnostic only.
 
 \paragraph{Missing lost wage (C1).} Equation (1) on the whole main sample gives $\hat\beta=\sum_ia_iY_i$
 with $a_i = w_i\tilde x_i/\sum_j w_j\tilde x_j^2$, where $\tilde x$ is $E\times\mathrm{Post}$ residualized
 on the fixed effects with weights $w$. For an employed person with no lost wage, $\rho$ is unknown in
 $\{0,1\}$. The lower bound sets it to 0 where $a_i>0$ and 1 where $a_i<0$, and the upper bound does the
-reverse. A non-employed person keeps $\rho=0$. Each bound's CR3 interval is computed on its filled outcome,
-and the conservative region joins the lower bound's lower end to the upper bound's upper end. The
+reverse. A non-employed person keeps $\rho=0$. Each bound's CR3 interval is computed on its once-filled outcome
+(versions 2--2.1). That jackknifes a fixed fill, not the bound estimator. In v3 (C13), the whole optimization
+(residualization, $a_i$, sign fills) is redone in every leave-one-occupation-out sample. The jackknife SEs of
+the two endpoints then give an Imbens--Manski 95\% interval for the identified set (Table~\ref{tab:c13}). The
+target is the bounds under resampling of occupations with the missingness pattern held as observed. The
 regression reproduces $\sum_ia_iY_i$ to $10^{-8}$.
 
 \begin{table}[!htbp]
@@ -257,6 +312,27 @@ HonestDiD; $\bar M$ & Rambachan--Roth sensitivity: intervals when post-period tr
 MDE & Minimum detectable effect at 80\% power. \\
 \bottomrule
 \end{tabularx}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{C11, the confirmatory family with the corrected Romano--Wolf bootstrap (999 draws, one multiplier per
+occupation over the union of \rwUnion{} lost occupations). $t$: CRV1-studentized statistic used by the
+bootstrap. Raw $p$: CR3, $t(G-1)$. Single: the one-outcome bootstrap $p$. Holm: on the raw $p$. Old RW: the
+defective v1--v2.1 value, kept as provenance. The label uses the corrected RW $p$. Bottom: familywise
+rejection at 5\% under a joint null (\simR{} replications, $B=\simB$; correlated, logically compatible outcomes
+on the real design and masks), \% (MC SE). The simulated Holm uses CRV1 $t(G-1)$ p-values, because CR3 is too
+slow to repeat; those raw tests over-reject here.}\label{tab:rw}
+\begin{tabular}{lrrrrrrl}
+\toprule
+Outcome & $t$ & Raw $p$ & Single & RW (corrected) & Holm & Old RW & Label \\
+\midrule
+\tabinput{tables/c11_rw.tex}
+\midrule
+\multicolumn{8}{l}{\emph{Joint-null familywise rejection at 5\%}} \\
+\tabinput{tables/c11_simfull.tex}
+\bottomrule
+\end{tabular}
 \end{table}
 
 \FloatBarrier
@@ -366,6 +442,33 @@ Filling rule & $\hat\beta$ & 95\% CI & $N$ & $G$ \\
 \end{tabularx}
 \end{table}
 
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{C13: sign-of-weight bounds on $\beta$ with the whole optimization redone in each leave-one-occupation-out
+sample; jackknife SEs of the endpoints and the Imbens--Manski 95\% interval for the identified set (pp per
+sd).}\label{tab:c13}
+\begin{tabular}{lrrrrl}
+\toprule
+Outcome & Lower & Upper & SE lower & SE upper & Imbens--Manski 95\% \\
+\midrule
+\tabinput{tables/c13_bounds.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{C18: share of employed people with both wages whose earnings pair is top-coded, weighted, by exposure
+tercile and period (count / $N$). Keeping pace measures recovery in capped earnings.}\label{tab:topcode}
+\begin{tabular}{llll}
+\toprule
+ & Bottom & Middle & Top \\
+\midrule
+\tabinput{tables/c18_topcode.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
 \FloatBarrier
 %--------------------------------------------------------------------------------------------------
 \section{All exposure measures}\label{sec:measures}
@@ -436,16 +539,65 @@ Group & Re-employed & Kept pace & Long spell \\
 
 \begin{table}[!htbp]
 \centering\scriptsize
-\caption{Between-group differences in $\beta$ (C6; stored in the corrections run, tabulated for v2):
+\caption{Between-group differences in $\beta$ as stored (C6; superseded by Table~\ref{tab:hetdiff}: this
+specification omits Post $\times$ group and $E\times$ group):
 interaction estimates [95\% CI], $p$, BH $q$ per outcome over the five differences; descriptive by author
 decision. One regression per split, with $E\times\mathrm{Post}\times1[\text{group}]$ and the group as an extra
-fixed effect.}\label{tab:hetdiff}
+fixed effect.}\label{tab:hetdiffold}
 \setlength{\tabcolsep}{2pt}
 \begin{tabular}{llll}
 \toprule
 Difference & Re-employed & Kept pace & Long spell \\
 \midrule
 \tabinput{tables/c6_hetdiff.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{C17: between-group differences in $\beta$ with the complete equation
+($E\times\mathrm{Post}\times1[\text{group}]$, $\mathrm{Post}\times1[\text{group}]$, $E\times1[\text{group}]$, and
+the group as a fixed effect): estimate [95\% CI], $p$. Descriptive.}\label{tab:hetdiff}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llll}
+\toprule
+Difference & Re-employed & Kept pace & Long spell \\
+\midrule
+\tabinput{tables/c17_hetdiff.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{C14: the estimand and its population. Main: equation (1). Reduced: without the survey-time covariates
+(education, marital status, state). Standardized: each tercile $\times$ period cell reweighted to the pooled mix
+of reason $\times$ age group $\times$ sex. SE: CRV1 by occupation / two-way by occupation and state (pp). Var.\
+left: weighted variance of $E\times$Post remaining after the fixed effects. Top 10: share of the remaining
+variation carried by ten occupations. LOO: range of $\beta$ leaving out one occupation at a time.}\label{tab:estimand}
+\setlength{\tabcolsep}{2pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{llllllll}
+\toprule
+Outcome & Main & Reduced & Standardized & SE occ / occ+state & Var.\ left & Top 10 & LOO \\
+\midrule
+\tabinput{tables/c14_estimand.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{C14: equation (1) within each reason for the loss, estimate [95\% CI], $N$. Descriptive; each reason's
+fixed effects are estimated on its own subsample.}\label{tab:reason}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{llll}
+\toprule
+Reason & Re-employed & Kept pace & Long spell \\
+\midrule
+\tabinput{tables/c14_reason.tex}
 \bottomrule
 \end{tabular}
 \end{table}
@@ -499,6 +651,36 @@ survey occupation is not the first job back. The one-job sensitivity (C8) keeps 
 and, among the re-employed, only those with one job since the loss (\oneN{} people, \oneNre{} re-employed).
 It is a selected subsample: people with several jobs since the loss may differ in their recovery. The
 same-occupation outcome in this subsample is \soOne{} pp (95\% \soOneci).
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{C15: Rambachan--Roth 95\% intervals for the average post-period event-study coefficient, pp per sd.
+$\bar M=1$ as preregistered (ordinal steps: 2019$\to$2023 counts as one step); $\bar M=4$ lets every post step
+reach four annual pre-period changes, a conservative gap-aware upper case.}\label{tab:hdgap}
+\begin{tabular}{llll}
+\toprule
+ & Re-employed & Kept pace & Long spell \\
+\midrule
+\tabinput{tables/c15_honestdid.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{v2 diagnostic (C2, C8): change in the cumulative incidence of the first return within 13, 26 and 39
+weeks, survey occupation; pp per sd, estimate [95\% CI], $p$. Superseded by main-text Table~\ref{M-tab:dur}.}\label{tab:inc2}
+\setlength{\tabcolsep}{2pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{lllll}
+\toprule
+Sample & Within & Any & Same & Different \\
+\midrule
+\tabinput{tables/c2_incidence.tex}
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
 
 \begin{table}[!htbp]
 \centering\scriptsize
@@ -677,6 +859,17 @@ conservative side, not passes. The first dry run, with weeks without work as the
 weeks), met every criterion with power of 93--94\% at its margin. It was replaced because weeks are asked
 only of people who worked again, not because of the simulation.
 
+\paragraph{Planted effects (main-text Table~\ref{M-tab:power}; post-freeze, design fixed 31 October).} In
+draw $b$ (seed $[20261031, 101, b]$, 500 draws), exposure is permuted across lost occupations, so the true
+change is 0. One sign $s$ is drawn, then one uniform $u_i$ per row for each outcome. For each multiple $m$ of
+$\Delta$, the target shift $\tau_i=s\,m\,\Delta\,E_i\mathrm{Post}_i$ is planted into each observed binary
+outcome by Bernoulli flips. With $\bar y$ the weighted post-period mean, a 0 becomes 1 if $\tau_i>0$ and
+$u_i<\min(1,\tau_i/(1-\bar y))$, and a 1 becomes 0 if $\tau_i<0$ and $u_i<\min(1,|\tau_i|/\bar y)$. Missing
+values stay missing. The share of rows whose flip probability hits 1 is recorded, as is the realized slope
+of the change on $E\times$Post. Equation (1) with CR3 is then fitted, and a change is flagged at raw
+$p<0.05$. The planted outcomes are not forced to be logically compatible across outcomes, so this checks
+marginal behavior, not the joint outcome system.
+
 \FloatBarrier
 %--------------------------------------------------------------------------------------------------
 \section{Future-wave power projections}\label{sec:future}
@@ -766,6 +959,7 @@ When & Commit & What \\
 2026-10-31 & af5cde3, 2a9d976 & Power report; planted-effect design committed, then run (500 draws) \\
 2026-11-16 & \vTwoCommit & Post-freeze C1--C9 logged, then run \\
 2026-11-16 & \vTwoOneCommit & Post-freeze C10 (full-time hours) logged, then run \\
+2026-11-16 & \vThreeCommit & Post-freeze C11--C18 logged, then run (corrected Romano--Wolf; common-window duration) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -787,7 +981,7 @@ the closed-form CR3 comparison's coverage and run time, and how the design MDEs 
 \item Numerical results of the simulated-data tests behind the exploratory checks, beyond their pass/fail
 assertions.
 \item The occupation of the first job back for people with several jobs since the loss (not asked).
-\item A test of the proportional-subdistribution-hazards assumption.
+\item An allocation sensitivity for current earnings: the extract has no allocation flags for DWWEEKC.
 \end{itemize}
 
 \end{document}

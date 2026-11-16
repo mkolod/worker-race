@@ -62,7 +62,7 @@ headline <- function(mode) {
   (a / b) + plot_annotation(
     title = "Paper 3: headline estimates against the preregistered margin",
     caption = cap(paste(level_note(), "The label gives the 95% interval."),
-                  paste(DELTA_NOTE, "RW: Romano–Wolf adjusted p."),
+                  paste(DELTA_NOTE, "RW: Romano–Wolf adjusted p (corrected bootstrap, v3)."),
                   "BH q: Benjamini–Hochberg over the three κ − λ.",
                   paste(SAMPLE_NOTE, "N 5,902 / 4,623 / 2,933.")),
     theme = theme_ailabor(mode))

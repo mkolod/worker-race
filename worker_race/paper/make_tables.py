@@ -40,6 +40,7 @@ POW = yaml.safe_load((AN / "power" / "rule10_achieved_power.yaml").read_text())
 PLANT = json.loads((AN / "power" / "rule10_planted.json").read_text())
 RULE9 = json.loads((AN / "power" / "rule9_from_dryrun.json").read_text())
 PF = yaml.safe_load((AN / "postfreeze_v2.yaml").read_text())
+V3RW = {r["outcome"]: r for r in yaml.safe_load((AN / "postfreeze_v3.yaml").read_text())["C11_rw"]["rows"]}
 
 OUTS = ["employed", "rho", "long_spell"]
 TAG = {"employed": "Emp", "rho": "Rho", "long_spell": "Ls"}
@@ -119,7 +120,7 @@ for r in F["confirmatory"]:
     mac(f"c{t}lon", pp(r["ci90"][0]))
     mac(f"c{t}hin", pp(r["ci90"][1]))
     mac(f"c{t}p", pv(r["p"]))
-    mac(f"c{t}rw", f"{r['p_rw']:.2f}")
+    mac(f"c{t}rw", f"{V3RW[o]['p_rw_corrected']:.2f}")  # corrected in v3 (C11)
     mac(f"c{t}n", intc(r["n"]))
     mac(f"c{t}g", intc(r["clusters"]))
     mac(f"c{t}cro", f"{100 * (1 - r['se_cr1'] / r['se']):.0f}")
@@ -132,7 +133,7 @@ for r in F["confirmatory"]:
         pos.append("reaches past " + ("$-\\Delta$" if lo <= -0.03 else "") + (" and " if lo <= -0.03 and hi >= 0.03 else "") + ("$+\\Delta$" if hi >= 0.03 else ""))
     rows.append(
         f"{r['hypothesis']} {NAME[o]} & {pp(r['beta'], sign=True)} & {pp(r['se'], 2)} & {ci(r['ci90'])} & {ci(r['ci95'])} & "
-        f"{pv(r['p'])} & {r['p_rw']:.2f} & {intc(r['n'])} & {r['clusters']} & {'; '.join(pos)} & \\emph{{{r['decision']}}} \\\\"
+        f"{pv(r['p'])} & {V3RW[o]['p_rw_corrected']:.2f} & {intc(r['n'])} & {r['clusters']} & {'; '.join(pos)} & \\emph{{{V3RW[o]['label_corrected']}}} \\\\"
     )
 write("confirmatory.tex", rows)
 mac("frozenDiff", f"{maxdiff:.0e}".replace("e-", "\\times 10^{-").replace("e+", "\\times 10^{") + "}")
@@ -805,6 +806,160 @@ for k, nm in (("all_unknown_not_full_time", "No"), ("all_unknown_full_time", "Ye
     mac(f"ft{nm}ci", cito(FT[k]["ci95"]))
 mac("ftRegion", cito(FT["coef_conservative_95_region"]))
 mac("vTwoOneCommit", yaml.safe_load((AN / "postfreeze_v21_fulltime.yaml").read_text())["code_commit"][:7])
+
+# ------------------------------------------------------------------ v3: post-freeze C11-C18 (2026-11-16)
+V3 = yaml.safe_load((AN / "postfreeze_v3.yaml").read_text())
+RW = {r["outcome"]: r for r in V3["C11_rw"]["rows"]}
+for y in OUTS:
+    t = TAG[y]
+    mac(f"rwc{t}", f"{RW[y]['p_rw_corrected']:.2f}")
+    mac(f"holm{t}", f"{RW[y]['p_holm']:.2f}")
+    mac(f"rwo{t}", f"{RW[y]['p_rw_old_provenance']:.2f}")
+mac("rwcMin", f"{min(r['p_rw_corrected'] for r in RW.values()):.2f}")
+mac("rwcMax", f"{max(r['p_rw_corrected'] for r in RW.values()):.2f}")
+mac("rwUnion", intc(V3["C11_rw"]["union_occupations"]))
+rows = []
+for y in OUTS:
+    r = RW[y]
+    rows.append(f"{NAME[y]} & {r['t_crv1']:.2f} & {pv(r['p_raw_cr3'])} & {r['p_boot_single']:.3f} & {r['p_rw_corrected']:.3f} & "
+                f"{r['p_holm']:.2f} & {r['p_rw_old_provenance']:.2f} & \\emph{{{r['label_corrected']}}} \\\\")
+write("c11_rw.tex", rows)
+RWS = yaml.safe_load((AN / "postfreeze_v3_rwsim.yaml").read_text())
+RN = {"rw_corrected": "Romano--Wolf, corrected (one multiplier per occupation)",
+      "rw_position_aligned": "Romano--Wolf, position-aligned (emulates the v1--v2.1 defect)",
+      "holm_crv1": "Holm on raw CRV1 $t(G-1)$ p-values", "any_raw": "No correction (any raw $p<0.05$)"}
+rows = [f"\\multicolumn{{6}}{{l}}{{{RN[k]}}} & \\multicolumn{{2}}{{l}}{{{100 * v['familywise_rejection']:.1f} ({100 * v['mcse']:.1f})}} \\\\"
+        for k, v in RWS["rates"].items()]
+write("c11_simfull.tex", rows)
+for k, nm in (("rw_corrected", "simRwc"), ("rw_position_aligned", "simRwo"), ("holm_crv1", "simHolm"), ("any_raw", "simRaw")):
+    mac(nm, f"{100 * RWS['rates'][k]['familywise_rejection']:.1f}")
+    mac(nm + "se", f"{100 * RWS['rates'][k]['mcse']:.1f}")
+mac("simR", intc(RWS["R"]))
+mac("simB", intc(RWS["B"]))
+
+# C12 duration on s >= 2
+D = V3["C12_duration"]
+for k in ("n", "events", "never", "censored_52plus", "week0_events", "dropped_weeks_nonresponse"):
+    mac("du" + "".join(w.capitalize() for w in k.replace("52plus", "fiftytwo").replace("0", "zero").split("_")), intc(D[k]))
+h = D["hazard"]["EP"]
+mac("duHR", f"{h['hr']:.2f}")
+mac("duHRci", f"{h['hr_ci95'][0]:.2f}--{h['hr_ci95'][1]:.2f}")
+pc = D["hazard_ph_check"]["EP_late"]
+mac("duLate", f"{pc['hr']:.2f}")
+mac("duLateci", f"{pc['hr_ci95'][0]:.2f}--{pc['hr_ci95'][1]:.2f}")
+mac("duLatep", pv(pc["p"]))
+FG3 = D["fine_gray"]
+for cause, k in (("same", "S"), ("different", "D")):
+    r = FG3[cause]
+    mac(f"fgt{k}", f"{r['shr']:.2f}")
+    mac(f"fgt{k}ci", f"{math.exp(r['ci95'][0]):.2f}--{math.exp(r['ci95'][1]):.2f}")
+    mac(f"fgt{k}p", pv(r["p"]))
+    mac(f"fgt{k}ph", pv(r["ph_test_EP"]["p"]))
+    mac(f"fgt{k}ev", intc(r["events"]))
+rows = []
+for h_ in (13, 26, 39, 52):
+    cells = []
+    for k in ("any", "same", "different"):
+        r = D[f"ci_{k}_{h_}"]
+        cells.append(f"{pp(r['beta'], sign=True)} {ci(r['ci95'])}, {pv(r['p'])}")
+    rows.append(f"{'$<$52' if h_ == 52 else h_} weeks & " + " & ".join(cells) + " \\\\")
+rows.append("\\midrule")
+rows.append(f"Grouped hazard, HR per sd & \\multicolumn{{3}}{{l}}{{{h['hr']:.2f} [{h['hr_ci95'][0]:.2f}, {h['hr_ci95'][1]:.2f}], {pv(h['p'])}; "
+            f"PH check, late-window ratio {pc['hr']:.2f} [{pc['hr_ci95'][0]:.2f}, {pc['hr_ci95'][1]:.2f}], {pv(pc['p'])}}} \\\\")
+for cause, cn in (("same", "Fine--Gray SHR, same occupation"), ("different", "Fine--Gray SHR, different occupation")):
+    r = FG3[cause]
+    rows.append(f"{cn} & \\multicolumn{{3}}{{l}}{{{r['shr']:.2f} [{math.exp(r['ci95'][0]):.2f}, {math.exp(r['ci95'][1]):.2f}], {pv(r['p'])}; "
+                f"events {intc(r['events'])}; \\texttt{{cox.zph}} $p$ for E$\\times$Post {pv(r['ph_test_EP']['p'])}}} \\\\")
+write("c12_duration.tex", rows)
+for h_ in (26, 52):
+    for k, kn in (("same", "Same"), ("different", "Diff"), ("any", "Any")):
+        r = D[f"ci_{k}_{h_}"]
+        hn = "B" if h_ == 26 else "D"
+        mac(f"cit{kn}{hn}", pp(r["beta"], sign=True))
+        mac(f"cit{kn}{hn}ci", cito(r["ci95"]))
+
+# C13 bounds jackknife
+J = V3["C13_bounds_jackknife"]
+rows = []
+for y, nm in (("rho", "Kept pace (missing lost wage)"), ("fulltime", "Re-employed full time (missing hours)")):
+    r = J[y]
+    rows.append(f"{nm} & {pp(r['lower'], sign=True)} & {pp(r['upper'], sign=True)} & {pp(r['se_lower_jk'])} & {pp(r['se_upper_jk'])} & "
+                f"[{pp(r['im95'][0])}, {pp(r['im95'][1])}] \\\\")
+    t = "Rho" if y == "rho" else "Ft"
+    mac(f"jk{t}", cito(r["im95"]))
+    mac(f"jk{t}se", f"{pp(r['se_lower_jk'])} and {pp(r['se_upper_jk'])}")
+write("c13_bounds.tex", rows)
+
+# C14 composition and the estimand
+C14 = V3["C14_composition"]
+RZ = {1: "plant closed or moved", 2: "insufficient work", 3: "position or shift abolished"}
+rows = []
+for y in OUTS:
+    base = next(x for x in F["confirmatory"] if x["outcome"] == y)
+    rr = C14["reduced_adjustment"][y]
+    st = C14["standardized"][y]
+    tw = C14["twoway_cluster"][y]
+    var = C14["variation"][y]
+    inf = C14["influence"][y]
+    rows.append(f"{NAME[y]} & {pp(base['beta'], sign=True)} {ci(base['ci95'])} & {pp(rr['beta'], sign=True)} {ci(rr['ci95'])} & "
+                f"{pp(st['beta'], sign=True)} {ci(st['ci95'])} & {pp(tw['se_crv1_occ'], 2)} / {pp(tw['se_crv1_occ_state'], 2)} & "
+                f"{100 * var['share_var_left_after_fe']:.0f}\\% & {100 * var['top10_occ_share_of_sum_wx2']:.0f}\\% & "
+                f"[{pp(inf['loo_min'], sign=True)}, {pp(inf['loo_max'], sign=True)}] \\\\")
+    t = TAG[y]
+    mac(f"red{t}", pp(rr["beta"], sign=True))
+    mac(f"red{t}ci", cito(rr["ci95"]))
+    mac(f"std{t}", pp(st["beta"], sign=True))
+    mac(f"std{t}ci", cito(st["ci95"]))
+    mac(f"var{t}", f"{100 * var['share_var_left_after_fe']:.0f}")
+    mac(f"topten{t}", f"{100 * var['top10_occ_share_of_sum_wx2']:.0f}")
+    mac(f"loo{t}", f"{pp(inf['loo_min'], sign=True)} to {pp(inf['loo_max'], sign=True)}")
+    mac(f"tw{t}", f"{pp(tw['se_crv1_occ_state'], 2)}")
+    mac(f"twocc{t}", f"{pp(tw['se_crv1_occ'], 2)}")
+write("c14_estimand.tex", rows)
+rows = []
+for rz in (1, 2, 3):
+    cells = []
+    for y in OUTS:
+        r = C14["by_reason"][y][rz] if rz in C14["by_reason"][y] else C14["by_reason"][y][str(rz)]
+        cells.append(f"{pp(r['beta'], sign=True)} {ci(r['ci95'])}, $N$ {intc(r['n'])}")
+    rows.append(f"{RZ[rz].capitalize()} & " + " & ".join(cells) + " \\\\")
+write("c14_reason.tex", rows)
+
+# C15 HonestDiD gap-aware
+rows = []
+for m in (1.0, 4.0):
+    cells = []
+    for y in OUTS:
+        rr = next(x for x in V3["C15_honestdid"][y] if float(x["Mbar"]) == m)
+        cells.append(ci([rr["lb"], rr["ub"]]))
+        if m == 4.0:
+            mac(f"hdg{TAG[y]}", cito([rr["lb"], rr["ub"]]))
+    rows.append(f"$\\bar M={m:g}$" + (" (gap-aware upper case)" if m == 4 else " (as preregistered; ordinal steps)") + " & " + " & ".join(cells) + " \\\\")
+write("c15_honestdid.tex", rows)
+
+# C17 complete heterogeneity
+rows = []
+for dn, lab in list(DNAME.items())[:-1]:
+    cells = []
+    for o in OUTS:
+        r = next(x for x in V3["C17_hetdiff_complete"] if x["outcome"] == o and x["difference"] == dn)
+        cells.append(f"{pp(r['beta'], sign=True)} {ci(r['ci95'])}, {pv(r['p'])}")
+    rows.append(f"{lab} & " + " & ".join(cells) + " \\\\")
+write("c17_hetdiff.tex", rows)
+mac("hetcPmin", f"{min(x['p'] for x in V3['C17_hetdiff_complete']):.2f}")
+
+# C18 top coding
+rows = []
+for per in (0, 1):
+    cells = []
+    for ter in (1, 2, 3):
+        r = next(x for x in V3["C18_topcode"] if x["post"] == per and x["tercile"] == ter)
+        cells.append(f"{100 * r['share_topcoded']:.1f}\\% ({r['n_topcoded']}/{r['n']})")
+    rows.append(f"{'Pre (2015--19)' if per == 0 else 'Post (2023--25)'} & " + " & ".join(cells) + " \\\\")
+write("c18_topcode.tex", rows)
+tc = [x["share_topcoded"] for x in V3["C18_topcode"]]
+mac("tcRange", f"{100 * min(tc):.1f}--{100 * max(tc):.1f}\\%")
+mac("vThreeCommit", V3["code_commit"][:7])
 
 (OUT / "macros.tex").write_text("% Written by make_tables.py; do not edit.\n" + "\n".join(MACROS) + "\n")
 print(f"wrote {len(MACROS)} macros and tables to {OUT}")
