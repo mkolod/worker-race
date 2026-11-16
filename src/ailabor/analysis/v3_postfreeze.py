@@ -232,6 +232,10 @@ def duration_sample(s: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
+def duration_sample_with_ci(s: pd.DataFrame) -> pd.DataFrame:
+    return duration_sample(s)
+
+
 def c12_duration(s: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
     import statsmodels.api as sm
     import statsmodels.formula.api as smf
@@ -346,13 +350,21 @@ def c14(s: pd.DataFrame) -> dict:
         # leave-one-occupation-out beta (FE re-estimated)
         betas = {}
         for g in np.unique(o.occ):
-            betas[int(g)] = float(a.fit(d[d.lost_occ2010 != g], [y], vcov="iid").coef()["EP"])
+            betas[int(g)] = beta_fast(d[d.lost_occ2010 != g], y)
         bb = pd.Series(betas)
         dif = (bb - o.beta_pf).abs().sort_values(ascending=False)
         out["influence"][y] = {"beta": o.beta_pf, "max_abs_change": float(dif.iloc[0]),
                                "top5": {int(k): float(bb[k] - o.beta_pf) for k in dif.index[:5]},
                                "loo_min": float(bb.min()), "loo_max": float(bb.max())}
     return out
+
+
+def beta_fast(d: pd.DataFrame, y: str) -> float:
+    """Equation (1) beta by weighted FWL after pyfixest-style singleton removal (no variance)."""
+    s = drop_singletons(d[d[y].notna()])
+    fl, w = fe_codes(s), s.DWSUPPWT.to_numpy(float)
+    z = demean(s[[y, "EP"]].to_numpy(float), fl, w)
+    return float(np.sum(w * z[:, 1] * z[:, 0]) / np.sum(w * z[:, 1] ** 2))
 
 
 def o_index(s: pd.DataFrame, y: str) -> pd.Index:
@@ -426,14 +438,25 @@ def main(cmd: str) -> None:
         SIMOUT.write_text(yaml.safe_dump(v2.plain(res), sort_keys=False, width=100))
         print(f"wrote {SIMOUT}")
         return
+    cache_f = v2.DATA_ROOT / "data" / "interim" / "p3" / "postfreeze_v3" / f"cache_{meta['code_commit'][:12]}.json"
+    cache_f.parent.mkdir(parents=True, exist_ok=True)
+    cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
+
+    def step(key, fn):
+        if key not in cache:
+            cache[key] = v2.plain(fn())
+            cache_f.write_text(json.dumps(cache))
+            print(f"done {key} at {round(time.time() - t0)} s", flush=True)
+        return cache[key]
+
     res = {"label": "post-freeze C11-C18 (author approval 2026-11-16; docs/decisions.md); no verdicts",
-           "C11_rw": c11_rw(s, c, stored)}
-    dur, t = c12_duration(s)
-    res["C12_duration"] = dur
-    res["C13_bounds_jackknife"] = c13_jackknife(s)
-    res["C14_composition"] = c14(s)
-    res["C17_hetdiff_complete"] = c17_hetdiff_complete(s)
-    res["C18_topcode"] = c18_topcode(s)
+           "C11_rw": step("C11_rw", lambda: c11_rw(s, c, stored))}
+    dur, t = c12_duration(s) if "C12_duration" not in cache else (cache["C12_duration"], duration_sample_with_ci(s))
+    res["C12_duration"] = step("C12_duration", lambda: dur)
+    res["C13_bounds_jackknife"] = step("C13", lambda: c13_jackknife(s))
+    res["C14_composition"] = step("C14", lambda: c14(s))
+    res["C17_hetdiff_complete"] = step("C17", lambda: c17_hetdiff_complete(s))
+    res["C18_topcode"] = step("C18", lambda: c18_topcode(s))
     rr = run_r(t)
     res["C12_duration"]["fine_gray"] = rr["fine_gray"]
     res["C15_honestdid"] = rr["honestdid"]
