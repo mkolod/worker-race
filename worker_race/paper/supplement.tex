@@ -1,4 +1,4 @@
-% Paper 3, manuscript draft v3.2 (2026-11-22), supplement. Render with paper.tex (see its header).
+% Paper 3, manuscript draft v3.4 (2026-11-22), supplement. Render with paper.tex (see its header).
 % Tables in tables/ are written by make_tables.py from the stored findings files; nothing is re-estimated.
 \documentclass[11pt]{article}
 \usepackage[margin=2.3cm]{geometry}
@@ -36,7 +36,7 @@
 \title{Supplement to ``The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind
 after ChatGPT?''\\[4pt]\large Draft, not for circulation}
 \author{Marek Kolodziej}
-\date{Version 3.3 (draft), 22 November 2026}
+\date{Version 3.4 (draft), 22 November 2026}
 
 \begin{document}
 \maketitle
@@ -47,8 +47,10 @@ the repository. Every number is read by \texttt{paper/make\_tables.py} from comm
 \path{papers/p3_worker_race/analysis/}: the frozen run \texttt{findings.yaml}, deviation 1, the
 corrections run \path{findings_corrected.yaml}, the exploratory files, the dry-run and power outputs,
 the post-freeze v2 analyses \texttt{postfreeze\_v2.yaml} (C1--C9) and \texttt{postfreeze\_v21\_fulltime.yaml} (C10),
-and the v3 analyses \texttt{postfreeze\_v3.yaml} and \texttt{postfreeze\_v3\_rwsim.yaml} (C11--C18), each logged in
-the decision record on 16 November 2026 before it ran. Units are pp per sd of the lost occupation's exposure unless stated.
+the v3 analyses \texttt{postfreeze\_v3.yaml} and \texttt{postfreeze\_v3\_rwsim.yaml} (C11--C18), and the v3.1 top-code
+bounds \path{postfreeze_v31_topcode.yaml} (C19, behind Table~\ref{tab:c19}), each logged in the decision record on
+16 November 2026 before it ran. Two count files, \path{v32_counts.yaml} and \path{v34_counts.yaml}, hold
+descriptive tabulations (no estimation) used in Tables~\ref{tab:nout}, \ref{tab:vars} and \ref{tab:inclevels}. Units are pp per sd of the lost occupation's exposure unless stated.
 Standard errors are CR3, clustered by lost occupation, with $t(G-1)$. Rows marked \W{} use Webb's scores
 and are used with the author's permission, 16 November 2026; raw scores not redistributed. References to the main paper say ``main-text''.
 
@@ -196,7 +198,8 @@ two as separate dimensions. None arises here.
 $j\neq2019$; joint $F$ of the 2015--2018 terms with $(4, G-1)$ degrees of freedom. HonestDiD (relative
 magnitudes, C-LF) on the equal-weight average of the post-period coefficients, with their CR3 covariance.
 Its target is that average, not $\beta$. Event time is indexed ordinally: the seven coefficients
-(2015--2018, 2023--2025) are passed as four pre and three post periods, so the 2018$\to$2019 and
+(2015--2018, 2023--2025) are passed as four pre and three post periods (for H3, which has no 2025 cohort,
+four pre and two post, as in Table~\ref{tab:es}), so the 2018$\to$2019 and
 2019$\to$2023 steps each count as one step, although the second spans four calendar years. $\bar M=1$
 therefore lets the 2019$\to$2023 change be as large as the largest \emph{annual} pre-period change. A
 gap-aware alternative lets that step reach four annual changes. It is implemented conservatively as
@@ -459,7 +462,9 @@ without the per-sd margin because the units differ.}\label{fig:robust}
 \centering\scriptsize
 \caption{Post-freeze C1: the missing lost wage and the keeping-pace coefficient, pp per sd. Missing $\rho$:
 \cbNmiss{} people, \cbNmissEmp{} employed (unknown) and \cbNmissNon{} not employed ($\rho=0$ by
-definition).}\label{tab:c1}
+definition). The last row is a historical fixed-fill calculation: its deletions held the optimizing fills
+fixed, so it is not an inference region. For inference use Table~\ref{tab:c13}, which repeats the optimization in
+every deletion.}\label{tab:c1}
 \begin{tabularx}{\textwidth}{Xrlrr}
 \toprule
 Filling rule & $\hat\beta$ & 95\% CI & $N$ & $G$ \\
@@ -725,7 +730,11 @@ same-occupation outcome in this subsample is \soOne{} pp (95\% \soOneci).
 \begin{table}[!htbp]
 \centering\scriptsize
 \caption{v2 diagnostic (C2, C8): change in the cumulative incidence of the first return within 13, 26 and 39
-weeks, survey occupation; pp per sd, estimate [95\% CI], $p$. Superseded by main-text Table~\ref{M-tab:dur}.}\label{tab:inc2}
+weeks, survey occupation; pp per sd, estimate [95\% CI], $p$. Top rows: all displaced workers with a loss at
+least two calendar years before the survey and a known duration (3,011 people; the common-window sample). These are
+fixed-horizon results; they do not use the old censoring and are reproduced in main-text Table~\ref{M-tab:dur}. They
+are distinct from the withdrawn hazard fits that depended on the old, outcome-dependent censoring
+(Tables~\ref{tab:fg} and \ref{tab:c8fg}). The C8 rows are a selected subsample.}\label{tab:inc2}
 \setlength{\tabcolsep}{2pt}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{lllll}
@@ -741,12 +750,18 @@ Sample & Within & Any & Same & Different \\
 \begin{table}[!htbp]
 \centering\scriptsize
 \caption{Weighted cumulative incidence (\%) of the first return to work within 26 and 39 weeks, by period
-and exposure tercile (C2; losses at least two years before the survey).}\label{tab:inclevels}
-\begin{tabular}{llrrrrrrr}
+and exposure tercile (C2; losses at least two calendar years before the survey). $N$ in window: everyone in the
+cell with such a loss (3,181 in all). Usable $N$: those with a known duration, never re-employed or with recorded
+weeks to the first job (3,011 in all, the H3 ``observed'' count in Table~\ref{tab:nout}; the 170 with missing weeks
+are the difference). Each percentage is weighted by the supplement weight over the usable $N$ of its cell: unknown
+durations are excluded, not counted as failures. The H3 regression then drops singleton fixed-effect cells, leaving
+2,933 (Table~\ref{tab:nout}). Usable counts: \texttt{analysis/v34\_counts.yaml} (descriptive, no
+estimation).}\label{tab:inclevels}
+\begin{tabular}{llrrrrrrrr}
 \toprule
- & & & \multicolumn{3}{c}{Within 26 weeks} & \multicolumn{3}{c}{Within 39 weeks} \\
-\cmidrule(lr){4-6}\cmidrule(lr){7-9}
-Period & Tercile & $N$ & Any & Same & Different & Any & Same & Different \\
+ & & & & \multicolumn{3}{c}{Within 26 weeks} & \multicolumn{3}{c}{Within 39 weeks} \\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Period & Tercile & $N$ in window & Usable $N$ & Any & Same & Different & Any & Same & Different \\
 \midrule
 \tabinput{tables/c2_levels.tex}
 \bottomrule
@@ -1019,6 +1034,8 @@ When & Commit & What \\
 2026-11-16 & \vTwoCommit & Post-freeze C1--C9 logged, then run \\
 2026-11-16 & \vTwoOneCommit & Post-freeze C10 (full-time hours) logged, then run \\
 2026-11-16 & \vThreeCommit & Post-freeze C11--C18 logged, then run (corrected Romano--Wolf; common-window duration) \\
+2026-11-16 14:16 & 2dc9b6a, e185d57 & Post-freeze C19 (top-code bounds, Table~\ref{tab:c19}) logged, then run \\
+2026-11-22 & --- & Descriptive counts only (no estimation): \texttt{v32\_counts.yaml}, \texttt{v34\_counts.yaml} \\
 \bottomrule
 \end{tabularx}
 \end{table}

@@ -26,7 +26,9 @@ headline <- function(mode) {
     geom_text(aes(y = y, x = 6.6, label = txt), hjust = 1, vjust = -1.1, size = 9 / ggplot2::.pt,
               colour = ail_mode(mode)$ink, family = ail_font()) +
     scale_x_continuous(limits = c(-7, 7), breaks = seq(-6, 6, 2)) +
-    labs(title = "After 2022, per 100 laid-off workers, for a large step up in AI exposure",
+    scale_y_discrete(labels = function(x) sub(", among", ",\namong", x, fixed = TRUE)) +
+    labs(title = "How the recovery gap changed from 2015–19 to 2023–25 job losses",
+         subtitle = "per 100 workers, for a one-standard-deviation difference in the lost jobs' AI exposure",
          x = "Change per 100 workers (left of 0 = worse recovery)", y = NULL,
          caption = paste("Dot: best estimate. Line: 95% uncertainty range under the study's assumptions.",
                          "Grey: ±3 in 100, the size the author chose in advance as mattering.",

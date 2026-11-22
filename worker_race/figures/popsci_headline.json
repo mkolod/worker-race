@@ -11,10 +11,10 @@
   },
   "rasterised_layers": [],
   "raster_dpi": null,
-  "vector_pdf_bytes": 26943,
-  "vector_render_s": 0.052,
-  "final_pdf_bytes": 26943,
-  "final_render_s": 0.052,
+  "vector_pdf_bytes": 24002,
+  "vector_render_s": 0.088,
+  "final_pdf_bytes": 24002,
+  "final_render_s": 0.088,
   "thresholds": {
     "max_marks": 30000,
     "max_pdf_bytes": 1000000,
@@ -31,21 +31,9 @@
     "png_dark": "p3_popsci_headline-dark.png"
   },
   "versions": {
-    "R": "4.6.1",
+    "R": "4.6.2",
     "ggplot2": "4.0.3",
     "ggdist": "3.3.3",
     "ggrastr": "1.0.2"
-  },
-  "png_quantized": {
-    "p3_popsci_headline-dark.png": {
-      "colors": 256,
-      "bytes_before": 37077,
-      "bytes_after": 37077
-    },
-    "p3_popsci_headline-light.png": {
-      "colors": 256,
-      "bytes_before": 36628,
-      "bytes_after": 36628
-    }
   }
 }

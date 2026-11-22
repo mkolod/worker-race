@@ -1,4 +1,4 @@
-% Paper 3, plain-language version, draft v3.2 (22 November 2026). Revised after the joint critique of v3.1.
+% Paper 3, plain-language version, draft v3.4 (22 November 2026). Revised after the combined critique of v3.3.
 % Every number comes from the manuscript (../paper/paper.tex) and its tables (../paper/make_tables.py,
 % from the stored findings files); nothing here is a new analysis. Figures: ../figures/p3_popsci_*.pdf
 % (../analysis/figures/make_popsci_figures.R, drawing stored numbers only).
@@ -38,7 +38,7 @@
 {\Large\color{muted} A US survey finds no clear change after ChatGPT's release, but it cannot rule out a
 meaningful setback\par}
 \vspace{10pt}
-{\large Marek Kolodziej}\quad{\color{muted}Version 3.3 (draft), 22 November 2026}\\[2pt]
+{\large Marek Kolodziej}\quad{\color{muted}Version 3.4 (draft), 22 November 2026}\\[2pt]
 {\small\color{muted} A plain-language version of \emph{The Worker Race: Did Workers Displaced from
 AI-Exposed Occupations Fall Behind after ChatGPT?} Draft, not for circulation.\par}
 
@@ -73,9 +73,9 @@ untouched by AI. It looks at job losses before (2015--2019) and after (2023--202
 \item Were they working at the time of the survey?
 \item Were they working and earning at least their old inflation-adjusted weekly pay? This means weekly
 earnings, not the hourly wage, annual income or benefits.
-\item Did they go more than six months before working again? This one leaves out 2025 job losses. The
-survey does not record the month of a loss, so it cannot guarantee that every 2025 job loser had six months
-to find work before the January 2026 survey.
+\item Did they go more than six months before working again? We counted a six-month wait only when enough
+time had passed for everyone in that group to have had six months to find work. For the years after ChatGPT,
+that leaves people surveyed in January 2026 about jobs lost in 2023 or 2024.
 \end{itemize}
 
 The study does not establish that AI caused these job losses. It asks whether recovery changed more in
@@ -97,15 +97,18 @@ their old pay, and from 3 fewer to 6 more with long waits (Figure~1). The pay co
 For 875 people who were working at the survey, the survey lacked their old pay; another 398 people whose
 old pay was also missing were already known to be out of work. A person who was out of work could already be counted as having missed
 the earnings target, even if their old pay was unknown. Depending on what the missing pay was, the
-answer could be anything from a large setback to a large gain. It also uses capped earnings, because the survey
+answer could be anything from a large setback to a large gain. The line in the chart shows how much the
+survey estimate might vary for the workers we could compare. It leaves out another uncertainty: how the answer
+would change if we knew everyone's old pay. It also uses capped earnings, because the survey
 records high earnings only up to a fixed limit, and that cap affects more workers from highly exposed
 occupations.
 
 \begin{figure}[H]
 \centering
 \includegraphics[width=0.76\textwidth]{../figures/p3_popsci_headline.pdf}
-\caption{The change after 2022, per 100 laid-off workers, for a large step up in AI exposure, with 95\%
-uncertainty ranges. All three are shown so that left of zero means worse recovery; the third row is the
+\caption{How the recovery gap changed from 2015--19 to 2023--25 job losses, per 100 workers, for a
+one-standard-deviation difference in the lost jobs' AI exposure, with 95\% uncertainty ranges. The pay row covers
+only those with old pay recorded. All three are shown so that left of zero means worse recovery; the third row is the
 share back at work within six months. Grey: a change of 3 in 100, which the author chose in advance as the
 size that would matter.}
 \end{figure}
@@ -123,11 +126,10 @@ who lost work in 2019. When we allowed earlier trends to drift, that comparison 
 larger gains or losses. The ranges in Figure~1 do not include that drift. AI might also have changed \emph{who} gets laid off, which this design cannot fully
 correct for.
 
-There is no sign that the gap is growing from one year's job losers to the next, though the test can see
-only fast growth. Most other ways of measuring AI exposure give similar answers. One measure built from
+The survey could pick up only rapid changes from one year's layoffs to the next. Most other ways of measuring AI exposure give similar answers. One measure built from
 patents, which captures a different idea of exposure and is almost unrelated to the main one, points to a
-larger setback of about 4 in 100. The evidence that exposed workers return more often to their old occupation faded when everyone had a full
-year to find work.
+larger setback of about 4 in 100. With a full year of follow-up, the survey could no longer tell whether return to the old
+occupation became more common.
 
 \section*{How sure are we, and what follows}
 

@@ -149,7 +149,7 @@ def build(out: Path) -> dict[str, pd.DataFrame]:
     # (H3 shown as "back at work within six months" = 1 - long spell, so its sign flips).
     plain = []
     lab = {"employed": "Working at the survey",
-           "rho": "Working and earning at least the old weekly pay",
+           "rho": "Working and back at old weekly pay, among those with old pay recorded",
            "long_spell": "Back at work within six months"}
     for r in d["confirmatory"]:
         x = row(r, outcome=r["outcome"])

@@ -1,4 +1,4 @@
-% Paper 3, manuscript draft v3.2 (2026-11-22), main text: revision after the joint critique of v3.1 (rewording and relabeling only; see docs/decisions.md 2026-11-22). Earlier: v3 (2026-11-16), revision after the critique of v2.1 (C11-C18 post-freeze). Revision of v1 (same date) after three outside
+% Paper 3, manuscript draft v3.4 (2026-11-22), main text: revision after the combined critique of v3.3 (cosmetic; see docs/decisions.md 2026-11-22). Earlier: v3 (2026-11-16), revision after the critique of v2.1 (C11-C18 post-freeze). Revision of v1 (same date) after three outside
 % critiques (paper, supplement, plain-language version); the author approved the revision items and the
 % post-freeze analyses C1-C9 on 2026-11-16 (docs/decisions.md).
 % Render (from this directory):
@@ -49,7 +49,7 @@ Table~\ref{tab:status} and Section~\ref{sec:disclose}. Repository: github.com/mk
 (download them from Webb's data page). AI disclosure: the author used an AI
 assistant (Claude, Anthropic) for coding and drafting, and reviewed all content, for which they are
 responsible.}}
-\date{Version 3.3 (draft), 22 November 2026}
+\date{Version 3.4 (draft), 22 November 2026}
 
 \externaldocument[S-]{supplement}
 \begin{document}
@@ -63,10 +63,9 @@ closing, insufficient work or an abolished position, surveyed in January 2018--2
 \Gall{} lost occupations; losses in 2015--2019 against 2023--2025). We estimate a descriptive quantity, the
 post-2022 change in the adjusted exposure gradient of recovery among these workers. Per standard deviation
 of occupational exposure, the change in re-employment at the survey is $-1.5$ percentage points (95\%
-interval $-5.0$ to $1.9$). The comparison between the most and least exposed thirds of occupations does not
-settle even the direction: the fixed-effects regression gives $-4.8$ points ($-12.4$ to $2.8$), a doubly
-robust estimator gives $+7.1$ ($-1.8$ to $16.0$), and on the same sample a regression with additive
-covariates gives $-4.2$ while one that lets covariate effects change over time gives $+5.8$. Keeping
+interval $-5.0$ to $1.9$). Between the most and least exposed thirds of occupations, the sign of the
+estimate reverses with how worker characteristics are adjusted, so that comparison does not settle even the
+direction. Keeping
 pace with the old real wage ($-1.1$ points, $-5.2$ to $3.0$) measures only capped weekly earnings among
 those with recorded old pay (old pay is missing for 1,273 people, 398 of them known to be out of work), so
 it does not describe uncapped pay or the whole displaced population. It and long jobless spells are as
@@ -77,7 +76,7 @@ to $3.4$ under exact parallel trends and $-17.2$ to $16.1$ if post-2022 departur
 large as the largest pre-2022 one. So these surveys cannot yet tell
 whether displaced workers from exposed occupations fall behind, and they alone cannot say whether
 re-employment help should be targeted by AI exposure. A causal reading also needs assumptions about trends
-and about who gets displaced. Later survey waves may sharpen the estimates, but our projections give them a
+and about who gets displaced: in the most exposed third, plant closures fell from 30\% to 18\% of losses and abolished positions rose from 45\% to 55\%, while standardizing reason, age and sex moves the re-employment estimate only from \cEmpb{} to \stdEmp{} pp, which leaves open selection within those cells. Later survey waves may sharpen the estimates, but our projections give them a
 modest chance, not a guarantee, of resolving a 3-point change.
 \end{abstract}
 
@@ -127,7 +126,8 @@ and long spells, and all three include an improvement of 3 pp a year (Section~\r
 far behind, targeting re-employment help by AI exposure would be a natural policy to consider. Through
 2025 job losses and the January 2026 survey, the main specification would probably have detected a
 recovery gap of about 5 to 7 points per sd, depending on the outcome. It could miss a gap of about 3
-points, which would matter at national scale. A null result of this kind is not a policy evaluation.
+points, which would matter at national scale. The pool of displaced workers also changed (in the most exposed third, plant closures fell from 30\% to 18\% of losses and abolished positions rose from 45\% to 55\%, while standardizing reason, age and sex moves the re-employment estimate only from \cEmpb{} to \stdEmp{} pp), so a conclusion about displaced workers is a conclusion
+about the pool the survey measures, not about workers selected identically in both periods. A null result of this kind is not a policy evaluation.
 These results alone cannot say whether to target help by exposure, and they establish neither a case
 for such targeting nor a case against it. Later Displaced Worker Supplements (January 2028 and 2030) may
 sharpen the picture and show whether any pattern persists. Our projections (Section~\ref{sec:power})
@@ -396,12 +396,9 @@ if the Romano--Wolf adjusted $p<0.05$ \citep{romanowolf2005a,romanowolf2005b}; \
 practical size} if the 90\% interval lies inside $(-\Delta,+\Delta)$; and \lab{inconclusive} otherwise,
 ``reported as such, not as `no effect'\,''. We report these labels as outputs of the frozen rule; the
 estimates and intervals are the result. The confirmatory family is H1--H3: a Romano--Wolf step-down with
-999 wild cluster bootstrap draws. Versions 1--2.1 implemented it incorrectly: the bootstrap multipliers were
-aligned by position in each outcome's own list of occupations, so the same occupation received different
-multipliers across outcomes in the same draw. Version 3 replaces those p-values. It draws one multiplier per
-occupation over the union of the three samples, re-estimates the fixed effects in every draw, and is checked
-against a reference implementation and a joint-null simulation (C11; \supps{sec:methods}, \suppt{tab:rw}). The
-old values are kept as provenance. Holm's procedure on the raw p-values is a benchmark. Familywise protection
+999 wild cluster bootstrap draws, with one multiplier per occupation over the union of the three samples and the
+fixed effects re-estimated in every draw (C11; the defect it replaced is in Table~\ref{tab:status} and
+\supps{sec:methods}, \suppt{tab:rw}). Holm's procedure on the raw p-values is a benchmark. Familywise protection
 applies to detection only. The \lab{no change of practical size} label uses an individual 90\% interval per
 outcome, so it does not control the rate of claiming equivalence for some outcome. Where both conditions held,
 the frozen rule would give precedence to \lab{change detected}; we treat them as two separate dimensions. Secondary families,
@@ -447,18 +444,13 @@ measured a selected group. The long-spell indicator replaced it, at a heavy cost
 $\Delta$ against 93--94\%). Appendix~\ref{app:sims} lists every choice, and \supps{sec:dryrun} reports
 every stored scenario.
 
-The simulations applied the real lost-wage mask to the simulated keeping-pace outcome. They did not
-check that robustness item 11, which fills that mask, differed from the main estimate. A bug that sent
-item 11 to the observed rows only therefore passed (deviation 1). The 18 places where the frozen code
-departed from the frozen text were found by a documentation pass, not by the simulation
-(Section~\ref{sec:disclose}).
+The simulations did not catch deviation 1 or the 18 code-text departures (Section~\ref{sec:disclose}).
 
 %==================================================================================================
 \section{What the data can and cannot distinguish}\label{sec:main}
 
-Table~\ref{tab:conf} and Figure~\ref{fig:headline} give the confirmatory results. The frozen run of
-25 October and the corrections run of 28 October agree on all three to machine precision (largest
-difference in $\beta$ or its standard error $\frozenDiff$).
+Table~\ref{tab:conf} and Figure~\ref{fig:headline} give the confirmatory results. The frozen and corrections
+runs agree on all three to machine precision (largest difference in $\beta$ or its standard error $\frozenDiff$).
 
 \begin{table}[!htbp]
 \centering\scriptsize
@@ -480,6 +472,20 @@ Outcome & $\hat\beta$ & SE & 90\% CI & 95\% CI & $p$ & RW $p$ & $N$ & $G$ & 90\%
 \end{adjustbox}
 \end{table}
 
+\noindent The three outcomes carry different evidentiary weight, so their three adverse signs are not
+independent corroboration: re-employment is observed for all \Nall{} eligible workers (5,902 in the regression);
+keeping pace has a different denominator (people with recorded old pay) and a real earnings ceiling that falls
+with inflation; and the long spell's entire post-period comes from the January 2026 survey.
+
+\paragraph{Population and window by outcome.} Re-employment covers every wave and all three post-2022 loss
+cohorts, observed one to three years after the loss. Keeping pace drops the \cbNmiss{} people without lost-job
+earnings, \cbNmissNon{} of them known to be out of work, and leaves 4,623 in the regression. The long spell needs
+a loss at least two calendar years before the survey: 3,011 people are eligible and 2,933 are fitted, there is no
+2025 cohort, and both post-2022 cohorts (2023 and 2024 losses) were surveyed in January 2026, so its post-2022
+change also carries elapsed time and recall. So what: re-employment is the cleanest headline; the other two answer
+narrower questions about smaller or later-observed groups, and a penalty in all three would not be three
+separate confirmations.
+
 \begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.86\textwidth]{../figures/p3_headline_margin.pdf}
@@ -497,9 +503,14 @@ fewer to 6.1 more with long spells. One sd is a large step in exposure. Measured
 most and least exposed thirds of lost occupations, the fixed-effects change in re-employment is \terEmp{} pp (95\%
 \terEmpci), and in long spells \terLs{} pp (\terLsci). Between the extremes of exposure, this
 specification allows anything from a fall of about 12 points to a rise of about 3 in re-employment per 100
-workers. The doubly robust estimate of the same contrast is \drTEmp{} pp (\drTEmpcif), and on one sample
-the additive-covariate and time-varying-covariate regressions give $-4.2$ and $+5.8$
-(Section~\ref{sec:explore}). The tercile direction depends on the adjustment model.
+workers. The doubly robust estimate of the same contrast is \drTEmp{} pp (\drTEmpcif). The clearest pair is on
+one sample: entering DRDID's four covariates additively gives $-4.2$ pp, while DRDID's outcome-regression
+component, with period-specific covariate slopes, gives $+5.8$ (Section~\ref{sec:explore}). College graduates are
+56--65\% of the top tercile and 9--14\% of the bottom, so carrying the bottom group's change over to the top leans
+heavily on the fitted slopes; in the post-period the comparison cell's effective sample is \essContPost{} of
+\nContPost{} people. The tercile direction therefore depends on the adjustment model, and the tercile comparison
+cannot say whether the most exposed fell behind. Any conclusion about displaced workers here also refers to a
+changing pool: in the most exposed third, plant closures fell from 30\% to 18\% of losses and abolished positions rose from 45\% to 55\%, while standardizing reason, age and sex moves the re-employment estimate only from \cEmpb{} to \stdEmp{} pp.
 
 \paragraph{What the main specification excludes, and what it does not.} Under equation~\eqref{eq:main}
 and its assumptions, the 95\% intervals exclude a post-2022 penalty much larger than 5 pp per sd in
@@ -544,15 +555,20 @@ swing between 2024 and 2025 is something to watch in the next wave, not a findin
 \centering
 \includegraphics[width=0.86\textwidth]{../figures/p3_event_study.pdf}
 \caption{Event-study coefficients by loss year, with 95\% intervals (nested version in the supplement). Reference year 2019;
-2020--2022 not in the sample; no 2025 cohort for long spells.}\label{fig:es}
+2020--2022 not in the sample; no 2025 cohort for long spells. The swings across post-2022 cohorts need care: the
+2024 and 2025 losses were both observed in January 2026, at different times since the loss, and only two post-loss
+cohorts qualify for long spells, so a slope fitted to them carries little evidence about a sustained
+acceleration.}\label{fig:es}
 \end{figure}
 
 \paragraph{Allowing for departures from parallel trends.} Table~\ref{tab:hd} and Figure~\ref{fig:hd}
 give Rambachan and Roth's \citeyearpar{rambachan2023} intervals for the average post-period
 event-study coefficient. This target is not $\beta$, so these intervals are not bounds on $\beta$. They
 show how fragile a causal reading is, by allowing post-period departures from trend up to $\bar M$
-times the largest pre-period one. For re-employment the target is $(-3.7+7.9-6.2)/3\approx-0.7$ pp per sd
-(\suppt{tab:es}), against $\hat\beta=\cEmpb$ for the pooled coefficient. Under exact parallel trends, the post-period average is compatible
+times the largest pre-period one. Two calculations sit side by side. For re-employment the target here is the equal-weight
+cohort average, $(-3.7+7.9-6.2)/3\approx-0.67$ pp per sd (\suppt{tab:es}); equation~\eqref{eq:main} gives the
+pooled change, $\hat\beta=\cEmpb$. The intervals in Table~\ref{tab:hd}, including \hdEmp{} pp at $\bar M=1$,
+belong to the cohort average; applying their endpoints to the pooled $-1.5$ would answer a different question. Under exact parallel trends, the post-period average is compatible
 with changes of about $-5$ to $+3$ pp in re-employment. At the preregistered $\bar M=1$, the intervals
 widen to \hdEmp, \hdRho{} and \hdLs{} pp, many times $\Delta$. Relative to $\pm\Delta$, the breakdown
 point is already $\bar M=0$, since even the exact-trends intervals cross a margin. A causal reading of
@@ -616,8 +632,9 @@ $a_i$ of both signs. We therefore relabel the rows as two imputation scenarios: 
 (95\% \devLoci), and all high gives \devHi{} pp (\devHici). In a post-freeze analysis (C1;
 \suppt{tab:c1}) we compute valid bounds on $\beta$. The \cbNmissNon{} non-employed people keep
 $\rho = 0$. Each of the \cbNmissEmp{} employed people with no lost wage is set to 0 or 1 according to
-the sign of their weight $a_i$. The bounds are \cbLo{} and \cbHi{} pp, and the conservative 95\% region
-running from the lower bound's lower end to the upper bound's upper end is \cbRegion{} pp. Keeping only
+the sign of their weight $a_i$. The bounds are \cbLo{} and \cbHi{} pp. A historical fixed-fill calculation, from the lower bound's lower end
+to the upper bound's upper end, gives \cbRegion{} pp; it held the fills fixed in each deletion, so inference uses
+the C13 interval below instead. Keeping only
 the logical restriction (non-employed $\to 0$, employed with no lost wage dropped) gives \cbLf{} pp
 (\cbLfci). The missing wages leave room for a much wider range of $\beta$ than the two scenarios
 suggested. The CR3 intervals above jackknife a once-filled outcome, not the bound estimator. Redoing the whole
@@ -630,6 +647,15 @@ of the bounds and $\hat\sigma$ the larger endpoint standard error; here $c=1.645
 The coverage is asymptotic: it rests on the jackknife endpoint standard errors and on approximate normality
 of the endpoint estimators over lost-occupation clusters, holds the missingness pattern as observed, and
 its finite-sample coverage was not checked.
+
+\paragraph{From the observed pay outcome to pay for all displaced workers.} The steps run in one order. H2 as
+defined is \cRhob{} pp (\cRhocif), for capped real weekly pay among people with recorded old pay. Restoring the
+known failures, the \cbNmissNon{} non-employed people without old pay, gives \cbLf{} pp (\cbLfci). The remaining
+\cbNmissEmp{} employed people with missing old pay allow sample bounds of \cbLo{} to \cbHi{} pp. Separately, on the
+narrower sample, the \tcbN{} top-coded pairs allow \tcbLo{} to \tcbHi{} pp (Section~\ref{sec:data}). The two ranges
+use different samples and weights and must not be added; joint bounds on one expanded sample were not computed.
+So what: the survey cannot say whether actual pay recovery among all displaced workers moved after 2022, and H2
+keeps its narrower label.
 
 %==================================================================================================
 \section{Is the gap widening?}\label{sec:accel}
@@ -872,7 +898,7 @@ The post-2022 change in the share back at work within 26 weeks, in any occupatio
 
 Where people return to is now less clear than in earlier versions. On the common-window sample, the post-2022 change in the share back at work
 within 26 weeks in the same occupation, as observed at the survey, is \citSameB{} pp per sd (95\%
-\citSameBci); within 52 weeks it is \citSameD{} pp (\citSameDci). Both intervals include sizable moves either
+\citSameBci); before week 52 it is \citSameD{} pp (\citSameDci). Both intervals include sizable moves either
 way, so the data do not say whether exposed workers now return more or less often to their old line of
 work. ``As observed at the survey'' matters: the data record the current or last occupation, so a worker can
 return quickly, change jobs again and be classified under the later occupation; \jsTwoPlus{} people had two
@@ -880,9 +906,11 @@ or more jobs since the loss.
 
 Hazard models follow as secondary summaries. The grouped hazard of the first
 return \citep{prentice1978} gives a ratio of \duHR{} per sd (95\% \duHRci). A check for proportional hazards,
-adding a separate effect after week 28, gives a ratio of \duLate{} (\duLateci; $p=\duLatep$). Under the model,
-the interval excludes post-2022 changes in the speed of the first return larger than about 8\% slower or 12\%
-faster per sd. The v1--v2.1 statement of ``6--9\%'' rested on the outcome-dependent censoring and is withdrawn. The competing-risks
+adding a separate effect after week 28, gives a ratio of \duLate{} (\duLateci; $p=\duLatep$). The ratio is a
+relative hazard of a first return among people still awaiting one, not a change in the length of a spell, so we
+do not translate it into durations. For a worker-level reading, the 26-week probability above (\citAnyB{} pp,
+\citAnyBci) is the relevant quantity. The v1--v2.1 hazard statement rested on outcome-dependent censoring and is
+withdrawn. The competing-risks
 model \citep{finegray1999} was preregistered in the plan but implemented only in the corrections run, after
 the frozen results were seen, and it has no margin and no multiplicity family. On the common-window sample
 its subdistribution hazard ratios are \fgtS{} (\fgtSci; $p=\fgtSp$) for the same occupation and \fgtD{}
@@ -906,7 +934,11 @@ same sample, with proportional-hazards checks. No multiplicity family. $N$: 3,01
 (5,961 less 2,780 with short follow-up and 170 with missing durations). The cumulative-incidence regressions
 are fitted on 2,933 people in 280 lost occupations, after singleton fixed-effect cells are dropped; the
 Fine--Gray models use all 3,011 people in 355 lost occupations; the grouped hazard uses the 3,011 people's
-4-week intervals (its fitted $N$ was not stored).}\label{tab:dur}
+4-week intervals (its fitted $N$ was not stored). Of the 2,317 first returns, 687 are to the same and 1,575
+to a different occupation; 55 have no recorded occupation. The same and different columns therefore do not sum to
+the any column: at 26 weeks, $+0.1-0.9=-0.8$ against $-1.5$, which implies an unrecorded-destination coefficient of
+about $-0.7$ pp per sd (by subtraction on the same sample and linear specification, allowing for rounding; not
+separately estimated).}\label{tab:dur}
 \setlength{\tabcolsep}{2pt}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{llll}
@@ -1054,25 +1086,13 @@ Section~\ref{sec:robust}; the valid bounds there are a post-freeze addition (C1)
 \paragraph{Eighteen post-run corrections (28 October, author-approved).} A documentation pass found 18
 places where the frozen code or records departed from the frozen text. The author decided to correct the
 analysis \emph{to the text}: each item was implemented as written, the tag was not moved, and the frozen
-record was kept. \supps{sec:corrections} lists the 18 items one per row. Each row gives what the frozen
-text required, what the frozen code did, what the corrected code does, whether discretion was needed, and
-the numerical effect. The corrections leave H1--H3 unchanged. They add the Benjamini--Hochberg $q$-values
-the plan required, which the frozen record had called ``not adjusted''. They use cluster counts after
-singleton removal for two tests (no $p$ changes at two decimals) and withdraw an unpreregistered ``no
-acceleration detected'' statement. They add the middle-versus-bottom DRDID contrast with clustered
-standard errors, add Anderson--Rubin sets, fix the correlation used for ORIV, and replace a continuous
-balance test by the tercile contrasts the text names. They also run the five analyses that had no code.
-Several items needed judgment. Where the text was ambiguous, every version was computed, and the author
-chose afterward which to report as the preregistered one. Those are post-result interpretation choices,
-not mechanical corrections, and Table~\ref{tab:status} lists them.
+record was kept. \supps{sec:corrections} lists the 18 items one per row, with each numerical effect. The
+corrections leave H1--H3 unchanged. Where the text was ambiguous, every version was computed and the author chose
+afterward which to report; Table~\ref{tab:status} lists those post-result choices.
 
-\paragraph{Late checks, errata and v2 additions.} The late checks are listed separately from the
-errata, in \path{preregistration/errata/p3_worker_race.md}: three dry-run cells above the 97\% coverage
-bound, the $-2\Delta$ scenario run late, the five analyses coded after the freeze, and two additions to
-the DRDID diagnostic made after a discarded run. Two errata correct slips of text: the frozen file still
-opens with ``not yet frozen'', and an early log entry gives the long-spell margin in weeks. None changes
-the design or any preregistered estimate. The v2 analyses C1--C9 were approved by the author and logged in
-the decision record (16 November 2026) before they ran; all are post-freeze.
+\paragraph{Late checks, errata and v2 additions.} Late checks and two textual errata are in
+\path{preregistration/errata/p3_worker_race.md}; none changes the design or any preregistered estimate. The
+post-freeze analyses C1--C19 were logged in the decision record before they ran.
 
 \paragraph{The withdrawn destination result.} Versions 1--2.1 led the destination analysis with a
 Fine--Gray same-occupation subdistribution hazard ratio of \fgS{} per sd (95\% \fgSci), estimated with
@@ -1128,7 +1148,9 @@ gains from the next two waves are modest (Section~\ref{sec:power}).
 post-period average at $\bar M=1$ span about $\pm17$ to $\pm28$ pp.
 \item \emph{Selection into displacement.} Recovery is measured among the displaced, whose composition can
 change. Displaced workers from the most exposed third got about two years younger after 2022 relative to
-the least exposed, and the tercile estimators disagree in sign.
+the least exposed; closures fell from 30\% to 18\% and abolished positions rose from 45\% to 55\% of their
+losses, while standardizing reason, age and sex moves the re-employment estimate only from \cEmpb{} to \stdEmp{}
+pp. Selection within those cells is unmeasured, and the tercile estimators disagree in sign.
 \item \emph{Covariate timing.} Education and marital status are recorded at the survey and can postdate the
 loss.
 \item \emph{Measurement.} Exposure is measured with error (blind-rating $\kappa$ 0.27--0.36), and the
@@ -1170,8 +1192,8 @@ pay (\cRhob{} pp) and for long jobless
 spells (\cLsb{} pp) are also imprecise. None distinguishes a 3-point deterioration from no change, and the
 design had said in advance that it rarely could. Between the extremes of exposure, and under departures
 from parallel trends, the plausible range is much wider. These results describe recovery among observed
-displaced workers. A causal reading needs assumptions about trends and about who is displaced, which the
-data assess only weakly. The return-to-the-old-occupation pattern of earlier versions rested on censoring that
+displaced workers, whose pool changed: in the most exposed third, plant closures fell from 30\% to 18\% of losses and abolished positions rose from 45\% to 55\%, while standardizing reason, age and sex moves the re-employment estimate only from \cEmpb{} to \stdEmp{} pp. A causal reading needs
+assumptions about trends and about selection within those cells, which the data assess only weakly. The return-to-the-old-occupation pattern of earlier versions rested on censoring that
 depended on the outcome and does not survive a common window. A patent-based exposure
 measure gives larger penalties than the language-model measure the analysis was built on\W. Are displaced
 workers losing the worker race? The national survey cannot yet tell. Additional waves may improve

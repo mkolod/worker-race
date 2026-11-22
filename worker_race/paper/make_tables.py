@@ -11,6 +11,7 @@ successors, never re-estimated:
 - ../analysis/dryrun/*.csv                dry run on simulated outcomes (before the freeze; -2 Delta late)
 - ../analysis/postfreeze_v2.yaml          post-freeze analyses C1-C9 for manuscript v2 (2026-11-16)
 - ../analysis/v32_counts.yaml             v3.2 descriptive counts for the S2/S3 reconciliation (2026-11-22)
+- ../analysis/v34_counts.yaml             v3.4 descriptive counts, eligible and usable N per Table S28 cell (2026-11-22)
 
 The only arithmetic is unit scaling (x100 for percentage points), rounding, exp() of stored
 hazard-ratio interval ends, t(G - 1) intervals of stored estimates and SEs where only the SE is
@@ -544,7 +545,7 @@ for k, nm in (("uniform_all_low", "All-low scenario (item 11): every missing $\\
     r = c1[k]
     rows.append(f"{nm} & {pp(r['beta'], sign=True)} & {ci(r['ci95'])} & {intc(r['n'])} & {r['clusters']} \\\\")
 rows.append("\\midrule")
-rows.append(f"Conservative 95\\% region for $\\beta$ (lower bound's lower end to upper bound's upper end) & \\multicolumn{{4}}{{l}}{{{ci(c1['conservative_95_region'])}}} \\\\")
+rows.append(f"Historical fixed-fill calculation (lower bound's lower end to upper bound's upper end; fills held fixed in each deletion; for inference see Table~\\ref{{tab:c13}}) & \\multicolumn{{4}}{{l}}{{{ci(c1['conservative_95_region'])}}} \\\\")
 write("c1_bounds.tex", rows)
 
 # C2 and C8: cumulative incidence
@@ -561,7 +562,7 @@ def inc_rows(block, label):
 
 c2 = PF["C2_cumulative_incidence"]
 c8 = PF["C8_one_job"]
-rows = inc_rows(c2, "All displaced") + ["\\midrule"] + inc_rows(c8["incidence"], "One job since loss, or none (C8)")
+rows = inc_rows(c2, "All displaced, losses $\\geq$2 years before survey") + ["\\midrule"] + inc_rows(c8["incidence"], "One job since loss, or none (C8)")
 write("c2_incidence.tex", rows)
 for tagp, block in (("", c2), ("o", c8["incidence"])):
     for h, hk in HOR.items():
@@ -573,13 +574,17 @@ for tagp, block in (("", c2), ("o", c8["incidence"])):
 mac("ciN", intc(c2["n"]))
 mac("ciNo", intc(c8["incidence"]["n"]))
 rows = []
+V34 = yaml.safe_load((AN / "v34_counts.yaml").read_text())  # descriptive counts, no estimation
 for per in (0, 1):
     for ter in (1, 2, 3):
         r = next(x for x in c2["levels"] if x["post"] == per and x["tercile"] == ter)
+        u = next(x for x in V34["cells"] if x["post"] == per and x["tercile"] == ter)
+        assert u["eligible"] == r["n"]
         rows.append(f"{'Pre (2015--19)' if per == 0 and ter == 1 else ('Post (2023--24)' if ter == 1 else '')} & "
-                    f"{['bottom', 'middle', 'top'][ter - 1]} & {intc(r['n'])} & "
+                    f"{['bottom', 'middle', 'top'][ter - 1]} & {intc(r['n'])} & {intc(u['usable'])} & "
                     + " & ".join(f"{pp(r[f'ci_{k}_26'])}" for k in ("any", "same", "different"))
                     + " & " + " & ".join(f"{pp(r[f'ci_{k}_39'])}" for k in ("any", "same", "different")) + " \\\\")
+rows.append(f"\\midrule\nAll & & {intc(V34['eligible_total'])} & {intc(V34['usable_total'])} & \\multicolumn{{6}}{{l}}{{}} \\\\")
 write("c2_levels.tex", rows)
 fgc = c8["fine_gray"]
 rows = []
