@@ -36,7 +36,7 @@
 \title{Supplement to ``The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind
 after ChatGPT?''\\[4pt]\large Draft, not for circulation}
 \author{Marek Kolodziej}
-\date{Version 3.2 (draft), 22 November 2026}
+\date{Version 3.3 (draft), 22 November 2026}
 
 \begin{document}
 \maketitle
@@ -113,7 +113,7 @@ Weeks to first job back & DWWKSUN; lost job to first return & Asked only of peop
 Long spell (H3) & EMPSTAT, DWWKSUN & 1 if not employed and DWWKSUN = 999 (never worked since; DWJOBSINCE = 0 for 1,425 of these 1,450, and the other 25 carry DWJOBSINCE non-response codes, 96: 7, 97: 5, 98: 13; none reports a job since the loss, so no response conflicts with the coding), or DWWKSUN $>$ 26; 0 if DWWKSUN $\leq$ 26; missing for non-response and for $s<2$. A person who worked again and is not employed now is coded by the weeks to the first job (247 people). \\
 Survey occupation & OCC2010; survey & Current job, or the last job for people not employed now (NIU 0, 9920, 9999: ``not recorded''). Not necessarily the first job back. \\
 Same occupation & OCC2010, lost OCC2010 & Employed at the survey in the lost occupation; 0 otherwise. \\
-Current hours; full time & DWHRSWKC; survey & Usual weekly hours at the current job; out of universe or non-response for \ftMissHours{} of 4,245 employed, whose full-time status is then missing (non-employed coded 0). \\
+Current hours; full time & DWHRSWKC; survey & Usual weekly hours at the current job; out of universe or non-response for \ftMissHours{} of 4,245 employed, whose full-time status is then missing (non-employed coded 0). IPUMS documents DWHRSWKC as asked of eligible workers who report an hourly wage, so structural skips (routing) and refusals are pooled here; the routing can select by occupation and pay arrangement. Tabulating skips and refusals separately by period and exposure, and a sensitivity with the basic monthly usual-hours variable UHRSWORK1, are future checks (v3.3 author decision), not run. \\
 Jobs since the loss & DWJOBSINCE; since the loss & Number of jobs held since the loss; used only in the one-job sensitivity (C8). \\
 \bottomrule
 \end{tabularx}
@@ -286,7 +286,7 @@ reverse. A non-employed person keeps $\rho=0$. Each bound's CR3 interval is comp
 (residualization, $a_i$, sign fills) is redone in every leave-one-occupation-out sample. The jackknife SEs of
 the two endpoints then give an Imbens--Manski 95\% interval (Table~\ref{tab:c13}). Its coverage target is
 the true scalar $\beta$, for every value in the identified set, not the set itself
-\citep{imbens2004}. With estimated endpoints $\hat\beta_\ell\le\hat\beta_u$, width $\hat\Delta=\hat\beta_u-
+(Imbens and Manski, 2004; full reference in the main text). With estimated endpoints $\hat\beta_\ell\le\hat\beta_u$, width $\hat\Delta=\hat\beta_u-
 \hat\beta_\ell$ and $\hat\sigma=\max(\hat\sigma_\ell,\hat\sigma_u)$ from the jackknife, the critical value
 $c$ solves
 \begin{equation*}
@@ -381,7 +381,7 @@ the author chose afterward which to report. Those choices are listed as such.
 9 & AR intervals; correlation of the two measures (§8) & No AR sets; correlation of $z\times$Post (zero pre) & AR sets; correlation of $z$ & Planned-later and bug fix; weighted vs unweighted: author chose unweighted & Table~\ref{tab:oriv}: AR sets new; correlation 0.52--0.53 \\
 10 & Balance by tercile $\times$ period (§5) & Continuous E $\times$ Post regression & Tercile contrasts and means & Bug fix; contrasts as primary: author & Tables~\ref{tab:balance}--\ref{tab:means} \\
 11 & Heterogeneity by group (§11) & Within-group only & Within and between both computed & Interpretation: within-group is the family, differences descriptive (author); RIF by group not run & Tables~\ref{tab:het}, \ref{tab:hetdiff} \\
-12 & Upper-end censoring; Fine--Gray (§11) & Not implemented & Implemented & Planned-later; unrecorded occupation as third event (author) & \maint{tab:fg}; duration upper-end row \\
+12 & Upper-end censoring; Fine--Gray (§11) & Not implemented & Implemented & Planned-later; unrecorded occupation as third event (author) & Table~\ref{tab:fg}; duration upper-end row \\
 13 & Manski bounds for log replacement (§11) & Unweighted bounds on $\rho$ & Weighted bounds on log replacement & Planned-later; support and interval method chosen after the run (author; not preregistered) & \mains{sec:bounds} \\
 14 & --- & Validation command failed on the committed ratings file & Reader fixed; README numbers reproduced & Record only & None \\
 15 & House rules: simulated-data tests for each estimator & No tests for ORIV, misclassification, RIF, cloglog & Tests added & Record only & None \\
@@ -415,7 +415,9 @@ Loss year & Re-employed & Kept pace & Long spell \\
 \centering\scriptsize
 \caption{Trend sensitivity (C15): Rambachan--Roth 95\% intervals for the average post-period event-study coefficient, pp per sd.
 $\bar M=1$ as preregistered (ordinal steps: 2019$\to$2023 counts as one step); $\bar M=4$ lets every post step
-reach four annual pre-period changes, a conservative gap-aware upper case.}\label{tab:hdgap}
+reach four annual pre-period changes, a conservative gap-aware upper case. Because $\bar M=4$ also applies to
+the annual post steps after 2023, it is a broad stress test; a variant inflating only the 2019$\to$2023
+allowance, which would isolate the calendar gap, is a future check (v3.3 author decision), not run.}\label{tab:hdgap}
 \begin{tabular}{llll}
 \toprule
  & Re-employed & Kept pace & Long spell \\
@@ -498,15 +500,16 @@ tercile and period (count / $N$). Keeping pace measures recovery in capped earni
 \begin{table}[!htbp]
 \centering\scriptsize
 \caption{C19 (v3.1): the keeping-pace $\beta$ (pp per sd, main H2 sample) when the \tcbN{} top-coded earnings
-pairs are treated as unknown: uniform fills and the sign-of-weight bounds (sample values). Each 95\% interval
-is a fixed-fill CR3 interval: the fills are set once in the full sample and held fixed in every
-leave-one-occupation-out deletion, with no recomputation of the residualized exposure, the signs or the fills.
-They describe the completed outcome chosen in the full sample, not the bound estimator (contrast
-Table~\ref{tab:c13}).}\label{tab:c19}
+pairs are treated as unknown. Panel A: the estimate as run and two uniform fills, each with a fixed-fill
+CR3 95\% interval (fills held fixed in every leave-one-occupation-out deletion). Panel B: the sign-of-weight
+bounds, as sample values only. A fixed-fill interval beside a bound endpoint would describe a completion
+chosen from the data, not the bound estimator, so none is printed; an interval that reoptimizes the fills,
+as Table~\ref{tab:c13} does for missing old pay, was not computed for the top-coded pairs.}\label{tab:c19}
 \begin{tabular}{lrlr}
 \toprule
 Treatment of top-coded pairs & $\hat\beta$ & 95\% CI & $N$ \\
 \midrule
+\multicolumn{4}{l}{\emph{Panel A: estimate as run and uniform fills}} \\
 \tabinput{tables/c19_topcode.tex}
 \bottomrule
 \end{tabular}
@@ -694,6 +697,23 @@ Outcome & OLS & OLS, agree & IV & $F$ & Agree & Endpoints \\
 \FloatBarrier
 %--------------------------------------------------------------------------------------------------
 \section{Return to work and destination}\label{sec:destination}
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Moved from the main text in v3.3. Diagnostic only (v1--v2.1 censoring, which depends on the outcome; superseded by
+main-text Table~\ref{M-tab:dur}): competing risks of re-employment in the same or a different occupation (Fine--Gray),
+coefficient on exposure $\times$ post and subdistribution hazard ratio (SHR) per sd. Coded in the corrections
+run; no margin and no multiplicity family. The 88 re-employed people without a recorded occupation are a third
+competing event. Risk set, censoring and the proportional-subdistribution-hazards assumption:
+Section~\ref{sec:methods}.}\label{tab:fg}
+\begin{tabular}{llrrllrr}
+\toprule
+Censoring & Cause & Coefficient & SHR & 90\% CI & 95\% CI & $p$ & Events \\
+\midrule
+\tabinput{tables/finegray.tex}
+\bottomrule
+\end{tabular}
+\end{table}
 
 The Fine--Gray model and the cumulative-incidence regressions use the survey occupation. Among people who
 worked again, \jsOne{} report one job since the loss and \jsTwoPlus{} two or more. For the latter, the
@@ -928,7 +948,10 @@ of all rejections are different quantities.
 \centering\scriptsize
 \caption{C4: projected standard error (pp), power (\%) and equivalence (\%). Marginal: each outcome's own
 test; RW: step-down approximation. Any and all: across the three outcomes under RW, at a common change of
-$\Delta$ or $2\Delta$. Equivalence, all: all three 90\% intervals inside $\pm\Delta$ at a true zero.}\label{tab:future}
+$\Delta$ or $2\Delta$. Equivalence, all: all three 90\% intervals inside $\pm\Delta$ at a true zero. Copying 2026 rows adds information
+to the design matrix even where repeated observations in the same occupations would buy little precision
+against a persistent occupation-specific post shock; the projections are conditional on that noise being
+absent. A scenario with such a shock is a future check (v3.3 author decision), not run.}\label{tab:future}
 \setlength{\tabcolsep}{2.5pt}
 \begin{adjustbox}{max width=\textwidth}
 \begin{tabular}{llrrrrrrrrrr}

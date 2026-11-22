@@ -583,7 +583,7 @@ for per in (0, 1):
 write("c2_levels.tex", rows)
 fgc = c8["fine_gray"]
 rows = []
-for smp, sl in (("all", "All (reproduces Table~\\ref{M-tab:fg})"), ("one_job", "One job since loss, or none")):
+for smp, sl in (("all", "All (reproduces Table~\\ref{tab:fg})"), ("one_job", "One job since loss, or none")):
     for cause, cn in (("same", "same occupation"), ("different", "different occupation")):
         r = fgc[smp][cause]
         rows.append(f"{sl if cause == 'same' else ''} & {cn} & {r['shr']:.2f} & "
@@ -979,7 +979,12 @@ for k, nm, mn in (("as_run", "As run (capped earnings)", "Run"),
                   ("coef_lower_bound", "Lower bound on $\\beta$ (sign of weight)", "Lo"),
                   ("coef_upper_bound", "Upper bound on $\\beta$ (sign of weight)", "Hi")):
     r = TC[k]
-    rows.append(f"{nm} & {pp(r['beta'], sign=True)} & {ci(r['ci95'])} & {intc(r['n'])} \\\\")
+    if k == "coef_lower_bound":
+        rows.append("\\midrule")
+        rows.append("\\multicolumn{4}{l}{\\emph{Panel B: sample bounds on $\\beta$ (no interval reported)}} \\\\")
+    # v3.3: the fixed-fill interval is not printed beside a data-chosen bound endpoint
+    cell = "" if k.startswith("coef_") else ci(r['ci95'])
+    rows.append(f"{nm} & {pp(r['beta'], sign=True)} & {cell} & {intc(r['n'])} \\\\")
     mac(f"tcb{mn}", pp(r["beta"], sign=True))
     mac(f"tcb{mn}ci", cito(r["ci95"]))
 write("c19_topcode.tex", rows)
