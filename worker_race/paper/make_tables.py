@@ -771,25 +771,21 @@ for dk, cname in (("T2_vs_T1", "Middle vs bottom"), ("T3_vs_T1", "Top vs bottom"
             mac("nContPost", intc(e["cont_post"]["n"]))
 write("c9_drdid.tex", rows)
 
-# Manski bounds in percent, 100*(exp(x) - 1) on each endpoint (house rule: percent, never log points),
-# and the misclassification table
+# Manski bounds: the percent bounds are uninformative (near-total loss to a many-fold gain), so the
+# text states that and prints only the support as a raw replacement ratio, new pay / old pay (multiples).
+# The misclassification table follows.
 mk = F["secondary"]["manski_log_repl"]
-def pctb(x):
-    """Percent change of a log endpoint; distinct from -100% near the floor, 2 significant figures above."""
+def ratio(x):
+    """exp(x) as a multiple: 1 significant figure below 1, 2 above."""
     import math
-    p = 100 * math.expm1(x)
-    if p < 0:
-        d = 100 + p
-        k = max(0, -math.floor(math.log10(d))) if d < 1 else 0
-        return f"$-${100 - d:.{k}f}" if d < 1 else f"$-${-p:.0f}"
-    if p >= 1e6:
-        return f"+{float(f'{p / 1e6:.2g}'):g} million"
-    return "+" + f"{float(f'{p:.2g}'):,.0f}".replace(",", "{,}")
+    r = math.exp(x)
+    if r < 1:
+        return f"{float(f'{r:.1g}'):.10f}".rstrip("0")
+    return f"{float(f'{r:.2g}'):,.0f}".replace(",", "{,}")
 
 
-mac("manSuppH", f"{pctb(mk['support'][0])}\\% to {pctb(mk['support'][1])}\\%")
-mac("manChangeH", f"{pctb(mk['estimate']['change_l'])}\\% to {pctb(mk['estimate']['change_u'])}\\%")
-mac("manCiH", f"{pctb(mk['change_ci95'][0])}\\% to {pctb(mk['change_ci95'][1])}\\%")
+mac("manRatioLo", ratio(mk["support"][0]))
+mac("manRatioHi", ratio(mk["support"][1]))
 rows = []
 for r in F["secondary"]["misclassification"]:
     o = r["outcome"]

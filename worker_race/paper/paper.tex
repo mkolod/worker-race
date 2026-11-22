@@ -38,7 +38,8 @@
 \newcommand{\W}{\textsuperscript{W}}
 \newcommand{\pf}{\textsuperscript{PF}}
 
-\title{The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind after ChatGPT?}
+\title{The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind after ChatGPT?\\[4pt]
+\large Draft, not for circulation}
 \author{Marek Kolodziej\thanks{Analysis plan \texttt{preregistration/p3\_worker\_race.md}, frozen as tag
 \texttt{prereg-p3-v1} (commit f42aef1, 25 October 2026). This is an internal code freeze, not a public
 time-stamped registration. The frozen real run was on 25 October 2026. Later work is listed in
@@ -826,10 +827,11 @@ each age $\times$ college cell, a link between the two periods' always-selected 
 cells whose selection ordering reverses. Age and college are also measured after the loss. The estimates stay
 in the record (\supps{sec:methods}). Manski worst-case bounds take a different route. A non-employed person has
 no current earnings, so the bounds treat the log replacement such a person \emph{would} have had if
-employed as a latent value, and assume it lies in the range observed among the employed (\manSuppH{}
-as a change from the old pay). That support is an assumption, not a guarantee. Under it, the change lies in
-\manChangeH{} (Imbens--Manski 95\% \manCiH;
-\citealp{manski1990,imbens2004}). Without assumptions about the non-employed, the data say nothing about
+employed as a latent value, and assume it lies in the range observed among the employed.\footnote{Among
+the employed, the replacement ratio (new pay $\div$ old pay) runs from about \manRatioLo{} to about \manRatioHi{}
+times the old pay.} That support is an assumption, not a guarantee. Under it, the bounds and their
+Imbens--Manski 95\% interval are uninformative: they run from a near-total loss of pay to a many-fold gain
+(\citealp{manski1990,imbens2004}). Without assumptions about the non-employed, the data say nothing about
 the earnings change. The plan specified neither this support nor the interval method; the author
 accepted both after the corrections run.
 
