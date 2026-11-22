@@ -10,6 +10,7 @@ successors, never re-estimated:
 - ../analysis/power/*.yaml|json           post-freeze power report and planted effects (2026-10-31)
 - ../analysis/dryrun/*.csv                dry run on simulated outcomes (before the freeze; -2 Delta late)
 - ../analysis/postfreeze_v2.yaml          post-freeze analyses C1-C9 for manuscript v2 (2026-11-16)
+- ../analysis/v32_counts.yaml             v3.2 descriptive counts for the S2/S3 reconciliation (2026-11-22)
 
 The only arithmetic is unit scaling (x100 for percentage points), rounding, exp() of stored
 hazard-ratio interval ends, t(G - 1) intervals of stored estimates and SEs where only the SE is
@@ -40,6 +41,7 @@ POW = yaml.safe_load((AN / "power" / "rule10_achieved_power.yaml").read_text())
 PLANT = json.loads((AN / "power" / "rule10_planted.json").read_text())
 RULE9 = json.loads((AN / "power" / "rule9_from_dryrun.json").read_text())
 PF = yaml.safe_load((AN / "postfreeze_v2.yaml").read_text())
+V32 = yaml.safe_load((AN / "v32_counts.yaml").read_text())  # v3.2 descriptive counts (S2/S3)
 V3RW = {r["outcome"]: r for r in yaml.safe_load((AN / "postfreeze_v3.yaml").read_text())["C11_rw"]["rows"]}
 
 OUTS = ["employed", "rho", "long_spell"]
@@ -608,7 +610,9 @@ ONAME = {"employed": "H1 re-employed at survey", "rho": "H2 kept pace", "long_sp
 WHY = {"employed": "---",
        "rho": f"{intc(c3['missing']['rho_missing_lost_wage'])} without a lost wage ({intc(c3['missing']['rho_missing_lost_wage_employed'])} employed)",
        "long_spell": f"{intc(c3['missing']['long_spell_loss_under_2_years'])} lost under 2 years before the survey; {intc(c3['missing']['long_spell_weeks_nonresponse'])} weeks non-response",
-       "log_repl": f"{intc(c3['missing']['log_repl_not_employed'])} not employed; {intc(c3['missing']['log_repl_employed_missing_wage'])} employed without both wages",
+       "log_repl": (f"{intc(c3['missing']['log_repl_not_employed'])} not employed; {intc(c3['missing']['log_repl_employed_missing_wage'])} employed without "
+                    f"two positive wages ({intc(V32['of_which_lost_wage_missing'])} no lost wage; {V32['of_which_current_wage_zero']} current weekly earnings of zero, "
+                    "valid for keeping pace but not for a logarithm)"),
        "fulltime": f"{intc(c3['missing']['fulltime_employed_hours_missing'])} employed with hours out of universe or non-response",
        "same_occ": "---",
        "weeks_reemp": f"{intc(c3['missing']['weeks_never_reemployed'])} never worked again; {intc(c3['missing']['weeks_nonresponse'])} weeks non-response"}

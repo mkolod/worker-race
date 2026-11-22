@@ -1,0 +1,12 @@
+log_repl_employed_missing: 878
+of_which_lost_wage_missing: 875
+of_which_lost_wage_zero: 0
+of_which_current_wage_missing: 0
+of_which_current_wage_zero: 3
+never_reemployed: 1450
+never_reemployed_dwjobsince_zero: 1425
+never_reemployed_dwjobsince_positive: 0
+never_reemployed_nonresponse_codes:
+  98: 13
+  96: 7
+  97: 5

@@ -1,4 +1,4 @@
-% Paper 3, manuscript draft v3 (2026-11-16), supplement. Render with paper.tex (see its header).
+% Paper 3, manuscript draft v3.2 (2026-11-22), supplement. Render with paper.tex (see its header).
 % Tables in tables/ are written by make_tables.py from the stored findings files; nothing is re-estimated.
 \documentclass[11pt]{article}
 \usepackage[margin=2.3cm]{geometry}
@@ -36,7 +36,7 @@
 \title{Supplement to ``The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind
 after ChatGPT?''\\[4pt]\large Draft, not for circulation (Webb permission pending)}
 \author{Marek Kolodziej}
-\date{Version 3.1 (draft), 16 November 2026}
+\date{Version 3.2 (draft), 22 November 2026}
 
 \begin{document}
 \maketitle
@@ -107,10 +107,10 @@ State $r$ & STATEFIP; survey & State of residence at the survey, not necessarily
 Weight & DWSUPPWT; survey & DWS supplement weight; present for every DWSTAT = 1 row. \\
 \midrule
 Employed (H1) & EMPSTAT; survey & At work or with a job (10, 12). \\
-Current weekly earnings & DWWEEKC; survey & Census recode (allocated if missing); capped, deflated by January CPI-U of the survey year; present for every employed person in the sample. \\
+Current weekly earnings & DWWEEKC; survey & Census recode (allocated if missing); capped, deflated by January CPI-U of the survey year; present for every employed person in the sample; for 3 employed people it is zero, which counts as not keeping pace but cannot enter log replacement (Table~\ref{tab:nout}). \\
 Kept pace $\rho$ (H2) & EMPSTAT, DWWEEKC, DWWEEKL & 1 if employed and real current $\geq$ real lost earnings; 0 if employed and below, or not employed; missing whenever DWWEEKL is missing, including for the non-employed (frozen definition). \\
 Weeks to first job back & DWWKSUN; lost job to first return & Asked only of people who have worked since the loss (999 = not in universe = has not worked since); capped at 52, the lowest top code; 996--998 non-response. \\
-Long spell (H3) & EMPSTAT, DWWKSUN & 1 if not employed and DWWKSUN = 999 (never worked since; DWJOBSINCE = 0 for 1,425 of these 1,450), or DWWKSUN $>$ 26; 0 if DWWKSUN $\leq$ 26; missing for non-response and for $s<2$. A person who worked again and is not employed now is coded by the weeks to the first job (247 people). \\
+Long spell (H3) & EMPSTAT, DWWKSUN & 1 if not employed and DWWKSUN = 999 (never worked since; DWJOBSINCE = 0 for 1,425 of these 1,450, and the other 25 carry DWJOBSINCE non-response codes, 96: 7, 97: 5, 98: 13; none reports a job since the loss, so no response conflicts with the coding), or DWWKSUN $>$ 26; 0 if DWWKSUN $\leq$ 26; missing for non-response and for $s<2$. A person who worked again and is not employed now is coded by the weeks to the first job (247 people). \\
 Survey occupation & OCC2010; survey & Current job, or the last job for people not employed now (NIU 0, 9920, 9999: ``not recorded''). Not necessarily the first job back. \\
 Same occupation & OCC2010, lost OCC2010 & Employed at the survey in the lost occupation; 0 otherwise. \\
 Current hours; full time & DWHRSWKC; survey & Usual weekly hours at the current job; out of universe or non-response for \ftMissHours{} of 4,245 employed, whose full-time status is then missing (non-employed coded 0). \\
@@ -284,8 +284,18 @@ $\{0,1\}$. The lower bound sets it to 0 where $a_i>0$ and 1 where $a_i<0$, and t
 reverse. A non-employed person keeps $\rho=0$. Each bound's CR3 interval is computed on its once-filled outcome
 (versions 2--2.1). That jackknifes a fixed fill, not the bound estimator. In v3 (C13), the whole optimization
 (residualization, $a_i$, sign fills) is redone in every leave-one-occupation-out sample. The jackknife SEs of
-the two endpoints then give an Imbens--Manski 95\% interval for the identified set (Table~\ref{tab:c13}). The
-target is the bounds under resampling of occupations with the missingness pattern held as observed. The
+the two endpoints then give an Imbens--Manski 95\% interval (Table~\ref{tab:c13}). Its coverage target is
+the true scalar $\beta$, for every value in the identified set, not the set itself
+\citep{imbens2004}. With estimated endpoints $\hat\beta_\ell\le\hat\beta_u$, width $\hat\Delta=\hat\beta_u-
+\hat\beta_\ell$ and $\hat\sigma=\max(\hat\sigma_\ell,\hat\sigma_u)$ from the jackknife, the critical value
+$c$ solves
+\begin{equation*}
+\Phi\!\left(c+\hat\Delta/\hat\sigma\right)-\Phi(-c)=0.95,
+\end{equation*}
+and the interval is $[\hat\beta_\ell-c\,\hat\sigma_\ell,\ \hat\beta_u+c\,\hat\sigma_u]$. Because $\hat\Delta$
+is many times $\hat\sigma$, $c=1.645$, the one-sided 95\% value. Simultaneous coverage of both endpoints,
+that is of the whole set, is a stronger claim that we do not make, and no interval for it is reported. The
+resampling holds the missingness pattern as observed. The
 regression reproduces $\sum_ia_iY_i$ to $10^{-8}$.
 
 \begin{table}[!htbp]
@@ -321,8 +331,9 @@ occupation over the union of \rwUnion{} lost occupations). $t$: CRV1-studentized
 bootstrap. Raw $p$: CR3, $t(G-1)$. Single: the one-outcome bootstrap $p$. Holm: on the raw $p$. Old RW: the
 defective v1--v2.1 value, kept as provenance. The label uses the corrected RW $p$. Bottom: familywise
 rejection at 5\% under a joint null (\simR{} replications, $B=\simB$; correlated, logically compatible outcomes
-on the real design and masks), \% (MC SE). The simulated Holm uses CRV1 $t(G-1)$ p-values, because CR3 is too
-slow to repeat; those raw tests over-reject here.}\label{tab:rw}
+on the real design and masks), \% (MC SE). The Holm column in the top rows is the CR3 Holm benchmark on the
+actual data. The simulated Holm row is a separate CRV1 Holm simulation, using CRV1 $t(G-1)$ p-values because
+CR3 is too slow to repeat; those raw tests over-reject here.}\label{tab:rw}
 \begin{tabular}{lrrrrrrl}
 \toprule
 Outcome & $t$ & Raw $p$ & Single & RW (corrected) & Holm & Old RW & Label \\
@@ -400,6 +411,20 @@ Loss year & Re-employed & Kept pace & Long spell \\
 \end{tabular}
 \end{table}
 
+\begin{table}[!htbp]
+\centering\scriptsize
+\caption{Trend sensitivity (C15): Rambachan--Roth 95\% intervals for the average post-period event-study coefficient, pp per sd.
+$\bar M=1$ as preregistered (ordinal steps: 2019$\to$2023 counts as one step); $\bar M=4$ lets every post step
+reach four annual pre-period changes, a conservative gap-aware upper case.}\label{tab:hdgap}
+\begin{tabular}{llll}
+\toprule
+ & Re-employed & Kept pace & Long spell \\
+\midrule
+\tabinput{tables/c15_honestdid.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
 \FloatBarrier
 %--------------------------------------------------------------------------------------------------
 \section{Robustness checks and the missing lost wage}\label{sec:robust}
@@ -445,8 +470,9 @@ Filling rule & $\hat\beta$ & 95\% CI & $N$ & $G$ \\
 \begin{table}[!htbp]
 \centering\scriptsize
 \caption{C13: sign-of-weight bounds on $\beta$ with the whole optimization redone in each leave-one-occupation-out
-sample; jackknife SEs of the endpoints and the Imbens--Manski 95\% interval for the identified set (pp per
-sd).}\label{tab:c13}
+sample; jackknife SEs of the endpoints and the Imbens--Manski 95\% interval, which covers the true $\beta$ asymptotically
+with probability 0.95 for each value in the identified set; it is not a 95\% interval for the set
+(critical value: Section~\ref{sec:methods}; pp per sd).}\label{tab:c13}
 \begin{tabular}{lrrrrl}
 \toprule
 Outcome & Lower & Upper & SE lower & SE upper & Imbens--Manski 95\% \\
@@ -472,7 +498,11 @@ tercile and period (count / $N$). Keeping pace measures recovery in capped earni
 \begin{table}[!htbp]
 \centering\scriptsize
 \caption{C19 (v3.1): the keeping-pace $\beta$ (pp per sd, main H2 sample) when the \tcbN{} top-coded earnings
-pairs are treated as unknown: uniform fills and the sign-of-weight bounds, each with its CR3 95\% interval.}\label{tab:c19}
+pairs are treated as unknown: uniform fills and the sign-of-weight bounds (sample values). Each 95\% interval
+is a fixed-fill CR3 interval: the fills are set once in the full sample and held fixed in every
+leave-one-occupation-out deletion, with no recomputation of the residualized exposure, the signs or the fills.
+They describe the completed outcome chosen in the full sample, not the bound estimator (contrast
+Table~\ref{tab:c13}).}\label{tab:c19}
 \begin{tabular}{lrlr}
 \toprule
 Treatment of top-coded pairs & $\hat\beta$ & 95\% CI & $N$ \\
@@ -582,6 +612,13 @@ Difference & Re-employed & Kept pace & Long spell \\
 \end{tabular}
 \end{table}
 
+\paragraph{Composition and the standardized estimate.} Table~\ref{tab:composition} gives a concrete reason
+to take selection seriously. In the top exposure third, the weighted share displaced because a position or
+shift was abolished rose from 45\% to 55\%, while plant closures or moves fell from 30\% to 18\%. Reweighting
+each tercile $\times$ period cell to the pooled mix of reason $\times$ age group $\times$ sex
+(Table~\ref{tab:estimand}, Standardized) gives $-1.1$ pp per sd for re-employment against $-1.5$ in the main
+model. Fixing the observed mix therefore changes little; selection within those groups remains open.
+
 \begin{table}[!htbp]
 \centering\scriptsize
 \caption{C14: the estimand and its population. Main: equation (1). Reduced: without the survey-time covariates
@@ -664,20 +701,6 @@ survey occupation is not the first job back. The one-job sensitivity (C8) keeps 
 and, among the re-employed, only those with one job since the loss (\oneN{} people, \oneNre{} re-employed).
 It is a selected subsample: people with several jobs since the loss may differ in their recovery. The
 same-occupation outcome in this subsample is \soOne{} pp (95\% \soOneci).
-
-\begin{table}[!htbp]
-\centering\scriptsize
-\caption{C15: Rambachan--Roth 95\% intervals for the average post-period event-study coefficient, pp per sd.
-$\bar M=1$ as preregistered (ordinal steps: 2019$\to$2023 counts as one step); $\bar M=4$ lets every post step
-reach four annual pre-period changes, a conservative gap-aware upper case.}\label{tab:hdgap}
-\begin{tabular}{llll}
-\toprule
- & Re-employed & Kept pace & Long spell \\
-\midrule
-\tabinput{tables/c15_honestdid.tex}
-\bottomrule
-\end{tabular}
-\end{table}
 
 \begin{table}[!htbp]
 \centering\scriptsize
