@@ -771,16 +771,25 @@ for dk, cname in (("T2_vs_T1", "Middle vs bottom"), ("T3_vs_T1", "Top vs bottom"
             mac("nContPost", intc(e["cont_post"]["n"]))
 write("c9_drdid.tex", rows)
 
-# Manski bounds in log points x 100 (units as the Lee bounds), and the misclassification table
+# Manski bounds in percent, 100*(exp(x) - 1) on each endpoint (house rule: percent, never log points),
+# and the misclassification table
 mk = F["secondary"]["manski_log_repl"]
-def big(x, sign=False):
-    s = f"{x:+,.0f}" if sign else f"{x:,.0f}"
-    return s.replace(",", "{,}").replace("-", "$-$")
+def pctb(x):
+    """Percent change of a log endpoint; distinct from -100% near the floor, 2 significant figures above."""
+    import math
+    p = 100 * math.expm1(x)
+    if p < 0:
+        d = 100 + p
+        k = max(0, -math.floor(math.log10(d))) if d < 1 else 0
+        return f"$-${100 - d:.{k}f}" if d < 1 else f"$-${-p:.0f}"
+    if p >= 1e6:
+        return f"+{float(f'{p / 1e6:.2g}'):g} million"
+    return "+" + f"{float(f'{p:.2g}'):,.0f}".replace(",", "{,}")
 
 
-mac("manSuppH", f"{big(100 * mk['support'][0])} to {big(100 * mk['support'][1], True)}")
-mac("manChangeH", f"{big(100 * mk['estimate']['change_l'])} to {big(100 * mk['estimate']['change_u'], True)}")
-mac("manCiH", f"{big(100 * mk['change_ci95'][0])} to {big(100 * mk['change_ci95'][1], True)}")
+mac("manSuppH", f"{pctb(mk['support'][0])}\\% to {pctb(mk['support'][1])}\\%")
+mac("manChangeH", f"{pctb(mk['estimate']['change_l'])}\\% to {pctb(mk['estimate']['change_u'])}\\%")
+mac("manCiH", f"{pctb(mk['change_ci95'][0])}\\% to {pctb(mk['change_ci95'][1])}\\%")
 rows = []
 for r in F["secondary"]["misclassification"]:
     o = r["outcome"]
