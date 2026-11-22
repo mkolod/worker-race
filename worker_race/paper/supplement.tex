@@ -36,23 +36,28 @@
 \title{Supplement to ``The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind
 after ChatGPT?''\\[4pt]\large Draft, not for circulation}
 \author{Marek Kolodziej}
-\date{Version 3.4 (draft), 22 November 2026}
+\date{Version 3.5 (draft), 22 November 2026}
 
 \begin{document}
 \maketitle
 
-\noindent This supplement aims to let a reader identify the population, outcome coding, estimand,
-assumptions, uncertainty method and analysis timing of every headline or highlighted result without
-the repository. Every number is read by \texttt{paper/make\_tables.py} from committed outputs in
-\path{papers/p3_worker_race/analysis/}: the frozen run \texttt{findings.yaml}, deviation 1, the
-corrections run \path{findings_corrected.yaml}, the exploratory files, the dry-run and power outputs,
-the post-freeze v2 analyses \texttt{postfreeze\_v2.yaml} (C1--C9) and \texttt{postfreeze\_v21\_fulltime.yaml} (C10),
-the v3 analyses \texttt{postfreeze\_v3.yaml} and \texttt{postfreeze\_v3\_rwsim.yaml} (C11--C18), and the v3.1 top-code
-bounds \path{postfreeze_v31_topcode.yaml} (C19, behind Table~\ref{tab:c19}), each logged in the decision record on
+\noindent This supplement lets a reader identify the population, outcome coding, estimand, assumptions,
+uncertainty method and analysis timing of every headline or highlighted result without the repository.
+Section~\ref{sec:sample} defines the sample and outcomes, Section~\ref{sec:methods} specifies the
+estimators, and the later sections document the corrections, detailed results, simulations and the
+analysis timeline. Units are pp per sd of the lost occupation's exposure unless stated. Standard errors are
+CR3, clustered by lost occupation, with $t(G-1)$. References to the main paper say ``main-text''.
+
+\texttt{paper/make\_tables.py} reads every number from committed outputs in
+\path{papers/p3_worker_race/analysis/}: the frozen run \texttt{findings.yaml}, deviation 1, the corrections
+run \path{findings_corrected.yaml}, the exploratory files, and the dry-run and power outputs. The post-freeze
+files are \texttt{postfreeze\_v2.yaml} (C1--C9), \texttt{postfreeze\_v21\_fulltime.yaml} (C10),
+\texttt{postfreeze\_v3.yaml} and \texttt{postfreeze\_v3\_rwsim.yaml} (C11--C18), and
+\path{postfreeze_v31_topcode.yaml} (C19, behind Table~\ref{tab:c19}), each logged in the decision record on
 16 November 2026 before it ran. Two count files, \path{v32_counts.yaml} and \path{v34_counts.yaml}, hold
-descriptive tabulations (no estimation) used in Tables~\ref{tab:nout}, \ref{tab:vars} and \ref{tab:inclevels}. Units are pp per sd of the lost occupation's exposure unless stated.
-Standard errors are CR3, clustered by lost occupation, with $t(G-1)$. Rows marked \W{} use Webb's scores
-and are used with the author's permission, 16 November 2026; raw scores not redistributed. References to the main paper say ``main-text''.
+descriptive tabulations (no estimation) used in Tables~\ref{tab:nout}, \ref{tab:vars} and
+\ref{tab:inclevels}. Rows marked \W{} use Webb's scores and are used with the author's permission,
+16 November 2026; raw scores not redistributed.
 
 %--------------------------------------------------------------------------------------------------
 \section{Sample, variables and timing}\label{sec:sample}
@@ -354,12 +359,12 @@ Outcome & $t$ & Raw $p$ & Single & RW (corrected) & Holm & Old RW & Label \\
 \section{The corrections run, item by item}\label{sec:corrections}
 
 A documentation pass after the frozen run found 18 places where the frozen code or record departed from the
-frozen text (\texttt{analysis/METHODS.md} section 17). The author decided on 28 October 2026 to correct the
-analysis to the text. All corrections were made after the real outcomes had been seen. A git timestamp is
-provenance, not independent proof that results were unseen. Table~\ref{tab:ledger} gives one row per item.
-``Kind'' separates a bug fix (code against unambiguous text), ``planned, implemented later'', a post-result
-interpretation choice, and a record-only item. Where the text was ambiguous, every version was computed and
-the author chose afterward which to report. Those choices are listed as such.
+frozen plan (\texttt{analysis/METHODS.md} section 17). On 28 October 2026, after the real outcomes had been
+seen, the author decided to correct the analysis to the text. A git timestamp is provenance, not independent
+proof that results were unseen. Table~\ref{tab:ledger} gives one row per item. ``Kind'' separates a bug fix
+(code against unambiguous text), an analysis planned but implemented later, a post-result choice among
+ambiguous readings, and a record-only item. For ambiguous items every version was computed, and the author
+chose afterward which to report.
 
 \begingroup\scriptsize
 \setlength{\tabcolsep}{3pt}
@@ -620,12 +625,12 @@ Difference & Re-employed & Kept pace & Long spell \\
 \end{tabular}
 \end{table}
 
-\paragraph{Composition and the standardized estimate.} Table~\ref{tab:composition} gives a concrete reason
-to take selection seriously. In the top exposure third, the weighted share displaced because a position or
-shift was abolished rose from 45\% to 55\%, while plant closures or moves fell from 30\% to 18\%. Reweighting
-each tercile $\times$ period cell to the pooled mix of reason $\times$ age group $\times$ sex
-(Table~\ref{tab:estimand}, Standardized) gives $-1.1$ pp per sd for re-employment against $-1.5$ in the main
-model. Fixing the observed mix therefore changes little; selection within those groups remains open.
+\paragraph{Composition and the standardized estimate.} In the most exposed third, the weighted share of job
+losses due to an abolished position or shift rose from 45\% to 55\%, while plant closures or moves fell from
+30\% to 18\% (Table~\ref{tab:composition}). Reweighting every tercile $\times$ period cell to the pooled mix of
+reason $\times$ age group $\times$ sex (Table~\ref{tab:estimand}, Standardized) changes the re-employment
+estimate from $-1.5$ to $-1.1$ pp per sd. Fixing the observed mix therefore changes little; selection within
+those cells remains open.
 
 \begin{table}[!htbp]
 \centering\scriptsize
@@ -666,8 +671,8 @@ Reason & Re-employed & Kept pace & Long spell \\
 
 ORIV and the misclassification bounds are sensitivity analyses that hold only under the error models of
 Section~\ref{sec:methods}. The blind ratings in the main text measure agreement between raters, not
-validity against a known true exposure. Construct differences between the measures, shared errors and
-sampling error are three separate issues, and these analyses address only the second, under assumptions.
+validity against a known true exposure. What the proxies measure, shared errors and sampling uncertainty are
+three separate issues, and these analyses address only the second, under assumptions.
 
 \begin{table}[!htbp]
 \centering\scriptsize
@@ -818,22 +823,24 @@ Contrast & Outcome & S0 & S1 & S2 & S3 & S4 & S5 & DRDID \\
 \end{tabular}
 \end{table}
 
-\paragraph{Diagnostic of DRDID's scores, weights and components.}\label{sec:drdiddiag} This was run on
-28 October 2026 on DRDID's own sample file, with DRDID's covariates, weights and specification, after first
-reproducing all six stored DRDID estimates exactly. The results are in
-\path{analysis/exploratory_drdid_diagnostic.yaml}; C9 adds Table~\ref{tab:c9}.
+\paragraph{Diagnostic of DRDID's scores, weights and components.}\label{sec:drdiddiag} On 28 October 2026
+we first reproduced all six stored DRDID estimates exactly on DRDID's own sample file, covariates, weights and
+specification (\path{analysis/exploratory_drdid_diagnostic.yaml}). C9 adds the trimming checks in
+Table~\ref{tab:c9}.
 \begin{itemize}
-\item Propensity scores lie between 0.19 and 0.95, and none is trimmed. That no trimming rule was triggered
-is not itself reassuring. The effective sample sizes below are the more relevant diagnostic.
-\item The reweighting turns a comparison tercile that is 9--14\% college graduates into one resembling the top
-tercile (56--65\%). In the top-vs-bottom contrast this cuts the comparison cells' Kish effective sample size
-to \essShareRange{} of their $N$ (\essSurvRange{} with survey weights alone).
-\item The outcome-regression-only estimator, which uses no propensity weights, already has DRDID's sign in all
-six cells (top vs bottom: re-employed $+5.8$, long spell $-4.9$). The unnormalized Horvitz--Thompson estimator
-has the opposite sign for re-employment, with standard errors of 10--12 pp.
-\item DRDID's outcome regression lets covariate effects change between periods. Among bottom-tercile displaced
-workers, college graduates' re-employment fell 14.2 pp more than non-graduates' between the periods (from 125
-and 80 college-educated comparison workers), and their share of long spells rose 15.1 pp more.
+\item Propensity scores range from 0.19 to 0.95, and none is trimmed. That no trimming rule was triggered
+is not itself reassuring; the effective sample sizes below are the more relevant diagnostic.
+\item The comparison tercile is 9--14\% college graduates, against 56--65\% in the top tercile. In the
+top-vs-bottom contrast, reweighting cuts the comparison cells' Kish effective sample size to
+\essShareRange{} of their $N$ (\essSurvRange{} with survey weights alone).
+\item The outcome-regression-only estimator, which uses no propensity weights, already has DRDID's sign in
+all six cells: for top versus bottom, $+5.8$ pp for re-employment and $-4.9$ pp for long spells. The
+unnormalized Horvitz--Thompson estimator has the opposite sign for re-employment, with standard errors of
+10--12 pp.
+\item DRDID's outcome regression lets covariate effects change between periods, which changes the
+counterfactual it carries over to the top tercile. In the bottom tercile, college graduates' re-employment
+fell 14.2 pp more than non-graduates' between the periods, and their share of long spells rose 15.1 pp more
+(from 125 and 80 college-educated comparison workers).
 \item Leaving out one lost occupation at a time never changes the sign of the re-employment or long-spell
 estimates.
 \end{itemize}
