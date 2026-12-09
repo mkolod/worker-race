@@ -3,7 +3,7 @@
 Code, derived results and paper sources for the working paper "The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind after ChatGPT?" by Marek Kolodziej (version 3.6, 2026).
 
 - Paper (SSRN): forthcoming
-- Archive (Zenodo DOI): forthcoming
+- Archive (Zenodo): https://doi.org/10.5281/zenodo.24994947 (version 3.6; all versions: https://doi.org/10.5281/zenodo.24994946)
 
 ## How to cite
 

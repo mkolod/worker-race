@@ -9,7 +9,7 @@ version: "3.6"
 date-released: 2026-12-08
 license: [MIT, CC-BY-4.0]
 repository-code: "https://github.com/mkolod/worker-race"
-# doi: 10.5281/zenodo.XXXXXXX   (placeholder, added after the Zenodo release)
+doi: 10.5281/zenodo.24994946
 preferred-citation:
   type: article
   title: "The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind after ChatGPT?"
