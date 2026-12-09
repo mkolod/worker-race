@@ -1,0 +1,27 @@
+eligible_total: 3181
+usable_total: 3011
+cells:
+- post: 0
+  tercile: 1
+  eligible: 815
+  usable: 760
+- post: 0
+  tercile: 2
+  eligible: 670
+  usable: 631
+- post: 0
+  tercile: 3
+  eligible: 935
+  usable: 892
+- post: 1
+  tercile: 1
+  eligible: 226
+  usable: 212
+- post: 1
+  tercile: 2
+  eligible: 212
+  usable: 204
+- post: 1
+  tercile: 3
+  eligible: 323
+  usable: 312

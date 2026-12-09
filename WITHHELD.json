@@ -1,0 +1,90 @@
+{
+ "note": "Files withheld from every commit of this repository: internal review material (referee-style critiques, review reports and annotated PDFs written during drafting). They are not inputs to any script or table; the paper and its numbers rebuild without them. The sha256 of up to three versions of each file is listed.",
+ "files": [
+  {
+   "path": "papers/p3_worker_race/paper/critiques/P3_worker_race_v3_1_joint_critique.pdf",
+   "versions": [
+    {
+     "date": "2026-11-22",
+     "sha256": "c153bd71f28510d2b369b48fa1c47a30ecaeb9c93d1d6f2982b291e5c5646f90",
+     "bytes": 100331
+    }
+   ]
+  },
+  {
+   "path": "papers/p3_worker_race/paper/critiques/P3_worker_race_v3_2_combined_critique.pdf",
+   "versions": [
+    {
+     "date": "2026-11-22",
+     "sha256": "cbf5abc10e3f6a96d015cd1ab7f1b17846d4fb71ab9a438fa0ffd7cb2ef2f53a",
+     "bytes": 101721
+    }
+   ]
+  },
+  {
+   "path": "papers/p3_worker_race/paper/critiques/P3_worker_race_v3_3_combined_critique.pdf",
+   "versions": [
+    {
+     "date": "2026-11-22",
+     "sha256": "bdf20b53c927f5b6e04bdc9bab20903bb88c54bd2f97c35298099b4a72ba7750",
+     "bytes": 101424
+    }
+   ]
+  },
+  {
+   "path": "papers/p3_worker_race/paper/critiques/p3_v3_2_response.md",
+   "versions": [
+    {
+     "date": "2026-11-22",
+     "sha256": "77abff86c79991b6c53b0ec2deea51cd40dfe7e15a28c671158ac0a2489f5b58",
+     "bytes": 8867
+    },
+    {
+     "date": "2026-11-22",
+     "sha256": "f94aa6e4c9c6a9195f9212c6ccb6da2652b4def19a423aa8278ac77f3009d29b",
+     "bytes": 8418
+    },
+    {
+     "date": "2026-11-22",
+     "sha256": "d2cfa3765d48a31864a9ac17bbcb9ab946f05e7edb8af29f6620d6af609e81c5",
+     "bytes": 7949
+    }
+   ]
+  },
+  {
+   "path": "papers/p3_worker_race/paper/critiques/v3.2_response.md",
+   "versions": [
+    {
+     "date": "2026-11-22",
+     "sha256": "4c16333ebc2fe54352c9717aabd3bbd61f95953dd9da4151aabdd6b19c9f017c",
+     "bytes": 7138
+    }
+   ]
+  },
+  {
+   "path": "papers/p3_worker_race/paper/critiques/v3.3_response.md",
+   "versions": [
+    {
+     "date": "2026-11-22",
+     "sha256": "144ac9df2d2d82fe7f9709464cc337bcc9a496cc99aedf20e4d1d1f73733d1e8",
+     "bytes": 6573
+    }
+   ]
+  },
+  {
+   "path": "papers/p3_worker_race/paper/critiques/v3.4_prose_merge.md",
+   "versions": [
+    {
+     "date": "2026-11-22",
+     "sha256": "b2bc1502cb76620ec76a2213bbdb7164676ade80c0d7c2af2ab4bd9cef014859",
+     "bytes": 59288
+    },
+    {
+     "date": "2026-11-22",
+     "sha256": "3a640360fa5fc0bf57c628de9ac0525853bb7cd4d4c3663c79b98dadd917dcad",
+     "bytes": 39476
+    }
+   ]
+  }
+ ]
+}

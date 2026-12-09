@@ -1,0 +1,752 @@
+[
+ {
+  "item": "t001",
+  "occupation": "Electric Motor, Power Tool, and Related Repairers",
+  "task": "Weld, braze, or solder electrical connections."
+ },
+ {
+  "item": "t002",
+  "occupation": "Public Relations Specialists",
+  "task": "Confer with other managers to identify trends or key group interests or concerns or to provide advice on business decisions."
+ },
+ {
+  "item": "t003",
+  "occupation": "Mental Health Counselors",
+  "task": "Maintain confidentiality of records relating to clients' treatment."
+ },
+ {
+  "item": "t004",
+  "occupation": "Model Makers, Metal and Plastic",
+  "task": "Align, fit, and join parts, using bolts and screws or by welding or gluing."
+ },
+ {
+  "item": "t005",
+  "occupation": "Loan Officers",
+  "task": "Review and update credit and loan files."
+ },
+ {
+  "item": "t006",
+  "occupation": "Medical Scientists, Except Epidemiologists",
+  "task": "Write and publish articles in scientific journals."
+ },
+ {
+  "item": "t007",
+  "occupation": "Interviewers, Except Eligibility and Loan",
+  "task": "Meet with supervisor daily to submit completed assignments and discuss progress."
+ },
+ {
+  "item": "t008",
+  "occupation": "Laborers and Freight, Stock, and Material Movers, Hand",
+  "task": "Read work orders or receive oral instructions to determine work assignments or material or equipment needs."
+ },
+ {
+  "item": "t009",
+  "occupation": "Patternmakers, Metal and Plastic",
+  "task": "Assemble pattern sections, using hand tools, bolts, screws, rivets, glue, or welding equipment."
+ },
+ {
+  "item": "t010",
+  "occupation": "Respiratory Therapists",
+  "task": "Demonstrate respiratory care procedures to trainees or other healthcare personnel."
+ },
+ {
+  "item": "t011",
+  "occupation": "Agricultural Technicians",
+  "task": "Measure or weigh ingredients used in laboratory testing."
+ },
+ {
+  "item": "t012",
+  "occupation": "Food and Tobacco Roasting, Baking, and Drying Machine Operators and Tenders",
+  "task": "Observe flow of materials and listen for machine malfunctions, such as jamming or spillage, and notify supervisors if corrective actions fail."
+ },
+ {
+  "item": "t013",
+  "occupation": "Laborers and Freight, Stock, and Material Movers, Hand",
+  "task": "Attach identifying tags to containers or mark them with identifying information."
+ },
+ {
+  "item": "t014",
+  "occupation": "Nurse Midwives",
+  "task": "Plan, provide, or evaluate educational programs for nursing staff, health care teams, or the community."
+ },
+ {
+  "item": "t015",
+  "occupation": "First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",
+  "task": "Identify diseases or pests affecting landscaping and order appropriate treatments."
+ },
+ {
+  "item": "t016",
+  "occupation": "First-Line Supervisors of Helpers, Laborers, and Material Movers, Hand",
+  "task": "Inspect job sites to determine the extent of maintenance or repairs needed."
+ },
+ {
+  "item": "t017",
+  "occupation": "Camera and Photographic Equipment Repairers",
+  "task": "Measure parts to verify specified dimensions or settings, such as camera shutter speed or light meter reading accuracy, using measuring instruments."
+ },
+ {
+  "item": "t018",
+  "occupation": "Cashiers",
+  "task": "Receive payment by cash, check, credit cards, vouchers, or automatic debits."
+ },
+ {
+  "item": "t019",
+  "occupation": "Construction and Building Inspectors",
+  "task": "Inspect bridges, dams, highways, buildings, wiring, plumbing, electrical circuits, sewers, heating systems, or foundations during and after construction for structural quality, general safety, or conformance to specifications and codes."
+ },
+ {
+  "item": "t020",
+  "occupation": "Securities, Commodities, and Financial Services Sales Agents",
+  "task": "Calculate costs for billings or commissions."
+ },
+ {
+  "item": "t021",
+  "occupation": "Etchers and Engravers",
+  "task": "Examine sketches, diagrams, samples, blueprints, or photographs to decide how designs are to be etched, cut, or engraved onto workpieces."
+ },
+ {
+  "item": "t022",
+  "occupation": "Librarians and Media Collections Specialists",
+  "task": "Evaluate materials to determine outdated or unused items to be discarded."
+ },
+ {
+  "item": "t023",
+  "occupation": "Word Processors and Typists",
+  "task": "Type correspondence, reports, text and other written material from rough drafts, corrected copies, voice recordings, dictation, or previous versions, using a computer, word processor, or typewriter."
+ },
+ {
+  "item": "t024",
+  "occupation": "First-Line Supervisors of Retail Sales Workers",
+  "task": "Instruct staff on how to handle difficult and complicated sales."
+ },
+ {
+  "item": "t025",
+  "occupation": "Lodging Managers",
+  "task": "Greet and register guests."
+ },
+ {
+  "item": "t026",
+  "occupation": "First-Line Supervisors of Landscaping, Lawn Service, and Groundskeeping Workers",
+  "task": "Answer inquiries from current or prospective customers regarding methods, materials, or price ranges."
+ },
+ {
+  "item": "t027",
+  "occupation": "Residential Advisors",
+  "task": "Answer telephones, and route calls or deliver messages."
+ },
+ {
+  "item": "t028",
+  "occupation": "Prepress Technicians and Workers",
+  "task": "Perform \"preflight\" check of required font, graphic, text and image files to ensure completeness prior to delivery to printer."
+ },
+ {
+  "item": "t029",
+  "occupation": "Pest Control Workers",
+  "task": "Record work activities performed."
+ },
+ {
+  "item": "t030",
+  "occupation": "Insurance Underwriters",
+  "task": "Evaluate possibility of losses due to catastrophe or excessive insurance."
+ },
+ {
+  "item": "t031",
+  "occupation": "Endoscopy Technicians",
+  "task": "Position or transport patients in accordance with instructions from medical personnel."
+ },
+ {
+  "item": "t032",
+  "occupation": "Medical Scientists, Except Epidemiologists",
+  "task": "Prepare and analyze organ, tissue, and cell samples to identify toxicity, bacteria, or microorganisms or to study cell structure."
+ },
+ {
+  "item": "t033",
+  "occupation": "Millwrights",
+  "task": "Replace defective parts of machine, or adjust clearances and alignment of moving parts."
+ },
+ {
+  "item": "t034",
+  "occupation": "Librarians and Media Collections Specialists",
+  "task": "Troubleshoot problems with audio-visual equipment."
+ },
+ {
+  "item": "t035",
+  "occupation": "File Clerks",
+  "task": "Input data, such as file numbers, new or updated information, or document information codes into computer systems to support document and information retrieval."
+ },
+ {
+  "item": "t036",
+  "occupation": "First-Line Supervisors of Retail Sales Workers",
+  "task": "Provide customer service by greeting and assisting customers and responding to customer inquiries and complaints."
+ },
+ {
+  "item": "t037",
+  "occupation": "Insulation Workers, Mechanical",
+  "task": "Cover, seal, or finish insulated surfaces or access holes with plastic covers, canvas strips, sealants, tape, cement, or asphalt mastic."
+ },
+ {
+  "item": "t038",
+  "occupation": "Photographers",
+  "task": "Select and assemble equipment and required background properties, according to subjects, materials, and conditions."
+ },
+ {
+  "item": "t039",
+  "occupation": "Physical Therapist Assistants",
+  "task": "Document patient information, such as notes on their progress."
+ },
+ {
+  "item": "t040",
+  "occupation": "Camera Operators, Television, Video, and Film",
+  "task": "Use cameras in any of several different camera mounts, such as stationary, track-mounted, or crane-mounted."
+ },
+ {
+  "item": "t041",
+  "occupation": "Chemists",
+  "task": "Analyze organic or inorganic compounds to determine chemical or physical properties, composition, structure, relationships, or reactions, using chromatography, spectroscopy, or spectrophotometry techniques."
+ },
+ {
+  "item": "t042",
+  "occupation": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+  "task": "Develop prospect lists."
+ },
+ {
+  "item": "t043",
+  "occupation": "Refractory Materials Repairers, Except Brickmasons",
+  "task": "Reline or repair ladles and pouring spouts with refractory clay, using trowels."
+ },
+ {
+  "item": "t044",
+  "occupation": "Ship Engineers",
+  "task": "Perform or participate in emergency drills, as required."
+ },
+ {
+  "item": "t045",
+  "occupation": "Energy Auditors",
+  "task": "Inspect newly installed energy-efficient equipment to ensure that it was installed properly and is performing according to specifications."
+ },
+ {
+  "item": "t046",
+  "occupation": "Tire Builders",
+  "task": "Fill cuts and holes in tires, using hot rubber."
+ },
+ {
+  "item": "t047",
+  "occupation": "Opticians, Dispensing",
+  "task": "Recommend specific lenses, lens coatings, and frames to suit client needs."
+ },
+ {
+  "item": "t048",
+  "occupation": "Opticians, Dispensing",
+  "task": "Grind lens edges, or apply coatings to lenses."
+ },
+ {
+  "item": "t049",
+  "occupation": "Milling and Planing Machine Setters, Operators, and Tenders, Metal and Plastic",
+  "task": "Mount attachments and tools, such as pantographs, engravers, or routers, to perform other operations, such as drilling or boring."
+ },
+ {
+  "item": "t050",
+  "occupation": "Bakers",
+  "task": "Set time and speed controls for mixing machines, blending machines, or steam kettles so that ingredients will be mixed or cooked according to instructions."
+ },
+ {
+  "item": "t051",
+  "occupation": "Credit Authorizers, Checkers, and Clerks",
+  "task": "Keep records of customers' charges and payments."
+ },
+ {
+  "item": "t052",
+  "occupation": "Detectives and Criminal Investigators",
+  "task": "Analyze completed police reports to determine what additional information and investigative work is needed."
+ },
+ {
+  "item": "t053",
+  "occupation": "Gambling Dealers",
+  "task": "Open and close cash floats and game tables."
+ },
+ {
+  "item": "t054",
+  "occupation": "Network and Computer Systems Administrators",
+  "task": "Load computer tapes and disks, and install software and printer paper or forms."
+ },
+ {
+  "item": "t055",
+  "occupation": "Lodging Managers",
+  "task": "Perform marketing and public relations activities."
+ },
+ {
+  "item": "t056",
+  "occupation": "Environmental Engineers",
+  "task": "Monitor progress of environmental improvement programs."
+ },
+ {
+  "item": "t057",
+  "occupation": "Mining and Geological Engineers, Including Mining Safety Engineers",
+  "task": "Design, implement, and monitor the development of mines, facilities, systems, or equipment."
+ },
+ {
+  "item": "t058",
+  "occupation": "Petroleum Engineers",
+  "task": "Interpret drilling and testing information for personnel."
+ },
+ {
+  "item": "t059",
+  "occupation": "Editors",
+  "task": "Oversee publication production, including artwork, layout, computer typesetting, and printing, ensuring adherence to deadlines and budget requirements."
+ },
+ {
+  "item": "t060",
+  "occupation": "Management Analysts",
+  "task": "Document findings of study and prepare recommendations for implementation of new systems, procedures, or organizational changes."
+ },
+ {
+  "item": "t061",
+  "occupation": "Chemical Engineers",
+  "task": "Perform laboratory studies of steps in manufacture of new products and test proposed processes in small-scale operation, such as a pilot plant."
+ },
+ {
+  "item": "t062",
+  "occupation": "Log Graders and Scalers",
+  "task": "Paint identification marks of specified colors on logs to identify grades or species, using spray cans, or call out grades to log markers."
+ },
+ {
+  "item": "t063",
+  "occupation": "Aerospace Engineers",
+  "task": "Evaluate product data or design from inspections or reports for conformance to engineering principles, customer requirements, environmental regulations, or quality standards."
+ },
+ {
+  "item": "t064",
+  "occupation": "Airline Pilots, Copilots, and Flight Engineers",
+  "task": "Contact control towers for takeoff clearances, arrival instructions, and other information, using radio equipment."
+ },
+ {
+  "item": "t065",
+  "occupation": "Automotive Glass Installers and Repairers",
+  "task": "Replace all moldings, clips, windshield wipers, or other parts that were removed prior to glass replacement or repair."
+ },
+ {
+  "item": "t066",
+  "occupation": "Environmental Engineers",
+  "task": "Advise corporations or government agencies of procedures to follow in cleaning up contaminated sites to protect people and the environment."
+ },
+ {
+  "item": "t067",
+  "occupation": "Detectives and Criminal Investigators",
+  "task": "Obtain and verify evidence by interviewing and observing suspects and witnesses or by analyzing records."
+ },
+ {
+  "item": "t068",
+  "occupation": "Bakers",
+  "task": "Set oven temperatures, and place items into hot ovens for baking."
+ },
+ {
+  "item": "t069",
+  "occupation": "Cutting, Punching, and Press Machine Setters, Operators, and Tenders, Metal and Plastic",
+  "task": "Clean work area."
+ },
+ {
+  "item": "t070",
+  "occupation": "Computer Numerically Controlled Tool Operators",
+  "task": "Lift workpieces to machines manually or with hoists or cranes."
+ },
+ {
+  "item": "t071",
+  "occupation": "Tire Builders",
+  "task": "Trim excess rubber and imperfections during retreading processes."
+ },
+ {
+  "item": "t072",
+  "occupation": "Mechatronics Engineers",
+  "task": "Publish engineering reports documenting design details or qualification test results."
+ },
+ {
+  "item": "t073",
+  "occupation": "Watch and Clock Repairers",
+  "task": "Reassemble timepieces, replacing glass faces and batteries, before returning them to customers."
+ },
+ {
+  "item": "t074",
+  "occupation": "Cleaners of Vehicles and Equipment",
+  "task": "Turn valves or handles on equipment to regulate pressure or flow of water, air, steam, or abrasives from sprayer nozzles."
+ },
+ {
+  "item": "t075",
+  "occupation": "Chemists",
+  "task": "Purchase laboratory supplies, such as chemicals, when supplies are low or near their expiration date."
+ },
+ {
+  "item": "t076",
+  "occupation": "Telecommunications Equipment Installers and Repairers, Except Line Installers",
+  "task": "Assemble and install communication equipment such as data and telephone communication lines, wiring, switching equipment, wiring frames, power apparatus, computer systems, and networks."
+ },
+ {
+  "item": "t077",
+  "occupation": "Meeting, Convention, and Event Planners",
+  "task": "Direct administrative details, such as financial operations, dissemination of promotional materials, and responses to inquiries."
+ },
+ {
+  "item": "t078",
+  "occupation": "File Clerks",
+  "task": "Scan or read incoming materials to determine how and where they should be classified or filed."
+ },
+ {
+  "item": "t079",
+  "occupation": "Hoist and Winch Operators",
+  "task": "Move or reposition hoists, winches, loads and materials, manually or using equipment and machines such as trucks, cars, and hand trucks."
+ },
+ {
+  "item": "t080",
+  "occupation": "Insurance Underwriters",
+  "task": "Review company records to determine amount of insurance in force on single risk or group of closely related risks."
+ },
+ {
+  "item": "t081",
+  "occupation": "Anesthesiologist Assistants",
+  "task": "Verify availability of operating room supplies, medications, and gases."
+ },
+ {
+  "item": "t082",
+  "occupation": "Chief Sustainability Officers",
+  "task": "Supervise employees or volunteers working on sustainability projects."
+ },
+ {
+  "item": "t083",
+  "occupation": "Food and Tobacco Roasting, Baking, and Drying Machine Operators and Tenders",
+  "task": "Signal coworkers to synchronize flow of materials."
+ },
+ {
+  "item": "t084",
+  "occupation": "Rehabilitation Counselors",
+  "task": "Develop rehabilitation plans that fit clients' aptitudes, education levels, physical abilities, and career goals."
+ },
+ {
+  "item": "t085",
+  "occupation": "Radio, Cellular, and Tower Equipment Installers and Repairers",
+  "task": "Transport equipment to work sites, using utility trucks and equipment trailers."
+ },
+ {
+  "item": "t086",
+  "occupation": "Microsystems Engineers",
+  "task": "Investigate characteristics such as cost, performance, or process capability of potential microelectromechanical systems (MEMS) device designs, using simulation or modeling software."
+ },
+ {
+  "item": "t087",
+  "occupation": "Credit Authorizers, Checkers, and Clerks",
+  "task": "Obtain information about potential creditors from banks, credit bureaus, and other credit services, and provide reciprocal information if requested."
+ },
+ {
+  "item": "t088",
+  "occupation": "Roof Bolters, Mining",
+  "task": "Pull down loose rock that cannot be supported."
+ },
+ {
+  "item": "t089",
+  "occupation": "Cashiers",
+  "task": "Greet customers entering establishments."
+ },
+ {
+  "item": "t090",
+  "occupation": "Tour Guides and Escorts",
+  "task": "Research various topics, including site history, environmental conditions, and clients' skills and abilities to plan appropriate expeditions, instruction, and commentary."
+ },
+ {
+  "item": "t091",
+  "occupation": "Door-to-Door Sales Workers, News and Street Vendors, and Related Workers",
+  "task": "Distribute product samples or literature that details products or services."
+ },
+ {
+  "item": "t092",
+  "occupation": "Dancers",
+  "task": "Audition for dance roles or for membership in dance companies."
+ },
+ {
+  "item": "t093",
+  "occupation": "Architectural and Engineering Managers",
+  "task": "Consult or negotiate with clients to prepare project specifications."
+ },
+ {
+  "item": "t094",
+  "occupation": "Word Processors and Typists",
+  "task": "Print and make copies of work."
+ },
+ {
+  "item": "t095",
+  "occupation": "Insulation Workers, Mechanical",
+  "task": "Install sheet metal around insulated pipes with screws to protect the insulation from weather conditions or physical damage."
+ },
+ {
+  "item": "t096",
+  "occupation": "Cleaners of Vehicles and Equipment",
+  "task": "Sweep, shovel, or vacuum loose debris or salvageable scrap into containers and remove containers from work areas."
+ },
+ {
+  "item": "t097",
+  "occupation": "Chief Executives",
+  "task": "Direct or conduct studies or research on issues affecting areas of responsibility."
+ },
+ {
+  "item": "t098",
+  "occupation": "Teaching Assistants, Postsecondary",
+  "task": "Evaluate and grade examinations, assignments, or papers, and record grades."
+ },
+ {
+  "item": "t099",
+  "occupation": "Aerospace Engineers",
+  "task": "Plan or coordinate investigation and resolution of customers' reports of technical problems with aircraft or aerospace vehicles."
+ },
+ {
+  "item": "t100",
+  "occupation": "Library Assistants, Clerical",
+  "task": "Select substitute titles when requested materials are unavailable, following criteria such as age, education, and interests."
+ },
+ {
+  "item": "t101",
+  "occupation": "Loading and Moving Machine Operators, Underground Mining",
+  "task": "Monitor loading processes to ensure that materials are loaded according to specifications."
+ },
+ {
+  "item": "t102",
+  "occupation": "Residential Advisors",
+  "task": "Chaperone group-sponsored trips and social functions."
+ },
+ {
+  "item": "t103",
+  "occupation": "Library Assistants, Clerical",
+  "task": "Sort books, publications, and other items according to established procedure and return them to shelves, files, or other designated storage areas."
+ },
+ {
+  "item": "t104",
+  "occupation": "Aircraft Cargo Handling Supervisors",
+  "task": "Train new employees in areas such as safety procedures or equipment operation."
+ },
+ {
+  "item": "t105",
+  "occupation": "Precision Agriculture Technicians",
+  "task": "Collect information about soil or field attributes, yield data, or field boundaries, using field data recorders and basic geographic information systems (GIS)."
+ },
+ {
+  "item": "t106",
+  "occupation": "Architectural and Engineering Managers",
+  "task": "Establish scientific or technical goals within broad outlines provided by top management."
+ },
+ {
+  "item": "t107",
+  "occupation": "Writers and Authors",
+  "task": "Discuss with the client the product, advertising themes and methods, and any changes that should be made in advertising copy."
+ },
+ {
+  "item": "t108",
+  "occupation": "Automotive Glass Installers and Repairers",
+  "task": "Install, repair, or replace safety glass and related materials, such as back glass heating elements, on vehicles or equipment."
+ },
+ {
+  "item": "t109",
+  "occupation": "Paralegals and Legal Assistants",
+  "task": "Gather and analyze research data, such as statutes, decisions, and legal articles, codes, and documents."
+ },
+ {
+  "item": "t110",
+  "occupation": "Loan Officers",
+  "task": "Obtain and compile copies of loan applicants' credit histories, corporate financial statements, and other financial information."
+ },
+ {
+  "item": "t111",
+  "occupation": "Conveyor Operators and Tenders",
+  "task": "Inform supervisors of equipment malfunctions that need to be addressed."
+ },
+ {
+  "item": "t112",
+  "occupation": "Computer Numerically Controlled Tool Operators",
+  "task": "Check to ensure that workpieces are properly lubricated and cooled during machine operation."
+ },
+ {
+  "item": "t113",
+  "occupation": "Network and Computer Systems Administrators",
+  "task": "Plan, coordinate, and implement network security measures to protect data, software, and hardware."
+ },
+ {
+  "item": "t114",
+  "occupation": "Photographers",
+  "task": "Perform general office duties, such as scheduling appointments, keeping books, and ordering supplies."
+ },
+ {
+  "item": "t115",
+  "occupation": "Human Resources Assistants, Except Payroll and Timekeeping",
+  "task": "Search employee files to obtain information for authorized persons and organizations, such as credit bureaus and finance companies."
+ },
+ {
+  "item": "t116",
+  "occupation": "Industrial Machinery Mechanics",
+  "task": "Record repairs and maintenance performed."
+ },
+ {
+  "item": "t117",
+  "occupation": "Anesthesiologist Assistants",
+  "task": "Provide airway management interventions including tracheal intubation, fiber optics, or ventilary support."
+ },
+ {
+  "item": "t118",
+  "occupation": "Logging Equipment Operators",
+  "task": "Inspect equipment for safety prior to use, and perform necessary basic maintenance tasks."
+ },
+ {
+  "item": "t119",
+  "occupation": "Elevator and Escalator Installers and Repairers",
+  "task": "Cut prefabricated sections of framework, rails, and other components to specified dimensions."
+ },
+ {
+  "item": "t120",
+  "occupation": "Gambling Dealers",
+  "task": "Answer questions about game rules and casino policies."
+ },
+ {
+  "item": "t121",
+  "occupation": "Human Resources Assistants, Except Payroll and Timekeeping",
+  "task": "Gather personnel records from other departments or employees."
+ },
+ {
+  "item": "t122",
+  "occupation": "Camera Operators, Television, Video, and Film",
+  "task": "Confer with directors, sound and lighting technicians, electricians, and other crew members to discuss assignments and determine filming sequences, desired effects, camera movements, and lighting requirements."
+ },
+ {
+  "item": "t123",
+  "occupation": "First-Line Supervisors of Production and Operating Workers",
+  "task": "Interpret specifications, blueprints, job orders, and company policies and procedures for workers."
+ },
+ {
+  "item": "t124",
+  "occupation": "Writers and Authors",
+  "task": "Vary language and tone of messages based on product and medium."
+ },
+ {
+  "item": "t125",
+  "occupation": "First-Line Supervisors of Production and Operating Workers",
+  "task": "Recommend or execute personnel actions, such as hirings, evaluations, or promotions."
+ },
+ {
+  "item": "t126",
+  "occupation": "Paralegals and Legal Assistants",
+  "task": "Meet with clients and other professionals to discuss details of case."
+ },
+ {
+  "item": "t127",
+  "occupation": "Nurse Midwives",
+  "task": "Initiate emergency interventions to stabilize patients."
+ },
+ {
+  "item": "t128",
+  "occupation": "Management Analysts",
+  "task": "Plan study of work problems and procedures, such as organizational change, communications, information flow, integrated production methods, inventory control, or cost analysis."
+ },
+ {
+  "item": "t129",
+  "occupation": "Editors",
+  "task": "Plan the contents of publications according to the publication's style, editorial policy, and publishing requirements."
+ },
+ {
+  "item": "t130",
+  "occupation": "Teaching Assistants, Postsecondary",
+  "task": "Meet with supervisors to discuss students' grades or to complete required grade-related paperwork."
+ },
+ {
+  "item": "t131",
+  "occupation": "Dancers",
+  "task": "Harmonize body movements to rhythm of musical accompaniment."
+ },
+ {
+  "item": "t132",
+  "occupation": "Airline Pilots, Copilots, and Flight Engineers",
+  "task": "Use instrumentation to guide flights when visibility is poor."
+ },
+ {
+  "item": "t133",
+  "occupation": "Meeting, Convention, and Event Planners",
+  "task": "Maintain records of event aspects, including financial details."
+ },
+ {
+  "item": "t134",
+  "occupation": "Counter and Rental Clerks",
+  "task": "Provide information about rental items, such as availability, operation, or description."
+ },
+ {
+  "item": "t135",
+  "occupation": "Securities, Commodities, and Financial Services Sales Agents",
+  "task": "Discuss financial options with clients and keep them informed about transactions."
+ },
+ {
+  "item": "t136",
+  "occupation": "Endoscopy Technicians",
+  "task": "Attend in-service training to validate or refresh basic professional skills."
+ },
+ {
+  "item": "t137",
+  "occupation": "Respiratory Therapists",
+  "task": "Use a variety of testing techniques to assist doctors in cardiac or pulmonary research or to diagnose disorders."
+ },
+ {
+  "item": "t138",
+  "occupation": "Etchers and Engravers",
+  "task": "Inspect etched work for depth of etching, uniformity, and defects, using calibrated microscopes, gauges, fingers, or magnifying lenses."
+ },
+ {
+  "item": "t139",
+  "occupation": "Pest Control Workers",
+  "task": "Inspect premises to identify infestation source and extent of damage to property, wall, or roof porosity and access to infested locations."
+ },
+ {
+  "item": "t140",
+  "occupation": "Elevator and Escalator Installers and Repairers",
+  "task": "Adjust safety controls, counterweights, door mechanisms, and components such as valves, ratchets, seals, and brake linings."
+ },
+ {
+  "item": "t141",
+  "occupation": "Sailors and Marine Oilers",
+  "task": "Maintain government-issued certifications, as required."
+ },
+ {
+  "item": "t142",
+  "occupation": "Counter and Rental Clerks",
+  "task": "Answer telephones to provide information and receive orders."
+ },
+ {
+  "item": "t143",
+  "occupation": "Physical Therapist Aides",
+  "task": "Record treatment given and equipment used."
+ },
+ {
+  "item": "t144",
+  "occupation": "Interviewers, Except Eligibility and Loan",
+  "task": "Compile, record, and code results or data from interview or survey, using computer or specified form."
+ },
+ {
+  "item": "t145",
+  "occupation": "Millwrights",
+  "task": "Weld, repair, and fabricate equipment or machinery."
+ },
+ {
+  "item": "t146",
+  "occupation": "Prepress Technicians and Workers",
+  "task": "Proofread and perform quality control of text and images."
+ },
+ {
+  "item": "t147",
+  "occupation": "Electric Motor, Power Tool, and Related Repairers",
+  "task": "Lift units or parts such as motors or generators, using cranes or chain hoists, or signal crane operators to lift heavy parts or subassemblies."
+ },
+ {
+  "item": "t148",
+  "occupation": "Chemical Engineers",
+  "task": "Perform tests and monitor performance of processes throughout stages of production to determine degree of control over variables such as temperature, density, specific gravity, and pressure."
+ },
+ {
+  "item": "t149",
+  "occupation": "Public Relations Specialists",
+  "task": "Establish or maintain cooperative relationships with representatives of community, consumer, employee, or public interest groups."
+ },
+ {
+  "item": "t150",
+  "occupation": "Travel Guides",
+  "task": "Sell travel packages."
+ }
+]

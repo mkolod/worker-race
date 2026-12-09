@@ -1,0 +1,20 @@
+{
+ "run": "post-freeze C1-C9, author approval 2026-11-16",
+ "tag": "prereg-p3-v1",
+ "code_commit": "2ee8c65c0749c14e61c399375856273e050248bd",
+ "branch": "p3-paper-v1",
+ "data_root": ".",
+ "panel_sha256": "6c0ab627648e56e50f2541910415aa09f2c0bd80db8e3c20489b6d01fff2c65c",
+ "packages": {
+  "pyfixest": "0.60.0",
+  "pandas": "2.3.3",
+  "numpy": "2.3.5",
+  "scipy": "1.18.1"
+ },
+ "cores": [
+  5,
+  6
+ ],
+ "run_utc": "2026-11-16T19:03:06Z",
+ "seconds": 260.0
+}

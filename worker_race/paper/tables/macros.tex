@@ -1,0 +1,515 @@
+% Written by make_tables.py; do not edit.
+\newcommand{\Nall}{5,961}
+\newcommand{\Gall}{398}
+\newcommand{\Npre}{3,962}
+\newcommand{\Npost}{1,999}
+\newcommand{\cEmpb}{$-$1.5}
+\newcommand{\cEmpse}{1.76}
+\newcommand{\cEmpcin}{$-$4.5 to 1.4}
+\newcommand{\cEmpcif}{$-$5.0 to 1.9}
+\newcommand{\cEmplof}{$-$5.0}
+\newcommand{\cEmphif}{1.9}
+\newcommand{\cEmplon}{$-$4.5}
+\newcommand{\cEmphin}{1.4}
+\newcommand{\cEmpp}{0.38}
+\newcommand{\cEmprw}{0.71}
+\newcommand{\cEmpn}{5,902}
+\newcommand{\cEmpg}{340}
+\newcommand{\cEmpcro}{10}
+\newcommand{\cRhob}{$-$1.1}
+\newcommand{\cRhose}{2.09}
+\newcommand{\cRhocin}{$-$4.6 to 2.3}
+\newcommand{\cRhocif}{$-$5.2 to 3.0}
+\newcommand{\cRholof}{$-$5.2}
+\newcommand{\cRhohif}{3.0}
+\newcommand{\cRholon}{$-$4.6}
+\newcommand{\cRhohin}{2.3}
+\newcommand{\cRhop}{0.59}
+\newcommand{\cRhorw}{0.73}
+\newcommand{\cRhon}{4,623}
+\newcommand{\cRhog}{318}
+\newcommand{\cRhocro}{13}
+\newcommand{\cLsb}{+1.5}
+\newcommand{\cLsse}{2.36}
+\newcommand{\cLscin}{$-$2.4 to 5.4}
+\newcommand{\cLscif}{$-$3.2 to 6.1}
+\newcommand{\cLslof}{$-$3.2}
+\newcommand{\cLshif}{6.1}
+\newcommand{\cLslon}{$-$2.4}
+\newcommand{\cLshin}{5.4}
+\newcommand{\cLsp}{0.53}
+\newcommand{\cLsrw}{0.73}
+\newcommand{\cLsn}{2,933}
+\newcommand{\cLsg}{280}
+\newcommand{\cLscro}{11}
+\newcommand{\frozenDiff}{6\times 10^{-14}}
+\newcommand{\ptEmpF}{0.28}
+\newcommand{\ptEmpp}{0.89}
+\newcommand{\ptEmpdf}{(4, 339)}
+\newcommand{\ptRhoF}{0.62}
+\newcommand{\ptRhop}{0.65}
+\newcommand{\ptRhodf}{(4, 317)}
+\newcommand{\ptLsF}{0.88}
+\newcommand{\ptLsp}{0.48}
+\newcommand{\ptLsdf}{(4, 279)}
+\newcommand{\esEmpA}{$-$3.7}
+\newcommand{\esEmpAci}{$-$7.5 to 0.1}
+\newcommand{\esEmpAp}{0.11}
+\newcommand{\esEmpB}{+7.9}
+\newcommand{\esEmpBci}{2.8 to 12.9}
+\newcommand{\esEmpBp}{0.01}
+\newcommand{\esEmpC}{$-$6.2}
+\newcommand{\esEmpCci}{$-$11.5 to $-$0.9}
+\newcommand{\esEmpCp}{0.06}
+\newcommand{\esRhoA}{$-$4.5}
+\newcommand{\esRhoAci}{$-$9.7 to 0.8}
+\newcommand{\esRhoAp}{0.16}
+\newcommand{\esRhoB}{+3.5}
+\newcommand{\esRhoBci}{$-$2.8 to 9.8}
+\newcommand{\esRhoBp}{0.36}
+\newcommand{\esRhoC}{$-$2.8}
+\newcommand{\esRhoCci}{$-$8.7 to 3.0}
+\newcommand{\esRhoCp}{0.42}
+\newcommand{\esLsA}{+6.4}
+\newcommand{\esLsAci}{$-$2.2 to 15.1}
+\newcommand{\esLsAp}{0.22}
+\newcommand{\esLsB}{+0.8}
+\newcommand{\esLsBci}{$-$5.7 to 7.3}
+\newcommand{\esLsBp}{0.85}
+\newcommand{\hdEmp}{$-$17.2 to 16.1}
+\newcommand{\hdRho}{$-$27.5 to 23.8}
+\newcommand{\hdLs}{$-$18.1 to 27.9}
+\newcommand{\pdEmp}{$-$1.0}
+\newcommand{\pdEmpci}{$-$4.6 to 2.6}
+\newcommand{\pdRho}{$-$0.4}
+\newcommand{\pdRhoci}{$-$4.9 to 4.1}
+\newcommand{\pdLs}{+4.4}
+\newcommand{\pdLsci}{$-$1.6 to 10.4}
+\newcommand{\kEmp}{+0.1}
+\newcommand{\kEmpcin}{$-$2.83 to 3.00}
+\newcommand{\kEmpq}{0.96}
+\newcommand{\klEmp}{$-$0.6}
+\newcommand{\klEmpcin}{$-$3.8 to 2.7}
+\newcommand{\klEmpcif}{$-$4.5 to 3.3}
+\newcommand{\kRho}{+1.8}
+\newcommand{\kRhocin}{$-$1.2 to 4.8}
+\newcommand{\kRhoq}{0.49}
+\newcommand{\klRho}{+1.4}
+\newcommand{\klRhocin}{$-$2.0 to 4.8}
+\newcommand{\klRhocif}{$-$2.6 to 5.4}
+\newcommand{\kLs}{$-$6.9}
+\newcommand{\kLscin}{$-$15.9 to 2.1}
+\newcommand{\kLsq}{0.49}
+\newcommand{\klLs}{$-$7.2}
+\newcommand{\klLscin}{$-$16.0 to 1.7}
+\newcommand{\klLscif}{$-$17.7 to 3.4}
+\newcommand{\mrEmp}{$-$2.9 to $-$0.4}
+\newcommand{\mrRho}{$-$2.0 to +0.6}
+\newcommand{\mrLs}{$-$2.4 to +2.4}
+\newcommand{\mqmin}{0.45}
+\newcommand{\sLr}{$-$0.5}
+\newcommand{\sLrcif}{$-$6.3 to 5.3}
+\newcommand{\sFt}{$-$2.6}
+\newcommand{\sFtcif}{$-$6.9 to 1.7}
+\newcommand{\sSo}{+1.5}
+\newcommand{\sSocif}{$-$1.8 to 4.9}
+\newcommand{\sWk}{+0.5}
+\newcommand{\sWkcif}{$-$0.6 to 1.7}
+\newcommand{\rifA}{+0.2}
+\newcommand{\rifB}{+0.1}
+\newcommand{\rifC}{+0.5}
+\newcommand{\leMEmp}{+0.8}
+\newcommand{\leMEmpcif}{$-$8.4 to 10.0}
+\newcommand{\drMEmp}{+9.6}
+\newcommand{\drMEmpcif}{1.3 to 18.0}
+\newcommand{\drMEmpp}{0.02}
+\newcommand{\leMRho}{+0.9}
+\newcommand{\leMRhocif}{$-$9.7 to 11.6}
+\newcommand{\drMRho}{+5.0}
+\newcommand{\drMRhocif}{$-$5.9 to 15.9}
+\newcommand{\drMRhop}{0.37}
+\newcommand{\leMLs}{$-$4.0}
+\newcommand{\leMLscif}{$-$18.4 to 10.5}
+\newcommand{\drMLs}{$-$7.4}
+\newcommand{\drMLscif}{$-$21.9 to 7.1}
+\newcommand{\drMLsp}{0.31}
+\newcommand{\leTEmp}{$-$4.8}
+\newcommand{\leTEmpcif}{$-$12.4 to 2.8}
+\newcommand{\drTEmp}{+7.1}
+\newcommand{\drTEmpcif}{$-$1.8 to 16.0}
+\newcommand{\drTEmpp}{0.12}
+\newcommand{\leTRho}{$-$0.5}
+\newcommand{\leTRhocif}{$-$10.5 to 9.5}
+\newcommand{\drTRho}{+0.3}
+\newcommand{\drTRhocif}{$-$11.8 to 12.4}
+\newcommand{\drTRhop}{0.96}
+\newcommand{\leTLs}{+5.7}
+\newcommand{\leTLscif}{$-$6.7 to 18.0}
+\newcommand{\drTLs}{$-$11.4}
+\newcommand{\drTLscif}{$-$26.6 to 3.8}
+\newcommand{\drTLsp}{0.14}
+\newcommand{\balAge}{$-$2.14}
+\newcommand{\balAgecin}{$-$3.82 to $-$0.46}
+\newcommand{\balAgep}{0.04}
+\newcommand{\hetqmin}{0.51}
+\newcommand{\hetdpmin}{0.28}
+\newcommand{\hetdqmin}{0.93}
+\newcommand{\hetYoungRho}{$-$6.6}
+\newcommand{\hetYoungRhocif}{$-$14.8 to 1.6}
+\newcommand{\orEmp}{$-$4.4}
+\newcommand{\orEmpar}{$-$9.7 to 0.8}
+\newcommand{\orRho}{$-$0.9}
+\newcommand{\orRhoar}{$-$6.6 to 5.0}
+\newcommand{\orLs}{$-$1.0}
+\newcommand{\orLsar}{$-$8.3 to 6.1}
+\newcommand{\orRel}{0.36}
+\newcommand{\leeLr}{[$-$27, 22]}
+\newcommand{\leeLrci}{[$-$37, 34]}
+\newcommand{\leeWk}{[$-$1.3, 2.5]}
+\newcommand{\leeWkci}{[$-$3.2, 4.4]}
+\newcommand{\manSupp}{[$-$10.4, 6.4]}
+\newcommand{\manChange}{[$-$12.6, 12.4]}
+\newcommand{\manCi}{[$-$13.1, 13.0]}
+\newcommand{\durHR}{1.00}
+\newcommand{\durHRci}{0.94--1.07}
+\newcommand{\durUHR}{0.97}
+\newcommand{\durUHRci}{0.91--1.04}
+\newcommand{\fgS}{1.20}
+\newcommand{\fgSci}{1.05--1.38}
+\newcommand{\fgSp}{0.008}
+\newcommand{\fgD}{0.88}
+\newcommand{\fgDci}{0.80--0.97}
+\newcommand{\fgDp}{0.01}
+\newcommand{\aNineCut}{1.45}
+\newcommand{\frozenEleven}{$-$1.1}
+\newcommand{\devLo}{$-$1.0}
+\newcommand{\devLoci}{$-$4.3 to 2.3}
+\newcommand{\devHi}{$-$1.8}
+\newcommand{\devHici}{$-$5.2 to 1.6}
+\newcommand{\terEmp}{$-$4.8}
+\newcommand{\terEmpci}{$-$12.4 to 2.8}
+\newcommand{\terLs}{+5.7}
+\newcommand{\terLsci}{$-$6.7 to 18.0}
+\newcommand{\mdeEmp}{5.0}
+\newcommand{\mdeSEmp}{5.7}
+\newcommand{\mdeDEmp}{1.65}
+\newcommand{\pwEmp}{40}
+\newcommand{\pwSEmp}{24}
+\newcommand{\pwTwoEmp}{92}
+\newcommand{\pncEmp}{4.2}
+\newcommand{\widEmp}{1.94}
+\newcommand{\tmEmp}{1.6}
+\newcommand{\plZEmp}{4.0}
+\newcommand{\plDEmp}{42}
+\newcommand{\plTwoEmp}{97}
+\newcommand{\plNcEmp}{19.8}
+\newcommand{\plSeEmp}{1.58}
+\newcommand{\plExEmp}{1.37}
+\newcommand{\mdeRho}{5.9}
+\newcommand{\mdeSRho}{6.8}
+\newcommand{\mdeDRho}{1.96}
+\newcommand{\pwRho}{30}
+\newcommand{\pwSRho}{17}
+\newcommand{\pwTwoRho}{82}
+\newcommand{\pncRho}{0.0}
+\newcommand{\widRho}{2.30}
+\newcommand{\tmRho}{1.8}
+\newcommand{\plZRho}{3.2}
+\newcommand{\plDRho}{39}
+\newcommand{\plTwoRho}{93}
+\newcommand{\plNcRho}{3.2}
+\newcommand{\plSeRho}{1.80}
+\newcommand{\plExRho}{1.48}
+\newcommand{\mdeLs}{6.6}
+\newcommand{\mdeSLs}{7.7}
+\newcommand{\mdeDLs}{2.21}
+\newcommand{\pwLs}{25}
+\newcommand{\pwSLs}{13}
+\newcommand{\pwTwoLs}{72}
+\newcommand{\pncLs}{0.0}
+\newcommand{\widLs}{2.59}
+\newcommand{\tmLs}{2.0}
+\newcommand{\plZLs}{4.2}
+\newcommand{\plDLs}{20}
+\newcommand{\plTwoLs}{63}
+\newcommand{\plNcLs}{0.0}
+\newcommand{\plSeLs}{2.74}
+\newcommand{\plExLs}{2.17}
+\newcommand{\eqSe}{1.0}
+\newcommand{\kmdeEmp}{4.4}
+\newcommand{\kmdeRho}{4.6}
+\newcommand{\kmdeLs}{13.6}
+\newcommand{\cbNmiss}{1,273}
+\newcommand{\cbNmissEmp}{875}
+\newcommand{\cbNmissNon}{398}
+\newcommand{\cbLo}{$-$14.7}
+\newcommand{\cbLoci}{$-$18.5 to $-$10.9}
+\newcommand{\cbLon}{5,902}
+\newcommand{\cbHi}{+11.9}
+\newcommand{\cbHici}{8.0 to 15.9}
+\newcommand{\cbHin}{5,902}
+\newcommand{\cbLf}{$-$1.4}
+\newcommand{\cbLfci}{$-$5.1 to 2.3}
+\newcommand{\cbLfn}{5,018}
+\newcommand{\cbUlo}{$-$1.0}
+\newcommand{\cbUloci}{$-$4.3 to 2.3}
+\newcommand{\cbUlon}{5,902}
+\newcommand{\cbUhi}{$-$1.8}
+\newcommand{\cbUhici}{$-$5.2 to 1.6}
+\newcommand{\cbUhin}{5,902}
+\newcommand{\cbRegion}{$-$18.5 to 15.9}
+\newcommand{\ciAnyA}{$-$2.7}
+\newcommand{\ciAnyAci}{$-$9.4 to 3.9}
+\newcommand{\ciAnyAp}{0.42}
+\newcommand{\ciSameA}{$-$1.4}
+\newcommand{\ciSameAci}{$-$5.9 to 3.1}
+\newcommand{\ciSameAp}{0.54}
+\newcommand{\ciDiffA}{$-$0.5}
+\newcommand{\ciDiffAci}{$-$7.5 to 6.4}
+\newcommand{\ciDiffAp}{0.88}
+\newcommand{\ciAnyB}{$-$1.5}
+\newcommand{\ciAnyBci}{$-$6.1 to 3.2}
+\newcommand{\ciAnyBp}{0.53}
+\newcommand{\ciSameB}{+0.1}
+\newcommand{\ciSameBci}{$-$4.9 to 5.2}
+\newcommand{\ciSameBp}{0.96}
+\newcommand{\ciDiffB}{$-$0.9}
+\newcommand{\ciDiffBci}{$-$7.0 to 5.2}
+\newcommand{\ciDiffBp}{0.78}
+\newcommand{\ciAnyC}{$-$1.2}
+\newcommand{\ciAnyCci}{$-$5.8 to 3.5}
+\newcommand{\ciAnyCp}{0.62}
+\newcommand{\ciSameC}{+0.1}
+\newcommand{\ciSameCci}{$-$5.1 to 5.3}
+\newcommand{\ciSameCp}{0.97}
+\newcommand{\ciDiffC}{$-$0.7}
+\newcommand{\ciDiffCci}{$-$6.8 to 5.4}
+\newcommand{\ciDiffCp}{0.81}
+\newcommand{\cioAnyA}{$-$1.7}
+\newcommand{\cioAnyAci}{$-$9.5 to 6.1}
+\newcommand{\cioAnyAp}{0.67}
+\newcommand{\cioSameA}{$-$0.2}
+\newcommand{\cioSameAci}{$-$5.2 to 4.9}
+\newcommand{\cioSameAp}{0.95}
+\newcommand{\cioDiffA}{$-$1.5}
+\newcommand{\cioDiffAci}{$-$9.5 to 6.5}
+\newcommand{\cioDiffAp}{0.71}
+\newcommand{\cioAnyB}{$-$0.6}
+\newcommand{\cioAnyBci}{$-$8.0 to 6.7}
+\newcommand{\cioAnyBp}{0.86}
+\newcommand{\cioSameB}{+1.3}
+\newcommand{\cioSameBci}{$-$4.8 to 7.4}
+\newcommand{\cioSameBp}{0.68}
+\newcommand{\cioDiffB}{$-$1.9}
+\newcommand{\cioDiffBci}{$-$10.1 to 6.2}
+\newcommand{\cioDiffBp}{0.64}
+\newcommand{\cioAnyC}{+1.1}
+\newcommand{\cioAnyCci}{$-$5.5 to 7.7}
+\newcommand{\cioAnyCp}{0.74}
+\newcommand{\cioSameC}{+1.5}
+\newcommand{\cioSameCci}{$-$4.8 to 7.8}
+\newcommand{\cioSameCp}{0.64}
+\newcommand{\cioDiffC}{$-$0.4}
+\newcommand{\cioDiffCci}{$-$7.9 to 7.2}
+\newcommand{\cioDiffCp}{0.92}
+\newcommand{\ciN}{3,011}
+\newcommand{\ciNo}{2,118}
+\newcommand{\fgoS}{1.21}
+\newcommand{\fgoSci}{1.05--1.40}
+\newcommand{\fgoD}{0.89}
+\newcommand{\fgoDci}{0.80--0.98}
+\newcommand{\soOne}{+2.1}
+\newcommand{\soOneci}{$-$1.1 to 5.2}
+\newcommand{\oneN}{4,578}
+\newcommand{\oneNre}{3,128}
+\newcommand{\ftMissHours}{3,143}
+\newcommand{\xtWaves}{2018 & 2020 & 2022 & 2024 & 2026}
+\newcommand{\jsTwoPlus}{921}
+\newcommand{\jsOne}{3,128}
+\newcommand{\fpTwoEmp}{55}
+\newcommand{\fpOneEmp}{49}
+\newcommand{\fpNowEmp}{39}
+\newcommand{\fpSeEmp}{1.42}
+\newcommand{\fpEqEmp}{35}
+\newcommand{\fpSeNeedEmp}{1.02}
+\newcommand{\fpTwoRho}{42}
+\newcommand{\fpOneRho}{38}
+\newcommand{\fpNowRho}{30}
+\newcommand{\fpSeRho}{1.69}
+\newcommand{\fpEqRho}{10}
+\newcommand{\fpSeNeedRho}{1.02}
+\newcommand{\fpTwoLs}{39}
+\newcommand{\fpOneLs}{33}
+\newcommand{\fpNowLs}{24}
+\newcommand{\fpSeLs}{1.78}
+\newcommand{\fpEqLs}{3}
+\newcommand{\fpSeNeedLs}{1.02}
+\newcommand{\fpTwoAny}{59}
+\newcommand{\fpTwoAll}{15}
+\newcommand{\fpNowAny}{41}
+\newcommand{\fpNowAll}{6}
+\newcommand{\fpTwoAllTwo}{87}
+\newcommand{\fpTwoEqAll}{0.1}
+\newcommand{\fpCorr}{$-$0.32 to 0.43}
+\newcommand{\mcCovSe}{0.7--1.0}
+\newcommand{\permRhoBias}{$-$0.160}
+\newcommand{\permRhoMcse}{0.079}
+\newcommand{\maxAbsBias}{0.160}
+\newcommand{\overCells}{97.4\% ($\pm$0.7); 97.0\% ($\pm$0.8); 97.6\% ($\pm$0.7)}
+\newcommand{\tiLEmp}{$-$1.6}
+\newcommand{\tiLEmpci}{$-$5.3 to 2.0}
+\newcommand{\txLEmp}{$-$0.24}
+\newcommand{\txLEmpci}{$-$2.17 to 1.69}
+\newcommand{\tiLRho}{$-$1.3}
+\newcommand{\tiLRhoci}{$-$5.5 to 2.8}
+\newcommand{\txLRho}{$-$0.65}
+\newcommand{\txLRhoci}{$-$3.04 to 1.75}
+\newcommand{\tiLLs}{+0.5}
+\newcommand{\tiLLsci}{$-$4.2 to 5.2}
+\newcommand{\txLLs}{$-$1.89}
+\newcommand{\txLLsci}{$-$4.79 to 1.00}
+\newcommand{\tiSEmp}{$-$1.4}
+\newcommand{\tiSEmpci}{$-$4.8 to 1.9}
+\newcommand{\txSEmp}{$-$0.45}
+\newcommand{\txSEmpci}{$-$2.57 to 1.67}
+\newcommand{\tiSRho}{$-$1.1}
+\newcommand{\tiSRhoci}{$-$5.2 to 3.0}
+\newcommand{\txSRho}{$-$0.02}
+\newcommand{\txSRhoci}{$-$2.73 to 2.70}
+\newcommand{\tiSLs}{+1.9}
+\newcommand{\tiSLsci}{$-$3.2 to 7.1}
+\newcommand{\txSLs}{$-$1.02}
+\newcommand{\txSLsci}{$-$3.57 to 1.53}
+\newcommand{\tiPre}{4.3}
+\newcommand{\tiPost}{4.0}
+\newcommand{\trimOne}{+0.9}
+\newcommand{\trimOneci}{$-$10.1 to 11.8}
+\newcommand{\trimTwoHalf}{$-$0.7}
+\newcommand{\trimTwoHalfci}{$-$12.0 to 10.7}
+\newcommand{\trimFive}{$-$2.3}
+\newcommand{\trimFiveci}{$-$15.2 to 10.7}
+\newcommand{\essContPost}{105}
+\newcommand{\nContPost}{647}
+\newcommand{\manRatioLo}{0.00003}
+\newcommand{\manRatioHi}{590}
+\newcommand{\xcCovid}{2,148}
+\newcommand{\xcOther}{45}
+\newcommand{\webbLsq}{0.1029}
+\newcommand{\essShareRange}{15--20\%}
+\newcommand{\essSurvRange}{66--74\%}
+\newcommand{\vTwoCommit}{2ee8c65}
+\newcommand{\ftNo}{$-$0.5}
+\newcommand{\ftNoci}{$-$3.0 to 2.0}
+\newcommand{\ftYes}{$-$2.2}
+\newcommand{\ftYesci}{$-$6.0 to 1.7}
+\newcommand{\ftLo}{$-$47.4}
+\newcommand{\ftLoci}{$-$54.5 to $-$40.3}
+\newcommand{\ftHi}{+44.8}
+\newcommand{\ftHici}{38.3 to 51.2}
+\newcommand{\ftRegion}{$-$54.5 to 51.2}
+\newcommand{\vTwoOneCommit}{628bd01}
+\newcommand{\rwcEmp}{0.71}
+\newcommand{\holmEmp}{1.00}
+\newcommand{\rwoEmp}{0.67}
+\newcommand{\rwcRho}{0.73}
+\newcommand{\holmRho}{1.00}
+\newcommand{\rwoRho}{0.70}
+\newcommand{\rwcLs}{0.73}
+\newcommand{\holmLs}{1.00}
+\newcommand{\rwoLs}{0.70}
+\newcommand{\rwcMin}{0.71}
+\newcommand{\rwcMax}{0.73}
+\newcommand{\rwUnion}{340}
+\newcommand{\simRwc}{5.2}
+\newcommand{\simRwcse}{1.0}
+\newcommand{\simRwo}{4.4}
+\newcommand{\simRwose}{0.9}
+\newcommand{\simHolm}{9.4}
+\newcommand{\simHolmse}{1.3}
+\newcommand{\simRaw}{18.0}
+\newcommand{\simRawse}{1.7}
+\newcommand{\simR}{500}
+\newcommand{\simB}{199}
+\newcommand{\duN}{3,011}
+\newcommand{\duEvents}{2,317}
+\newcommand{\duNever}{458}
+\newcommand{\duCensoredFiftytwo}{213}
+\newcommand{\duWeekzeroEvents}{352}
+\newcommand{\duDroppedWeeksNonresponse}{170}
+\newcommand{\duHR}{1.01}
+\newcommand{\duHRci}{0.92--1.12}
+\newcommand{\duLate}{1.22}
+\newcommand{\duLateci}{0.82--1.84}
+\newcommand{\duLatep}{0.33}
+\newcommand{\fgtS}{1.16}
+\newcommand{\fgtSci}{0.95--1.42}
+\newcommand{\fgtSp}{0.15}
+\newcommand{\fgtSph}{0.005}
+\newcommand{\fgtSev}{687}
+\newcommand{\fgtD}{0.93}
+\newcommand{\fgtDci}{0.81--1.06}
+\newcommand{\fgtDp}{0.25}
+\newcommand{\fgtDph}{0.20}
+\newcommand{\fgtDev}{1,575}
+\newcommand{\citSameB}{+0.1}
+\newcommand{\citSameBci}{$-$4.9 to 5.2}
+\newcommand{\citDiffB}{$-$0.9}
+\newcommand{\citDiffBci}{$-$7.0 to 5.2}
+\newcommand{\citAnyB}{$-$1.5}
+\newcommand{\citAnyBci}{$-$6.1 to 3.2}
+\newcommand{\citSameD}{+0.2}
+\newcommand{\citSameDci}{$-$5.1 to 5.4}
+\newcommand{\citDiffD}{$-$0.9}
+\newcommand{\citDiffDci}{$-$7.0 to 5.3}
+\newcommand{\citAnyD}{$-$1.3}
+\newcommand{\citAnyDci}{$-$5.8 to 3.3}
+\newcommand{\jkRho}{$-$17.8 to 15.2}
+\newcommand{\jkRhose}{1.9 and 2.0}
+\newcommand{\jkFt}{$-$53.6 to 50.4}
+\newcommand{\jkFtse}{3.7 and 3.4}
+\newcommand{\redEmp}{$-$1.7}
+\newcommand{\redEmpci}{$-$5.0 to 1.7}
+\newcommand{\stdEmp}{$-$1.1}
+\newcommand{\stdEmpci}{$-$5.3 to 3.2}
+\newcommand{\varEmp}{42}
+\newcommand{\toptenEmp}{35}
+\newcommand{\looEmp}{$-$2.3 to $-$1.0}
+\newcommand{\twEmp}{1.56}
+\newcommand{\twoccEmp}{1.59}
+\newcommand{\redRho}{$-$1.1}
+\newcommand{\redRhoci}{$-$5.1 to 2.9}
+\newcommand{\stdRho}{$-$1.1}
+\newcommand{\stdRhoci}{$-$5.4 to 3.1}
+\newcommand{\varRho}{41}
+\newcommand{\toptenRho}{36}
+\newcommand{\looRho}{$-$1.7 to $-$0.1}
+\newcommand{\twRho}{1.64}
+\newcommand{\twoccRho}{1.83}
+\newcommand{\redLs}{+1.7}
+\newcommand{\redLsci}{$-$2.7 to 6.2}
+\newcommand{\stdLs}{+2.3}
+\newcommand{\stdLsci}{$-$3.1 to 7.6}
+\newcommand{\varLs}{46}
+\newcommand{\toptenLs}{39}
+\newcommand{\looLs}{+1.0 to +2.3}
+\newcommand{\twLs}{3.15}
+\newcommand{\twoccLs}{2.09}
+\newcommand{\hdgEmp}{$-$41.5 to 41.5}
+\newcommand{\hdgRho}{$-$51.7 to 51.7}
+\newcommand{\hdgLs}{$-$74.0 to 74.0}
+\newcommand{\hetcPmin}{0.14}
+\newcommand{\tcRange}{2.6--18.7\%}
+\newcommand{\vThreeCommit}{93cf08a}
+\newcommand{\tcbRun}{$-$1.1}
+\newcommand{\tcbRunci}{$-$5.2 to 3.0}
+\newcommand{\tcbNo}{$-$1.5}
+\newcommand{\tcbNoci}{$-$5.5 to 2.5}
+\newcommand{\tcbYes}{$-$2.0}
+\newcommand{\tcbYesci}{$-$5.9 to 1.9}
+\newcommand{\tcbLo}{$-$7.1}
+\newcommand{\tcbLoci}{$-$11.6 to $-$2.6}
+\newcommand{\tcbHi}{+3.6}
+\newcommand{\tcbHici}{$-$0.6 to 7.8}
+\newcommand{\tcbN}{311}
+\newcommand{\tcTopPre}{12}
+\newcommand{\tcTopPost}{19}

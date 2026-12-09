@@ -1,0 +1,59 @@
+{
+  "figure": "p3_power",
+  "path": "vector",
+  "reasons": [],
+  "marks_per_layer": {
+    "layer1": 3,
+    "layer2": 3,
+    "layer3": 3,
+    "layer4": 3,
+    "layer5": 363,
+    "layer6": 363,
+    "layer7": 9,
+    "layer8": 9,
+    "layer9": 2,
+    "layer10": 15,
+    "layer11": 15,
+    "layer12": 1,
+    "layer13": 1
+  },
+  "rasterised_layers": [],
+  "raster_dpi": null,
+  "vector_pdf_bytes": 37624,
+  "vector_render_s": 0.104,
+  "final_pdf_bytes": 37624,
+  "final_render_s": 0.104,
+  "thresholds": {
+    "max_marks": 30000,
+    "max_pdf_bytes": 1000000,
+    "max_render_s": 0.5
+  },
+  "width_in": 6.5,
+  "height_in": 4.15,
+  "png_px": 1600,
+  "min_text_pt": 8,
+  "font": "Source Sans 3",
+  "files": {
+    "pdf": "p3_power.pdf",
+    "png_light": "p3_power-light.png",
+    "png_dark": "p3_power-dark.png"
+  },
+  "versions": {
+    "R": "4.6.1",
+    "ggplot2": "4.0.3",
+    "ggdist": "3.3.3",
+    "ggrastr": "1.0.2"
+  },
+  "png_quantized": {
+    "p3_power-dark.png": {
+      "colors": 256,
+      "bytes_before": 212793,
+      "bytes_after": 87238
+    },
+    "p3_power-light.png": {
+      "colors": 256,
+      "bytes_before": 205780,
+      "bytes_after": 87758
+    }
+  }
+}

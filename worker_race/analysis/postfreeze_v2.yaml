@@ -1,0 +1,1915 @@
+label: post-freeze (author approval 2026-11-16; docs/decisions.md); not preregistered; no verdicts
+C1_missing_wage_bounds:
+  n_missing: 1273
+  n_missing_employed: 875
+  n_missing_not_employed: 398
+  n_missing_employed_weight_positive: 418
+  n_missing_employed_weight_negative: 457
+  n_missing_employed_weight_zero: 0
+  lower:
+    beta: -0.14699511095907308
+    se: 0.01908788269578651
+    ci90:
+    - -0.17847791842790722
+    - -0.11551230349023894
+    ci95:
+    - -0.1845407177877957
+    - -0.10944950413035046
+    p: 1.49757097743421e-13
+    n: 5902
+    clusters: 340
+    sum_a_y: -0.14699511095858733
+  upper:
+    beta: 0.11944231529392631
+    se: 0.019876579789570692
+    ci90:
+    - 0.08665866167308195
+    - 0.15222596891477067
+    ci95:
+    - 0.08034535196002598
+    - 0.15853927862782663
+    p: 4.8130302473765234e-09
+    n: 5902
+    clusters: 340
+    sum_a_y: 0.1194423152939681
+  conservative_95_region:
+  - -0.1845407177877957
+  - 0.15853927862782663
+  uniform_all_low:
+    beta: -0.00984800964082109
+    se: 0.01681822114900934
+    ci90:
+    - -0.03758732608786814
+    - 0.017891306806225957
+    ci95:
+    - -0.04292922293634285
+    - 0.023233203654700676
+    p: 0.5585635462137789
+    n: 5902
+    clusters: 340
+  uniform_all_high:
+    beta: -0.01770478602432582
+    se: 0.01722149016347545
+    ci90:
+    - -0.046109238617844765
+    - 0.010699666569193127
+    ci95:
+    - -0.05157922401137889
+    - 0.016169651962727252
+    p: 0.30465290967568015
+    n: 5902
+    clusters: 340
+  logical_fill:
+    beta: -0.013682308042288096
+    se: 0.018885894299764686
+    ci90:
+    - -0.044837316289307254
+    - 0.01747270020473106
+    ci95:
+    - -0.05083895259968283
+    - 0.023474336515106643
+    p: 0.46930681377251054
+    n: 5018
+    clusters: 320
+C2_cumulative_incidence:
+  sample: primary, losses >= 2 years before survey
+  n: 3011
+  estimates:
+    ci_any_13:
+      beta: -0.027463136195755137
+      se: 0.0336816709265207
+      ci90:
+      - -0.083049124558605
+      - 0.02812285216709472
+      ci95:
+      - -0.09376561072198679
+      - 0.03883933833047652
+      p: 0.4155541553018389
+      n: 2933
+      clusters: 280
+    ci_same_13:
+      beta: -0.013979435213969238
+      se: 0.022685766323224416
+      ci90:
+      - -0.05141851433792603
+      - 0.02345964390998756
+      ci95:
+      - -0.05863643714938378
+      - 0.03067756672144531
+      p: 0.5382514053894594
+      n: 2933
+      clusters: 280
+    ci_different_13:
+      beta: -0.005459474541127665
+      se: 0.035498594138332125
+      ci90:
+      - -0.06404399206627091
+      - 0.05312504298401559
+      ci95:
+      - -0.07533856809050854
+      - 0.06441961900825321
+      p: 0.8778832631775537
+      n: 2933
+      clusters: 280
+    ci_any_26:
+      beta: -0.01472441925947734
+      se: 0.023562431869521124
+      ci90:
+      - -0.0536102888636591
+      - 0.024161450344704426
+      ci95:
+      - -0.061107140063714246
+      - 0.03165830154475957
+      p: 0.5325403094119813
+      n: 2933
+      clusters: 280
+    ci_same_26:
+      beta: 0.0011908894453827598
+      se: 0.025604537701949526
+      ci90:
+      - -0.04106513573346481
+      - 0.04344691462423033
+      ci95:
+      - -0.04921172307473227
+      - 0.051593501965497786
+      p: 0.9629363405638978
+      n: 2933
+      clusters: 280
+    ci_different_26:
+      beta: -0.008724530885712902
+      se: 0.030964175940224534
+      ci90:
+      - -0.05982574635787395
+      - 0.04237668458644815
+      ci95:
+      - -0.06967760803504085
+      - 0.05222854626361505
+      p: 0.7783348191280453
+      n: 2933
+      clusters: 280
+    ci_any_39:
+      beta: -0.011867895386005085
+      se: 0.023629544333301635
+      ci90:
+      - -0.05086452293443623
+      - 0.02712873216242606
+      ci95:
+      - -0.058382727285024305
+      - 0.034646936513014134
+      p: 0.6158891209807482
+      n: 2933
+      clusters: 280
+    ci_same_39:
+      beta: 0.0010824739967847871
+      se: 0.02650669499568272
+      ci90:
+      - -0.04266241154591807
+      - 0.044827359539487646
+      ci95:
+      - -0.05109603797668251
+      - 0.053260985970252084
+      p: 0.9674544460064712
+      n: 2933
+      clusters: 280
+    ci_different_39:
+      beta: -0.007243536464033999
+      se: 0.030918599660217816
+      ci90:
+      - -0.05826953587652859
+      - 0.04378246294846059
+      ci95:
+      - -0.06810689656367228
+      - 0.053619823635604275
+      p: 0.8149412726601324
+      n: 2933
+      clusters: 280
+  levels:
+  - post: 0
+    tercile: 1
+    n: 815
+    ci_any_13: 0.6012841460192868
+    ci_same_13: 0.19871262221561423
+    ci_different_13: 0.37811022581511083
+    ci_any_26: 0.6885558561649362
+    ci_same_26: 0.23268644297756166
+    ci_different_26: 0.4260244143092646
+    ci_any_39: 0.7212315285783731
+    ci_same_39: 0.23902229150980223
+    ci_different_39: 0.450765050464585
+  - post: 0
+    tercile: 2
+    n: 670
+    ci_any_13: 0.5852503962530781
+    ci_same_13: 0.18464080275286043
+    ci_different_13: 0.3865546173654527
+    ci_any_26: 0.7192894932670132
+    ci_same_26: 0.22456518154155447
+    ci_different_26: 0.47624275223472223
+    ci_any_39: 0.7511391962839955
+    ci_same_39: 0.231346030052516
+    ci_different_39: 0.501311606740743
+  - post: 0
+    tercile: 3
+    n: 935
+    ci_any_13: 0.5882093901572846
+    ci_same_13: 0.14990269964727385
+    ci_different_13: 0.4314899594576002
+    ci_any_26: 0.7073491550122404
+    ci_same_26: 0.18232382157487786
+    ci_different_26: 0.518208602384952
+    ci_any_39: 0.7494099283264176
+    ci_same_39: 0.18861471009384
+    ci_different_39: 0.5535432547732647
+  - post: 1
+    tercile: 1
+    n: 226
+    ci_any_13: 0.6127367867465185
+    ci_same_13: 0.17472174653806896
+    ci_different_13: 0.4112854238952164
+    ci_any_26: 0.7152965328421969
+    ci_same_26: 0.19513626211428414
+    ci_different_26: 0.4885919530927155
+    ci_any_39: 0.7501692718450248
+    ci_same_39: 0.19513626211428414
+    ci_different_39: 0.5234646920955436
+  - post: 1
+    tercile: 2
+    n: 212
+    ci_any_13: 0.6811162338063276
+    ci_same_13: 0.26094484572830157
+    ci_different_13: 0.3911196228306391
+    ci_any_26: 0.7641004278543958
+    ci_same_26: 0.2962465137255658
+    ci_different_26: 0.43880214888144325
+    ci_any_39: 0.7909461242269763
+    ci_same_39: 0.3062968870298257
+    ci_different_39: 0.45559747194976385
+  - post: 1
+    tercile: 3
+    n: 323
+    ci_any_13: 0.5214286132367938
+    ci_same_13: 0.14593293668795443
+    ci_different_13: 0.3712002273876944
+    ci_any_26: 0.703728516952612
+    ci_same_26: 0.2225021087338142
+    ci_different_26: 0.47410451883842575
+    ci_any_39: 0.7689166645403537
+    ci_same_39: 0.23175034942616393
+    ci_different_39: 0.5257958545920124
+C3_composition:
+  flow:
+  - step: DWS person file
+    n: 19052
+  - step: displaced (DWSTAT = 1)
+    n: 9218
+  - step: aged 20-64
+    n: 8475
+  - step: lost a wage or salary job
+    n: 8307
+  - step: loss year 2015-2019 or 2023-2025
+    n: 6114
+  - step: lost occupation maps to OCC2010
+    n: 5962
+  - step: primary exposure score
+    n: 5961
+  excluded_at_loss_year_step:
+    loss_years_2020_2022: 2148
+    loss_year_unknown_or_out_of_range: 45
+  outcomes:
+    employed:
+      observed: 5961
+      n_after_singletons: 5902
+      clusters: 340
+    rho:
+      observed: 4688
+      n_after_singletons: 4623
+      clusters: 318
+    long_spell:
+      observed: 3011
+      n_after_singletons: 2933
+      clusters: 280
+    log_repl:
+      observed: 3367
+      n_after_singletons: 3288
+      clusters: 280
+    fulltime:
+      observed: 2818
+      n_after_singletons: 2714
+      clusters: 248
+    same_occ:
+      observed: 5961
+      n_after_singletons: 5902
+      clusters: 340
+    weeks_reemp:
+      observed: 4250
+      n_after_singletons: 4181
+      clusters: 307
+  missing:
+    rho_missing_lost_wage: 1273
+    rho_missing_lost_wage_employed: 875
+    long_spell_loss_under_2_years: 2780
+    long_spell_weeks_nonresponse: 170
+    log_repl_not_employed: 1716
+    log_repl_employed_missing_wage: 878
+    fulltime_employed_hours_missing: 3143
+    weeks_never_reemployed: 1450
+    weeks_nonresponse: 261
+  by_loss_year:
+  - post: 0
+    tercile: 1
+    loss_year: 2015
+    n: 172
+    weighted_share: 0.11868235831211227
+  - post: 0
+    tercile: 1
+    loss_year: 2016
+    n: 238
+    weighted_share: 0.15834466705711955
+  - post: 0
+    tercile: 1
+    loss_year: 2017
+    n: 428
+    weighted_share: 0.3020402160341227
+  - post: 0
+    tercile: 1
+    loss_year: 2018
+    n: 143
+    weighted_share: 0.10673378101524007
+  - post: 0
+    tercile: 1
+    loss_year: 2019
+    n: 394
+    weighted_share: 0.31419897758140536
+  - post: 0
+    tercile: 2
+    loss_year: 2015
+    n: 125
+    weighted_share: 0.1027986709154365
+  - post: 0
+    tercile: 2
+    loss_year: 2016
+    n: 152
+    weighted_share: 0.12796093744606174
+  - post: 0
+    tercile: 2
+    loss_year: 2017
+    n: 326
+    weighted_share: 0.2858208634093794
+  - post: 0
+    tercile: 2
+    loss_year: 2018
+    n: 160
+    weighted_share: 0.15687404633655544
+  - post: 0
+    tercile: 2
+    loss_year: 2019
+    n: 315
+    weighted_share: 0.32654548189256694
+  - post: 0
+    tercile: 3
+    loss_year: 2015
+    n: 189
+    weighted_share: 0.11346441957880402
+  - post: 0
+    tercile: 3
+    loss_year: 2016
+    n: 239
+    weighted_share: 0.1457719869995601
+  - post: 0
+    tercile: 3
+    loss_year: 2017
+    n: 470
+    weighted_share: 0.3103913165550465
+  - post: 0
+    tercile: 3
+    loss_year: 2018
+    n: 178
+    weighted_share: 0.12393035404001429
+  - post: 0
+    tercile: 3
+    loss_year: 2019
+    n: 433
+    weighted_share: 0.30644192282657506
+  - post: 1
+    tercile: 1
+    loss_year: 2023
+    n: 283
+    weighted_share: 0.43577729809336585
+  - post: 1
+    tercile: 1
+    loss_year: 2024
+    n: 135
+    weighted_share: 0.21550250664226095
+  - post: 1
+    tercile: 1
+    loss_year: 2025
+    n: 229
+    weighted_share: 0.34872019526437326
+  - post: 1
+    tercile: 2
+    loss_year: 2023
+    n: 244
+    weighted_share: 0.4440808962425511
+  - post: 1
+    tercile: 2
+    loss_year: 2024
+    n: 114
+    weighted_share: 0.23444607716449406
+  - post: 1
+    tercile: 2
+    loss_year: 2025
+    n: 149
+    weighted_share: 0.32147302659295485
+  - post: 1
+    tercile: 3
+    loss_year: 2023
+    n: 433
+    weighted_share: 0.5172380960521974
+  - post: 1
+    tercile: 3
+    loss_year: 2024
+    n: 172
+    weighted_share: 0.20972742862403337
+  - post: 1
+    tercile: 3
+    loss_year: 2025
+    n: 240
+    weighted_share: 0.27303447532376923
+  by_wave:
+  - post: 0
+    tercile: 1
+    YEAR: 2018
+    n: 708
+    weighted_share: 0.477615120672122
+  - post: 0
+    tercile: 1
+    YEAR: 2020
+    n: 535
+    weighted_share: 0.40748961033571773
+  - post: 0
+    tercile: 1
+    YEAR: 2022
+    n: 132
+    weighted_share: 0.11489526899216036
+  - post: 0
+    tercile: 2
+    YEAR: 2018
+    n: 480
+    weighted_share: 0.41201395254427386
+  - post: 0
+    tercile: 2
+    YEAR: 2020
+    n: 488
+    weighted_share: 0.4584510268977825
+  - post: 0
+    tercile: 2
+    YEAR: 2022
+    n: 110
+    weighted_share: 0.12953502055794372
+  - post: 0
+    tercile: 3
+    YEAR: 2018
+    n: 729
+    weighted_share: 0.44973973823897656
+  - post: 0
+    tercile: 3
+    YEAR: 2020
+    n: 620
+    weighted_share: 0.42410618351105356
+  - post: 0
+    tercile: 3
+    YEAR: 2022
+    n: 160
+    weighted_share: 0.12615407824996985
+  - post: 1
+    tercile: 1
+    YEAR: 2024
+    n: 192
+    weighted_share: 0.28396930913566953
+  - post: 1
+    tercile: 1
+    YEAR: 2026
+    n: 455
+    weighted_share: 0.7160306908643306
+  - post: 1
+    tercile: 2
+    YEAR: 2024
+    n: 146
+    weighted_share: 0.25821676346377453
+  - post: 1
+    tercile: 2
+    YEAR: 2026
+    n: 361
+    weighted_share: 0.7417832365362256
+  - post: 1
+    tercile: 3
+    YEAR: 2024
+    n: 282
+    weighted_share: 0.3202954217686427
+  - post: 1
+    tercile: 3
+    YEAR: 2026
+    n: 563
+    weighted_share: 0.6797045782313573
+  by_reason:
+  - post: 0
+    tercile: 1
+    DWREAS: 1
+    n: 461
+    weighted_share: 0.35330389891020714
+  - post: 0
+    tercile: 1
+    DWREAS: 2
+    n: 684
+    weighted_share: 0.5049504553256806
+  - post: 0
+    tercile: 1
+    DWREAS: 3
+    n: 230
+    weighted_share: 0.1417456457641123
+  - post: 0
+    tercile: 2
+    DWREAS: 1
+    n: 419
+    weighted_share: 0.39340949530335545
+  - post: 0
+    tercile: 2
+    DWREAS: 2
+    n: 347
+    weighted_share: 0.3452381364090375
+  - post: 0
+    tercile: 2
+    DWREAS: 3
+    n: 312
+    weighted_share: 0.2613523682876071
+  - post: 0
+    tercile: 3
+    DWREAS: 1
+    n: 430
+    weighted_share: 0.29521197237293734
+  - post: 0
+    tercile: 3
+    DWREAS: 2
+    n: 379
+    weighted_share: 0.2517348358241588
+  - post: 0
+    tercile: 3
+    DWREAS: 3
+    n: 700
+    weighted_share: 0.4530531918029038
+  - post: 1
+    tercile: 1
+    DWREAS: 1
+    n: 210
+    weighted_share: 0.33008669519752465
+  - post: 1
+    tercile: 1
+    DWREAS: 2
+    n: 327
+    weighted_share: 0.5052677944179684
+  - post: 1
+    tercile: 1
+    DWREAS: 3
+    n: 110
+    weighted_share: 0.16464551038450703
+  - post: 1
+    tercile: 2
+    DWREAS: 1
+    n: 168
+    weighted_share: 0.3360315937416215
+  - post: 1
+    tercile: 2
+    DWREAS: 2
+    n: 132
+    weighted_share: 0.26302142935144857
+  - post: 1
+    tercile: 2
+    DWREAS: 3
+    n: 207
+    weighted_share: 0.40094697690692993
+  - post: 1
+    tercile: 3
+    DWREAS: 1
+    n: 165
+    weighted_share: 0.183229286604958
+  - post: 1
+    tercile: 3
+    DWREAS: 2
+    n: 216
+    weighted_share: 0.26374230217310357
+  - post: 1
+    tercile: 3
+    DWREAS: 3
+    n: 464
+    weighted_share: 0.5530284112219384
+  loss_year_by_wave:
+    '2015':
+      '2018': 486
+      '2020': 0
+      '2022': 0
+      '2024': 0
+      '2026': 0
+    '2016':
+      '2018': 629
+      '2020': 0
+      '2022': 0
+      '2024': 0
+      '2026': 0
+    '2017':
+      '2018': 802
+      '2020': 422
+      '2022': 0
+      '2024': 0
+      '2026': 0
+    '2018':
+      '2018': 0
+      '2020': 481
+      '2022': 0
+      '2024': 0
+      '2026': 0
+    '2019':
+      '2018': 0
+      '2020': 740
+      '2022': 402
+      '2024': 0
+      '2026': 0
+    '2023':
+      '2018': 0
+      '2020': 0
+      '2022': 0
+      '2024': 620
+      '2026': 340
+    '2024':
+      '2018': 0
+      '2020': 0
+      '2022': 0
+      '2024': 0
+      '2026': 421
+    '2025':
+      '2018': 0
+      '2020': 0
+      '2022': 0
+      '2024': 0
+      '2026': 618
+  jobs_since_among_reemployed:
+    '-1.0': 215
+    '1.0': 3128
+    '2.0': 677
+    '3.0': 244
+C4_future_power:
+  correlation:
+  - - 1.0
+    - 0.42604724431777397
+    - -0.3191601696977245
+  - - 0.42604724431777397
+    - 1.0
+    - -0.2658713988870504
+  - - -0.3191601696977245
+    - -0.2658713988870504
+    - 1.0
+  outcomes:
+  - employed
+  - rho
+  - long_spell
+  nsim: 200000
+  seed: 20261116
+  scenarios:
+    now (waves through January 2026):
+      se:
+        employed: 0.017620752957192794
+        rho: 0.020888128156718706
+        long_spell: 0.023562431869412745
+      info_ratio:
+        employed: 1.0
+        rho: 1.0
+        long_spell: 1.0
+      detect_1delta:
+        marginal:
+          employed: 0.394845
+          rho: 0.29786
+          long_spell: 0.24391
+        marginal_rw:
+          employed: 0.275415
+          rho: 0.202245
+          long_spell: 0.164575
+        any_rw: 0.405355
+        all_rw: 0.06427
+        any_marginal: 0.59353
+        all_marginal: 0.07115
+      detect_2delta:
+        marginal:
+          employed: 0.92524
+          rho: 0.81613
+          long_spell: 0.71921
+        marginal_rw:
+          employed: 0.88425
+          rho: 0.771895
+          long_spell: 0.684435
+        any_rw: 0.94313
+        all_rw: 0.583075
+        any_marginal: 0.980695
+        all_marginal: 0.589865
+      equivalence_at_0:
+        marginal:
+          employed: 0.04262
+          rho: 0.0
+          long_spell: 0.0
+        all_three: 0.0
+        se_needed:
+          employed: 0.010235720208715895
+          rho: 0.010234624680169
+          long_spell: 0.010232324864713288
+    + January 2028:
+      se:
+        employed: 0.015334075295088644
+        rho: 0.018187576916881398
+        long_spell: 0.019445917075233295
+      info_ratio:
+        employed: 0.7572970377484639
+        rho: 0.7581421442361018
+        long_spell: 0.6811090255398817
+      detect_1delta:
+        marginal:
+          employed: 0.49451
+          rho: 0.37581
+          long_spell: 0.33494
+        marginal_rw:
+          employed: 0.37091
+          rho: 0.27568
+          long_spell: 0.24603
+        any_rw: 0.519565
+        all_rw: 0.112325
+        any_marginal: 0.70191
+        all_marginal: 0.12227
+      detect_2delta:
+        marginal:
+          employed: 0.974115
+          rho: 0.907975
+          long_spell: 0.868395
+        marginal_rw:
+          employed: 0.95971
+          rho: 0.890255
+          long_spell: 0.85391
+        any_rw: 0.985435
+        all_rw: 0.78539
+        any_marginal: 0.99642
+        all_marginal: 0.787685
+      equivalence_at_0:
+        marginal:
+          employed: 0.242555
+          rho: 0.0
+          long_spell: 0.0
+        all_three: 0.0
+        se_needed:
+          employed: 0.010235720208715895
+          rho: 0.010234624680169
+          long_spell: 0.010232324864713288
+    + January 2028 and 2030:
+      se:
+        employed: 0.014247232573682616
+        rho: 0.016912925076359837
+        long_spell: 0.017753956554563986
+      info_ratio:
+        employed: 0.6537506035513144
+        rho: 0.655599182196325
+        long_spell: 0.5677407694165648
+      detect_1delta:
+        marginal:
+          employed: 0.5546
+          rho: 0.42356
+          long_spell: 0.389545
+        marginal_rw:
+          employed: 0.432325
+          rho: 0.324955
+          long_spell: 0.2993
+        any_rw: 0.586055
+        all_rw: 0.14993
+        any_marginal: 0.758145
+        all_marginal: 0.160985
+      detect_2delta:
+        marginal:
+          employed: 0.98728
+          rho: 0.942805
+          long_spell: 0.920745
+        marginal_rw:
+          employed: 0.980795
+          rho: 0.933085
+          long_spell: 0.91389
+        any_rw: 0.994445
+        all_rw: 0.865915
+        any_marginal: 0.99889
+        all_marginal: 0.866695
+      equivalence_at_0:
+        marginal:
+          employed: 0.352195
+          rho: 0.098295
+          long_spell: 0.03214
+        all_three: 0.001335
+        se_needed:
+          employed: 0.010235720208715895
+          rho: 0.010234624680169
+          long_spell: 0.010232324864713288
+C5_mc_se:
+- scenario: minus
+  outcome: employed
+  reps: 501
+  cover95: 0.9621
+  mcse_cover95: 0.008531214260963508
+  reject05: 0.3752
+  mcse_reject05: 0.021631322008059683
+  share_no_change: 0.016
+  mcse_share_no_change: 0.005605813919548062
+  bias: 0.0
+  bias_from_ratio: -3.7059326930947496e-05
+  mcse_mean: 0.0007818423403153481
+- scenario: minus
+  outcome: long_spell
+  reps: 501
+  cover95: 0.9621
+  mcse_cover95: 0.008531214260963508
+  reject05: 0.1677
+  mcse_reject05: 0.01669120210005589
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -9.99999999999994e-05
+  bias_from_ratio: -8.867655823856676e-05
+  mcse_mean: 0.0011839326867632413
+- scenario: minus
+  outcome: rho
+  reps: 501
+  cover95: 0.9601
+  mcse_cover95: 0.008744315518793662
+  reject05: 0.3074
+  mcse_reject05: 0.020614571518278897
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0011999999999999997
+  bias_from_ratio: -0.0011576449134465812
+  mcse_mean: 0.000871195750637102
+- scenario: .nan
+  outcome: employed
+  reps: 501
+  cover95: 0.9621
+  mcse_cover95: 0.008531214260963508
+  reject05: 0.0379
+  mcse_reject05: 0.008531214260963505
+  share_no_change: 0.0599
+  mcse_share_no_change: 0.010601848029316708
+  bias: -0.0003
+  bias_from_ratio: -0.00031475900380172045
+  mcse_mean: 0.0007773746697992603
+- scenario: .nan
+  outcome: long_spell
+  reps: 501
+  cover95: 0.9741
+  mcse_cover95: 0.007096313456341874
+  reject05: 0.0259
+  mcse_reject05: 0.007096313456341869
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0001
+  bias_from_ratio: -6.496439697443128e-05
+  mcse_mean: 0.0011705296752149781
+- scenario: .nan
+  outcome: rho
+  reps: 501
+  cover95: 0.9541
+  mcse_cover95: 0.0093494147884361
+  reject05: 0.0459
+  mcse_reject05: 0.009349414788436095
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0013
+  bias_from_ratio: -0.0013231010701064247
+  mcse_mean: 0.0008801310916692773
+- scenario: perm
+  outcome: employed
+  reps: 501
+  cover95: 0.9541
+  mcse_cover95: 0.0093494147884361
+  reject05: 0.0459
+  mcse_reject05: 0.009349414788436095
+  share_no_change: 0.1617
+  mcse_share_no_change: 0.01644886287317027
+  bias: 0.0006
+  bias_from_ratio: 0.0005817496744454313
+  mcse_mean: 0.0006969566005096816
+- scenario: perm
+  outcome: long_spell
+  reps: 501
+  cover95: 0.9501
+  mcse_cover95: 0.009727832161528813
+  reject05: 0.0499
+  mcse_reject05: 0.009727832161528808
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: 0.0004
+  bias_from_ratio: 0.00044306111891567556
+  mcse_mean: 0.0011035146174736626
+- scenario: perm
+  outcome: rho
+  reps: 501
+  cover95: 0.9561
+  mcse_cover95: 0.009153033592863947
+  reject05: 0.0439
+  mcse_reject05: 0.009153033592863942
+  share_no_change: 0.0339
+  mcse_share_no_change: 0.008085223455375446
+  bias: -0.0016
+  bias_from_ratio: -0.0016001386382067135
+  mcse_mean: 0.0007907776813475234
+- scenario: plus
+  outcome: employed
+  reps: 501
+  cover95: 0.9541
+  mcse_cover95: 0.0093494147884361
+  reject05: 0.3633
+  mcse_reject05: 0.02148727098473088
+  share_no_change: 0.016
+  mcse_share_no_change: 0.005605813919548062
+  bias: -0.0005999999999999998
+  bias_from_ratio: -0.0006069638665370754
+  mcse_mean: 0.0007729069992831726
+- scenario: plus
+  outcome: long_spell
+  reps: 501
+  cover95: 0.9561
+  mcse_cover95: 0.009153033592863947
+  reject05: 0.1657
+  mcse_reject05: 0.016611295846519582
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: 0.0
+  bias_from_ratio: -4.026800789560168e-05
+  mcse_mean: 0.001157126663666715
+- scenario: plus
+  outcome: rho
+  reps: 501
+  cover95: 0.9541
+  mcse_cover95: 0.0093494147884361
+  reject05: 0.2515
+  mcse_reject05: 0.019384117518629725
+  share_no_change: 0.002
+  mcse_share_no_change: 0.001996003992011976
+  bias: -0.001299999999999999
+  bias_from_ratio: -0.0012623224336385163
+  mcse_mean: 0.0008845987621853652
+- scenario: plus2
+  outcome: employed
+  reps: 501
+  cover95: 0.9561
+  mcse_cover95: 0.009153033592863947
+  reject05: 0.9281
+  mcse_reject05: 0.011540987445516298
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0001999999999999988
+  bias_from_ratio: -0.000157376374531499
+  mcse_mean: 0.0007684393287670848
+- scenario: plus2
+  outcome: long_spell
+  reps: 501
+  cover95: 0.9521
+  mcse_cover95: 0.009540918286857252
+  reject05: 0.5589
+  mcse_reject05: 0.022182818241821767
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0007999999999999952
+  bias_from_ratio: -0.0007618897237905003
+  mcse_mean: 0.0011615943341828027
+- scenario: plus2
+  outcome: rho
+  reps: 501
+  cover95: 0.9621
+  mcse_cover95: 0.008531214260963508
+  reject05: 0.8124
+  mcse_reject05: 0.017441446954203296
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0010000000000000009
+  bias_from_ratio: -0.0009693486848073425
+  mcse_mean: 0.0008667280801210144
+- scenario: stress
+  outcome: employed
+  reps: 504
+  cover95: 0.9524
+  mcse_cover95: 0.009484138805863653
+  reject05: 0.0476
+  mcse_reject05: 0.009484138805863657
+  share_no_change: 0.0198
+  mcse_share_no_change: 0.006205469937309917
+  bias: -0.0005
+  bias_from_ratio: -0.0004914417533701786
+  mcse_mean: 0.000873053390247253
+- scenario: stress
+  outcome: long_spell
+  reps: 504
+  cover95: 0.9603
+  mcse_cover95: 0.008697279952458038
+  reject05: 0.0397
+  mcse_reject05: 0.008697279952458043
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0013
+  bias_from_ratio: -0.0012778579576974874
+  mcse_mean: 0.001211584296669657
+- scenario: stress
+  outcome: rho
+  reps: 504
+  cover95: 0.9702
+  mcse_cover95: 0.007573968576644618
+  reject05: 0.0298
+  mcse_reject05: 0.007573968576644611
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0005
+  bias_from_ratio: -0.0005118017147790671
+  mcse_mean: 0.0009265056386297378
+- scenario: stress_plus
+  outcome: employed
+  reps: 504
+  cover95: 0.9603
+  mcse_cover95: 0.008697279952458038
+  reject05: 0.3056
+  mcse_reject05: 0.02051947584342468
+  share_no_change: 0.004
+  mcse_share_no_change: 0.0028115408417381926
+  bias: -0.0002999999999999982
+  bias_from_ratio: -0.00025089549976391705
+  mcse_mean: 0.0008507816200878842
+- scenario: stress_plus
+  outcome: long_spell
+  reps: 504
+  cover95: 0.9663
+  mcse_cover95: 0.00803814196132888
+  reject05: 0.131
+  mcse_reject05: 0.015029006345930917
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0014999999999999979
+  bias_from_ratio: -0.0014956464711195028
+  mcse_mean: 0.0011848581724784146
+- scenario: stress_plus
+  outcome: rho
+  reps: 504
+  cover95: 0.9762
+  mcse_cover95: 0.006789575342636195
+  reject05: 0.2579
+  mcse_reject05: 0.019486848943480618
+  share_no_change: 0.0
+  mcse_share_no_change: 0.0
+  bias: -0.0002999999999999982
+  bias_from_ratio: -0.00027151693175447655
+  mcse_mean: 0.0009175969305659904
+C7_tightness:
+  n_states_matched: 51
+  missing_ur_loss: 0
+  missing_ur_survey: 0
+  ur_loss:
+    centered_at: 4.168813568878636
+    ur_mean_pre: 4.293510839251127
+    ur_mean_post: 3.9893254100072038
+    employed:
+      beta:
+        beta: -0.01621529663690831
+        se: 0.018632542651775226
+        ci90:
+        - -0.046947084038879705
+        - 0.014516490765063086
+        ci95:
+        - -0.05286525576398225
+        - 0.020434662490165633
+        p: 0.38477003565902107
+        n: 5902
+        clusters: 340
+      interaction:
+        beta: -0.002400526672446284
+        se: 0.009822279832915184
+        ci90:
+        - -0.018601011022286805
+        - 0.013799957677394238
+        ci95:
+        - -0.021720818118376572
+        - 0.016919764773484006
+        p: 0.8070719321467797
+        n: 5902
+        clusters: 340
+      beta_same_sample_without:
+        beta: -0.015493794717688593
+        se: 0.017620752957195642
+        ci90:
+        - -0.04455677575380617
+        - 0.013569186318428983
+        ci95:
+        - -0.05015357721430661
+        - 0.019165987778929423
+        p: 0.37986558435709716
+        n: 5902
+        clusters: 340
+    rho:
+      beta:
+        beta: -0.01313301687505483
+        se: 0.021098645953585266
+        ci90:
+        - -0.04793891790608834
+        - 0.021672884155978678
+        ci95:
+        - -0.054644089206074
+        - 0.028378055455964335
+        p: 0.5340883614481832
+        n: 4623
+        clusters: 318
+      interaction:
+        beta: -0.006488478057858498
+        se: 0.012169145178523962
+        ci90:
+        - -0.0265636081703674
+        - 0.013586652054650403
+        ci95:
+        - -0.030430974975606963
+        - 0.017454018859889966
+        p: 0.5942750137366175
+        n: 4623
+        clusters: 318
+      beta_same_sample_without:
+        beta: -0.011259944520315427
+        se: 0.02088812815663236
+        ci90:
+        - -0.04571855968181336
+        - 0.023198670641182504
+        ci95:
+        - -0.052356828210248174
+        - 0.029836939169617323
+        p: 0.5902241562726686
+        n: 4623
+        clusters: 318
+    long_spell:
+      beta:
+        beta: 0.005197681429600814
+        se: 0.023930938834095493
+        ci90:
+        - -0.034296347546755424
+        - 0.044691710405957055
+        ci95:
+        - -0.04191044648655562
+        - 0.05230580934575725
+        p: 0.8282150874994794
+        n: 2933
+        clusters: 280
+      interaction:
+        beta: -0.01894184088246532
+        se: 0.014726080601289507
+        ci90:
+        - -0.04324478436527028
+        - 0.005361102600339642
+        ci95:
+        - -0.04793017658790803
+        - 0.01004649482297739
+        p: 0.19941225982521557
+        n: 2933
+        clusters: 280
+      beta_same_sample_without:
+        beta: 0.0147244192594773
+        se: 0.023562431869521158
+        ci90:
+        - -0.02416145034470452
+        - 0.05361028886365912
+        ci95:
+        - -0.03165830154475968
+        - 0.061107140063714274
+        p: 0.5325403094119829
+        n: 2933
+        clusters: 280
+  ur_survey:
+    centered_at: 4.112607134433034
+    ur_mean_pre: 3.983752280920471
+    ur_mean_post: 4.2980796820640395
+    employed:
+      beta:
+        beta: -0.014101796990440141
+        se: 0.01707719488376516
+        ci90:
+        - -0.04226825459089558
+        - 0.0140646606100153
+        ci95:
+        - -0.04769240811593988
+        - 0.019488814135059603
+        p: 0.40951659428013293
+        n: 5902
+        clusters: 340
+      interaction:
+        beta: -0.004482990698918778
+        se: 0.010763453428374812
+        ci90:
+        - -0.0222358099814937
+        - 0.013269828583656143
+        ci95:
+        - -0.025654557864418677
+        - 0.016688576466581118
+        p: 0.6773069098707833
+        n: 5902
+        clusters: 340
+      beta_same_sample_without:
+        beta: -0.015493794717688593
+        se: 0.017620752957195642
+        ci90:
+        - -0.04455677575380617
+        - 0.013569186318428983
+        ci95:
+        - -0.05015357721430661
+        - 0.019165987778929423
+        p: 0.37986558435709716
+        n: 5902
+        clusters: 340
+    rho:
+      beta:
+        beta: -0.011206746045621377
+        se: 0.020976366957046595
+        ci90:
+        - -0.04581092651785401
+        - 0.023397434426611255
+        ci95:
+        - -0.05247723742746268
+        - 0.030063745336219923
+        p: 0.5935390282890514
+        n: 4623
+        clusters: 318
+      interaction:
+        beta: -0.00016174244186606258
+        se: 0.01381651955541294
+        ci90:
+        - -0.022954504275822702
+        - 0.022631019392090574
+        ci95:
+        - -0.027345408345801795
+        - 0.027021923462069667
+        p: 0.9906671787617763
+        n: 4623
+        clusters: 318
+      beta_same_sample_without:
+        beta: -0.011259944520315427
+        se: 0.02088812815663236
+        ci90:
+        - -0.04571855968181336
+        - 0.023198670641182504
+        ci95:
+        - -0.052356828210248174
+        - 0.029836939169617323
+        p: 0.5902241562726686
+        n: 4623
+        clusters: 318
+    long_spell:
+      beta:
+        beta: 0.019429133215680988
+        se: 0.02615010269830937
+        ci90:
+        - -0.023727256128738855
+        - 0.06258552256010083
+        ci95:
+        - -0.03204742570550378
+        - 0.07090569213686576
+        p: 0.4581159174945145
+        n: 2933
+        clusters: 280
+      interaction:
+        beta: -0.01015334813521084
+        se: 0.01295566806805427
+        ci90:
+        - -0.03153452058460873
+        - 0.01122782431418705
+        ci95:
+        - -0.03565662123369945
+        - 0.015349924963277766
+        p: 0.43388136147007794
+        n: 2933
+        clusters: 280
+      beta_same_sample_without:
+        beta: 0.0147244192594773
+        se: 0.023562431869521158
+        ci90:
+        - -0.02416145034470452
+        - 0.05361028886365912
+        ci95:
+        - -0.03165830154475968
+        - 0.061107140063714274
+        p: 0.5325403094119829
+        n: 2933
+        clusters: 280
+C8_one_job:
+  n: 4578
+  n_reemployed_kept: 3128
+  same_occ:
+    beta: 0.020664932322996116
+    se: 0.01615826251635459
+    ci90:
+    - -0.005992966369012212
+    - 0.047322831015004445
+    ci95:
+    - -0.011129210388374226
+    - 0.05245907503436646
+    p: 0.20188905432090892
+    n: 4508
+    clusters: 310
+  same_occ_full_sample:
+    beta: 0.015210505803951339
+    se: 0.01697713044238144
+    ci90:
+    - -0.012790909418951384
+    - 0.04321192102685406
+    ci95:
+    - -0.018183279920135065
+    - 0.048604291528037746
+    p: 0.3709200659813168
+    n: 5902
+    clusters: 340
+  incidence:
+    sample: one job since the loss, or none
+    n: 2118
+    estimates:
+      ci_any_13:
+        beta: -0.017041077217182884
+        se: 0.039483934064990296
+        ci90:
+        - -0.08224015381197304
+        - 0.04815799937760727
+        ci95:
+        - -0.09482369803839195
+        - 0.060741543604026185
+        p: 0.6664263376127876
+        n: 2030
+        clusters: 239
+      ci_same_13:
+        beta: -0.0016845978531709006
+        se: 0.02554692917142776
+        ci90:
+        - -0.0438697607872385
+        - 0.0405005650808967
+        ci95:
+        - -0.05201157645709332
+        - 0.04864238075075152
+        p: 0.9474799121119796
+        n: 2030
+        clusters: 239
+      ci_different_13:
+        beta: -0.015356479363623908
+        se: 0.04054769674215721
+        ci90:
+        - -0.0823121272299881
+        - 0.051599168502740274
+        ci95:
+        - -0.09523469301065512
+        - 0.0645217342834073
+        p: 0.7052287435270086
+        n: 2030
+        clusters: 239
+      ci_any_26:
+        beta: -0.006474202511739053
+        se: 0.03748498742666269
+        ci90:
+        - -0.06837245617518964
+        - 0.05542405115171153
+        ci95:
+        - -0.08031893537692676
+        - 0.06737053035344866
+        p: 0.8630225975507294
+        n: 2030
+        clusters: 239
+      ci_same_26:
+        beta: 0.01300204852097222
+        se: 0.030982953072430708
+        ci90:
+        - -0.03815951828686394
+        - 0.06416361532880838
+        ci95:
+        - -0.04803379676200932
+        - 0.07403789380395376
+        p: 0.6751184822834648
+        n: 2030
+        clusters: 239
+      ci_different_26:
+        beta: -0.019476251032573593
+        se: 0.041309511587143195
+        ci90:
+        - -0.08768986940277697
+        - 0.048737367337629775
+        ci95:
+        - -0.10085522585314892
+        - 0.061902723788001726
+        p: 0.6377360800283298
+        n: 2030
+        clusters: 239
+      ci_any_39:
+        beta: 0.01124207793700043
+        se: 0.03362487820550341
+        ci90:
+        - -0.04428205007928532
+        - 0.06676620595328618
+        ci95:
+        - -0.05499831106053527
+        - 0.07748246693453613
+        p: 0.7384188744296238
+        n: 2030
+        clusters: 239
+      ci_same_39:
+        beta: 0.014956559501970385
+        se: 0.031778272208181614
+        ci90:
+        - -0.03751830281395203
+        - 0.0674314218178928
+        ci95:
+        - -0.04764604978852217
+        - 0.07755916879246294
+        p: 0.6383191436866513
+        n: 2030
+        clusters: 239
+      ci_different_39:
+        beta: -0.003714481565225805
+        se: 0.0384216633167246
+        ci90:
+        - -0.06715945048253427
+        - 0.05973048735208267
+        ci95:
+        - -0.0794044486329915
+        - 0.07197548550253989
+        p: 0.9230644624938004
+        n: 2030
+        clusters: 239
+    levels:
+    - post: 0
+      tercile: 1
+      n: 550
+      ci_any_13: 0.5275121390240445
+      ci_same_13: 0.19722322888659088
+      ci_different_13: 0.33028891013745354
+      ci_any_26: 0.5988328109078312
+      ci_same_26: 0.23074259186556256
+      ci_different_26: 0.3680902190422686
+      ci_any_39: 0.628227701614815
+      ci_same_39: 0.23624130560539977
+      ci_different_39: 0.39198639600941526
+    - post: 0
+      tercile: 2
+      n: 464
+      ci_any_13: 0.5244470073315507
+      ci_same_13: 0.17602983825319826
+      ci_different_13: 0.3484171690783524
+      ci_any_26: 0.6497127069297312
+      ci_same_26: 0.2137598012430843
+      ci_different_26: 0.43595290568664685
+      ci_any_39: 0.67925151201551
+      ci_same_39: 0.21469134127886674
+      ci_different_39: 0.4645601707366433
+    - post: 0
+      tercile: 3
+      n: 650
+      ci_any_13: 0.572946760202093
+      ci_same_13: 0.1485848276965655
+      ci_different_13: 0.42436193250552745
+      ci_any_26: 0.6760859692540445
+      ci_same_26: 0.18479957093071098
+      ci_different_26: 0.4912863983233336
+      ci_any_39: 0.7160047713891717
+      ci_same_39: 0.19376191917955918
+      ci_different_39: 0.5222428522096126
+    - post: 1
+      tercile: 1
+      n: 155
+      ci_any_13: 0.527727267023211
+      ci_same_13: 0.14169202057578673
+      ci_different_13: 0.3860352464474243
+      ci_any_26: 0.645158206575462
+      ci_same_26: 0.16435964914885542
+      ci_different_26: 0.4807985574266065
+      ci_any_39: 0.6592236936737337
+      ci_same_39: 0.16435964914885542
+      ci_different_39: 0.4948640445248782
+    - post: 1
+      tercile: 2
+      n: 145
+      ci_any_13: 0.6331752300218622
+      ci_same_13: 0.29397627326765824
+      ci_different_13: 0.3391989567542039
+      ci_any_26: 0.7180327719057076
+      ci_same_26: 0.3406581830240896
+      ci_different_26: 0.37737458888161796
+      ci_any_39: 0.7550291471441885
+      ci_same_39: 0.3545087226744965
+      ci_different_39: 0.4005204244696919
+    - post: 1
+      tercile: 3
+      n: 243
+      ci_any_13: 0.47980616108858004
+      ci_same_13: 0.12893740794417466
+      ci_different_13: 0.35086875314440547
+      ci_any_26: 0.6584858446102482
+      ci_same_26: 0.21230991442006647
+      ci_different_26: 0.4461759301901818
+      ci_any_39: 0.7345722522382997
+      ci_same_39: 0.22465167138476316
+      ci_different_39: 0.5099205808535365
+  fine_gray:
+    all:
+      same:
+        coef_EP: 0.1849327186018
+        se: 0.0689049487420518
+        shr: 1.203137488632
+        ci90:
+        - 0.0713179103365491
+        - 0.298547526867052
+        ci95:
+        - 0.0494511256458858
+        - 0.320414311557715
+        p: 0.007594734340684
+        clusters: 382
+        people: 4708
+        events: 1203
+      different:
+        coef_EP: -0.122895470108567
+        se: 0.0485217858535554
+        shr: 0.884356099376587
+        ci90:
+        - -0.202901238882543
+        - -0.0428897013345912
+        ci95:
+        - -0.218299486228146
+        - -0.0274914539889888
+        p: 0.0117164216960673
+        clusters: 382
+        people: 4708
+        events: 2728
+    one_job:
+      same:
+        coef_EP: 0.19256808647185
+        se: 0.0743373111537722
+        shr: 1.21235904614747
+        ci90:
+        - 0.0699777464603363
+        - 0.315158426483364
+        ci95:
+        - 0.0463767810068509
+        - 0.338759391936849
+        p: 0.00997522565232617
+        clusters: 360
+        people: 3451
+        events: 908
+      different:
+        coef_EP: -0.120028547919568
+        se: 0.0515322492626432
+        shr: 0.886895117345276
+        ci90:
+        - -0.205010851699665
+        - -0.0350462441394704
+        ci95:
+        - -0.221371556919043
+        - -0.0186855389200926
+        p: 0.0204031023546901
+        clusters: 360
+        people: 3451
+        events: 1931
+C9_drdid:
+  T2_vs_T1:
+    employed:
+      base:
+        att: 0.0963357886452294
+        se: 0.042247510231375
+        clusters: 261
+        n: 3607
+        ci95:
+        - 0.013144948681363
+        - 0.179526628609096
+      ess:
+        treat_pre:
+          n: 1078
+          kish_ess: 805.344224965943
+          kish_ess_survey_only: 805.344224965943
+        treat_post:
+          n: 507
+          kish_ess: 377.931825988511
+          kish_ess_survey_only: 377.931825988511
+        cont_pre:
+          n: 1375
+          kish_ess: 508.232554452054
+          kish_ess_survey_only: 1020.96691803589
+        cont_post:
+          n: 647
+          kish_ess: 183.932801098439
+          kish_ess_survey_only: 460.483367499218
+      trim_controls:
+      - frac: 0.01
+        n_dropped: 21
+        n_dropped_post: 6
+        college_share_dropped: 1
+        att: 0.0989308167425187
+        se: 0.0470067632053028
+        clusters: 259
+        ci95:
+        - 0.00636503347626755
+        - 0.19149660000877
+      - frac: 0.025
+        n_dropped: 51
+        n_dropped_post: 26
+        college_share_dropped: 0.980392156862745
+        att: 0.108158539477876
+        se: 0.0559658234456269
+        clusters: 259
+        ci95:
+        - -0.00204943763297465
+        - 0.218366516588726
+      - frac: 0.05
+        n_dropped: 102
+        n_dropped_post: 32
+        college_share_dropped: 0.941176470588235
+        att: 0.0821300864717566
+        se: 0.0558769841875064
+        clusters: 258
+        ci95:
+        - -0.0279049659667373
+        - 0.19216513891025
+    rho:
+      base:
+        att: 0.0501570590119269
+        se: 0.0554695387322255
+        clusters: 248
+        n: 2776
+        ci95:
+        - -0.0590965629382743
+        - 0.159410680962128
+      ess:
+        treat_pre:
+          n: 833
+          kish_ess: 629.292801598776
+          kish_ess_survey_only: 629.292801598776
+        treat_post:
+          n: 420
+          kish_ess: 312.786957226016
+          kish_ess_survey_only: 312.786957226016
+        cont_pre:
+          n: 1043
+          kish_ess: 383.106835439804
+          kish_ess_survey_only: 770.903165425225
+        cont_post:
+          n: 480
+          kish_ess: 131.388478709529
+          kish_ess_survey_only: 347.866952929209
+      trim_controls:
+      - frac: 0.01
+        n_dropped: 16
+        n_dropped_post: 5
+        college_share_dropped: 1
+        att: 0.057713914139373
+        se: 0.0573322699965953
+        clusters: 247
+        ci95:
+        - -0.0552108308892384
+        - 0.170638659167984
+      - frac: 0.025
+        n_dropped: 39
+        n_dropped_post: 19
+        college_share_dropped: 1
+        att: 0.123752424702641
+        se: 0.0501099199406622
+        clusters: 246
+        ci95:
+        - 0.0250512200365953
+        - 0.222453629368688
+      - frac: 0.05
+        n_dropped: 77
+        n_dropped_post: 24
+        college_share_dropped: 0.987012987012987
+        att: 0.0461099214191792
+        se: 0.0661908857066265
+        clusters: 244
+        ci95:
+        - -0.0842711904563519
+        - 0.17649103329471
+    long_spell:
+      base:
+        att: -0.0743902840309989
+        se: 0.07361696236363
+        clusters: 230
+        n: 1807
+        ci95:
+        - -0.219443474339772
+        - 0.0706629062777739
+      ess:
+        treat_pre:
+          n: 631
+          kish_ess: 464.875236265121
+          kish_ess_survey_only: 464.875236265121
+        treat_post:
+          n: 204
+          kish_ess: 155.092438239609
+          kish_ess_survey_only: 155.092438239609
+        cont_pre:
+          n: 760
+          kish_ess: 279.858130451808
+          kish_ess_survey_only: 561.594979959225
+        cont_post:
+          n: 212
+          kish_ess: 55.8981232957883
+          kish_ess_survey_only: 140.468628505114
+      trim_controls:
+      - frac: 0.01
+        n_dropped: 10
+        n_dropped_post: 2
+        college_share_dropped: 1
+        att: -0.061841273016931
+        se: 0.0797263132913306
+        clusters: 229
+        ci95:
+        - -0.218935849952057
+        - 0.0952533039181945
+      - frac: 0.025
+        n_dropped: 25
+        n_dropped_post: 12
+        college_share_dropped: 1
+        att: 0.0263080282877192
+        se: 0.0775003428935736
+        clusters: 227
+        ci95:
+        - -0.126407656197582
+        - 0.17902371277302
+      - frac: 0.05
+        n_dropped: 49
+        n_dropped_post: 14
+        college_share_dropped: 0.959183673469388
+        att: 0.07515244174531
+        se: 0.0686950478299821
+        clusters: 226
+        ci95:
+        - -0.0602155046028586
+        - 0.210520388093479
+  T3_vs_T1:
+    employed:
+      base:
+        att: 0.0707199079260409
+        se: 0.0452735573991556
+        clusters: 292
+        n: 4376
+        ci95:
+        - -0.0183852238883195
+        - 0.159825039740401
+      ess:
+        treat_pre:
+          n: 1509
+          kish_ess: 1177.32403842547
+          kish_ess_survey_only: 1177.32403842547
+        treat_post:
+          n: 845
+          kish_ess: 616.011612837948
+          kish_ess_survey_only: 616.011612837948
+        cont_pre:
+          n: 1375
+          kish_ess: 266.059108776391
+          kish_ess_survey_only: 1020.96691803589
+        cont_post:
+          n: 647
+          kish_ess: 104.944026495231
+          kish_ess_survey_only: 460.483367499218
+      trim_controls:
+      - frac: 0.01
+        n_dropped: 21
+        n_dropped_post: 7
+        college_share_dropped: 1
+        att: 0.00868502056222754
+        se: 0.0556354843283594
+        clusters: 291
+        ci95:
+        - -0.100815509948481
+        - 0.118185551072936
+      - frac: 0.025
+        n_dropped: 51
+        n_dropped_post: 20
+        college_share_dropped: 1
+        att: -0.00664176285148147
+        se: 0.0577941469644502
+        clusters: 290
+        ci95:
+        - -0.120392574841407
+        - 0.107109049138444
+      - frac: 0.05
+        n_dropped: 102
+        n_dropped_post: 35
+        college_share_dropped: 1
+        att: -0.0227617491130494
+        se: 0.0657160791993098
+        clusters: 289
+        ci95:
+        - -0.152106447665186
+        - 0.106582949439087
+    rho:
+      base:
+        att: 0.0030623380667229
+        se: 0.0616175308590649
+        clusters: 278
+        n: 3435
+        ci95:
+        - -0.118235779429192
+        - 0.124360455562638
+      ess:
+        treat_pre:
+          n: 1220
+          kish_ess: 944.660866256815
+          kish_ess_survey_only: 944.660866256815
+        treat_post:
+          n: 692
+          kish_ess: 499.827841654167
+          kish_ess_survey_only: 499.827841654167
+        cont_pre:
+          n: 1043
+          kish_ess: 189.834804618236
+          kish_ess_survey_only: 770.903165425226
+        cont_post:
+          n: 480
+          kish_ess: 74.0121998019049
+          kish_ess_survey_only: 347.866952929209
+      trim_controls:
+      - frac: 0.01
+        n_dropped: 16
+        n_dropped_post: 5
+        college_share_dropped: 1
+        att: 0.0464193305697705
+        se: 0.0690194096229995
+        clusters: 277
+        ci95:
+        - -0.0894520269019225
+        - 0.182290688041463
+      - frac: 0.025
+        n_dropped: 39
+        n_dropped_post: 14
+        college_share_dropped: 1
+        att: 0.0703333609552646
+        se: 0.0775041319389255
+        clusters: 276
+        ci95:
+        - -0.082243433285546
+        - 0.222910155196075
+      - frac: 0.05
+        n_dropped: 77
+        n_dropped_post: 26
+        college_share_dropped: 1
+        att: 0.0266421628342847
+        se: 0.0839435217815564
+        clusters: 273
+        ci95:
+        - -0.138619450328918
+        - 0.191903775997487
+    long_spell:
+      base:
+        att: -0.113967031267027
+        se: 0.077213842205543
+        clusters: 256
+        n: 2176
+        ci95:
+        - -0.266025066861123
+        - 0.0380910043270689
+      ess:
+        treat_pre:
+          n: 892
+          kish_ess: 702.396594614113
+          kish_ess_survey_only: 702.396594614113
+        treat_post:
+          n: 312
+          kish_ess: 229.486275152825
+          kish_ess_survey_only: 229.486275152825
+        cont_pre:
+          n: 760
+          kish_ess: 153.455353044156
+          kish_ess_survey_only: 561.594979959225
+        cont_post:
+          n: 212
+          kish_ess: 32.535560123469
+          kish_ess_survey_only: 140.468628505114
+      trim_controls:
+      - frac: 0.01
+        n_dropped: 10
+        n_dropped_post: 3
+        college_share_dropped: 1
+        att: -0.0293381107685872
+        se: 0.0949904335124334
+        clusters: 254
+        ci95:
+        - -0.216410827074301
+        - 0.157734605537127
+      - frac: 0.025
+        n_dropped: 25
+        n_dropped_post: 7
+        college_share_dropped: 1
+        att: 0.072630243546285
+        se: 0.103768139352989
+        clusters: 253
+        ci95:
+        - -0.131733050907935
+        - 0.276993538000505
+      - frac: 0.05
+        n_dropped: 49
+        n_dropped_post: 13
+        college_share_dropped: 1
+        att: 0.137805369882071
+        se: 0.0915190508917324
+        clusters: 252
+        ci95:
+        - -0.0424377608825346
+        - 0.318048500646677
+seconds: 260.0

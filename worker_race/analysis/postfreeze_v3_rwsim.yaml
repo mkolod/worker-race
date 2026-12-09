@@ -1,0 +1,23 @@
+label: post-freeze C11 joint-null simulation (2026-11-16)
+R: 500
+B: 199
+dgp: employed ~ Bern(0.71 + u_o); rho = employed x Bern(0.55 + u_o); long spell ~ Bern(0.25 - u_o) if
+  employed else Bern(0.9); u_o ~ N(0, 0.06^2) shared; real masks; true beta = 0
+rates:
+  rw_corrected:
+    familywise_rejection: 0.052
+    mcse: 0.00992935043192655
+  rw_position_aligned:
+    familywise_rejection: 0.044
+    mcse: 0.009172131704244111
+  holm_crv1:
+    familywise_rejection: 0.094
+    mcse: 0.013050976974924139
+  any_raw:
+    familywise_rejection: 0.18
+    mcse: 0.017181385275931625
+code_commit: 93cf08addc1f9fb942fc33bb9312e99433abd0d2
+cores:
+- 6
+run_utc: '2026-11-16T20:45:45Z'
+seconds: 2302.5

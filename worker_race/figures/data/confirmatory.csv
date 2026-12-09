@@ -1,0 +1,4 @@
+outcome,label,hypothesis,p_rw,decision,family,estimate,lower_0.5,upper_0.5,lower_0.9,upper_0.9,lower_0.95,upper_0.95,se,p,n,clusters
+employed,H1 employed at survey,H1,0.711,inconclusive,"Confirmatory (Romano–Wolf, corrected)",-1.549379472,-2.739157634,-0.35960131,-4.455677575,1.356918632,-5.015357721,1.916598778,1.762075296,0.3798655844,5902,340
+rho,"H2 ρ, kept pace with lost wage",H2,0.733,inconclusive,"Confirmatory (Romano–Wolf, corrected)",-1.125994452,-2.536495527,0.2845066233,-4.571855968,2.319867064,-5.235682821,2.983693917,2.088812816,0.5902241563,4623,318
+long_spell,H3 long jobless spell,H3,0.733,inconclusive,"Confirmatory (Romano–Wolf, corrected)",1.472441926,-0.1188942892,3.063778141,-2.416145034,5.361028886,-3.165830154,6.110714006,2.356243187,0.5325403094,2933,280

@@ -1,0 +1,49 @@
+{
+  "figure": "p3_honestdid",
+  "path": "vector",
+  "reasons": [],
+  "marks_per_layer": {
+    "layer1": 3,
+    "layer2": 3,
+    "layer3": 12
+  },
+  "rasterised_layers": [],
+  "raster_dpi": null,
+  "vector_pdf_bytes": 28612,
+  "vector_render_s": 0.073,
+  "final_pdf_bytes": 28612,
+  "final_render_s": 0.073,
+  "thresholds": {
+    "max_marks": 30000,
+    "max_pdf_bytes": 1000000,
+    "max_render_s": 0.5
+  },
+  "width_in": 6.5,
+  "height_in": 5,
+  "png_px": 1600,
+  "min_text_pt": 8,
+  "font": "Source Sans 3",
+  "files": {
+    "pdf": "p3_honestdid.pdf",
+    "png_light": "p3_honestdid-light.png",
+    "png_dark": "p3_honestdid-dark.png"
+  },
+  "versions": {
+    "R": "4.6.1",
+    "ggplot2": "4.0.3",
+    "ggdist": "3.3.3",
+    "ggrastr": "1.0.2"
+  },
+  "png_quantized": {
+    "p3_honestdid-dark.png": {
+      "colors": 256,
+      "bytes_before": 112260,
+      "bytes_after": 51344
+    },
+    "p3_honestdid-light.png": {
+      "colors": 256,
+      "bytes_before": 106992,
+      "bytes_after": 50751
+    }
+  }
+}
