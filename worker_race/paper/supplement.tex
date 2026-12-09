@@ -1,4 +1,4 @@
-% Paper 3, manuscript draft v3.6 (2026-11-22), supplement (version bump with the v3.6 paper; no text change). Render with paper.tex (see its header).
+% Manuscript draft v3.6 (2026-11-22), supplement (version bump with the v3.6 paper; no text change). Render with paper.tex (see its header).
 % Tables in tables/ are written by make_tables.py from the stored findings files; nothing is re-estimated.
 \documentclass[11pt]{article}
 \usepackage[margin=2.3cm]{geometry}
@@ -49,7 +49,7 @@ analysis timeline. Units are pp per sd of the lost occupation's exposure unless 
 CR3, clustered by lost occupation, with $t(G-1)$. References to the main paper say ``main-text''.
 
 \texttt{paper/make\_tables.py} reads every number from committed outputs in
-\path{papers/p3_worker_race/analysis/}: the frozen run \texttt{findings.yaml}, deviation 1, the corrections
+\path{worker_race/analysis/}: the frozen run \texttt{findings.yaml}, deviation 1, the corrections
 run \path{findings_corrected.yaml}, the exploratory files, and the dry-run and power outputs. The post-freeze
 files are \texttt{postfreeze\_v2.yaml} (C1--C9), \texttt{postfreeze\_v21\_fulltime.yaml} (C10),
 \texttt{postfreeze\_v3.yaml} and \texttt{postfreeze\_v3\_rwsim.yaml} (C11--C18), and
@@ -187,7 +187,7 @@ with $e^*_b$ the unrestricted bootstrap residual; the original $t$ is studentize
 step-down max-$|t|$ rule over H1--H3 uses $B=999$ (seed 20261116), with adjusted $p=(\#\{\max^*\geq|t|\}+1)/(B+1)$.
 Each draw reproduces a brute-force weighted pyfixest re-estimation exactly (same $\hat\beta^*$; $t^*$ up to
 a constant small-sample factor), and single-outcome p-values agree with pyfixest's \texttt{wildboottest}
-(WCR11) within Monte Carlo error (\texttt{tests/estimators/test\_p3\_v3\_rw.py}). Holm's step-down on the raw
+(WCR11) within Monte Carlo error (\texttt{tests/estimators/test\_v3\_rw.py}). Holm's step-down on the raw
 CR3 $t(G-1)$ p-values is reported beside it as a benchmark. A joint-null simulation calibrates the family
 rule (Table~\ref{tab:rw}). It uses correlated, logically compatible outcomes on the real design: $\rho=0$
 when not employed, and a long spell is likely when not employed. The outcomes share occupation shocks, the
@@ -457,7 +457,7 @@ Check & Re-employed & Kept pace & Long spell \\
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\textwidth]{../figures/p3_robustness.pdf}
+\includegraphics[width=0.86\textwidth]{../figures/robustness.pdf}
 \caption{Robustness checks and the placebo date, with nested 50/90/95\% intervals. Top: per-sd estimates
 against $\pm\Delta$. Bottom: the tercile contrast (item 9), in pp between the top and bottom thirds, drawn
 without the per-sd margin because the units differ.}\label{fig:robust}
@@ -997,20 +997,20 @@ estimates with the house-style nested 50\%, 90\% and 95\% intervals (thick to th
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/p3_headline_margin_nested.pdf}
+\includegraphics[width=0.8\textwidth]{../figures/headline_margin_nested.pdf}
 \caption{Main-text Figure~\ref{M-fig:headline} with nested 50/90/95\% intervals; the printed labels give
 the 95\% interval.}\label{fig:nested}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/p3_event_study_nested.pdf}
+\includegraphics[width=0.8\textwidth]{../figures/event_study_nested.pdf}
 \caption{Main-text Figure~\ref{M-fig:es} with nested 50/90/95\% intervals.}\label{fig:nestedes}
 \end{figure}
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/p3_exposure_measures_nested.pdf}
+\includegraphics[width=0.8\textwidth]{../figures/exposure_measures_nested.pdf}
 \caption{Main-text Figure~\ref{M-fig:measures} with nested 50/90/95\% intervals.}\label{fig:nestedms}
 \end{figure}
 
@@ -1031,7 +1031,7 @@ When & Commit & What \\
 2026-10-24 21:35 & d3d2453 & Third outcome redefined as the long spell; re-run; stress scenarios; closed-form CR3 rejected \\
 2026-10-24 22:22 & 46cff87 & Lee-type bounds with estimator tests \\
 2026-10-24 23:38 & 77b6f65 & One analysis function for dry and real runs; final simulated pass \\
-2026-10-25 07:45 & f42aef1 & Freeze: tag \texttt{prereg-p3-v1} \\
+2026-10-25 07:45 & f42aef1 & Freeze: tag \texttt{prereg-v1} \\
 2026-10-25 15:00Z & f42aef1 & Frozen run on real outcomes \\
 2026-10-28 & 8376b70 & Corrections run (18 items, author-approved) \\
 2026-10-28 22:01Z & 2509204 & Exploratory S0--S5 run \\

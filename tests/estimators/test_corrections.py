@@ -1,9 +1,9 @@
-"""Paper 3 estimators on simulated data with known parameters (CLAUDE.md: new estimators need a
+"""The paper estimators on simulated data with known parameters (CLAUDE.md: new estimators need a
 simulated-data test). Covers the estimators of the frozen run that had none (ORIV, misclassification
 bounds, RIF, cloglog duration) and those added by the post-run corrections of 2026-10-28
 (Anderson-Rubin sets, Manski bounds, heterogeneity differences, competing-risks data, upper-end
 censoring, post-singleton cluster counts). The Fine-Gray model and the clustered DRDID SE are in R:
-test_p3_corrections_r.py.
+test_corrections_r.py.
 """
 import numpy as np
 import pandas as pd
@@ -11,7 +11,7 @@ import pyfixest as pf
 import pytest
 from scipy import stats
 
-from ailabor.analysis import p3_dws as a
+from ailabor.analysis import dws as a
 
 C = {"exposure": {"oriv_pair": ["exp_eloundou_human_beta", "exp_sml"]}}
 

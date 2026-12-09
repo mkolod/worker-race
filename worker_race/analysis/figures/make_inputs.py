@@ -1,9 +1,9 @@
-"""Paper 3: tidy inputs for the figures, read from the stored record only.
+"""Tidy inputs for the figures, read from the stored record only.
 
 Presentation only (docs/figure_style.md): no estimation, no data read. Since the post-run
 corrections to the preregistration (2026-10-28, author-approved; docs/decisions.md) every number
 comes from the corrections run, `findings_corrected.yaml`, as stored; the frozen run
-(`findings.yaml`, `findings_deviation1.yaml`, tag prereg-p3-v1) is shown beside it in RESULTS.md.
+(`findings.yaml`, `findings_deviation1.yaml`, tag prereg-v1) is shown beside it in RESULTS.md.
 The only computed values are the 50% intervals:
 
 - 50% interval: β ± t(G − 1; 0.75) · SE, the method of the stored 90% and 95% intervals
@@ -11,8 +11,8 @@ The only computed values are the 50% intervals:
   checks that this method reproduces every stored 90% and 95% endpoint and p-value before writing
   anything (κ − λ included: the corrected run stores its intervals and G).
 
-Usage (repo root): python papers/p3_worker_race/analysis/figures/make_inputs.py [out_dir]
-Writes CSVs (pp per sd of exposure) to papers/p3_worker_race/figures/data/ by default.
+Usage (repo root): python worker_race/analysis/figures/make_inputs.py [out_dir]
+Writes CSVs (pp per sd of exposure) to worker_race/figures/data/ by default.
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ import yaml
 from scipy import stats
 
 ROOT = Path(__file__).resolve().parents[4]
-PAPER = ROOT / "papers" / "p3_worker_race"
+PAPER = ROOT / "worker_race"
 FINDINGS = PAPER / "analysis" / "findings_corrected.yaml"
 SOURCE = FINDINGS.name
 LEVELS = (0.5, 0.9, 0.95)

@@ -1,11 +1,11 @@
-"""Paper 3 power report (post-freeze, supplementary): the closed forms of
-`ailabor.analysis.p3_power` checked against simulation with known parameters. Simulated data only."""
+"""The paper power report (post-freeze, supplementary): the closed forms of
+`ailabor.analysis.power` checked against simulation with known parameters. Simulated data only."""
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from scipy import stats
 
-from ailabor.analysis import p3_power as P
+from ailabor.analysis import power as P
 
 
 def test_power_at_zero_is_alpha_and_mde_near_2_8_se():
@@ -100,7 +100,7 @@ def test_achieved_uses_se_and_clusters_only():
 
 
 def test_rule9_on_stored_replication_layout(tmp_path):
-    """rule9 reads files laid out as p3_dryrun.mc writes them; check rates, labels, type S/M and
+    """rule9 reads files laid out as dryrun.mc writes them; check rates, labels, type S/M and
     widths on a synthetic set with known answers."""
     rng = np.random.default_rng([20261031, 17])
     dry, late = tmp_path / "dry", tmp_path / "late"

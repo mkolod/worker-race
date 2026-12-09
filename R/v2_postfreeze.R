@@ -1,16 +1,16 @@
-# Paper 3, POST-FREEZE analyses for manuscript v2 (author approval 2026-11-16; docs/decisions.md):
-#   C8: Fine-Gray (same / different occupation; R/p3_corrections.R fine_gray(), full right-hand
-#       side as run in R/p3_reference.R) on the whole sample (reproduction check against the stored
+# POST-FREEZE analyses for manuscript v2 (author approval 2026-11-16; docs/decisions.md):
+#   C8: Fine-Gray (same / different occupation; R/corrections.R fine_gray(), full right-hand
+#       side as run in R/reference.R) on the whole sample (reproduction check against the stored
 #       corrections run) and on the one-job-since-the-loss subsample.
 #   C9: DRDID effective sample sizes by group x period and DRDID re-run without the top 1%, 2.5%
 #       and 5% of control weights (relative to the cell mean), each with an SE clustered by lost
 #       occupation from its influence function (cluster_se). Diagnostics: trimming changes the
 #       represented population.
-# Usage: Rscript R/p3_v2_postfreeze.R <competing_all.parquet> <competing_onejob.parquet>
+# Usage: Rscript R/v2_postfreeze.R <competing_all.parquet> <competing_onejob.parquet>
 #                                      <drdid sample.parquet> <out.json>
 suppressPackageStartupMessages({ library(arrow); library(jsonlite); library(DRDID) })
-source("R/p3_drdid_diagnostic.R")  # contrast_data, run_drdid, prep, imp_parts, cell_index, kish
-                                     # (sources R/p3_corrections.R: fine_gray, cluster_se, t_ci)
+source("R/drdid_diagnostic.R")  # contrast_data, run_drdid, prep, imp_parts, cell_index, kish
+                                     # (sources R/corrections.R: fine_gray, cluster_se, t_ci)
 
 fg_both <- function(f) {
   cr <- as.data.frame(read_parquet(f))

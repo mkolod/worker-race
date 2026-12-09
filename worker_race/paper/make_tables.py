@@ -1,9 +1,9 @@
-"""Paper 3: LaTeX table rows and number macros for the manuscript, supplement and plain-language version.
+"""LaTeX table rows and number macros for the manuscript, supplement and plain-language version.
 
 Presentation only. Every number is read from the stored outputs of the frozen run and its logged
 successors, never re-estimated:
 
-- ../analysis/findings.yaml               frozen run (tag prereg-p3-v1, 2026-10-25)
+- ../analysis/findings.yaml               frozen run (tag prereg-v1, 2026-10-25)
 - ../analysis/findings_deviation1.yaml    deviation 1 (robustness item 11)
 - ../analysis/findings_corrected.yaml     corrections run (2026-10-28, author-approved)
 - ../analysis/exploratory_drdid_fe.yaml   exploratory S0-S5 check (2026-10-28)
@@ -19,7 +19,7 @@ stored (C9 trims, between-group differences carry stored intervals), and the lar
 confirmatory estimates (a check that the two records agree). Writes tables/*.tex (rows only; table
 environments and headers are in paper.tex and supplement.tex) and tables/macros.tex.
 
-Usage (any cwd): python papers/p3_worker_race/paper/make_tables.py
+Usage (any cwd): python worker_race/paper/make_tables.py
 """
 from __future__ import annotations
 

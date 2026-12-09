@@ -1,11 +1,11 @@
-# Paper 3, plain-language version: two simple figures (docs/figure_style.md). Presentation only:
+# Plain-language version: two simple figures (docs/figure_style.md). Presentation only:
 # draws popsci_headline.csv and popsci_power.csv written by make_inputs.py from the stored record.
-# Usage (repo root): Rscript papers/p3_worker_race/analysis/figures/make_popsci_figures.R [data_dir] [out_dir]
-source("R/figures/theme_ailabor.R")
+# Usage (repo root): Rscript worker_race/analysis/figures/make_popsci_figures.R [data_dir] [out_dir]
+source("R/figures/theme_paper.R")
 
 args <- commandArgs(trailingOnly = TRUE)
-data_dir <- if (length(args) >= 1) args[1] else "papers/p3_worker_race/figures/data"
-out <- if (length(args) >= 2) args[2] else "papers/p3_worker_race/figures"
+data_dir <- if (length(args) >= 1) args[1] else "worker_race/figures/data"
+out <- if (length(args) >= 2) args[2] else "worker_race/figures"
 blue <- AIL_OKABE_ITO[["blue"]]
 rd <- function(f) utils::read.csv(file.path(data_dir, f), check.names = FALSE, encoding = "UTF-8")
 fmt <- function(x) sub("^-", "−", formatC(x, format = "f", digits = 1))
@@ -33,7 +33,7 @@ headline <- function(mode) {
          caption = paste("Dot: best estimate. Line: 95% uncertainty range under the study's assumptions.",
                          "Grey: ±3 in 100, the size the author chose in advance as mattering.",
                          "A large step = one standard deviation on the study's exposure scale.", sep = "\n")) +
-    theme_ailabor(mode) + theme(panel.grid.major.y = element_blank())
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
 }
 
 pw <- rd("popsci_power.csv")
@@ -53,11 +53,11 @@ power <- function(mode) {
          x = "Chance of spotting it (%)", y = NULL,
          caption = paste("For a large step up in AI exposure; one test per outcome, at the study's precision.",
                          "A study can miss even a setback it usually spots.", sep = "\n")) +
-    theme_ailabor(mode) + theme(panel.grid.major.y = element_blank())
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
 }
 
-for (nm in c("p3_popsci_headline", "p3_popsci_power")) {
-  f <- if (nm == "p3_popsci_headline") headline else power
+for (nm in c("popsci_headline", "popsci_power")) {
+  f <- if (nm == "popsci_headline") headline else power
   s <- ail_save(f, nm, out, height = 2.8)
   cat(sprintf("%-22s %-6s pdf %5.0f KB\n", nm, s$path, s$final_pdf_bytes / 1024))
 }

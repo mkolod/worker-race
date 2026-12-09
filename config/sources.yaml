@@ -134,7 +134,7 @@ sources:
     licence: ICE Data Indices, LLC; FRED notes copyright and permitted use for personal or internal purposes; cite "ICE BofA ... retrieved from FRED"
     redistribute: ask
 
-  # --- Paper 3: displaced workers, exposure measures fixed before 2022, occupation crosswalks ------
+  # --- the paper: displaced workers, exposure measures fixed before 2022, occupation crosswalks ------
   ipums_cps_dws:
     paper: p3
     component: dws
@@ -232,7 +232,7 @@ sources:
   semenova_leebounds:
     paper: p3
     component: selection bounds code
-    description: Semenova (2025) generalized Lee bounds, R scripts (github.com/vsemenova/leebounds), used by R/p3_leebounds.R for the conditional-earnings bounds (econometrics_standards.md, selection)
+    description: Semenova (2025) generalized Lee bounds, R scripts (github.com/vsemenova/leebounds), used by R/leebounds.R for the conditional-earnings bounds (econometrics_standards.md, selection)
     urls:
       leebounds.zip: https://codeload.github.com/vsemenova/leebounds/zip/8c7959547e02efff5b65026f97026db97fe80ba6
     version: commit 8c79595
@@ -360,7 +360,7 @@ sources:
   census_hs_p11:
     paper: p11
     component: import content mu, HS variant (section 4.1, E7)
-    description: Census monthly general imports (GEN_VAL_MO, dollars, not seasonally adjusted), total for all countries, for the HS codes of config/p11_prereg.yaml imports.hs.codes_main
+    description: Census monthly general imports (GEN_VAL_MO, dollars, not seasonally adjusted), total for all countries, for the HS codes of config/room_to_cut_prereg.yaml imports.hs.codes_main
     hs_codes: {"8471": HS4, "847150": HS6, "8473": HS4, "847330": HS6, "8542": HS4, "854231": HS6}
     first_month: 2010-01
     version: Census API on the pull date (2010-01 to the latest month); one JSON per code
@@ -832,7 +832,7 @@ sources:
     bytes: 4397827
     licence: "Copyright Notice: This manuscript has been authored by an author at Lawrence Berkeley National Laboratory under Contract No. DE-AC02-05CH11231 with the U.S. Department of Energy. The U.S. Government retains, and the publisher, by accepting the article for publication, acknowledges, that the U.S. Government retains a non-exclusive, paid-up, irrevocable, worldwide license to publish or reproduce the published form of this manuscript, or allow others to do so, for U.S. Government purposes."
     redistribute: no   # the PDF is not redistributed (not in the repository or the archive); figures read from it are cited as facts with attribution
-    used: total US data-center electricity use, low and high scenarios (Figure ES-1, report p. 5 = Figure 5.5, p. 52; text pp. 5-6, 52) -> config/p13_model.yaml capacity_path.scenarios_twh
+    used: total US data-center electricity use, low and high scenarios (Figure ES-1, report p. 5 = Figure 5.5, p. 52; text pp. 5-6, 52) -> config/cge_model.yaml capacity_path.scenarios_twh
   eia860m_p13:
     paper: p13
     component: cap on the expansion of electric power's generating capital in the capital-adjusting closure (section 6.4, E17)
@@ -1503,7 +1503,7 @@ sources:
   fred_p9_nipa_alfred:
     paper: p9
     component: L1 vintage check of every NIPA line used (author decision 2026-11-10); the ALFRED values replace a BEA line only if that line differs
-    description: The NIPA lines of config/p9_prereg.yaml nipa (Tables 1.1.5, 1.12, 2.1, 2.3.4, 2.3.5, 5.3.5), quarterly, as published on 2026-09-30 (the GDP third estimate for 2026Q2, Q3's cut-off), via FRED/ALFRED; each id's BEA account code checked in its FRED notes or title
+    description: The NIPA lines of config/macro_prereg.yaml nipa (Tables 1.1.5, 1.12, 2.1, 2.3.4, 2.3.5, 5.3.5), quarterly, as published on 2026-09-30 (the GDP third estimate for 2026Q2, Q3's cut-off), via FRED/ALFRED; each id's BEA account code checked in its FRED notes or title
     fred_ids: [COE, PROPINC, RENTIN, A064RC1Q027SBEA, B703RC1Q027SBEA, A577RC1Q027SBEA, A061RC1Q027SBEA, W055RC1Q027SBEA, PCEC, PCND, PCESV, PCECTPI, JCXFE, PNFI, Y034RC1Q027SBEA, B985RC1Q027SBEA, PRFI, GDP, A127RC1Q027SBEA]
     realtime: "2026-09-30"
     version: ALFRED vintage 2026-09-30 (realtime_start = realtime_end); one JSON per series (Paper 11's pattern, fred_p11_bea)
@@ -1515,7 +1515,7 @@ sources:
     description: BLS LAUS flat file la.data.2.AllStatesU (all statewide series, not seasonally adjusted, monthly and annual averages M13), saved by the author by browser into data/raw/manual/ (download.bls.gov refuses scripted requests; no user-agent spoofing)
     url: https://download.bls.gov/pub/time.series/la/la.data.2.AllStatesU
     file: data/raw/manual/la.data.2.AllStatesU
-    version: as saved; sha256 recorded by python -m ailabor.ingest.p9 record-manual and pinned in config/p9_prereg.yaml laus.manual_sha256
+    version: as saved; sha256 recorded by python -m ailabor.ingest.p9 record-manual and pinned in config/macro_prereg.yaml laus.manual_sha256
     licence: US government work (public domain); cite BLS
     redistribute: yes
   tic_p9m_shl:
@@ -1671,7 +1671,7 @@ sources:
     component: 'cited context only (no data ingested): AI R&D acceleration inside one lab; agent spend at API list prices; task success by estimated human duration'
     description: 'OpenAI, "Research acceleration: The view inside OpenAI", research report, 6 September 2026 (company self-report; one frontier lab; metrics chosen by the company; inputs and task success, not research output)'
     landing: https://openai.com/index/research-acceleration-view-inside-openai/
-    manual: 'browser print of the web page (12 pages, printed 2026-11-19) kept OUTSIDE the repository at ~/ai-labor-papers/sources/openai/openai_2026-09-06_research_acceleration_view_inside.pdf; never committed or redistributed; some charts did not render, figures are cited from the text'
+    manual: 'browser print of the web page (12 pages, printed 2026-11-19) kept OUTSIDE the repository at ~/pdf/sources/openai/openai_2026-09-06_research_acceleration_view_inside.pdf; never committed or redistributed; some charts did not render, figures are cited from the text'
     sha256: 4ea2179b555689738910ed2f5e8d5310c6799ebb633a17ed160c4f69d61b40fb
     licence: 'OpenAI copyright (page footer "OpenAI © 2015–2026"); no licence or terms of reuse stated in the report'
     redistribute: no   # cite only: quoted figures with page references; the PDF is not redistributed
@@ -1681,7 +1681,7 @@ sources:
     component: 'cited context only (no data ingested): agent spend and agent workdays, spend relative to non-equity pay, zero-intervention task success by duration and task category, researcher survey, output measures'
     description: 'OpenAI, "Research acceleration: The jagged frontier", research report, 18 November 2026 (BibTeX key openai2026researchacceleration; company self-report; one frontier lab; metrics chosen by the company; inputs and task success, not research output)'
     landing: https://openai.com/index/research-acceleration-jagged-frontier/
-    manual: 'browser print of the web page (18 pages, printed 2026-11-19) kept OUTSIDE the repository at ~/ai-labor-papers/sources/openai/openai_2026-11-18_research_acceleration_jagged_frontier.pdf; never committed or redistributed; some charts did not render, figures are cited from the text'
+    manual: 'browser print of the web page (18 pages, printed 2026-11-19) kept OUTSIDE the repository at ~/pdf/sources/openai/openai_2026-11-18_research_acceleration_jagged_frontier.pdf; never committed or redistributed; some charts did not render, figures are cited from the text'
     sha256: e60d8ee4fdb20274add2895fb945b782ebec667229b91e3e37c9393262047832
     licence: 'OpenAI copyright (page footer "OpenAI © 2015–2026"); no licence or terms of reuse stated in the report'
     redistribute: no   # cite only

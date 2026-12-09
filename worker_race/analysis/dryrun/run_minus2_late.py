@@ -1,16 +1,16 @@
-"""Paper 3: the preregistered -2Delta dry-run scenario, run late (2026-10-29, author decision on PR #84).
+"""The preregistered -2Delta dry-run scenario, run late (2026-10-29, author decision on PR #84).
 
-Simulated outcomes only; no real outcome is read. Uses ailabor.analysis.p3_dryrun unchanged
+Simulated outcomes only; no real outcome is read. Uses ailabor.analysis.dryrun unchanged
 (simulate, mc, the same settings as "plus2") with only the multiplier's sign changed (-2.0), a new
 seed stream (41-45; timing probe 40, discarded), and its own output directory
-data/interim/p3/dryrun_late/ so the original dry-run files are untouched. Design note:
-papers/p3_worker_race/analysis/dryrun/minus2_late.md.
+data/interim/dryrun_late/ so the original dry-run files are untouched. Design note:
+worker_race/analysis/dryrun/minus2_late.md.
 
 Run with the main checkout's interpreter so that ailabor (and data/) resolve to the main checkout:
 
-  ~/ai-labor-program/.venv/bin/python run_minus2_late.py probe      # 2 replications, timing
-  ~/ai-labor-program/.venv/bin/python run_minus2_late.py run        # 501 replications, 5 workers
-  ~/ai-labor-program/.venv/bin/python run_minus2_late.py summarize  # summary with MC SEs
+  .venv/bin/python run_minus2_late.py probe      # 2 replications, timing
+  .venv/bin/python run_minus2_late.py run        # 501 replications, 5 workers
+  .venv/bin/python run_minus2_late.py summarize  # summary with MC SEs
 
 Compute rules (coordinator, 2026-10-29): cores 2, 3, 4, 10, 11, 12 only; before taking a core, at
 least 3 cores must be idle machine-wide (checked here, in code); stop if MemAvailable < 40 GB;
@@ -36,7 +36,7 @@ CHUNKS = [(41, 101), (42, 100), (43, 100), (44, 100), (45, 100)]  # 501 replicat
 THREAD_ENV = {k: "1" for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
                                 "NUMEXPR_NUM_THREADS", "NUMBA_NUM_THREADS",
                                 "VECLIB_MAXIMUM_THREADS")}
-LOGS = Path.home() / "ai-labor-program" / "logs"
+LOGS = Path(".") / "logs"
 HERE = Path(__file__).resolve().parent
 
 
@@ -75,9 +75,9 @@ def log(msg: str) -> None:
 
 
 def worker(seed: int, reps: int) -> None:
-    from ailabor.analysis import p3_dryrun as dr
+    from ailabor.analysis import dryrun as dr
     from ailabor.utils import io
-    dr.OUT = io.paths()["interim"] / "p3" / "dryrun_late"
+    dr.OUT = io.paths()["interim"] / "dryrun_late"
     dr.SCENARIOS[SCENARIO] = MULT
     t0 = time.time()
     dr.mc(SCENARIO, reps, seed)
@@ -115,7 +115,7 @@ def launch(chunks: list[tuple[int, int]], tag: str) -> dict:
             if len(idle) >= MIN_IDLE and free:
                 core = free[0]
                 seed, reps = pending.pop(0)
-                lf = open(LOGS / f"p3_minus2_late_{tag}_seed{seed}.log", "a")
+                lf = open(LOGS / f"minus2_late_{tag}_seed{seed}.log", "a")
                 env = {**os.environ, **THREAD_ENV}
                 p = subprocess.Popen(["taskset", "-c", str(core), sys.executable, __file__,
                                       "worker", str(seed), str(reps)],
@@ -136,7 +136,7 @@ def summarize() -> None:
     import numpy as np
     import pandas as pd
     from ailabor.utils import io
-    d = io.paths()["interim"] / "p3" / "dryrun_late"
+    d = io.paths()["interim"] / "dryrun_late"
     m = pd.concat([pd.read_parquet(d / f"mc_{SCENARIO}_{s}.parquet") for s, _ in CHUNKS])
     rows = []
     for y, x in m.groupby("outcome", sort=True):

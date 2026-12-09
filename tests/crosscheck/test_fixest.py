@@ -1,4 +1,4 @@
-"""Cross-check: Paper 3 equation (1) in pyfixest (p3_dws.fit) against R fixest (R/p3_reference.R's
+"""Cross-check: The paper equation (1) in pyfixest (dws.fit) against R fixest (R/reference.R's
 specification), on simulated data with the design's fixed effects, weights and clusters; and the
 stored corrected run, where the R reference re-estimated H1-H3 on the real sample."""
 import json
@@ -12,12 +12,21 @@ import pandas as pd
 import pytest
 import yaml
 
-from ailabor.analysis import p3_dws as a
+from ailabor.analysis import dws as a
 
 ROOT = Path(__file__).resolve().parents[2]
-FINDINGS = ROOT / "papers" / "p3_worker_race" / "analysis" / "findings_corrected.yaml"
-needs_r = pytest.mark.skipif(os.environ.get("CI") == "true" or shutil.which("Rscript") is None,
-                             reason="needs the build machine's R and renv library")
+FINDINGS = ROOT / "worker_race" / "analysis" / "findings_corrected.yaml"
+def _r_packages_ok() -> bool:
+    """True when Rscript, run from the repository (so renv activates), can load every package used here."""
+    if shutil.which("Rscript") is None:
+        return False
+    r = subprocess.run(["Rscript", "-e", 'quit(status = as.integer(!all(sapply(c("arrow", "fixest", "jsonlite"), requireNamespace, quietly = TRUE))))'],
+                       cwd=ROOT, capture_output=True)
+    return r.returncode == 0
+
+
+needs_r = pytest.mark.skipif(os.environ.get("CI") == "true" or not _r_packages_ok(),
+                             reason="needs R with arrow, fixest and jsonlite (run renv::restore() first; it downloads from CRAN)")
 
 R_FIT = """
 suppressPackageStartupMessages({library(arrow); library(fixest); library(jsonlite)})

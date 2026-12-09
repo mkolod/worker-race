@@ -1,21 +1,21 @@
-"""Paper 3, EXPLORATORY: describe-and-measure diagnostic of the DRDID tercile contrasts.
+"""EXPLORATORY: describe-and-measure diagnostic of the DRDID tercile contrasts.
 
 Author approval 2026-10-28 (docs/decisions.md): DRDID gives the opposite sign from a regression DiD
 with DRDID's own covariates on the same sample (exploratory_drdid_fe.yaml). This step measures
 DRDID's propensity scores, weights and components; it adds no effect estimate beyond DRDID's own
 estimators and the leave-out reruns listed below, and reaches no verdict. Not preregistered.
 
-The computation is R/p3_drdid_diagnostic.R on the exact DRDID input of the corrections run,
-`data/interim/p3/corrected/r/sample.parquet`, with DRDID's covariates, weights and specification as
-run in R/p3_reference.R. Before writing anything this runner checks that the diagnostic reproduces
+The computation is R/drdid_diagnostic.R on the exact DRDID input of the corrections run,
+`data/interim/corrected/r/sample.parquet`, with DRDID's covariates, weights and specification as
+run in R/reference.R. Before writing anything this runner checks that the diagnostic reproduces
 every stored DRDID ATT, N and cluster count in findings_corrected.yaml; if one differs it stops.
 
-Output: papers/p3_worker_race/analysis/exploratory_drdid_diagnostic.yaml and _meta.json (code
+Output: worker_race/analysis/exploratory_drdid_diagnostic.yaml and _meta.json (code
 commit, sample sha256, R and DRDID versions, run time, cores); the propensity-score histograms as a
-tidy CSV for the figure, papers/p3_worker_race/figures/data/exploratory_drdid_pscore.csv.
+tidy CSV for the figure, worker_race/figures/data/exploratory_drdid_pscore.csv.
 
 Run from the repo root on one core, single-threaded, e.g.:
-    taskset -c 13 python -m ailabor.analysis.p3_drdid_diag > logs/p3_drdid_diag.log 2>&1
+    taskset -c 13 python -m ailabor.analysis.drdid_diag > logs/drdid_diag.log 2>&1
 """
 from __future__ import annotations
 
@@ -36,11 +36,11 @@ import yaml
 from ailabor.utils import io
 
 SAMPLE = "p3/corrected/r/sample.parquet"
-SCRIPT = "R/p3_drdid_diagnostic.R"
-OUT = io.ROOT / "papers" / "p3_worker_race" / "analysis"
+SCRIPT = "R/drdid_diagnostic.R"
+OUT = io.ROOT / "worker_race" / "analysis"
 FINDINGS = OUT / "exploratory_drdid_diagnostic.yaml"
 META = OUT / "exploratory_drdid_diagnostic_meta.json"
-PSCORE_CSV = io.ROOT / "papers" / "p3_worker_race" / "figures" / "data" / "exploratory_drdid_pscore.csv"
+PSCORE_CSV = io.ROOT / "worker_race" / "figures" / "data" / "exploratory_drdid_pscore.csv"
 TOL = 1e-10
 
 

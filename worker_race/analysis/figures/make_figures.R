@@ -1,15 +1,15 @@
-# Paper 3 figures (docs/figure_style.md). Presentation only: draws the tidy CSVs that
+# Figures (docs/figure_style.md). Presentation only: draws the tidy CSVs that
 # make_inputs.py wrote from the corrections run (findings_corrected.yaml; post-run corrections to
 # the preregistration, 2026-10-28). No estimation here. Usage (repo root):
-#   Rscript papers/p3_worker_race/analysis/figures/make_figures.R [data_dir] [out_dir]
-# Δ = 3 pp for H1-H3 and 3 pp per loss year for κ (preregistration/p3_worker_race.md, section 2,
+#   Rscript worker_race/analysis/figures/make_figures.R [data_dir] [out_dir]
+# Δ = 3 pp for H1-H3 and 3 pp per loss year for κ (preregistration/worker_race.md, section 2,
 # decision A2, kept by D1; section 11). Units: pp per sd of exposure (Eloundou human β).
-source("R/figures/theme_ailabor.R")
+source("R/figures/theme_paper.R")
 suppressPackageStartupMessages(library(patchwork))
 
 args <- commandArgs(trailingOnly = TRUE)
-data_dir <- if (length(args) >= 1) args[1] else "papers/p3_worker_race/figures/data"
-out <- if (length(args) >= 2) args[2] else "papers/p3_worker_race/figures"
+data_dir <- if (length(args) >= 1) args[1] else "worker_race/figures/data"
+out <- if (length(args) >= 2) args[2] else "worker_race/figures"
 DELTA <- 3
 blue <- AIL_OKABE_ITO[["blue"]]
 verm <- AIL_OKABE_ITO[["vermillion"]]
@@ -52,7 +52,7 @@ panel_iv <- function(d, mode, title, xlab) {
     ail_margin(DELTA, mode, axis = "x") +
     ail_pointintervals(d, blue, mode, x = "y", horizontal = TRUE, levels = LV) +
     labs(subtitle = title, x = xlab, y = NULL) +
-    theme_ailabor(mode) + theme(panel.grid.major.y = element_blank())
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
 }
 headline <- function(mode) {
   a <- panel_iv(conf, mode, "Confirmatory H1–H3: post-2022 change in the gap per sd of exposure",
@@ -60,12 +60,12 @@ headline <- function(mode) {
   b <- panel_iv(acc, mode, "Acceleration (secondary, BH family): κ − λ",
                 "pp per sd of exposure, per loss year")
   (a / b) + plot_annotation(
-    title = "Paper 3: headline estimates against the preregistered margin",
+    title = "the paper: headline estimates against the preregistered margin",
     caption = cap(paste(level_note(), "The label gives the 95% interval."),
                   paste(DELTA_NOTE, "RW: Romano–Wolf adjusted p (corrected bootstrap, v3)."),
                   "BH q: Benjamini–Hochberg over the three κ − λ.",
                   paste(SAMPLE_NOTE, "N 5,902 / 4,623 / 2,933.")),
-    theme = theme_ailabor(mode))
+    theme = theme_paper(mode))
 }
 
 # ---- 2. Event study by loss year, 2019 = reference --------------------------------------------
@@ -89,13 +89,13 @@ event_study <- function(mode) {
     facet_wrap(~panel, ncol = 3) +
     scale_x_continuous(breaks = c(2015, 2017, 2019, 2021, 2023, 2025),
                        labels = c("2015", "2017", "2019\nref.", "", "2023", "2025")) +
-    labs(title = "Paper 3: event study by loss year (gap per sd of exposure, 2019 = 0)",
+    labs(title = "the paper: event study by loss year (gap per sd of exposure, 2019 = 0)",
          x = "Year of job loss (2020–22 not in the sample)", y = "pp per sd of exposure",
          caption = cap(level_note(), paste(DELTA_NOTE, "Cross: 2019 reference."),
                        sprintf("Pre-trend: stored joint F test of the 2015–18 terms, df (4, %s). No 2025 term for H3. Samples as H1–H3.",
                                paste(pre$pretest_df2, collapse = " / ")),
                        SAMPLE_NOTE)) +
-    theme_ailabor(mode) + theme(panel.spacing = unit(10, "pt"))
+    theme_paper(mode) + theme(panel.spacing = unit(10, "pt"))
 }
 
 # ---- 3. Rambachan-Roth sensitivity (95%) ------------------------------------------------------
@@ -114,13 +114,13 @@ honestdid <- function(mode) {
     scale_colour_manual(values = c(`TRUE` = c_main, `FALSE` = c_other)) +
     scale_linewidth_manual(values = c(`TRUE` = ail_lw(2.4), `FALSE` = ail_lw(1.4))) +
     facet_wrap(~panel, ncol = 1) +
-    labs(title = "Paper 3: how far the causal reading rests on parallel trends",
+    labs(title = "the paper: how far the causal reading rests on parallel trends",
          subtitle = "95% intervals for the average post-period event-study coefficient (HonestDiD, relative magnitudes)",
          x = "pp per sd of exposure", y = NULL,
          caption = cap("95% intervals only (HonestDiD's default level; C-LF, ΔRM). M̄ = 1, the preregistered primary, is thicker.",
                        paste(DELTA_NOTE, "Target: average of the 2023–25 event-study terms, not β."),
                        SAMPLE_NOTE)) +
-    theme_ailabor(mode) + theme(panel.grid.major.y = element_blank())
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank())
 }
 
 # ---- 4. All exposure measures and placebo treatments (prereg. §8: one table and one figure) ---
@@ -140,14 +140,14 @@ measures <- function(mode) {
                        horizontal = TRUE, point_size = 1.5, levels = LV) +
     ail_pointintervals(prim, verm, mode, x = "y", horizontal = TRUE, point_size = 1.5, levels = LV) +
     facet_grid(group ~ panel, scales = "free_y", space = "free_y", switch = "y") +
-    labs(title = "Paper 3: the post-2022 change by exposure measure",
+    labs(title = "the paper: the post-2022 change by exposure measure",
          x = "pp per sd of that measure", y = NULL,
          caption = cap(level_note(), DELTA_NOTE,
                        "Vermillion: primary measure (the H1–H3 estimate). The ten alternatives form one",
                        "Benjamini–Hochberg family of 10 measures × 3 outcomes (q in the supplement). AIOE is also a placebo.",
                        "Row groups: Same rubric (Eloundou variants); O*NET: other O*NET-based; Independent sources; Placebo treatments.",
                        n_range(ms))) +
-    theme_ailabor(mode) +
+    theme_paper(mode) +
     theme(panel.grid.major.y = element_blank(), strip.placement = "outside",
           strip.text.y.left = element_text(angle = 90, size = rel(AIL_MIN_TEXT_PT / 9)),
           panel.spacing = unit(6, "pt"))
@@ -177,7 +177,7 @@ robustness <- function(mode) {
     ail_pointintervals(main, verm, mode, x = "y", horizontal = TRUE, point_size = 1.5) +
     facet_wrap(~panel, ncol = 3) +
     labs(subtitle = "Per-sd estimates (pp per sd of exposure) against ±Δ", x = "pp per sd of exposure", y = NULL) +
-    theme_ailabor(mode) + theme(panel.grid.major.y = element_blank(), panel.spacing = unit(10, "pt"))
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank(), panel.spacing = unit(10, "pt"))
   ter <- rb[is_ter, ]
   ter$y <- factor("9. Top vs bottom tercile")
   b <- ggplot() +
@@ -186,23 +186,23 @@ robustness <- function(mode) {
     facet_wrap(~panel, ncol = 3) +
     labs(subtitle = "Item 9: top vs bottom third of exposure, in pp (different units; no per-sd margin)",
          x = "pp, top vs bottom tercile", y = NULL) +
-    theme_ailabor(mode) + theme(panel.grid.major.y = element_blank(), panel.spacing = unit(10, "pt"),
+    theme_paper(mode) + theme(panel.grid.major.y = element_blank(), panel.spacing = unit(10, "pt"),
                                 strip.text = element_blank())
   (a / b) + plot_layout(heights = c(5, 1)) + plot_annotation(
-    title = "Paper 3: robustness items and the placebo date",
+    title = "the paper: robustness items and the placebo date",
     caption = cap("Intervals: 50%, 90%, 95% (thick to thin), CR3 SEs by lost occupation, t(G − 1).", DELTA_NOTE,
                   "Vermillion: main estimate. Item 7 is for ρ only. Item 11 (ρ): two imputation scenarios for the missing lost wage, not bounds.",
                   "Item 1: one E × year term for each COVID year. Placebo date: break at 2018.",
                   n_range(rb)),
-    theme = theme_ailabor(mode))
+    theme = theme_paper(mode))
 }
 
 figs <- list(
-  p3_headline_margin = list(headline, 5.2),
-  p3_event_study = list(event_study, 3.8),
-  p3_honestdid = list(honestdid, 5.0),
-  p3_exposure_measures = list(measures, 6.4),
-  p3_robustness = list(robustness, 5.6)
+  headline_margin = list(headline, 5.2),
+  event_study = list(event_study, 3.8),
+  honestdid = list(honestdid, 5.0),
+  exposure_measures = list(measures, 6.4),
+  robustness = list(robustness, 5.6)
 )
 W0 <- AIL_INTERVAL_WEIGHTS; L0 <- AIL_INTERVAL_WIDTHS
 for (pass in c("main", "nested")) {
@@ -213,8 +213,8 @@ for (pass in c("main", "nested")) {
     AIL_INTERVAL_WEIGHTS[["0.95"]] <- W0[["0.5"]]; AIL_INTERVAL_WIDTHS[["0.95"]] <- L0[["0.9"]]
   }
   for (nm in names(figs)) {
-    if (pass == "nested" && !nm %in% c("p3_headline_margin", "p3_event_study", "p3_exposure_measures")) next
-    if (pass == "main" && nm == "p3_robustness") {  # supplement figure: house nested style
+    if (pass == "nested" && !nm %in% c("headline_margin", "event_study", "exposure_measures")) next
+    if (pass == "main" && nm == "robustness") {  # supplement figure: house nested style
       LV <- c(0.5, 0.9, 0.95); AIL_INTERVAL_WEIGHTS <- W0; AIL_INTERVAL_WIDTHS <- L0
     }
     out_nm <- if (pass == "nested") paste0(nm, "_nested") else nm

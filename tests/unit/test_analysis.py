@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from ailabor.analysis import p3_dws as a
+from ailabor.analysis import dws as a
 
 
 def test_decide_rule():
@@ -87,14 +87,14 @@ def test_rho_missing_only_without_lost_wage():
 
 
 def test_runner_guard_covers_build_side():
-    from ailabor.analysis import p3_corrections, p3_run
+    from ailabor.analysis import corrections, run
     for p in ("src/ailabor/build", "src/ailabor/ingest", "config/dws_coding.yaml",
-              "src/ailabor/analysis", "R/p3_corrections.R"):
-        assert p in p3_run.FROZEN_PATHS and p in p3_corrections.GUARDED
+              "src/ailabor/analysis", "R/corrections.R"):
+        assert p in run.FROZEN_PATHS and p in corrections.GUARDED
 
 
 def test_validation_reads_the_page_export():
-    from ailabor.analysis import p3_validation as v
+    from ailabor.analysis import validation as v
     labels, unsure = v.read_ratings({"t001": {"label": "E0", "unsure": False, "at": "x"},
                                      "t002": {"label": "E3", "unsure": True, "at": "y"},
                                      "t003": "E1"})

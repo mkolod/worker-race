@@ -1,6 +1,6 @@
 # Displaced from AI-exposed jobs: re-employment and earnings recovery before and after generative AI
 
-*Paper 3 of the AI labor program. First full draft, 2026-10-28. Working paper; not peer reviewed.*
+*The paper of the AI labor program. First full draft, 2026-10-28. Working paper; not peer reviewed.*
 
 > **Not for publication until Michael Webb's permission.** Section 5.2 (other exposure
 > measures), the Webb-robots row of the placebo treatments (section 4.1), the Webb sentences of the
@@ -11,9 +11,9 @@
 > **[Webb: not for publication until permission]**.
 
 Every number below is read from the committed outputs of the preregistered analysis
-(`papers/p3_worker_race/analysis/`: `findings.yaml` for the frozen run, `findings_corrected.yaml`
+(`worker_race/analysis/`: `findings.yaml` for the frozen run, `findings_corrected.yaml`
 for the author-approved corrections run, RESULTS.md, METHODS.md, FIGURES.md) and the frozen
-preregistration (`preregistration/p3_worker_race.md`, tag `prereg-p3-v1`). Appendix M also reads
+preregistration (`preregistration/worker_race.md`, tag `prereg-v1`). Appendix M also reads
 the dry-run outputs (`analysis/dryrun/`), the simulated-data test files, the decision log and the
 commit history, each cited where used. Nothing was re-estimated for this draft. The power report
 added after the freeze (the last part of section 9 and Appendix M.10) reads `analysis/power/`,
@@ -127,7 +127,7 @@ is what it rules out: after 2022, the recovery gap by exposure did not move by m
 **How to read this paper.** Every method in the preregistered analysis was fixed, and its code run
 end to end on simulated data with a known truth (five analyses that had no code yet are the
 exception; section 3.5), and the whole was then frozen under a git tag
-(`prereg-p3-v1`, commit f42aef1, 2026-10-25), before any outcome in the real data was computed or
+(`prereg-v1`, commit f42aef1, 2026-10-25), before any outcome in the real data was computed or
 seen. This was done to prevent data torture: if methods are chosen after looking at results, the
 choice can steer the findings toward whatever the analyst hoped or feared, and the reported
 intervals no longer mean what they say. Three things came later and are labelled as such where
@@ -243,7 +243,7 @@ reported. Intervals and p-values use t(G − 1), with G the number of lost occup
 singleton drop (340, 318, 280). The wild cluster bootstrap was required only below 50 clusters;
 the smallest cluster count in any estimate is 119 (a heterogeneity cell), so it never applied. R
 `fixest` reproduces all three β to 10<sup>−12</sup> and the CR1 SEs
-(`tests/crosscheck/test_p3_fixest.py`).
+(`tests/crosscheck/test_fixest.py`).
 
 ### 3.3 Hypotheses, margin, decision rule and multiple testing
 
@@ -283,7 +283,7 @@ not small ones.
 
 ### 3.4 Freezing and the two records
 
-The preregistration, configuration and analysis code were tagged `prereg-p3-v1` (commit f42aef1)
+The preregistration, configuration and analysis code were tagged `prereg-v1` (commit f42aef1)
 on 2026-10-25 and run the same day; the outcome-reading loader and the runner refuse to run
 without the tag and with any frozen file changed. Two records exist: the **frozen run** of
 2026-10-25 (`findings.yaml`, with deviation 1 in `findings_deviation1.yaml`) and the
@@ -295,7 +295,7 @@ from the corrections run; where the two differ, both are shown.
 
 **Fixed before the real data.** Every estimator, interval, check and decision rule of the
 preregistered analysis was chosen, and its code run on outcomes simulated with a known truth,
-before the preregistration was frozen under the tag `prereg-p3-v1` (commit f42aef1, 2026-10-25)
+before the preregistration was frozen under the tag `prereg-v1` (commit f42aef1, 2026-10-25)
 and before any real outcome was computed or seen. The exceptions are five preregistered analyses
 that had no code at the freeze (Fine–Gray, upper-end censoring, Anderson–Rubin sets, Manski bounds
 for log replacement, the A9 split): their text was fixed in advance, but their code and its
@@ -364,9 +364,9 @@ lost occupation; t(G − 1). Frozen and corrected runs agree to machine precisio
 
 CR1 SEs are 10–13% smaller than CR3.
 
-![Figure 1. H1–H3 and acceleration (κ − λ) with 50/90/95% intervals against ±3 pp.](../figures/p3_headline_margin-light.png)
+![Figure 1. H1–H3 and acceleration (κ − λ) with 50/90/95% intervals against ±3 pp.](../figures/headline_margin-light.png)
 
-*Figure 1 (`p3_headline_margin`).* Point estimates with nested 50/90/95% intervals; the grey band
+*Figure 1 (`headline_margin`).* Point estimates with nested 50/90/95% intervals; the grey band
 is ±Δ. For κ − λ, the band is ±3 pp per loss year.
 
 **What the intervals allow and rule out.** The signs point toward slightly worse outcomes for
@@ -410,9 +410,9 @@ spell). Table A1 lists them all. Single-cohort estimates are noisy (SEs of 2–5
 not tested as a family; the swing between 2024 and 2025 for re-employment is a feature to watch
 in the next wave, not a finding.
 
-![Figure 2. Event-study coefficients by loss year.](../figures/p3_event_study-light.png)
+![Figure 2. Event-study coefficients by loss year.](../figures/event_study-light.png)
 
-*Figure 2 (`p3_event_study`).* Reference year 2019; 2020–22 not in the sample; no 2025 term for
+*Figure 2 (`event_study`).* Reference year 2019; 2020–22 not in the sample; no 2025 term for
 long spells.
 
 **Honest intervals (Rambachan–Roth, relative magnitudes).** Target: the equal-weight average of
@@ -433,9 +433,9 @@ roughly ±17 to ±28 pp, many times Δ. The labels do not change (β's own inter
 economics standards require beside it (rule 3a: the pretest gate does not change the numbers, but
 the causal reading depends on it).
 
-![Figure 3. Rambachan–Roth 95% intervals by M̄.](../figures/p3_honestdid-light.png)
+![Figure 3. Rambachan–Roth 95% intervals by M̄.](../figures/honestdid-light.png)
 
-*Figure 3 (`p3_honestdid`).* 95% only; 50% and 90% would need a re-run (proposed, section 10).
+*Figure 3 (`honestdid`).* 95% only; 50% and 90% would need a re-run (proposed, section 10).
 
 **Placebo date.** A fake break at 2018 inside 2015–2019 gives −1.0 pp (95% −4.6 to +2.6; p 0.58),
 −0.4 (−4.9 to +4.1; p 0.87) and +4.4 (−1.6 to +10.4; p 0.15).
@@ -493,9 +493,9 @@ spread across measures as a finding. The frozen record called this family "not a
 wrong (section 7 makes it a BH family at 10%), and the corrections run adds the q-values. The
 estimates are unchanged.
 
-![Figure 4. Post-2022 change by exposure measure and placebo treatment.](../figures/p3_exposure_measures-light.png)
+![Figure 4. Post-2022 change by exposure measure and placebo treatment.](../figures/exposure_measures-light.png)
 
-*Figure 4 (`p3_exposure_measures`).* **[Webb: not for publication until permission]** Includes Webb AI v0.2 and
+*Figure 4 (`exposure_measures`).* **[Webb: not for publication until permission]** Includes Webb AI v0.2 and
 v0.1 and Webb robots.
 
 The six Eloundou variants (human and GPT-4 α, β, γ, and the pre-2022-task recomputation), AIOE
@@ -765,7 +765,7 @@ adjustment step by step:
 - S5: the full fixed effects of equation (1).
 
 All use CR3 by lost occupation and t(G − 1), with G after singletons. Code:
-`src/ailabor/analysis/p3_explore_drdid.py` (tests: `tests/estimators/test_p3_explore_drdid.py`).
+`src/ailabor/analysis/explore_drdid.py` (tests: `tests/estimators/test_explore_drdid.py`).
 Run on 2026-10-28 at 22:01 UTC on one core in 165 s; output
 `analysis/exploratory_drdid_fe.yaml` and `_meta.json`. The meta file records commit 2509204, whose
 analysis code is identical to main's. Every row is reported. No difference between specifications
@@ -830,8 +830,8 @@ estimator, whose propensity score comes from inverse probability tilting; contro
 
 The code first reproduced all six stored DRDID ATTs exactly (difference 0), with the same N and G.
 It was tested on simulated data with planted extreme weights, a planted occupation and a known
-effect. Code: `R/p3_drdid_diagnostic.R`, runner `ailabor.analysis.p3_drdid_diag`, tests
-`tests/estimators/test_p3_drdid_diagnostic.py`. Run on 2026-10-28 at commit 774b3e8, on one core in
+effect. Code: `R/drdid_diagnostic.R`, runner `ailabor.analysis.drdid_diag`, tests
+`tests/estimators/test_drdid_diagnostic.py`. Run on 2026-10-28 at commit 774b3e8, on one core in
 92 s. Output: `analysis/exploratory_drdid_diagnostic.yaml` and `_meta.json`.
 
 **Table 4. Exploratory: DRDID's estimators side by side, with S1.** ATT in pp (SE clustered by
@@ -916,7 +916,7 @@ says. Frozen: −1.1 (both fills; a repeat of H2). Deviation 1 and corrections r
 section 17) found 18 places where the frozen code, the records or the reports departed from the
 frozen text. The author decided to correct the analysis **to the text**: each item implemented as
 the text says, nothing else changed, the tag not moved and the frozen record kept. Full list:
-METHODS.md sections 17–18; decisions in docs/decisions.md ("Paper 3, post-run corrections to the
+METHODS.md sections 17–18; decisions in docs/decisions.md ("the paper, post-run corrections to the
 preregistration", and the next entry, "author decisions on the corrections run's open questions").
 Where the corrections change a reported number or add one:
 
@@ -968,7 +968,7 @@ entries were recorded on 2026-10-29 by author decision on PR #84:
   profiles were added after an earlier, discarded real-data run of the diagnostic (Appendix M.8).
 
 None changes the design or any preregistered result. They are listed in
-`preregistration/errata/p3_worker_race.md`, in a section separate from the errata; the frozen file
+`preregistration/errata/worker_race.md`, in a section separate from the errata; the frozen file
 is not edited.
 
 **Reporting change.** Under the program's "size before significance" standard of 2026-10-26 (after
@@ -1222,11 +1222,11 @@ of Δ together is at most the smallest single-test power, 25% (13% at the strict
 step), so the family had little power at Δ; it was not computed further.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/p3_power-dark.png">
-  <img alt="Figure 6. Probability of detecting a true post-2022 change, by size, from the real standard errors, with the dry run's detection rates and the rates for effects planted in the real data" src="../figures/p3_power-light.png" width="800">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/power-dark.png">
+  <img alt="Figure 6. Probability of detecting a true post-2022 change, by size, from the real standard errors, with the dry run's detection rates and the rates for effects planted in the real data" src="../figures/power-light.png" width="800">
 </picture>
 
-*Figure 6 (`p3_power`; added after the freeze, supplementary).* Probability that the two-sided
+*Figure 6 (`power`; added after the freeze, supplementary).* Probability that the two-sided
 test flags a true change of a given size, from each confirmatory estimate's real CR3 standard error
 and t(G − 1); strong line at 5% per test, faint line at 5%/3, the strictest Romano–Wolf step.
 Circles: share of the stored dry-run replications with p < 0.05 at true changes of 0, ±Δ and ±2Δ,
@@ -1344,9 +1344,9 @@ All from `findings_corrected.yaml`; pp per sd unless stated; CR3 SEs by lost occ
 | 11 missing wage, upper fill (ρ) | | −1.8 [−5.2, 1.6], 0.31; 5,902 | |
 | Placebo date (break at 2018) | −1.0 [−4.6, 2.6], 0.58; 3,883 | −0.4 [−4.9, 4.1], 0.87; 3,018 | +4.4 [−1.6, 10.4], 0.15; 2,197 |
 
-![Figure 5. Robustness items and placebo date against ±3 pp.](../figures/p3_robustness-light.png)
+![Figure 5. Robustness items and placebo date against ±3 pp.](../figures/robustness-light.png)
 
-*Figure 5 (`p3_robustness`).*
+*Figure 5 (`robustness`).*
 
 **Table A3. All exposure measures (BH family of 30).** **[Webb: not for publication until permission]** β [95% CI],
 p, q.
@@ -1407,7 +1407,7 @@ contrasts of section 5.5).** Pre → post.
 
 Every method of the preregistered analysis was fixed, and its code run on simulated outcomes with a
 known truth (except five analyses that had no code at the freeze; M.6), before the preregistration, configuration and analysis code were frozen under the tag
-`prereg-p3-v1` (commit f42aef1, 2026-10-25 07:45 −0700) and before any real outcome was computed or
+`prereg-v1` (commit f42aef1, 2026-10-25 07:45 −0700) and before any real outcome was computed or
 seen. Real outcomes were first read by the frozen run at 2026-10-25T15:00:43Z (METHODS.md
 section 1). The guarded loader refuses outcome columns without the tag (METHODS.md section 1). This
 was done so that the findings could not steer the methods. Sections M.6 to M.8 cover what came after
@@ -1415,7 +1415,7 @@ the real data were seen; each is labelled.
 
 This appendix copies numbers from the files cited; nothing in it was re-estimated or recomputed,
 except M.10 (added after the freeze), which computes power from stored outputs as it describes.
-Paths are relative to the repository root; `analysis/` is `papers/p3_worker_race/analysis/`. Commit
+Paths are relative to the repository root; `analysis/` is `worker_race/analysis/`. Commit
 times are as git records them (−0700 unless marked Z for UTC). Raw outputs: `analysis/dryrun/`
 (README.md, `mc_summary.csv`, `mde.csv`, `report_simulated.json`) and METHODS.md sections 13, 15
 and 19.
@@ -1424,14 +1424,14 @@ and 19.
 
 | When | Commit | What was committed or run | Source |
 |---|---|---|---|
-| 2026-10-24 17:00 | 721e11a | Preregistration first draft: section 0 (code run end to end on simulated and permuted outcomes before freezing), section 12 (MDEs from BLS aggregate variances, planned), section 13 (dry-run design and pass criteria) | `git show 721e11a:preregistration/p3_worker_race.md` |
+| 2026-10-24 17:00 | 721e11a | Preregistration first draft: section 0 (code run end to end on simulated and permuted outcomes before freezing), section 12 (MDEs from BLS aggregate variances, planned), section 13 (dry-run design and pass criteria) | `git show 721e11a:preregistration/worker_race.md` |
 | 2026-10-24 17:05 | b035ffd | Author's decisions A1–A10 | git log; docs/decisions.md 2026-10-24 |
 | 2026-10-24 19:14 | 6e29b88 | Analysis code; first dry run (five scenarios × 501 replications; H3 then weeks without work); Romano–Wolf on the weighted FWL transform with an estimator test; MDEs in section 12; acceleration test (A11) | commit message; `dryrun/` at 6e29b88 |
 | 2026-10-24 19:17 | c5479ea | D1 (keep Δ = 3 pp), D2 (bounds for the missing pre-shock wage) | git log; docs/decisions.md "power and missing pre-shock wage (D1, D2)" |
 | 2026-10-24 21:35 | d3d2453 | D3 (H3 redefined); H3 Monte Carlo re-run; stress scenarios; secondary analyses run on simulated outcomes; closed-form CR3 tried and rejected | commit message; `dryrun/README.md` at d3d2453 |
 | 2026-10-24 22:22 | 46cff87 | Lee-type bounds with estimator tests of known effects; validation subsample design | commit message |
 | 2026-10-24 23:38 | 77b6f65 | One analysis function (`run_all`) for the dry run and the real run; misclassification bounds; final full simulated pass | commit message; `dryrun/README.md` |
-| 2026-10-25 07:45 | f42aef1 | Freeze: tag `prereg-p3-v1`; sha256 of the preregistration `7e566c12…9eeae19` | docs/decisions.md "Paper 3 preregistration frozen" |
+| 2026-10-25 07:45 | f42aef1 | Freeze: tag `prereg-v1`; sha256 of the preregistration `7e566c12…9eeae19` | docs/decisions.md "the paper's preregistration frozen" |
 | 2026-10-25 15:00Z | f42aef1 | Frozen run on real outcomes | METHODS.md section 1 |
 | 2026-10-28 | 8376b70 | Corrections run (post-run, author-approved; section 7) | `findings_corrected_meta.json`; METHODS.md section 18 |
 | 2026-10-28 21:57Z | b9e270e | Exploratory S0–S5 check: design, code and simulated-data tests, not run (M.7) | commit message; docs/decisions.md "author decisions on the first draft", item 3 |
@@ -1442,7 +1442,7 @@ and 19.
 | 2026-10-29 20:29Z | 225e7a4 | Late −2Δ scenario: design note and driver committed before the run (13:29 −0700); timing probe | `analysis/dryrun/minus2_late.md`, `minus2_late_probe.json` |
 | 2026-10-29 20:31–21:40Z | 225e7a4 | Late −2Δ run, simulated outcomes only, 4,130 s wall (M.2) | `analysis/dryrun/minus2_late_run.json` |
 | 2026-10-31 | af5cde3 | After the freeze, supplementary: author decisions D1–D5 and the planted-effect design committed before the run (M.10) | docs/decisions.md 2026-10-31; METHODS.md section 21 |
-| 2026-10-31 20:35–22:19Z | 2a9d976 | Planted effects in the real data, 500 draws (M.10, Table M10.4) | `analysis/power/rule10_planted.json`; `logs/p3_planted_run.log` |
+| 2026-10-31 20:35–22:19Z | 2a9d976 | Planted effects in the real data, 500 draws (M.10, Table M10.4) | `analysis/power/rule10_planted.json`; `logs/planted_run.log` |
 
 ### M.2 Dry run of the confirmatory estimator (section 13 of the preregistration)
 
@@ -1519,7 +1519,7 @@ Pre-freeze runs only (the late −2Δ run follows below).
 The README lists the coverage ranges under the criterion without comment. Read cell by cell, three
 of the 21 cells (one standard, two stress) lie above 97.0%, all on the conservative side (intervals
 too wide, not too narrow). The record contains no decision about them. They are recorded as
-late check L1 (`preregistration/errata/p3_worker_race.md`, section "Dry-run shortfalls and late checks"; section 7).
+late check L1 (`preregistration/errata/worker_race.md`, section "Dry-run shortfalls and late checks"; section 7).
 
 **The −2Δ scenario, run late (2026-10-29).** Section 13 lists ±2Δ; before the freeze only +2Δ was
 run. By author decision on PR #84, −2Δ was run on 2026-10-29, **after the real data were seen**, on
@@ -1556,7 +1556,7 @@ stores all of them (above).
 **Run times** (`dryrun/README.md`; METHODS.md section 17, item 18). About 40 s per replication under
 full load (CR3 refits leave-one-cluster-out); 1 h 25 min on 15 processes for the first run; the H3
 re-run 20 min; the stress scenarios 33 min; one full pass of every estimate about 13 minutes. The
-docstring of `p3_dryrun.py` says about 12 s per replication; METHODS.md says both timings stand for
+docstring of `dryrun.py` says about 12 s per replication; METHODS.md says both timings stand for
 their loads.
 
 ### M.3 The first dry run and the original H3 (commit 6e29b88)
@@ -1621,10 +1621,10 @@ it to the MDE: "What counts as practically meaningful is not set by the sample s
 | Candidate | Why dropped | Evidence and numbers | Source |
 |---|---|---|---|
 | Closed-form CR3 with the fixed effects partialled out once (to speed up the Monte Carlo) | Its SEs were 12–17% below pyfixest's CR3, which re-absorbs the other fixed effects in each leave-one-out fit | Comparison criterion, replications, seeds, coverage and run time not recorded | `dryrun/README.md` (from d3d2453); the 6e29b88 README had planned it for later runs |
-| Romano–Wolf wild bootstrap on the weighted model directly | pyfixest's wild bootstrap does not take weights | Replaced by the weighted FWL transform; test: FWL β equals weighted fixed-effects β to 10<sup>−6</sup>, SEs within 5% | preregistration section 7; METHODS.md section 6; `tests/estimators/test_p3_fwl_weighted.py`; commit 6e29b88 |
+| Romano–Wolf wild bootstrap on the weighted model directly | pyfixest's wild bootstrap does not take weights | Replaced by the weighted FWL transform; test: FWL β equals weighted fixed-effects β to 10<sup>−6</sup>, SEs within 5% | preregistration section 7; METHODS.md section 6; `tests/estimators/test_fwl_weighted.py`; commit 6e29b88 |
 | Outcome variances from BLS aggregates for the MDE | Needs an outside number; the worst case can only overstate the MDE | — | preregistration section 12 |
 | Weeks without work as H3 | Selected (asked only of people who worked again) | M.3 | docs/decisions.md, D3 |
-| Semenova's general Lee-bound routines | They drop the weights in the first stage and stop on a failed bootstrap draw | Replaced by `basic_lee_bound` by covariate cell; tests: bounds collapse to the truth without differential selection and bracket it with; DGP, seeds and numerical results of these tests are in the test file and not in the record | preregistration section 11; METHODS.md section 11; `tests/estimators/test_p3_leebounds.py`; commit 46cff87 |
+| Semenova's general Lee-bound routines | They drop the weights in the first stage and stop on a failed bootstrap draw | Replaced by `basic_lee_bound` by covariate cell; tests: bounds collapse to the truth without differential selection and bracket it with; DGP, seeds and numerical results of these tests are in the test file and not in the record | preregistration section 11; METHODS.md section 11; `tests/estimators/test_leebounds.py`; commit 46cff87 |
 | Sector × loss-year cells and occupation dummies in the cloglog duration model | Cells with no exit cause separation | Added to the preregistration with the simulated run of the secondary analyses; whether the separation was observed in that run is not recorded | preregistration section 11; commit d3d2453 |
 
 No rule fixed for the dry run was itself found faulty and replaced before the freeze; the stress
@@ -1636,15 +1636,15 @@ the section 13 criteria.
 - **Deviation 1** (docs/decisions.md, 2026-10-25). Robustness check 11 ran on the rows with ρ
   observed, so it had nothing to fill. "The dry run did not catch it because the simulated ρ had no
   missing values." A unit test fails on the frozen code and passes on the fix
-  (`test_p3_analysis.py::test_robustness_item11_fills_missing_rho`). Section 7 reports both ways.
+  (`test_analysis.py::test_robustness_item11_fills_missing_rho`). Section 7 reports both ways.
 - **The 18 post-run corrections** (section 7; METHODS.md sections 17–18). Found by a documentation
   pass after the frozen run, not by the dry run, which checks that the code runs and recovers β,
   not that each code path matches the text. Several preregistered analyses had no code at the freeze
   (Fine–Gray, upper-end censoring, Anderson–Rubin sets, Manski bounds for log replacement, the A9
   split) and were therefore not tested on simulated data before the real data were seen. Their
   simulated-data tests were written on 2026-10-28 with the corrections
-  (`tests/estimators/test_p3_corrections.py`, `test_p3_corrections_r.py`,
-  `tests/crosscheck/test_p3_fixest.py`); these are pass/fail tests, and their numerical results,
+  (`tests/estimators/test_corrections.py`, `test_corrections_r.py`,
+  `tests/crosscheck/test_fixest.py`); these are pass/fail tests, and their numerical results,
   seeds and run times are not recorded outside the test files. The dry-run simulator gained a
   simulated occupation-since-loss column so that the corrected `run_all` still runs on simulated
   outcomes (docs/decisions.md, post-run corrections, item 8); no new Monte Carlo was run.
@@ -1659,7 +1659,7 @@ decisions on the first draft (PR #67)", item 3; METHODS.md section 19): weighted
 S0–S5 on DRDID's own samples, CR3 by lost occupation, t(G − 1); "no test of the difference and no
 verdict". The real run used commit 2509204, whose analysis code is identical to b9e270e.
 
-**Simulated-data tests** (`tests/estimators/test_p3_explore_drdid.py`, committed in b9e270e). DGP:
+**Simulated-data tests** (`tests/estimators/test_explore_drdid.py`, committed in b9e270e). DGP:
 3,000 people, 120 occupations (half in tercile 1, half in tercile 3), occupation effects N(0, 0.15²),
 true effect τ = 0.05 on treated × post. With confounding, post-period treated-tercile losses come
 more often from low-effect occupations, and a −0.08 sector × post shock hits the treated tercile's
@@ -1684,7 +1684,7 @@ section 19.1). An earlier real-data run at 3b6a0e0 was discarded uncommitted aft
 those quantities; the quantities common to both runs were identical (METHODS.md section 19.1;
 docs/decisions.md). The two additions were therefore made after that earlier run's output existed.
 
-**Simulated-data tests** (`tests/estimators/test_p3_drdid_diagnostic.py`). DGP: terciles 1 and 3,
+**Simulated-data tests** (`tests/estimators/test_drdid_diagnostic.py`). DGP: terciles 1 and 3,
 treatment a logit in age, college and sex; employment probability 0.6 + 0.006 × (age − 40) × post
 + τ × treated × post with τ = 0.05; 4,000 people and 200 occupations unless stated. Checks and
 criteria as coded:
@@ -1737,13 +1737,13 @@ The rule asks for these; the repository does not record them:
 
 **Status.** Post-freeze and supplementary: rules 9 and 10 of the econometric standards (author
 decisions of 2026-10-29) were adopted four days after the frozen run, and this report was computed
-on 2026-10-31 (docs/decisions.md, "Paper 3 power discussion"). It changes no estimate, interval,
+on 2026-10-31 (docs/decisions.md, "the paper power discussion"). It changes no estimate, interval,
 label, design or code of the analysis. Rule 9 and rule 10.2 use stored outputs only; the planted
 run of rule 10.1 (below) used the real outcomes again, on a design the author fixed on 2026-10-31
 before the run. Code:
-`ailabor.analysis.p3_power` (METHODS.md section 20), with simulated-data tests in
-`tests/estimators/test_p3_power.py`; outputs `analysis/power/rule9_from_dryrun.json` and
-`analysis/power/rule10_achieved_power.yaml`; figure `p3_power` (Figure 6). It also supplies two
+`ailabor.analysis.power` (METHODS.md section 20), with simulated-data tests in
+`tests/estimators/test_power.py`; outputs `analysis/power/rule9_from_dryrun.json` and
+`analysis/power/rule10_achieved_power.yaml`; figure `power` (Figure 6). It also supplies two
 items M.9 lists as unrecorded: Monte Carlo SEs of the pre-freeze rejection and label rates
 (computed now from the stored replications), and a committed function for κ's MDE (from the real
 SE, not the design one).
@@ -1847,8 +1847,8 @@ stay missing. The cap at 1 was never reached. The realized planted slope average
 per draw on one core; peak memory 1.2 GB per worker): 12 workers on cores 0, 1, 5–9 and 15–19.
 The two workers on cores 0 and 1 ran at about 200 s per draw and were stopped after 23 and 24
 draws; their remaining 37 draws, with the same seeds, ran on cores 5–9 and 15–19 (logged in
-`logs/p3_planted_run.log`). All 500 draws are reported. Output `analysis/power/rule10_planted.json`;
-draws in `data/interim/p3/planted/`.
+`logs/planted_run.log`). All 500 draws are reported. Output `analysis/power/rule10_planted.json`;
+draws in `data/interim/planted/`.
 
 *Table M10.4. Planted effects in the real data, 500 draws per row.* Detection is raw p < 0.05 (MC SE
 in brackets, pp). "Real-SE curve" is the rule 10.2 power at that θ from the real SE. "Recovered" is

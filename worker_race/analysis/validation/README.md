@@ -1,10 +1,10 @@
-# Blinded validation subsample of exposure (Paper 3)
+# Blinded validation subsample of exposure (the paper)
 
-Pre-specified in preregistration/p3_worker_race.md, section 8, before any rating. The author rated
+Pre-specified in preregistration/worker_race.md, section 8, before any rating. The author rated
 150 O*NET tasks (75 occupations, 25 per exposure tercile, 2 Core tasks each, seed 20261024) on a page
 showing only the occupation title and task text with the rubric of arXiv 2303.10130 v5 (A.1); rated
 2026-10-24/25. `items.json` is what the page showed; `ratings_author.json` the ratings;
-`agreement.json` the pre-specified statistics (`python -m ailabor.analysis.p3_validation agreement`).
+`agreement.json` the pre-specified statistics (`python -m ailabor.analysis.validation agreement`).
 E3 is folded into E2, as in the paper.
 
 | Statistic | vs GPT-4 labels | vs human labels |

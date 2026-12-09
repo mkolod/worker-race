@@ -1,4 +1,4 @@
-"""Simulated-data tests for the exploratory DRDID weights diagnostic (R/p3_drdid_diagnostic.R).
+"""Simulated-data tests for the exploratory DRDID weights diagnostic (R/drdid_diagnostic.R).
 
 Known properties: Kish effective sample size and normalized weights of planted weight vectors;
 a planted handful of treated-looking controls that get propensity scores above 0.95, extreme
@@ -16,10 +16,19 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = "R/p3_drdid_diagnostic.R"
-pytestmark = pytest.mark.skipif(
-    os.environ.get("CI") == "true" or shutil.which("Rscript") is None,
-    reason="needs the build machine's R and renv library")
+SCRIPT = "R/drdid_diagnostic.R"
+def _r_packages_ok() -> bool:
+    """True when Rscript, run from the repository (so renv activates), can load every package used here."""
+    if shutil.which("Rscript") is None:
+        return False
+    r = subprocess.run(["Rscript", "-e", 'quit(status = as.integer(!all(sapply(c("arrow", "jsonlite", "DRDID"), requireNamespace, quietly = TRUE))))'],
+                       cwd=ROOT, capture_output=True)
+    return r.returncode == 0
+
+
+needs_r = pytest.mark.skipif(
+    os.environ.get("CI") == "true" or not _r_packages_ok(),
+    reason="needs R with arrow, jsonlite and DRDID (run renv::restore() first; it downloads from CRAN)")
 TAU = 0.05
 COMPONENTS = ("reg_did_rc", "std_ipw_did_rc", "ipw_did_rc", "drdid_rc", "drdid_rc1",
               "drdid_imp_rc", "drdid_imp_rc1")
@@ -68,6 +77,7 @@ def simulate(seed, n=4000, n_occ=200, planted=0, tau=TAU, planted_age=99.0):
         "married": married, "DWSUPPWT": rng.uniform(500, 3000, n), "employed": y})
 
 
+@needs_r
 def test_weight_summary_on_known_weights(tmp_path):
     r = _r('w <- c(rep(1, 99), 100); s <- weight_summary(w, rep(1, 100), list(a = 1:100))$a; '
            'write_json(s, out, auto_unbox = TRUE, digits = NA)', tmp_path)
@@ -78,6 +88,7 @@ def test_weight_summary_on_known_weights(tmp_path):
     assert r["share_top1pct_weight"] == pytest.approx(100 / 199, rel=1e-12)
 
 
+@needs_r
 def test_top_share_on_known_contributions(tmp_path):
     r = _r('c <- c(10, rep(0.1, 99)); rel <- c(5, rep(1, 99)); '
            'write_json(list(a = top_share(c, rel, 0.01), b = top_share(c, rel, 0.05), '
@@ -88,6 +99,7 @@ def test_top_share_on_known_contributions(tmp_path):
     assert r["z"]["share_of_att"] == pytest.approx(0.1 / 19.9, rel=1e-12)
 
 
+@needs_r
 def test_reproduces_drdid_and_its_parts(tmp_path):
     r = _run(simulate(1), tmp_path)
     assert r["att_reimplemented"] == pytest.approx(r["att"], abs=1e-12)
@@ -101,6 +113,7 @@ def test_reproduces_drdid_and_its_parts(tmp_path):
         assert w[c]["ess_share"] > 0.5
 
 
+@needs_r
 @pytest.mark.parametrize("seed", [1, 2, 3])
 def test_components_recover_tau_without_planted_problems(tmp_path, seed):
     r = _run(simulate(seed, n=8000), tmp_path)
@@ -112,6 +125,7 @@ def test_components_recover_tau_without_planted_problems(tmp_path, seed):
         assert r["or_coefficients"][k]["post_minus_pre"]["AGE"] == pytest.approx(0.006, abs=0.004)
 
 
+@needs_r
 def test_planted_extreme_weights_are_found(tmp_path):
     clean = _run(simulate(4), tmp_path)
     r = _run(simulate(4, planted=5, planted_age=90.0), tmp_path)
@@ -134,6 +148,7 @@ def test_planted_extreme_weights_are_found(tmp_path):
     assert r["att_share"]["top1pct_controls"]["share_of_att"] > 0
 
 
+@needs_r
 def test_planted_scores_above_trim_get_zero_weight(tmp_path):
     """DRDID drops controls with a score at or above trim.level = 0.995: one planted control
     beside 600 treated with its covariates."""
@@ -143,6 +158,7 @@ def test_planted_scores_above_trim_get_zero_weight(tmp_path):
     assert r["pscore_ipt"]["cont_post"]["quantiles"]["q100"] >= 0.995
 
 
+@needs_r
 def test_leave_one_occupation_out_finds_planted_occupation(tmp_path):
     d = simulate(5, n=3000, n_occ=60)
     planted = 7  # a treated occupation; all its post-period rows employed
@@ -158,7 +174,7 @@ def test_leave_one_occupation_out_finds_planted_occupation(tmp_path):
 
 
 def test_runner_stops_when_the_stored_att_is_not_reproduced():
-    from ailabor.analysis import p3_drdid_diag as R
+    from ailabor.analysis import drdid_diag as R
     stored = {"T3_vs_T1": {"employed": {"att": 0.07, "n": 10, "clusters": 3}}}
     same = {"T3_vs_T1": {"employed": {"att": 0.07 + 1e-13, "n": 10, "clusters": 3}}}
     assert R.reproduction(same, stored)["T3_vs_T1"]["employed"]["reproduced"]

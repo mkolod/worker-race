@@ -1,8 +1,8 @@
-# Paper 3 Lee-type bounds for log earnings replacement among the re-employed
-# (preregistration/p3_worker_race.md, section 11; econometrics_standards.md, selection).
+# The paper Lee-type bounds for log earnings replacement among the re-employed
+# (preregistration/worker_race.md, section 11; econometrics_standards.md, selection).
 #
 # Uses Semenova's basic_lee_bound (github.com/vsemenova/leebounds, commit 8c79595, downloaded at
-# run time to data/interim/p3/leebounds; no licence, analysis only) within cells of pre-determined
+# run time to data/interim/leebounds; no licence, analysis only) within cells of pre-determined
 # covariates, with the direction of selection free in each cell (conditional monotonicity on a
 # discrete X), aggregated by always-taker mass P(x) * min(s0, s1). Treatment: top vs bottom
 # exposure tercile; selection: employed at survey; outcome: log replacement. Run per period
@@ -10,13 +10,13 @@
 # a cluster bootstrap over lost occupations (the same draw for both periods), then Semenova's
 # compute_confidence_region. Her general routines are not used: they drop weights in the first
 # stage and stop on one failed draw.
-# Usage: Rscript R/p3_leebounds.R <lee.parquet> <out.json> [draws=999]
+# Usage: Rscript R/leebounds.R <lee.parquet> <out.json> [draws=999]
 suppressPackageStartupMessages({
   library(arrow); library(jsonlite); library(dplyr); library(expm); library(reldist)
 })
 args <- commandArgs(trailingOnly = TRUE)
 draws <- if (length(args) >= 3) as.integer(args[3]) else 999L
-LB <- Sys.glob("data/interim/p3/leebounds/leebounds-*")[1]
+LB <- Sys.glob("data/interim/leebounds/leebounds-*")[1]
 source(file.path(LB, "R/auxiliary.R")); source(file.path(LB, "R/leebounds.R"))
 
 d <- as.data.frame(read_parquet(args[1]))

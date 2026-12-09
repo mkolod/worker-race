@@ -1,4 +1,4 @@
-"""Occupation exposure measures on IPUMS OCC2010, for the treatment of the lost job (Paper 3).
+"""Occupation exposure measures on IPUMS OCC2010, for the treatment of the lost job (the paper).
 
 Measures (raw files and terms in config/sources.yaml):
 - aioe: Felten, Raj & Seamans (2021) AI Occupational Exposure, SOC 2010. Built before 2022.
@@ -26,7 +26,7 @@ BLS OEWS May 2021 national employment (before ChatGPT); a SOC code without an OE
 mean weight of its cell, and the share of such weight is reported (*_wt_imputed). Eloundou
 O*NET-SOC codes are first averaged to 6-digit SOC (unweighted: O*NET has no employment counts).
 
-Output: data/interim/p3/exposure_occ2010.parquet. Run: python -m ailabor.build.exposure
+Output: data/interim/exposure_occ2010.parquet. Run: python -m ailabor.build.exposure
 """
 from __future__ import annotations
 
@@ -259,7 +259,7 @@ def rti(abstract, routine, manual):
 # --- builder -------------------------------------------------------------------------------------
 
 def main() -> None:
-    interim = io.paths()["interim"] / "p3"
+    interim = io.paths()["interim"]
     p18 = pd.read_parquet(interim / "census2018_soc_patterns.parquet")
     p10 = pd.read_parquet(interim / "census2010_soc_patterns.parquet")
     c18 = pd.read_parquet(interim / "census2018_to_occ2010.parquet").rename(

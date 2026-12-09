@@ -1,7 +1,7 @@
-# Paper 3 methods as implemented
+# Methods as implemented
 
-This file describes in plain English what the code does for `preregistration/p3_worker_race.md`
-(A1–A11 and D1–D3, decided by the author on 2026-10-24; frozen under the tag `prereg-p3-v1`, commit
+This file describes in plain English what the code does for `preregistration/worker_race.md`
+(A1–A11 and D1–D3, decided by the author on 2026-10-24; frozen under the tag `prereg-v1`, commit
 f42aef1, on 2026-10-25; run the same day). It was written after the run, as documentation only: no
 result, code, configuration, preregistration text or decision was changed for it. Where this file
 and the preregistration differ, the preregistration governs; every difference found is listed in
@@ -11,33 +11,33 @@ preregistration.
 **Post-run corrections (2026-10-28, author-approved).** The author decided to correct the analysis
 to the preregistration's text (docs/decisions.md, 2026-10-28). Sections 1–16 describe the frozen run
 as implemented at the tag; section 18 describes what the corrections run
-(`analysis/p3_corrections.py`, output `findings_corrected.yaml`) changes, and section 17 marks each
+(`analysis/corrections.py`, output `findings_corrected.yaml`) changes, and section 17 marks each
 item resolved or open.
 
 Code (all under `src/ailabor/` unless stated):
 
-- `ingest/ipums_cps.py`, `ingest/p3.py` — the pulls of §3 (IPUMS extract; exposure files,
+- `ingest/ipums_cps.py`, `ingest/worker_race.py` — the pulls of §3 (IPUMS extract; exposure files,
   crosswalks, CPI, the Census January 2024 file, Semenova's code)
 - `build/crosswalks.py` — SOC → Census → OCC2010 crosswalks ("X")
 - `build/exposure.py` — exposure measures on OCC2010 ("EX")
 - `build/panels.py` — the person-level DWS panel, target `dws` ("P")
-- `analysis/p3_dws.py` — the guarded loader, sample, variables and every pre-specified estimate,
+- `analysis/dws.py` — the guarded loader, sample, variables and every pre-specified estimate,
   `run_all` ("D")
-- `analysis/p3_run.py` — the real-data runner and the deviation-1 rerun ("RUN")
-- `analysis/p3_dryrun.py` — simulated outcomes, Monte Carlo and minimum detectable effects ("DR")
-- `analysis/p3_validation.py` — the blinded validation subsample of §8 ("V")
-- `analysis/p3_power.py` — power report added after the freeze, rules 9 and 10.2 ("PW"; section 20)
-- `analysis/p3_planted.py` — planted effects in the real data, rule 10.1 ("PL"; section 21)
-- `R/p3_reference.R` — fixest cross-check, HonestDiD, DRDID, the occupation-frailty duration model
-- `R/p3_leebounds.R` — Lee-type bounds with Semenova's `basic_lee_bound`
-- `config/p3_prereg.yaml` — every code and cut-off fixed in advance; `config/dws_coding.yaml`,
+- `analysis/run.py` — the real-data runner and the deviation-1 rerun ("RUN")
+- `analysis/dryrun.py` — simulated outcomes, Monte Carlo and minimum detectable effects ("DR")
+- `analysis/validation.py` — the blinded validation subsample of §8 ("V")
+- `analysis/power.py` — power report added after the freeze, rules 9 and 10.2 ("PW"; section 20)
+- `analysis/planted.py` — planted effects in the real data, rule 10.1 ("PL"; section 21)
+- `R/reference.R` — fixest cross-check, HonestDiD, DRDID, the occupation-frailty duration model
+- `R/leebounds.R` — Lee-type bounds with Semenova's `basic_lee_bound`
+- `config/worker_race_prereg.yaml` — every code and cut-off fixed in advance; `config/dws_coding.yaml`,
   `config/samples.yaml` (`dws_extract`), `config/exposure.yaml`, `config/sources.yaml` (build side)
-- `papers/p3_worker_race/analysis/figures/make_inputs.py`, `make_figures.R` — figures from the
+- `worker_race/analysis/figures/make_inputs.py`, `make_figures.R` — figures from the
   stored record
 
-Tests: `tests/unit/test_p3_analysis.py`, `tests/unit/test_p3_build.py`;
-`tests/estimators/test_p3_fwl_weighted.py`, `tests/estimators/test_p3_leebounds.py`;
-`tests/figures/test_paper_figures.py` (Paper 3 case). There is no Paper 3 file in
+Tests: `tests/unit/test_analysis.py`, `tests/unit/test_build.py`;
+`tests/estimators/test_fwl_weighted.py`, `tests/estimators/test_leebounds.py`;
+`tests/figures/test_paper_figures.py` (the paper case). There is no file in
 `tests/crosscheck/` (section 17, item 15). The dry run (`DR`, §13) is the simulated-data validation
 of equation (1) with CR3.
 
@@ -45,22 +45,22 @@ of equation (1) with CR3.
 
 - **Guarded loader.** `D.load(real_outcomes=False)` reads only `D.PREDETERMINED` and the `exp_*`
   columns of `data/processed/p3/dws_person.parquet`. With `real_outcomes=True` it raises
-  `PermissionError` unless `D.frozen()` finds the tag `D.TAG` = `prereg-p3-v1`; then it also reads
+  `PermissionError` unless `D.frozen()` finds the tag `D.TAG` = `prereg-v1`; then it also reads
   `D.OUTCOMES` (EMPSTAT, DWWEEKC and its top-code flag, DWWKSUN and its special code, DWHRSWKC,
   OCC2010). DWWEEKL, the lost-job wage, is pre-determined and readable before the freeze (it
   enters ρ as the benchmark, not as an outcome).
-- **Runner.** `RUN.main` refuses unless the tag exists and `git diff --name-only prereg-p3-v1` is
-  empty on `RUN.FROZEN_PATHS`: the whole of `src/ailabor/analysis/`, `R/p3_reference.R`,
-  `R/p3_leebounds.R`, `config/p3_prereg.yaml` and the preregistration. The build code
+- **Runner.** `RUN.main` refuses unless the tag exists and `git diff --name-only prereg-v1` is
+  empty on `RUN.FROZEN_PATHS`: the whole of `src/ailabor/analysis/`, `R/reference.R`,
+  `R/leebounds.R`, `config/worker_race_prereg.yaml` and the preregistration. The build code
   (`build/`, `ingest/`) and the build configs are not in the list (section 17, item 16). The
   frozen run's `findings_meta.json` records tag commit = HEAD = f42aef1 and run time
   2026-10-25T15:00:43Z.
-- **Freeze record.** docs/decisions.md, "2026-10-25: Paper 3 preregistration frozen": tag on
+- **Freeze record.** docs/decisions.md, "2026-10-25: The paper's preregistration frozen": tag on
   f42aef1 (merge of PR #13), sha256 of the preregistration at the tag
   `7e566c12…9eeae19`.
 - **Shared code path.** The dry run (`DR.report`) and the runner call the same `D.run_all`; the only
   difference is the outcome columns (simulated vs `D.outcomes` on the real columns).
-- **Tests:** `test_p3_analysis.py::test_load_refuses_outcomes_before_freeze` (loader refuses
+- **Tests:** `test_analysis.py::test_load_refuses_outcomes_before_freeze` (loader refuses
   without the tag; outcome and pre-determined lists are disjoint). The runner's refusal has no
   unit test.
 
@@ -85,14 +85,14 @@ of equation (1) with CR3.
   (robustness 2), `"all"` is the union (simulation and outcome construction only).
 - **As run:** 5,961 people (3,962 pre, 1,999 post) in 398 lost occupations (`findings.yaml` `n`,
   `pre`, `post`, `clusters`), as §12 states.
-- **Tests:** `test_p3_build.py` (`test_clean_dws_codes_loss_year_and_topcodes`,
+- **Tests:** `test_build.py` (`test_clean_dws_codes_loss_year_and_topcodes`,
   `test_lost_occ2010_same_wave_identity_and_unknown`, `test_patch_dwweekl_fills_one_wave_from_census`,
   `test_cps_occ_map_must_be_a_function`). `D.prepare` has no unit test of its own; it runs in every
   dry-run replication.
 
 ## 3. Exposure (§4.1, §8; A5, A7, A8)
 
-- **Measures on OCC2010** (`EX.main`, output `data/interim/p3/exposure_occ2010.parquet`): Eloundou
+- **Measures on OCC2010** (`EX.main`, output `data/interim/exposure_occ2010.parquet`): Eloundou
   et al. occupation scores (GPTs-are-GPTs commit 0471612; `EX.eloundou_soc`), the task-level
   recomputation over tasks whose text is unchanged since O*NET 26.1 (`EX.unchanged_since`,
   `EX.task_scores`; `elotask_pre2022_*`), Felten AIOE (commit adca5fc), BMR SML rebuilt from the
@@ -121,7 +121,7 @@ z_o = \frac{x_o - \mu}{\sigma}, \qquad \mu = \frac{\sum_c w_c x_c}{\sum_c w_c}, 
   and γ; `elotask_pre2022_human_beta`), other O*NET (AIOE), independent (SML, Webb AI v0.2
   `webb_pct_ai`, Webb AI v0.1 `webb_ai`): 10 measures. Placebo treatments: `webb_pct_robot`,
   `ad_rti`, `aioe`. ORIV pair: Eloundou human β and SML.
-- **Tests:** `test_p3_build.py` (`test_soc_pattern_specificity`,
+- **Tests:** `test_build.py` (`test_soc_pattern_specificity`,
   `test_match_soc_prefers_most_specific_and_rejects_ties`, `test_parse_collapse`,
   `test_aggregate_weights_and_imputed_share`, `test_group_fill_uses_broad_group_of_residual_code`,
   `test_eloundou_soc_and_rti`, `test_oews_weights_keeps_detailed_national_rows`,
@@ -152,7 +152,7 @@ with CPI̅<sub>ℓ</sub> the calendar-year mean of the monthly index.
 - **Secondary:** `log_repl` = ln w<sup>now</sup> − ln w̄ for the employed with both positive;
   `fulltime` = employed and DWHRSWKC ≥ 35; `same_occ` = employed and OCC2010 = lost OCC2010 (both 0
   for the non-employed); `weeks_reemp` = DWWKSUN capped at 52.
-- **Tests:** `test_p3_analysis.py::test_outcomes_definitions` (deflation and ρ, the cap with both
+- **Tests:** `test_analysis.py::test_outcomes_definitions` (deflation and ρ, the cap with both
   sides top-coded, the long-spell coding including "never asked", don't know and s < 2,
   fulltime, same occupation).
 
@@ -183,7 +183,7 @@ Y_i = \beta \,\bigl(E_{o(i)} \times \text{Post}_{\ell(i)}\bigr) + \alpha_{o(i)} 
   branch; the smallest cluster count in the record is 119 (a heterogeneity cell), so it was not
   needed.
 - **Tests:** dry run (§13; section 15 below) for β recovery, CR3 coverage and size;
-  `test_p3_analysis.py::test_sector_groups_and_unknown`.
+  `test_analysis.py::test_sector_groups_and_unknown`.
 
 ## 6. Confirmatory family and decision rule (§2, §7; A2, D1)
 
@@ -207,8 +207,8 @@ Y_i = \beta \,\bigl(E_{o(i)} \times \text{Post}_{\ell(i)}\bigr) + \alpha_{o(i)} 
   docs/decisions.md) the estimate, 90% and 95% intervals, raw and adjusted p, position relative to
   ±Δ and the design MDE are reported first and the label beside them
   (`reporting_2026-10-26.md`, a reporting change; no stored number changed).
-- **Tests:** `test_p3_analysis.py::test_decide_rule` (all three branches; adjusted p takes
-  precedence); `tests/estimators/test_p3_fwl_weighted.py::test_fwl_weighted_matches_wls_with_fe`
+- **Tests:** `test_analysis.py::test_decide_rule` (all three branches; adjusted p takes
+  precedence); `tests/estimators/test_fwl_weighted.py::test_fwl_weighted_matches_wls_with_fe`
   (FWL OLS β equals WLS-with-FE β to 10<sup>−6</sup>; SEs within 5%). `rwolf` itself is
   pyfixest's.
 
@@ -224,7 +224,7 @@ F = \frac{\hat b' V^{-1} \hat b}{q} \sim F(q,\,G_0 - 1)
 
   where G<sub>0</sub> is the number of occupations in the outcome's rows before singleton removal
   (398, 381, 355; df 397, 380, 354 as stored). Section 17, item 3.
-- **HonestDiD** (`D.event_study_vcov` → `D.r_reference` → `R/p3_reference.R`):
+- **HonestDiD** (`D.event_study_vcov` → `D.r_reference` → `R/reference.R`):
   `createSensitivityResults_relativeMagnitudes` with M̄ ∈ {0.5, 1, 2} and
   `constructOriginalCS`; target l = equal weights 1/n<sub>post</sub> on the post-period
   coefficients (the preregistration does not name a target); 95% level (package default); method
@@ -282,7 +282,7 @@ s = the whole primary sample (deviation 1). All with equation (1), weights and C
   observed, so item 11 had nothing to fill and repeated the main estimate (N 4,623). The fix adds
   the argument `s` (whole primary sample; ρ missing for 1,273 of 5,961). `findings.yaml` keeps the
   frozen item 11; `RUN.deviation1` writes `findings_deviation1.yaml` (N 5,902; head 97e9430).
-- **Tests:** `test_p3_analysis.py::test_robustness_item11_fills_missing_rho` (fails on the frozen
+- **Tests:** `test_analysis.py::test_robustness_item11_fills_missing_rho` (fails on the frozen
   code, passes on the fix). Items 1–10 have no unit test; they run in the dry run.
 
 ## 10. Other exposure measures, ORIV, misclassification, validation (§8; A7)
@@ -338,10 +338,10 @@ s = the whole primary sample (deviation 1). All with equation (1), weights and C
   ⌊((s − 1)·52 + 2)/4⌋ intervals, capped at 13 (the lower end of the time since loss). statsmodels
   GLM, binomial with cloglog link, `exit ~ EP + E + C(interval) + C(sector) + C(loss_year) +
   C(years_since)`, frequency weights DWSUPPWT / mean, SEs clustered by lost occupation; hazard ratio
-  exp(β̂). R reference (`R/p3_reference.R`): `lme4::glmer` with the same terms and an occupation
+  exp(β̂). R reference (`R/reference.R`): `lme4::glmer` with the same terms and an occupation
   random intercept (`nAGQ = 0`). The upper-end censoring sensitivity and the Fine–Gray competing
   risks of §11 are not implemented (section 17, item 12).
-- **Lee-type bounds** (`D.lee_bounds` → `R/p3_leebounds.R`): terciles 1 vs 3; selection =
+- **Lee-type bounds** (`D.lee_bounds` → `R/leebounds.R`): terciles 1 vs 3; selection =
   employed for `log_repl`, re-employed (1 − `never_reemp`) for `weeks_reemp`; cells age (20–34,
   35–54, 55–64) × college. Per period and cell, Semenova's `basic_lee_bound` (commit 8c79595,
   `treat_helps = NULL`, weights) when both arms exist and each has ≥ 2 selected; aggregated by
@@ -356,14 +356,14 @@ s = the whole primary sample (deviation 1). All with equation (1), weights and C
   stored (1 and 999 for both outcomes as run).
 - **Manski** (`D.manski_rho`): unweighted mean of ρ with missing set to 0 and to 1, by tercile ×
   period (section 17, item 13).
-- **DRDID** (`R/p3_reference.R`): `DRDID::drdid`, repeated cross-sections (`panel = FALSE`),
+- **DRDID** (`R/reference.R`): `DRDID::drdid`, repeated cross-sections (`panel = FALSE`),
   tercile 3 vs tercile 1, post vs pre, covariates age, female, college, married, weights DWSUPPWT,
   analytic SE (`boot = FALSE`; not clustered; section 17, item 6).
-- **Fixest cross-check** (`R/p3_reference.R`): `fixest::feols` of equation (1) for H1–H3, weights,
+- **Fixest cross-check** (`R/reference.R`): `fixest::feols` of equation (1) for H1–H3, weights,
   CR1 by lost occupation; β, SE and N stored under `r_reference.fixest` (β agree with pyfixest to
   about 10<sup>−14</sup> as run; nothing asserts it).
 - **Augmentation vs automation** (A9, exploratory): not implemented.
-- **Tests:** `tests/estimators/test_p3_leebounds.py` (bounds collapse to the truth without
+- **Tests:** `tests/estimators/test_leebounds.py` (bounds collapse to the truth without
   differential selection; bracket it with; skipped without R or the downloaded code). None for
   the RIF, the duration models, DRDID, Manski, balance or heterogeneity.
 
@@ -393,10 +393,10 @@ scenarios in `dryrun/mc_summary.csv`; the shares of "no change of practical size
 `make figures-p3`: `make_inputs.py` reads `findings.yaml` and `findings_deviation1.yaml` only,
 checks that t(G − 1) with the stored G reproduces every stored 90%/95% endpoint and p, adds 50%
 intervals and the κ − λ intervals (G = 398, 381, 355), and writes tidy CSVs to
-`papers/p3_worker_race/figures/data/`; `make_figures.R` draws the five figures in the house style
-(docs/figure_style.md; decisions 2026-10-27). The §8 figure is `p3_exposure_measures`. Details and
+`worker_race/figures/data/`; `make_figures.R` draws the five figures in the house style
+(docs/figure_style.md; decisions 2026-10-27). The §8 figure is `exposure_measures`. Details and
 captions in `FIGURES.md`. Test: `tests/figures/test_paper_figures.py::test_figure_scripts_run_headless`
-(Paper 3 case).
+(the paper case).
 
 ## 15. The dry run (§13)
 
@@ -434,7 +434,7 @@ captions in `FIGURES.md`. Test: `tests/figures/test_paper_figures.py::test_figur
 | `onet_db` | `onet_db/2026-10-24/` | O*NET 22.0, 26.1, 27.2 |
 | `semenova_leebounds` | `semenova_leebounds/2026-10-24/` | commit 8c79595 (no licence; never committed) |
 
-**Derived:** `data/interim/p3/` (crosswalks, `exposure_occ2010.parquet`, `leebounds/`,
+**Derived:** `data/interim/` (crosswalks, `exposure_occ2010.parquet`, `leebounds/`,
 `validation/key.parquet`, `dryrun/mc_*.parquet`, `real/r/` R exchange files);
 `data/processed/p3/dws_person.parquet`.
 
@@ -448,18 +448,18 @@ README); `validation/` (`items.json`, `ratings_author.json`, `agreement.json`, R
 
 ```bash
 make data-p3                                   # needs IPUMS_API_KEY in .env and the SML zip by hand
-uv run python -m ailabor.analysis.p3_dryrun report
-uv run python -m ailabor.analysis.p3_dryrun mc --scenario null --seed 11 --reps 167   # etc.
-uv run python -m ailabor.analysis.p3_dryrun summarize
-uv run python -m ailabor.analysis.p3_validation sample      # then: page; agreement <ratings>
+uv run python -m ailabor.analysis.dryrun report
+uv run python -m ailabor.analysis.dryrun mc --scenario null --seed 11 --reps 167   # etc.
+uv run python -m ailabor.analysis.dryrun summarize
+uv run python -m ailabor.analysis.validation sample      # then: page; agreement <ratings>
 # frozen run: only from a checkout of the tag (on main the runner refuses, since
 # src/ailabor/analysis has changed); data/ must be present in that checkout
-git worktree add ../p3-frozen prereg-p3-v1 && cd ../p3-frozen && uv run python -m ailabor.analysis.p3_run
-uv run python -m ailabor.analysis.p3_run --deviation 1      # on main; records HEAD
+git worktree add ../frozen prereg-v1 && cd ../frozen && uv run python -m ailabor.analysis.run
+uv run python -m ailabor.analysis.run --deviation 1      # on main; records HEAD
 make figures-p3
-uv run pytest tests/unit/test_p3_analysis.py tests/unit/test_p3_build.py \
-  tests/estimators/test_p3_fwl_weighted.py tests/estimators/test_p3_leebounds.py \
-  tests/figures/test_paper_figures.py -k p3
+uv run pytest tests/unit/test_analysis.py tests/unit/test_build.py \
+  tests/estimators/test_fwl_weighted.py tests/estimators/test_leebounds.py \
+  tests/figures/test_paper_figures.py
 ```
 
 Software as run: pyfixest 0.60.0, linearmodels 7.1, statsmodels; R from `renv.lock` (fixest,
@@ -512,7 +512,7 @@ Reported at first, not fixed; each item now carries its status after the post-ru
 13. **Manski bounds.** *Resolved (section 18.2); support and intervals: question for the author.* §11 pairs Lee bounds with Manski bounds for log replacement among the
     re-employed. The code's Manski bounds are on the share keeping pace (ρ, missing set to 0 and
     1), unweighted, by tercile × period; there are none for log replacement.
-14. **Validation code.** *Resolved (section 18.6): all README numbers reproduced by committed code.* The documented command `p3_validation agreement ratings_author.json` fails
+14. **Validation code.** *Resolved (section 18.6): all README numbers reproduced by committed code.* The documented command `validation agreement ratings_author.json` fails
     on the committed file: `V.agreement` expects {item: label} and the file holds {item: {label,
     unsure, at}}. Flattened to labels, it reproduces `agreement.json` exactly (checked for this
     document; 150 items, no estimation). The "without the unsure item" statistics (one item, t147),
@@ -526,12 +526,12 @@ Reported at first, not fixed; each item now carries its status after the post-ru
     any test.
 16. **Runner guard scope.** *Resolved (section 18.7).* `RUN.FROZEN_PATHS` covers `src/ailabor/analysis/` but not
     `src/ailabor/build/`, `ingest/`, `utils/` or `config/dws_coding.yaml`; the panel is not
-    hashed by the runner. The build code is unchanged since the tag (`git diff prereg-p3-v1 --
+    hashed by the runner. The build code is unchanged since the tag (`git diff prereg-v1 --
     src/ailabor/build` is empty). Because the guard covers the whole analysis directory, the
     runner refuses on main for unrelated modules (Papers 1, 11, 12) as well.
 17. **Wording of A2.** *Resolved by record (docs/decisions.md, 2026-10-28, item 7).* docs/decisions.md's A2 entry still reads "2 weeks (weeks without work)" for
     H3; D3 replaced it with Δ = 3 pp, which the preregistration and the config use.
-18. **Docstring timing.** *Documentation only; both timings stand for their loads (no code change).* `p3_dryrun.py` says about 12 s per replication; `dryrun/README.md` says
+18. **Docstring timing.** *Documentation only; both timings stand for their loads (no code change).* `dryrun.py` says about 12 s per replication; `dryrun/README.md` says
     about 40 s under full load.
 
 Not mapped: the nonlinear secondary checks with average marginal effects (§5, "only as secondary
@@ -541,9 +541,9 @@ variances mentioned in §12 were replaced by the worst-case bound, as §12 itsel
 ## 18. Post-run corrections (2026-10-28, author-approved)
 
 The author decided on 2026-10-28 to correct the analysis to the preregistration's text
-(docs/decisions.md, same date). Entry point `analysis/p3_corrections.py` ("CORR"): it refuses with
+(docs/decisions.md, same date). Entry point `analysis/corrections.py` ("CORR"): it refuses with
 uncommitted changes in `CORR.GUARDED` (the frozen runner's paths, now including build/, ingest/,
-`config/dws_coding.yaml`, `R/p3_corrections.R`, plus `config/samples.yaml`, `config/exposure.yaml`)
+`config/dws_coding.yaml`, `R/corrections.R`, plus `config/samples.yaml`, `config/exposure.yaml`)
 and records the code commit, tag, sha256 of the panel and of the exposure file, package versions
 and run time in `findings_corrected_meta.json`. It calls the same `D.run_all` (corrected) on the
 real outcomes and writes `findings_corrected.yaml`. As run: commit 8376b70, 2,930 s on 6 cores
@@ -551,7 +551,7 @@ real outcomes and writes `findings_corrected.yaml`. As run: commit 8376b70, 2,93
 
 The questions this section left to the author (acceleration and heterogeneity families, balance,
 ORIV correlation, Manski support, DRDID, Fine–Gray causes, errata, Lee-bounds gap) were decided on
-2026-10-28 (docs/decisions.md, "Paper 3, author decisions on the corrections run's open questions
+2026-10-28 (docs/decisions.md, "the paper, author decisions on the corrections run's open questions
 (Q1–Q9)"; RESULTS.md); no code or number changed.
 
 ### 18.1 Multiple testing (§7; item 1)
@@ -569,7 +569,7 @@ ORIV correlation, Manski support, DRDID, Fine–Gray causes, errata, Lee-bounds 
 
 ### 18.2 Analyses that had no code (items 9, 12, 13; A9)
 
-- **Fine–Gray** (`R/p3_corrections.R` `fine_gray`, called by `R/p3_reference.R`; data from
+- **Fine–Gray** (`R/corrections.R` `fine_gray`, called by `R/reference.R`; data from
   `D.competing_risks_data`): one row per person on the 4-week grid of `D.person_period`. Re-employed
   after w < 52 weeks exits at time ⌊w/4⌋ + 1 with cause `occ_cause` (`D.outcomes`: 1 if OCC2010 =
   lost OCC2010, 2 if different, 3 if OCC2010 is NIU, codes `D.OCC2010_NIU`; OCC2010 is the current
@@ -606,7 +606,7 @@ ORIV correlation, Manski support, DRDID, Fine–Gray causes, errata, Lee-bounds 
 
 ### 18.3 DRDID (item 6)
 
-`R/p3_reference.R`: `DRDID::drdid` (repeated cross-sections, default "imp", same covariates as
+`R/reference.R`: `DRDID::drdid` (repeated cross-sections, default "imp", same covariates as
 run) for tercile 2 vs 1 and tercile 3 vs 1 (`r_reference.drdid.T2_vs_T1`, `T3_vs_T1`); SE
 clustered by lost occupation from the influence function (`cluster_se`):
 
@@ -636,11 +636,11 @@ H1–H3: G = 340, 318, 280 (N 5,902, 4,623, 2,933). The design MDE (G = 398) is 
 
 ### 18.6 Tests and validation (items 14, 15)
 
-`tests/estimators/test_p3_corrections.py` (ORIV, AR vs pyfixest grid and coverage, misclassification
+`tests/estimators/test_corrections.py` (ORIV, AR vs pyfixest grid and coverage, misclassification
 bounds, RIF, cloglog, censoring ends, competing-risks data, Manski, Imbens–Manski c, heterogeneity
-differences, balance, post-singleton G, BH); `tests/estimators/test_p3_corrections_r.py` (Fine–Gray
+differences, balance, post-singleton G, BH); `tests/estimators/test_corrections_r.py` (Fine–Gray
 on the Fine–Gray 1999 design, grouped times, clustered influence-function SE);
-`tests/crosscheck/test_p3_fixest.py` (pyfixest vs fixest on equation (1) with singletons; stored
+`tests/crosscheck/test_fixest.py` (pyfixest vs fixest on equation (1) with singletons; stored
 corrected run). `V.read_ratings` reads the committed ratings format; `V.agreement` adds the
 statistics without unsure items, raw E1-vs-not agreement and Eloundou's own GPT-4 vs human
 agreement (64%, κ 0.41), all reproduced in `validation/agreement.json`.
@@ -648,12 +648,12 @@ agreement (64%, κ 0.41), all reproduced in `validation/agreement.json`.
 ### 18.7 Guard (item 16)
 
 `RUN.FROZEN_PATHS` adds `src/ailabor/build`, `src/ailabor/ingest`, `config/dws_coding.yaml` and
-`R/p3_corrections.R`. The ingest directory also holds other papers' code, so the guard is coarse.
+`R/corrections.R`. The ingest directory also holds other papers' code, so the guard is coarse.
 
 ## 19. Exploratory: DRDID vs fixed-effects tercile contrasts (author decision 2026-10-28)
 
-Not preregistered. `analysis/p3_explore_drdid.py` ("XD") reads the corrections run's R exchange
-file `data/interim/p3/corrected/r/sample.parquet`, the exact DRDID input. For k ∈ {2, 3} and each
+Not preregistered. `analysis/explore_drdid.py` ("XD") reads the corrections run's R exchange
+file `data/interim/corrected/r/sample.parquet`, the exact DRDID input. For k ∈ {2, 3} and each
 confirmatory outcome, `XD.design` keeps terciles 1 and k with the outcome observed (treat =
 1[tercile = k], TP = treat × post); `XD.run` fits, weighted by DWSUPPWT with CR3 by lost occupation
 and `D.tidy` (t(G − 1), G after singletons), the specifications `XD.SPECS`: S0 TP + treat + post;
@@ -661,7 +661,7 @@ S1 adds age, female, college, married (linear, DRDID's covariates); S2 adds occu
 sector × loss-year FE instead; S4 both; S5 TP with equation (1)'s FE. Output
 `analysis/exploratory_drdid_fe.yaml` and `_meta.json` (code commit, sample sha256, threads, run
 time). It refuses with uncommitted changes in its own file. Tests:
-`tests/estimators/test_p3_explore_drdid.py` (composition and sector shocks of known size: S1 biased,
+`tests/estimators/test_explore_drdid.py` (composition and sector shocks of known size: S1 biased,
 S4 recovers τ; without confounding all recover τ). Run on real outcomes 2026-10-28, 22:01 UTC, one
 core (core 13), single thread, 165 s; the meta file records commit 2509204, whose analysis code is
 identical to b9e270e on main (only the draft differs). Results: paper draft section 6.2.
@@ -670,13 +670,13 @@ identical to b9e270e on main (only the draft differs). Results: paper draft sect
 
 Exploratory and not preregistered. It describes and measures only, with no verdicts.
 
-**Code.** `R/p3_drdid_diagnostic.R` ("DG") does the computation. The runner
-`analysis/p3_drdid_diag.py` refuses with any uncommitted change in the repository and then calls
-`Rscript R/p3_drdid_diagnostic.R <sample> <json>`.
+**Code.** `R/drdid_diagnostic.R` ("DG") does the computation. The runner
+`analysis/drdid_diag.py` refuses with any uncommitted change in the repository and then calls
+`Rscript R/drdid_diagnostic.R <sample> <json>`.
 
 **Sample and reproduction.** The input is the exact DRDID file
-`data/interim/p3/corrected/r/sample.parquet` (sha256 `0ecc268c8f3317dd0626897b04eff1ef4adddb8785db847de012245a00f818f5`).
-`DG.contrast_data` builds each contrast as `R/p3_reference.R` does, and `DG.run_drdid` uses the same
+`data/interim/corrected/r/sample.parquet` (sha256 `0ecc268c8f3317dd0626897b04eff1ef4adddb8785db847de012245a00f818f5`).
+`DG.contrast_data` builds each contrast as `R/reference.R` does, and `DG.run_drdid` uses the same
 `drdid()` call. `DG.prep` takes the arrays from `DRDID:::pre_process_drdid` with the same arguments.
 `DG.imp_parts` is an in-file copy of `drdid_imp_rc` (DRDID 1.3.0). It gives per-observation
 contributions c<sub>i</sub> with ATT = mean(c<sub>i</sub>), checked against `drdid()` to 10<sup>−10</sup>.
@@ -730,7 +730,7 @@ control cells with the survey weights (as `reg_did_rc` fits them) and with surve
 post and post − pre. `DG.cell_means` adds, per cell, the counts, the weighted means of y and the
 covariates, and the reweighted control covariate means.
 
-**Tests.** `tests/estimators/test_p3_drdid_diagnostic.py` checks:
+**Tests.** `tests/estimators/test_drdid_diagnostic.py` checks:
 
 - Kish ESS and shares on known weight vectors;
 - the reimplementation against `drdid()`;
@@ -752,15 +752,15 @@ paper draft section 6.2, Tables 4–5.
 
 ## 20. Power report after the freeze (rules 9 and 10.2; post-freeze, supplementary)
 
-Added 2026-10-31 (docs/decisions.md, "Paper 3 power discussion"). Rules 9 and 10 of
+Added 2026-10-31 (docs/decisions.md, "the paper power discussion"). Rules 9 and 10 of
 docs/econometrics_standards.md date from 2026-10-29, after the freeze and the frozen run, so this
 is a reporting addition: no estimate, label, design or frozen code changes, no outcome is read and
-no regression is fitted. Code `src/ailabor/analysis/p3_power.py` ("PW"); run
-`python -m ailabor.analysis.p3_power` from a checkout that holds the dry-run replications in
-`data/interim/p3/dryrun/` and `dryrun_late/` (or point `P3_DRYRUN_DIR` and `P3_DRYRUN_LATE_DIR` at
+no regression is fitted. Code `src/ailabor/analysis/power.py` ("PW"); run
+`python -m ailabor.analysis.power` from a checkout that holds the dry-run replications in
+`data/interim/dryrun/` and `dryrun_late/` (or point `RACE_DRYRUN_DIR` and `RACE_DRYRUN_LATE_DIR` at
 them); about 5 s on one core.
 
-| Item | What the code does | Function | Output | Test (`tests/estimators/test_p3_power.py`) |
+| Item | What the code does | Function | Output | Test (`tests/estimators/test_power.py`) |
 |---|---|---|---|---|
 | Power curve, rule 10.2 | two-sided t-test, t(G − 1), noncentral t with noncentrality θ/SE (normal limit where scipy's noncentral t returns NaN far in the tail) | `PW.power` | `power/rule10_achieved_power.yaml` | `test_power_at_zero_is_alpha_and_mde_near_2_8_se` |
 | MDE at 80% | root of power(θ) = 0.80; also the normal approximation (z<sub>1−α/2</sub> + z<sub>0.80</sub>) SE | `PW.mde`, `PW.mde_normal` | same | `test_mde_against_simulated_t_statistics` (noncentral-t draws), `test_mde_against_simulated_cluster_regression` (clustered linear probability model, statsmodels CR1, rejection at the MDE = 80% within 4 MC SEs) |
@@ -768,7 +768,7 @@ them); about 5 s on one core.
 | Type S and type M | Gelman and Carlin (2014), normal, closed form | `PW.retrodesign` | same | `test_retrodesign_against_simulation` |
 | Per estimate | the above from SE and G only (never β), at the frozen α and at the family's strictest step α/m; Δ = 3 pp only for H1–H3 and κ, κ − λ (frozen margins) | `PW.achieved`, `PW.rule10` | same | `test_achieved_uses_se_and_clusters_only` |
 | Rule 9 | from the stored replications: detection (raw p < 0.05, as stored), label shares, coverage, median 90%/95% widths in Δ, empirical type S/M among detections, each rate with MC SE √(p(1 − p)/n); analytic curve over 0, ½Δ, …, 2Δ and MDE at the null replications' SEs with t(397); the probe seed 40 of the late run and the old weeks outcome dropped | `PW.load_replications`, `PW.rule9` | `power/rule9_from_dryrun.json` | `test_rule9_on_stored_replication_layout` |
-| Figure inputs | tidy CSVs for `p3_power` | `PW.curves`, `PW.figure_inputs` | `figures/data/power_*.csv` | `tests/figures/test_paper_figures.py::test_p3_power_figure_runs_headless` |
+| Figure inputs | tidy CSVs for `power` | `PW.curves`, `PW.figure_inputs` | `figures/data/power_*.csv` | `tests/figures/test_paper_figures.py::test_power_figure_runs_headless` |
 
 Inputs: `findings_corrected.yaml` (the corrections run; H1–H3 SEs equal the frozen ones to machine
 precision) for SE and G of H1–H3, κ, κ − λ (BH 10%, m = 3), the secondary outcomes (BH 10%, m = 4),
@@ -788,9 +788,9 @@ paper's Appendix M.10.
 **Design of the planted-effect run (fixed before any real-data run; post-freeze, supplementary).**
 
 - **Sample and estimator.** The frozen primary sample and equation (1) exactly as the corrections
-  run uses them: `p3_run.real_sample()`, `p3_dws.prepare(·, "primary")`, `p3_dws.fit` with the three
+  run uses them: `run.real_sample()`, `dws.prepare(·, "primary")`, `dws.fit` with the three
   confirmatory outcomes together (CR3 by lost occupation, `DWSUPPWT`, the frozen fixed effects),
-  `p3_dws.tidy` (t(G − 1)) and `p3_dws.decide` with Δ = 3 pp and **raw p** (no Romano–Wolf per
+  `dws.tidy` (t(G − 1)) and `dws.decide` with Δ = 3 pp and **raw p** (no Romano–Wolf per
   draw). No frozen code is changed; the new module only calls it.
 - **Draws and seeds.** 500 draws, b = 0, …, 499; draw b uses `numpy.random.default_rng([20261031,
   101, b])`, consumed in a fixed order: (1) the permutation, (2) the sign, (3) one uniform per row
@@ -824,7 +824,7 @@ paper's Appendix M.10.
   90% and 95% intervals, raw p, the label, N, G, the capped share, and the realized planted slope
   (weighted least squares of Y<sub>planted</sub> − Y<sub>real</sub> on E × Post with an intercept, no
   fixed effects), plus run time. Checkpoint: one parquet file per draw in
-  `data/interim/p3/planted/`, skipped on resume; a run JSON with the commit, seeds, cores and times.
+  `data/interim/planted/`, skipped on resume; a run JSON with the commit, seeds, cores and times.
 - **Reported, whatever it shows:** by outcome and θ, the detection rate (raw p < 0.05) and each
   label's share with Monte Carlo SEs; the θ = 0 detection rate as the false-alarm rate (rule 10.3,
   D2); among detections, the wrong-sign share and the median and mean of |β̂| / θ; the mean of
@@ -834,16 +834,16 @@ paper's Appendix M.10.
   Cores 0, 1, 5–9, 15–19 only (taskset), at least 3 idle cores before starting, stop if
   MemAvailable < 40 GB; tmux, logs in `logs/`.
 
-**Code and tests.** `src/ailabor/analysis/p3_planted.py` ("PL"; commit 2a9d976 for the run, the
+**Code and tests.** `src/ailabor/analysis/planted.py` ("PL"; commit 2a9d976 for the run, the
 summary gained the unsigned θ = 0 mean afterwards). `PL.permute_exposure` (occupation-level
 shuffle), `PL.post_mean` (weighted post-period Ȳ), `PL.plant` (flips, cap, capped share),
 `PL.realized_slope`, `PL.draw` (one draw: permutation, sign, uniforms, every grid point, the frozen
-fit), `PL.frozen_fit` (`p3_dws.fit` + `tidy`), `PL.real_primary` (`p3_run.real_sample` +
-`p3_dws.prepare(·, "primary")`), `PL.run_draws` (checkpoint per draw, stops below 40 GB
+fit), `PL.frozen_fit` (`dws.fit` + `tidy`), `PL.real_primary` (`run.real_sample` +
+`dws.prepare(·, "primary")`), `PL.run_draws` (checkpoint per draw, stops below 40 GB
 MemAvailable), `PL.summarize_rows` / `PL.summarize` (detection and label shares with MC SEs,
 wrong sign and exaggeration among detections, signed and unsigned mean estimates, 95% coverage,
 capped share, realized slope; writes `power/rule10_planted.json` and
-`figures/data/power_planted.csv`). Tests in `tests/estimators/test_p3_planted.py` on simulated data:
+`figures/data/power_planted.csv`). Tests in `tests/estimators/test_planted.py` on simulated data:
 the flip shift equals τ (and by exposure level), the cap and missing values; the permutation is by
 occupation; draws are reproducible with one sign and an unplanted θ = 0; a planted θ is recovered
 and θ = 0 rejects near 5% with a weighted LPM with occupation effects.
@@ -852,7 +852,7 @@ and θ = 0 rejects near 5% with a weighted LPM with occupation effects.
 draw on an idle core, 1.2 GB peak; discarded). 12 workers, one per core (0, 1, 5–9, 15–19), at
 about 115 s per draw; the workers on cores 0 and 1 ran at about 200 s per draw and were stopped
 after 23 and 24 draws, and their 37 remaining draws (same seeds) ran on cores 5–9 and 15–19. Logs:
-`logs/p3_planted_run.log`, `p3_planted_w*.log`, `p3_planted_r*.log`. The flip cap was never
+`logs/planted_run.log`, `planted_w*.log`, `planted_r*.log`. The flip cap was never
 reached. Results: RESULTS.md and the paper's Appendix M.10 (Table M10.4).
 
 ## 22. Manuscript v1 (paper/, popsci/; 2026-11-16): what each table and figure reads
@@ -865,23 +865,23 @@ item 11 equals the corrections run's.
 
 | Manuscript item | Stored output | Code that produced it | Tests |
 |---|---|---|---|
-| Table 2 (confirmatory), abstract, sections 1, 5, 12 | `findings_corrected.yaml` `confirmatory` (= `findings.yaml`) | `p3_dws.fit`/`tidy`/`decide` via `p3_run` and `p3_corrections` (sections 5–6, 18) | `tests/unit/test_p3_analysis.py::test_decide_rule`, `tests/estimators/test_p3_fwl_weighted.py`, `tests/crosscheck/test_p3_fixest.py` |
-| Figure 2, Table S1 (event study, pre-trends) | `event_study` | section 7 | `test_p3_analysis.py`, `test_p3_corrections.py` (cluster count) |
-| Table 3, Figure 3 (Rambachan–Roth) | `secondary.r_reference.honestdid` | `R/p3_reference.R` (section 7) | none specific to Paper 3 (the R package is the reference implementation; it loads in `tests/unit/test_environment.py`); a gap to note |
-| Table 4 (placebos), Table S2, Figure S1 (robustness) | `placebo_date`, `placebo_treatments`, `robustness`; `findings_deviation1.yaml` | sections 9, 3 | `test_p3_analysis.py::test_robustness_item11_fills_missing_rho` |
-| Table 5, Figure 1 lower panel (acceleration) | `acceleration` | section 8, 18.1 | `test_p3_corrections.py` |
-| Tables 6, S3, Figure 4 (exposure measures; Webb rows) | `by_measure` | section 10, 18.1 | `test_p3_analysis.py`, `test_p3_corrections.py` |
-| Table 7 (secondary outcomes), RIF | `secondary.secondary_outcomes`, `rif_log_repl` | section 11 | `test_p3_corrections.py` |
-| Table 8 (level effects, DRDID) | `secondary.level_effects`, `r_reference.drdid` | sections 11, 18.3; `R/p3_corrections.R` | `test_p3_corrections_r.py` |
-| Tables S4–S5 (balance), S6 (heterogeneity) | `secondary.balance`, `heterogeneity`, `heterogeneity_differences` | sections 11, 18.5 | `test_p3_corrections.py` |
-| Table S7 (ORIV), misclassification bounds | `secondary.oriv`, `misclassification` | sections 10, 18.2 | `test_p3_corrections.py` |
-| Lee and Manski bounds (section 8.6) | `secondary.lee_bounds`, `manski_log_repl` | `R/p3_leebounds.R`, section 11, 18.2 | `test_p3_leebounds.py`, `test_p3_corrections.py` |
-| Duration, Table 9 (Fine–Gray) | `secondary.duration*`, `r_reference.fine_gray` | sections 11, 18.2; `R/p3_corrections.R` | `test_p3_corrections_r.py` |
-| Table S8 (automation split, exploratory) | `exploratory.automation_split_a9` | section 18.2 | `test_p3_corrections.py` |
-| Table S9 and the diagnostic bullets (exploratory) | `exploratory_drdid_fe.yaml`, `exploratory_drdid_diagnostic.yaml` | `p3_explore_drdid`, `R/p3_drdid_diagnostic.R` (section 19) | `test_p3_explore_drdid.py`, `test_p3_drdid_diagnostic.py` |
-| Table 10, Figure 5 (power, post-freeze) | `power/rule10_achieved_power.yaml`, `power/rule10_planted.json`, `power/rule9_from_dryrun.json` | `p3_power`, `p3_planted` (sections 20–21) | `test_p3_power.py`, `test_p3_planted.py` |
-| Table S10 (dry run), appendix A | `dryrun/mc_summary.csv`, `dryrun/minus2_late_summary.csv` | `p3_dryrun` (section 15) | — (simulation itself) |
-| Validation numbers (section 3) | `validation/agreement.json` | `p3_validation` | `test_p3_analysis.py::test_validation_reads_the_page_export` |
+| Table 2 (confirmatory), abstract, sections 1, 5, 12 | `findings_corrected.yaml` `confirmatory` (= `findings.yaml`) | `dws.fit`/`tidy`/`decide` via `run` and `corrections` (sections 5–6, 18) | `tests/unit/test_analysis.py::test_decide_rule`, `tests/estimators/test_fwl_weighted.py`, `tests/crosscheck/test_fixest.py` |
+| Figure 2, Table S1 (event study, pre-trends) | `event_study` | section 7 | `test_analysis.py`, `test_corrections.py` (cluster count) |
+| Table 3, Figure 3 (Rambachan–Roth) | `secondary.r_reference.honestdid` | `R/reference.R` (section 7) | none specific to the paper (the R package is the reference implementation; it loads in `tests/unit/test_environment.py`); a gap to note |
+| Table 4 (placebos), Table S2, Figure S1 (robustness) | `placebo_date`, `placebo_treatments`, `robustness`; `findings_deviation1.yaml` | sections 9, 3 | `test_analysis.py::test_robustness_item11_fills_missing_rho` |
+| Table 5, Figure 1 lower panel (acceleration) | `acceleration` | section 8, 18.1 | `test_corrections.py` |
+| Tables 6, S3, Figure 4 (exposure measures; Webb rows) | `by_measure` | section 10, 18.1 | `test_analysis.py`, `test_corrections.py` |
+| Table 7 (secondary outcomes), RIF | `secondary.secondary_outcomes`, `rif_log_repl` | section 11 | `test_corrections.py` |
+| Table 8 (level effects, DRDID) | `secondary.level_effects`, `r_reference.drdid` | sections 11, 18.3; `R/corrections.R` | `test_corrections_r.py` |
+| Tables S4–S5 (balance), S6 (heterogeneity) | `secondary.balance`, `heterogeneity`, `heterogeneity_differences` | sections 11, 18.5 | `test_corrections.py` |
+| Table S7 (ORIV), misclassification bounds | `secondary.oriv`, `misclassification` | sections 10, 18.2 | `test_corrections.py` |
+| Lee and Manski bounds (section 8.6) | `secondary.lee_bounds`, `manski_log_repl` | `R/leebounds.R`, section 11, 18.2 | `test_leebounds.py`, `test_corrections.py` |
+| Duration, Table 9 (Fine–Gray) | `secondary.duration*`, `r_reference.fine_gray` | sections 11, 18.2; `R/corrections.R` | `test_corrections_r.py` |
+| Table S8 (automation split, exploratory) | `exploratory.automation_split_a9` | section 18.2 | `test_corrections.py` |
+| Table S9 and the diagnostic bullets (exploratory) | `exploratory_drdid_fe.yaml`, `exploratory_drdid_diagnostic.yaml` | `explore_drdid`, `R/drdid_diagnostic.R` (section 19) | `test_explore_drdid.py`, `test_drdid_diagnostic.py` |
+| Table 10, Figure 5 (power, post-freeze) | `power/rule10_achieved_power.yaml`, `power/rule10_planted.json`, `power/rule9_from_dryrun.json` | `power`, `planted` (sections 20–21) | `test_power.py`, `test_planted.py` |
+| Table S10 (dry run), appendix A | `dryrun/mc_summary.csv`, `dryrun/minus2_late_summary.csv` | `dryrun` (section 15) | — (simulation itself) |
+| Validation numbers (section 3) | `validation/agreement.json` | `validation` | `test_analysis.py::test_validation_reads_the_page_export` |
 
 Figures are the committed files in `../figures/` (section 14; `analysis/figures/make_figures.R`,
 `make_power_figure.R`); none was redrawn for the manuscript. Missing from the stored outputs and
@@ -889,13 +889,13 @@ therefore not reported: see supplement section S11.
 
 ## 23. Post-freeze analyses C1–C9 for manuscript v2 (author approval 2026-11-16)
 
-These analyses were logged in docs/decisions.md (2026-11-16, "Paper 3 v2: code check …") before any of them
+These analyses were logged in docs/decisions.md (2026-11-16, "the paper v2: code check …") before any of them
 ran. They are labeled post-freeze; none replaces a preregistered estimate and none carries a verdict. Code:
-`analysis/p3_v2_postfreeze.py` ("V2") and `R/p3_v2_postfreeze.R`. Output: `postfreeze_v2.yaml` and
+`analysis/v2_postfreeze.py` ("V2") and `R/v2_postfreeze.R`. Output: `postfreeze_v2.yaml` and
 `postfreeze_v2_meta.json`. The entry point refuses to run with uncommitted changes in `src/ailabor/analysis`
-or its R script, so the meta file names the code commit. `P3_DATA_ROOT` points the data paths (panel,
+or its R script, so the meta file names the code commit. `RACE_DATA_ROOT` points the data paths (panel,
 interim, raw) at a checkout that holds the data; code and R scripts always come from the running checkout.
-Run on cores 5–6 (`taskset -c 5,6`), single-threaded BLAS. Tests: `tests/estimators/test_p3_v2_postfreeze.py`.
+Run on cores 5–6 (`taskset -c 5,6`), single-threaded BLAS. Tests: `tests/estimators/test_v2_postfreeze.py`.
 
 **Code check (before revising).** The missing-wage rows of robustness item 11 are uniform fills (the frozen
 text, coded as written), not coefficient bounds. H3 codes "never worked since the loss" from DWWKSUN = 999
@@ -924,9 +924,9 @@ recoded.
   missing if the weeks are non-response. Each is fit with equation (1), and weighted levels are given by
   tercile × period. The horizon 52 is the lowest top code, so it is not used. C8 keeps never-re-employed
   people plus re-employed people with DWJOBSINCE = 1. It re-runs `same_occ`, the incidence indicators, and
-  Fine–Gray (both causes, lower-end censoring, the full right-hand side of R/p3_reference.R). The whole-sample
+  Fine–Gray (both causes, lower-end censoring, the full right-hand side of R/reference.R). The whole-sample
   Fine–Gray re-run must reproduce the stored coefficients (checked in `paper/make_tables.py`).
-- **C3** (`V2.c3_composition`). Sample flow steps as in `p3_dws.prepare`; per-outcome observed counts, N and
+- **C3** (`V2.c3_composition`). Sample flow steps as in `dws.prepare`; per-outcome observed counts, N and
   G after singleton removal; the reasons outcomes are missing; tercile × period counts and weighted shares by
   loss year, wave and DWREAS; loss-year × wave counts; DWJOBSINCE among the re-employed.
 - **C4** (`V2.augment`, `V2.info`, `V2.stepdown_rw`, `V2.c4_power`). k future waves, each a copy of the
@@ -947,7 +947,7 @@ recoded.
   `bls_p9_laus/2026-11-10`): the annual mean over the loss year, and December of the year before the survey.
   Each is joined on STATEFIP (state of residence at the survey) and centered at its weighted mean. Equation
   (1) plus E × centered rate, with β with and without the term on the same sample.
-- **C9** (`R/p3_v2_postfreeze.R` `drdid_trim`). It sources `R/p3_drdid_diagnostic.R` and reproduces each
+- **C9** (`R/v2_postfreeze.R` `drdid_trim`). It sources `R/drdid_diagnostic.R` and reproduces each
   stored DRDID ATT, checked to 1e-10 against the in-file reimplementation. It reports the Kish ESS by
   group × period. It re-runs DRDID without the top 1%, 2.5% and 5% of comparison weights, ranked by weight
   relative to the cell mean, with SEs clustered by lost occupation from the influence function and t(G−1)
@@ -955,7 +955,7 @@ recoded.
 
 ### 23.1 v2.1 additions (author decisions 2026-11-16)
 
-- **C10** (`V2.c10_fulltime`, `python -m ailabor.analysis.p3_v2_postfreeze fulltime`, output
+- **C10** (`V2.c10_fulltime`, `python -m ailabor.analysis.v2_postfreeze fulltime`, output
   `postfreeze_v21_fulltime.yaml`). Unknown hours means an employed person with `fulltime` missing (3,143). It
   reports two uniform fills (all set to not full time, all set to full time), the sign-of-weight coefficient
   bounds of C1 (`coef_bound_fills`, closed form checked against the fit to 1e-8), and the frozen estimate
@@ -967,15 +967,15 @@ recoded.
 - **R from a worktree.** The R scripts run under renv (`.Rprofile` sources `renv/activate.R`). A git
   worktree has its own empty `renv/library`, so calls from a worktree fail with "there is no package
   called 'arrow'". Set `RENV_PATHS_LIBRARY` to the main checkout's library, e.g.
-  `RENV_PATHS_LIBRARY=~/ai-labor-program/renv/library P3_DATA_ROOT=~/ai-labor-program taskset -c 5,6
-  python -m ailabor.analysis.p3_v2_postfreeze`. The Python entry points pass the environment on to
+  `RENV_PATHS_LIBRARY=renv/library RACE_DATA_ROOT=. taskset -c 5,6
+  python -m ailabor.analysis.v2_postfreeze`. The Python entry points pass the environment on to
   `Rscript`. A failed call leaves an empty `renv/library/<platform>` directory in the worktree; delete it.
 
 ## 24. Post-freeze analyses C11–C18 for manuscript v3 (author approval 2026-11-16)
 
-These were logged in docs/decisions.md before they ran. Code: `analysis/p3_v3_postfreeze.py` ("V3"; `run` and
-`rwsim`) and `R/p3_v3_postfreeze.R`. Output: `postfreeze_v3.yaml` and `postfreeze_v3_rwsim.yaml`. Tests:
-`tests/estimators/test_p3_v3_rw.py`.
+These were logged in docs/decisions.md before they ran. Code: `analysis/v3_postfreeze.py` ("V3"; `run` and
+`rwsim`) and `R/v3_postfreeze.R`. Output: `postfreeze_v3.yaml` and `postfreeze_v3_rwsim.yaml`. Tests:
+`tests/estimators/test_v3_rw.py`.
 
 - **C11, corrected Romano–Wolf** (`V3.Outcome`, `rw_corrected`, `holm`).
   - The sample per outcome is pyfixest's after singleton removal (`drop_singletons`, checked against pyfixest N).
@@ -1003,11 +1003,11 @@ These were logged in docs/decisions.md before they ran. Code: `analysis/p3_v3_po
   - Sample: s ≥ 2, people never re-employed or with a weeks answer. Raw DWWKSUN is used before the cap.
   - Coding: event if w < 52, at time w + 0.5; otherwise censored at 52.
   - Cloglog on 4-week intervals k = ⌊w/4⌋ (0–12), with the PH check EP × 1[k ≥ 7].
-  - Fine–Gray is the same as R/p3_corrections.R, with `cox.zph` (KM transform) on the finegray-weighted
+  - Fine–Gray is the same as R/corrections.R, with `cox.zph` (KM transform) on the finegray-weighted
     coxph.
   - Cumulative incidence: w ≤ h for h = 13, 26, 39, and w < 52.
 - **C13.** `bound_endpoints` (C1's sign fills) is recomputed in each leave-one-occupation-out sample. The
-  jackknife SE is √((G−1)/G Σ(θ_g − θ̄)²), and the Imbens–Manski c uses `p3_dws.imbens_manski_c`.
+  jackknife SE is √((G−1)/G Σ(θ_g − θ̄)²), and the Imbens–Manski c uses `dws.imbens_manski_c`.
 - **C14.**
   - `REDUCED_FE` drops educ_g, married and STATEFIP.
   - Standardization multiplies DWSUPPWT by pooled share/cell share, where the cell is reason × age group
@@ -1018,8 +1018,8 @@ These were logged in docs/decisions.md before they ran. Code: `analysis/p3_v3_po
   - Leave-one-occupation-out β uses `beta_fast` (FWL, FE re-estimated).
   - Two-way CRV1 clustering is by lost_occ2010 + STATEFIP.
 - **C15.** HonestDiD relative magnitudes with M̄ ∈ {1, 4}, from the stored event-study input
-  (`data/interim/p3/corrected/r/event_study.json`).
-- **C17.** Between-group differences as in `p3_dws.heterogeneity_differences`, plus Post × 1[group] and
+  (`data/interim/corrected/r/event_study.json`).
+- **C17.** Between-group differences as in `dws.heterogeneity_differences`, plus Post × 1[group] and
   E × 1[group] for every non-reference group.
 - **C18.** The weighted share of `pair_topcoded` among the employed with ρ observed, by tercile × period.
 - **R from a worktree:** see 23.1 (`RENV_PATHS_LIBRARY`).

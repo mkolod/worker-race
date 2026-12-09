@@ -1,11 +1,11 @@
-% Paper 3, manuscript draft v3.6 (2026-11-22), main text: tighter prose pass after the author decisions on the v3.5 merge (prose only; see docs/decisions.md 2026-11-22). v3.5: merge of the author prose edits. v3.4: revision after the combined critique of v3.3. Earlier: v3 (2026-11-16), revision after the critique of v2.1 (C11-C18 post-freeze). Revision of v1 (same date) after three outside
+% Manuscript draft v3.6 (2026-11-22), main text: tighter prose pass after the author decisions on the v3.5 merge (prose only; see docs/decisions.md 2026-11-22). v3.5: merge of the author prose edits. v3.4: revision after the combined critique of v3.3. Earlier: v3 (2026-11-16), revision after the critique of v2.1 (C11-C18 post-freeze). Revision of v1 (same date) after three outside
 % critiques (paper, supplement, plain-language version); the author approved the revision items and the
 % post-freeze analyses C1-C9 on 2026-11-16 (docs/decisions.md).
 % Render (from this directory):
 %   ~/.local/bin/tectonic -k supplement.tex && ~/.local/bin/tectonic -k paper.tex
 %   (twice each, so cross-references between the two documents resolve; xr-hyper reads the
-%   other document's .aux). PDFs are gitignored; copies go to ~/ai-labor-papers/ as
-%   p3_worker_race_v<N>.pdf and _v<N>_supplement.pdf.
+%   other document's .aux). PDFs are gitignored; copies go to ~/pdf/ as
+%   worker_race_v<N>.pdf and _v<N>_supplement.pdf.
 % Tables in tables/ (and the number macros in tables/macros.tex) are written by make_tables.py from the
 % stored findings files in ../analysis/; nothing is re-estimated there. Figures in ../figures/ are drawn by
 % ../analysis/figures/make_figures.R, make_power_figure.R and make_popsci_figures.R from tidy CSVs.
@@ -40,11 +40,11 @@
 
 \title{The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind after ChatGPT?\\[4pt]
 \large Draft, not for circulation}
-\author{Marek Kolodziej\thanks{Analysis plan \texttt{preregistration/p3\_worker\_race.md}, frozen as tag
-\texttt{prereg-p3-v1} (commit f42aef1, 25 October 2026). This is an internal code freeze, not a public
+\author{Marek Kolodziej\thanks{Analysis plan \texttt{preregistration/worker\_race.md}, frozen as tag
+\texttt{prereg-v1} (commit f42aef1, 25 October 2026). This is an internal code freeze, not a public
 time-stamped registration. The frozen real run was on 25 October 2026. Later work is listed in
-Table~\ref{tab:status} and Section~\ref{sec:disclose}. Repository: github.com/mkolod/ai-labor-program,
-\texttt{papers/p3\_worker\_race/}; Zenodo DOI: \emph{pending (no archive deposited yet)}. Results marked
+Table~\ref{tab:status} and Section~\ref{sec:disclose}. Repository: github.com/mkolod/worker-race,
+\texttt{worker\_race/}; Zenodo DOI: \emph{pending (no archive deposited yet)}. Results marked
 \W{} use Michael Webb's exposure scores, used with the author's permission, 16 November 2026; raw scores not redistributed
 (download them from Webb's data page). AI disclosure: the author used an AI
 assistant (Claude, Anthropic) for coding and drafting, and reviewed all content, for which they are
@@ -478,7 +478,7 @@ and a penalty in all three would not be three separate confirmations.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\textwidth]{../figures/p3_headline_margin.pdf}
+\includegraphics[width=0.86\textwidth]{../figures/headline_margin.pdf}
 \caption{Confirmatory estimates (top) and the change in the gap per post-2022 loss year relative to its
 pre-2022 slope (bottom, Section~\ref{sec:accel}), with 95\% intervals (nested 50/90/95\% version:
 \suppf{fig:nested}). Grey: the margin $\pm\Delta$ the author fixed in advance.}\label{fig:headline}
@@ -534,7 +534,7 @@ is something to watch in the next wave, not a finding.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\textwidth]{../figures/p3_event_study.pdf}
+\includegraphics[width=0.86\textwidth]{../figures/event_study.pdf}
 \caption{Event-study coefficients by loss year, with 95\% intervals (nested version in the supplement). Reference year 2019;
 2020--2022 not in the sample; no 2025 cohort for long spells. The 2024 and 2025 losses were both observed in
 January 2026, at different times since the loss.}\label{fig:es}
@@ -574,7 +574,7 @@ bands (\supps{sec:missing}).
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.72\textwidth]{../figures/p3_honestdid.pdf}
+\includegraphics[width=0.72\textwidth]{../figures/honestdid.pdf}
 \caption{Rambachan--Roth 95\% intervals by $\bar M$ (95\% only; the 90\% intervals were not
 stored).}\label{fig:hd}
 \end{figure}
@@ -708,7 +708,7 @@ the disagreement reaches outcomes.
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.86\textwidth]{../figures/p3_exposure_measures.pdf}
+\includegraphics[width=0.86\textwidth]{../figures/exposure_measures.pdf}
 \caption{Post-2022 change by exposure measure and placebo treatment, with 95\% intervals (nested version in the supplement).
 Rows using Webb's scores\W{} are used with the author's permission, 16 November 2026; raw scores not redistributed.}\label{fig:measures}
 \end{figure}
@@ -1043,7 +1043,7 @@ Later waves may sharpen the picture, but they are not guaranteed to resolve a 3-
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.92\textwidth]{../figures/p3_power.pdf}
+\includegraphics[width=0.92\textwidth]{../figures/power.pdf}
 \caption{Probability of flagging a true post-2022 change, by its size\pf. Curves from each estimate's
 real standard error (strong: 5\% per test; faint: 5\%/3). Circles: stored dry-run replications;
 diamonds: changes planted in the real outcomes; both with 95\% Monte Carlo intervals. Grey: changes
@@ -1067,7 +1067,7 @@ leave H1--H3 unchanged. Where the text was ambiguous, every version was computed
 afterward which to report; Table~\ref{tab:status} lists those post-result choices.
 
 \paragraph{Late checks, errata and v2 additions.} Late checks and two textual errata, none of which changes
-the design or any preregistered estimate, are in \path{preregistration/errata/p3_worker_race.md}. The
+the design or any preregistered estimate, are in \path{preregistration/errata/worker_race.md}. The
 post-freeze analyses C1--C19 were logged in the decision record before they ran.
 
 \paragraph{The withdrawn destination result.} The Fine--Gray destination result of versions 1--2.1 rested
@@ -1170,7 +1170,7 @@ detecting a 3-point change in any one outcome remains modest.
 \paragraph{Data, code and permissions.} The DWS microdata come from IPUMS CPS and the Census Bureau's
 public-use files. Every number in this paper is read from committed outputs of the frozen run and its
 logged successors by \texttt{paper/make\_tables.py}. The post-freeze analyses C1--C9 are in
-\texttt{analysis/postfreeze\_v2.yaml} (code \path{src/ailabor/analysis/p3_v2_postfreeze.py}). The file
+\texttt{analysis/postfreeze\_v2.yaml} (code \path{src/ailabor/analysis/v2_postfreeze.py}). The file
 \texttt{analysis/METHODS.md} maps each method to its code and tests. Results marked \W{} use Webb's
 exposure scores, used with the author's permission, 16 November 2026; raw scores not redistributed (cite
 \citealp{webb2020}; download the scores from his data page). The AIOE scores and the Autor--Dorn task

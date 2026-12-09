@@ -1,12 +1,12 @@
-# Paper 3, POST-FREEZE v3 (author approval 2026-11-16; docs/decisions.md):
+# POST-FREEZE v3 (author approval 2026-11-16; docs/decisions.md):
 #   C12: Fine-Gray (same / different occupation) on the s >= 2 sample with a common 52-week window
 #        (time = raw weeks + 0.5 for returns before week 52; censored at 52 otherwise), with the
 #        proportional-subdistribution-hazards check cox.zph on the finegray-weighted Cox fit.
 #   C15: HonestDiD relative magnitudes with M-bar 1 and 4 (gap-aware upper case: the 2019 -> 2023
-#        step may be up to four annual steps), same event-study input as R/p3_reference.R.
-# Usage: Rscript R/p3_v3_postfreeze.R <competing_s2.parquet> <event_study.json> <out.json>
+#        step may be up to four annual steps), same event-study input as R/reference.R.
+# Usage: Rscript R/v3_postfreeze.R <competing_s2.parquet> <event_study.json> <out.json>
 suppressPackageStartupMessages({ library(arrow); library(jsonlite); library(HonestDiD); library(survival) })
-source("R/p3_corrections.R")
+source("R/corrections.R")
 
 a <- commandArgs(trailingOnly = TRUE)
 cr <- as.data.frame(read_parquet(a[1]))

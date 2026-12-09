@@ -1,14 +1,14 @@
-"""Paper 3: power report after the freeze (rules 9 and 10.2 of docs/econometrics_standards.md).
+"""Power report after the freeze (rules 9 and 10.2 of docs/econometrics_standards.md).
 
-POST-FREEZE AND SUPPLEMENTARY. Paper 3 was frozen (tag prereg-p3-v1, 2026-10-25) before rules 9
+POST-FREEZE AND SUPPLEMENTARY. The paper was frozen (tag prereg-v1, 2026-10-25) before rules 9
 and 10 existed (2026-10-29). Nothing here changes a frozen estimate, label or design; it is a
-reporting addition logged in docs/decisions.md ("Paper 3 power discussion"). No outcome is read and
+reporting addition logged in docs/decisions.md ("the paper power discussion"). No outcome is read and
 no regression is fitted. Two inputs only:
 
 - Rule 9, from the EXISTING dry-run replications (no new simulation): the per-replication files
-  written by `p3_dryrun.mc` before the freeze (data/interim/p3/dryrun/mc_*.parquet; scenarios
+  written by `dryrun.mc` before the freeze (data/interim/dryrun/mc_*.parquet; scenarios
   null, plus, minus, plus2, stress, stress_plus) and by the late -2 Delta run of 2026-10-29
-  (data/interim/p3/dryrun_late/mc_minus2_4[1-5].parquet; seed 40 was the discarded probe).
+  (data/interim/dryrun_late/mc_minus2_4[1-5].parquet; seed 40 was the discarded probe).
 - Rule 10.2, from the standard errors stored in findings_corrected.yaml (CR3 by lost occupation,
   t(G - 1)), never from the estimates: observed (post hoc) power at the point estimate is banned
   (rule 8.1) and is not computed anywhere in this module.
@@ -23,7 +23,7 @@ freedom; the estimate's noncentrality is theta / se):
             beta_hat ~ N(theta, se^2), c90 = t_{0.95, nu}; zero when c90 se >= Delta
     type S / type M at theta (Gelman and Carlin 2014; normal, se fixed)
 
-    python -m ailabor.analysis.p3_power     # writes papers/p3_worker_race/analysis/power/
+    python -m ailabor.analysis.power     # writes worker_race/analysis/power/
 """
 from __future__ import annotations
 
@@ -39,17 +39,17 @@ from scipy import optimize, stats
 from ailabor.utils import io
 
 ROOT = Path(__file__).resolve().parents[3]
-ANALYSIS = ROOT / "papers" / "p3_worker_race" / "analysis"
+ANALYSIS = ROOT / "worker_race" / "analysis"
 OUT = ANALYSIS / "power"
-DRY = Path(os.environ.get("P3_DRYRUN_DIR", io.paths()["interim"] / "p3" / "dryrun"))
-DRY_LATE = Path(os.environ.get("P3_DRYRUN_LATE_DIR", io.paths()["interim"] / "p3" / "dryrun_late"))
+DRY = Path(os.environ.get("RACE_DRYRUN_DIR", io.paths()["interim"] / "dryrun"))
+DRY_LATE = Path(os.environ.get("RACE_DRYRUN_LATE_DIR", io.paths()["interim"] / "dryrun_late"))
 
 DELTA = 0.03                      # preregistration section 2 (A2, kept by D1); kappa: per loss year
 GRID_MULT = [0.0, 0.5, 1.0, 1.5, 2.0]
 CONFIRMATORY = ("employed", "rho", "long_spell")
 ALPHA_H = 0.05                    # section 2: Romano-Wolf adjusted p < 0.05, two-sided
 ALPHA_BH = 0.10                   # section 7: each secondary family Benjamini-Hochberg at 10%
-DF_DRY = 397                      # the dry run's t(G - 1), G = 398 (p3_dryrun.summarize)
+DF_DRY = 397                      # the dry run's t(G - 1), G = 398 (dryrun.summarize)
 
 
 # ---------------------------------------------------------------- closed forms (rule 10.2)
@@ -183,7 +183,7 @@ def rule10(findings: Path = ANALYSIS / "findings_corrected.yaml") -> dict:
 def load_replications(dry: Path = DRY, late: Path = DRY_LATE) -> pd.DataFrame:
     """The stored replications behind mc_summary.csv and minus2_late_summary.csv: employed and
     rho from the seed-11..13 and stress files, long spell (D3) from the *_long_spell files (the
-    weeks outcome of the first run is dropped, as in p3_dryrun.summarize), and -2 Delta from the
+    weeks outcome of the first run is dropped, as in dryrun.summarize), and -2 Delta from the
     late run without the seed-40 probe."""
     parts = [pd.read_parquet(p) for p in sorted(dry.glob("mc_*.parquet"))]
     parts += [pd.read_parquet(p) for p in sorted(late.glob("mc_minus2_*.parquet"))
@@ -265,7 +265,7 @@ def curves(r10: dict) -> pd.DataFrame:
 
 
 def figure_inputs(r10: dict, m: pd.DataFrame, out: Path) -> None:
-    """Tidy CSVs for papers/p3_worker_race/analysis/figures/make_power_figure.R (presentation)."""
+    """Tidy CSVs for worker_race/analysis/figures/make_power_figure.R (presentation)."""
     out.mkdir(parents=True, exist_ok=True)
     curves(r10).round(6).to_csv(out / "power_curves.csv", index=False)
     pd.DataFrame([{"outcome": r["outcome"], "se_pp": 100 * r["se"], "df": r["df"],
@@ -289,7 +289,7 @@ def main() -> None:
     m = load_replications()
     r9 = rule9(m)
     (OUT / "rule9_from_dryrun.json").write_text(json.dumps(r9, indent=1, default=float) + "\n")
-    figure_inputs(r10, m, ROOT / "papers" / "p3_worker_race" / "figures" / "data")
+    figure_inputs(r10, m, ROOT / "worker_race" / "figures" / "data")
     for r in r10["confirmatory"]:
         print(f"{r['hypothesis']} {r['outcome']}: se {100*r['se']:.2f} pp, MDE80 "
               f"{100*r['mde80']:.2f} pp ({r['mde80_in_delta']:.2f} Delta); strictest "

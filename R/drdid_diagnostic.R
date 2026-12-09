@@ -1,5 +1,5 @@
-# Paper 3, EXPLORATORY (author decision 2026-10-28): describe-and-measure diagnostic of the DRDID
-# tercile contrasts as run in R/p3_reference.R (DRDID::drdid, repeated cross-sections, "imp",
+# EXPLORATORY (author decision 2026-10-28): describe-and-measure diagnostic of the DRDID
+# tercile contrasts as run in R/reference.R (DRDID::drdid, repeated cross-sections, "imp",
 # covariates ~ AGE + I(SEX == 2) + I(EDUC >= 111) + married, weights DWSUPPWT). No new effect
 # estimates beyond DRDID's own components and the leave-one-occupation-out ATTs the author asked for.
 #
@@ -21,22 +21,22 @@
 #      IPW), ipw_did_rc (Horvitz-Thompson IPW), drdid_rc (traditional, locally efficient),
 #      drdid_rc1 (traditional, not locally efficient), drdid_imp_rc (improved, locally efficient;
 #      as run), drdid_imp_rc1 (improved, not locally efficient); SE clustered by lost occupation
-#      from each influence function (cluster_se, R/p3_corrections.R) beside the analytic SE; and
+#      from each influence function (cluster_se, R/corrections.R) beside the analytic SE; and
 #      drdid_imp_rc's two parts (residual DiD; local-efficiency term), with cell means of y, of the
 #      covariates and of the fitted control outcome regressions, and the outcome-regression
 #      coefficients by cell (control: survey weights, and survey x ps / (1 - ps) weights).
 #
-# Usage: Rscript R/p3_drdid_diagnostic.R <sample.parquet> <out.json> [contrasts] [outcomes] [loo]
+# Usage: Rscript R/drdid_diagnostic.R <sample.parquet> <out.json> [contrasts] [outcomes] [loo]
 #   contrasts "2,3" (default), outcomes "employed,rho,long_spell" (default), loo 1 (default) / 0.
 suppressPackageStartupMessages({ library(DRDID) })
-source("R/p3_corrections.R")  # cluster_se()
+source("R/corrections.R")  # cluster_se()
 
 XFORMLA <- ~ AGE + I(SEX == 2) + I(EDUC >= 111) + married
 CELLS <- c(treat_pre = "D == 1 & post == 0", treat_post = "D == 1 & post == 1",
            cont_pre = "D == 0 & post == 0", cont_post = "D == 0 & post == 1")
 QS <- c(0, 0.01, 0.05, 0.25, 0.5, 0.75, 0.95, 0.99, 1)
 
-# DRDID's input for contrast k vs 1 and outcome y, built exactly as R/p3_reference.R.
+# DRDID's input for contrast k vs 1 and outcome y, built exactly as R/reference.R.
 contrast_data <- function(d, k, y) {
   t <- d[d$E_tercile %in% c(1, k), ]
   t$treat <- as.integer(t$E_tercile == k)

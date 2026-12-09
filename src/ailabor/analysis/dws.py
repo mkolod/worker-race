@@ -1,8 +1,8 @@
-"""Paper 3, DWS strand: the pre-registered analysis (preregistration/p3_worker_race.md).
+"""DWS strand: the pre-registered analysis (preregistration/worker_race.md).
 
-Until the pre-registration is frozen (git tag prereg-p3-v1), only pre-determined columns can be
+Until the pre-registration is frozen (git tag prereg-v1), only pre-determined columns can be
 read: `load()` reads a whitelist and refuses real outcome columns unless the tag exists. The dry
-run (ailabor.analysis.p3_dryrun) attaches simulated outcomes instead.
+run (ailabor.analysis.dryrun) attaches simulated outcomes instead.
 
 Equation (1), section 5:
     Y = beta * (E_o x Post) + occ FE + sector x loss-year FE + years-since-loss FE + state FE
@@ -22,7 +22,7 @@ from scipy import stats
 from ailabor.utils import io
 
 PANEL = "data/processed/p3/dws_person.parquet"
-TAG = "prereg-p3-v1"
+TAG = "prereg-v1"
 
 # Pre-determined at the time of job loss, or design variables: readable before the freeze.
 # DWWEEKL (lost-job earnings) is the pre-shock wage in rho, not an outcome.
@@ -41,7 +41,7 @@ OCC2010_NIU = [0, 9920, 9999]  # no occupation recorded (never worked / last wor
 
 
 def cfg() -> dict:
-    return yaml.safe_load((io.ROOT / "config" / "p3_prereg.yaml").read_text())
+    return yaml.safe_load((io.ROOT / "config" / "worker_race_prereg.yaml").read_text())
 
 
 def frozen() -> bool:
@@ -131,7 +131,7 @@ def sector(dwind1990: pd.Series, groups: dict) -> pd.Series:
 
 def exposure_constants(c: dict) -> dict[str, tuple[float, float]]:
     """Employment-weighted mean and sd of each measure across OCC2010 cells (OEWS May 2021)."""
-    e = pd.read_parquet(io.paths()["interim"] / "p3" / "exposure_occ2010.parquet")
+    e = pd.read_parquet(io.paths()["interim"] / "exposure_occ2010.parquet")
     w = e[c["exposure"]["weight"].removeprefix("exp_")]
     out = {}
     for col in [x for x in e.columns if x != "occ2010"]:
@@ -368,7 +368,7 @@ def robustness(df: pd.DataFrame, d: pd.DataFrame, y: str, c: dict,
 def add_terciles(d: pd.DataFrame, c: dict, measure: str | None = None,
                  name: str = "E_tercile") -> pd.DataFrame:
     """Exposure terciles from the employment-weighted cell distribution (fixed outside the sample)."""
-    e = pd.read_parquet(io.paths()["interim"] / "p3" / "exposure_occ2010.parquet")
+    e = pd.read_parquet(io.paths()["interim"] / "exposure_occ2010.parquet")
     measure = measure or c["exposure"]["primary"]
     col, w = measure.removeprefix("exp_"), c["exposure"]["weight"].removeprefix("exp_")
     ok = e[col].notna() & e[w].notna()
@@ -666,7 +666,7 @@ def event_study_vcov(d: pd.DataFrame, y: str, ref: int = 2019) -> dict:
 
 
 def r_reference(d: pd.DataFrame, workdir) -> dict:
-    """Run R/p3_reference.R (fixest cross-check, HonestDiD, DRDID, frailty and Fine-Gray duration
+    """Run R/reference.R (fixest cross-check, HonestDiD, DRDID, frailty and Fine-Gray duration
     models) on the analysis sample."""
     import json
     workdir.mkdir(parents=True, exist_ok=True)
@@ -681,7 +681,7 @@ def r_reference(d: pd.DataFrame, workdir) -> dict:
     es = {"outcomes": list(CONFIRMATORY),
           "event_study": {y: event_study_vcov(d, y) for y in CONFIRMATORY}}
     (workdir / "event_study.json").write_text(json.dumps(es, default=int))
-    r = subprocess.run(["Rscript", "R/p3_reference.R", str(workdir / "sample.parquet"),
+    r = subprocess.run(["Rscript", "R/reference.R", str(workdir / "sample.parquet"),
                         str(workdir / "event_study.json"), str(workdir / "r_out.json")],
                        check=False, cwd=io.ROOT, capture_output=True, text=True)
     if r.returncode:
@@ -724,7 +724,7 @@ def duration_cloglog(d: pd.DataFrame, censor: str = "lower") -> dict:
     and sector, loss-year and years-since dummies; SEs clustered by lost occupation. Occupation
     dummies and sector x loss-year cells are not used: cells with no exit in the window send their
     coefficients to infinity (separation; 2 of 120 sector x loss-year cells in the dry run). The occupation enters as a frailty (random effect) in the R lme4
-    reference (R/p3_reference.R)."""
+    reference (R/reference.R)."""
     import statsmodels.api as sm
     import statsmodels.formula.api as smf
     pp = person_period(d, censor=censor)
@@ -785,7 +785,7 @@ def lee_bounds(d: pd.DataFrame, workdir, draws: int = 999, outcome: str = "log_r
                selected: str = "employed") -> dict:
     """Section 11: Lee-type bounds on an outcome observed only for the selected (log replacement
     for the employed; weeks without work for the re-employed), top vs bottom exposure tercile, by
-    period, cells age (20-34/35-54/55-64) x college (R/p3_leebounds.R)."""
+    period, cells age (20-34/35-54/55-64) x college (R/leebounds.R)."""
     import json
     workdir = workdir / outcome
     workdir.mkdir(parents=True, exist_ok=True)
@@ -798,7 +798,7 @@ def lee_bounds(d: pd.DataFrame, workdir, draws: int = 999, outcome: str = "log_r
                         "occ": t.lost_occ2010.astype(int)})
     lee = lee[~((lee.selection == 1) & t[outcome].isna())]  # selected without the outcome: dropped
     lee.to_parquet(workdir / "lee.parquet")
-    r = subprocess.run(["Rscript", "R/p3_leebounds.R", str(workdir / "lee.parquet"),
+    r = subprocess.run(["Rscript", "R/leebounds.R", str(workdir / "lee.parquet"),
                         str(workdir / "lee_out.json"), str(draws)],
                        check=False, cwd=io.ROOT, capture_output=True, text=True)
     if r.returncode:
@@ -846,9 +846,9 @@ def automation_occ2010() -> pd.DataFrame:
     """Eloundou et al.'s GPT-4 automation rubric (T0-T4, rated 2023; full_labelset.tsv column
     gpt4_automation) on OCC2010: task ratings T0-T4 as 0-4, averaged within O*NET-SOC codes, then
     6-digit SOC, then OCC2010 cells by OEWS May 2021 employment through the crosswalks the exposure
-    measures use (ailabor.build.exposure.to_occ2010). Cached in data/interim/p3/."""
+    measures use (ailabor.build.exposure.to_occ2010). Cached in data/interim/."""
     from ailabor.build import exposure as ex
-    interim = io.paths()["interim"] / "p3"
+    interim = io.paths()["interim"]
     f = interim / "automation_occ2010.parquet"
     if f.exists():
         return pd.read_parquet(f)
@@ -878,7 +878,7 @@ def automation_split(d: pd.DataFrame, y: str, auto: pd.DataFrame, c: dict) -> di
     occupations above vs at or below the OEWS-employment-weighted median of the automation score
     across OCC2010 cells (fixed outside the sample, like the terciles); equation (1) with E x Post
     and E x Post x High, weights, CR3. beta_low, beta_high and their difference."""
-    e = pd.read_parquet(io.paths()["interim"] / "p3" / "exposure_occ2010.parquet")
+    e = pd.read_parquet(io.paths()["interim"] / "exposure_occ2010.parquet")
     wcol = c["exposure"]["weight"].removeprefix("exp_")
     a = auto.merge(e[["occ2010", wcol]], on="occ2010").dropna()
     a = a.sort_values("eloundou_gpt4_automation")

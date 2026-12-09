@@ -1,4 +1,4 @@
-"""Simulated-data tests for the exploratory DRDID-vs-FE check (ailabor.analysis.p3_explore_drdid).
+"""Simulated-data tests for the exploratory DRDID-vs-FE check (ailabor.analysis.explore_drdid).
 
 Known parameters: a true treat x post effect tau, with post-period composition that shifts toward
 low-effect occupations in the treated tercile and a sector x post shock concentrated in the treated
@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from ailabor.analysis import p3_explore_drdid as x
+from ailabor.analysis import explore_drdid as x
 
 TAU = 0.05
 

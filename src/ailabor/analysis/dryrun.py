@@ -1,7 +1,7 @@
-"""Paper 3 dry run on simulated outcomes (preregistration/p3_worker_race.md, sections 12-13).
+"""Dry run on simulated outcomes (preregistration/worker_race.md, sections 12-13).
 
 Outcomes are simulated on the real sample's covariates and exposure with a known beta; no real
-outcome column is read (p3_dws.load refuses them before the freeze). The simulation's base rates
+outcome column is read (dws.load refuses them before the freeze). The simulation's base rates
 and variances are assumptions, not estimates: they only set the scale of the noise.
 
 Commands:
@@ -21,11 +21,11 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from ailabor.analysis import p3_dws as a
+from ailabor.analysis import dws as a
 from ailabor.utils import io
 
-OUT = io.paths()["interim"] / "p3" / "dryrun"
-REPORT = io.ROOT / "papers" / "p3_worker_race" / "analysis" / "dryrun"
+OUT = io.paths()["interim"] / "dryrun"
+REPORT = io.ROOT / "worker_race" / "analysis" / "dryrun"
 # Assumed outcome scales for the simulation only (not estimated from any data).
 BASE = {"employed": 0.65, "rho": 0.35, "long_spell": 0.30}
 NOISE = {"occ": {"employed": 0.05, "rho": 0.05, "long_spell": 0.05},
@@ -85,7 +85,7 @@ def simulate(d: pd.DataFrame, mult: float, delta: dict, rng: np.random.Generator
 
 def report(seed: int = 1) -> None:
     """Run every pre-specified estimate once on simulated outcomes (beta = 0): the same
-    p3_dws.run_all that p3_run applies to the real outcomes after the freeze."""
+    dws.run_all that run applies to the real outcomes after the freeze."""
     c = a.cfg()
     df = a.load()
     rng = np.random.default_rng(seed)
@@ -93,7 +93,7 @@ def report(seed: int = 1) -> None:
     sim = df.join(wide[[*a.CONFIRMATORY, "pair_topcoded", "never_reemp", "weeks_reemp", "log_repl",
                         "fulltime", "same_occ", "occ_cause"]])
     t0 = time.time()
-    res = {"seed": seed, **a.run_all(sim, c, io.paths()["interim"] / "p3" / "dryrun" / "r",
+    res = {"seed": seed, **a.run_all(sim, c, io.paths()["interim"] / "dryrun" / "r",
                                       lee_draws=199)}
     res["seconds"] = round(time.time() - t0, 1)
     REPORT.mkdir(parents=True, exist_ok=True)

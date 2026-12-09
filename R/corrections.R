@@ -1,14 +1,14 @@
-# Paper 3: estimators added by the post-run corrections to the preregistration (2026-10-28,
-# author-approved; docs/decisions.md). Sourced by R/p3_reference.R; also a small command-line entry
-# for the simulated-data tests in tests/estimators/test_p3_corrections_r.py:
-#   Rscript R/p3_corrections.R finegray <competing.parquet> <out.json>
-#   Rscript R/p3_corrections.R clusterse <psi.parquet> <out.json>
+# Estimators added by the post-run corrections to the preregistration (2026-10-28,
+# author-approved; docs/decisions.md). Sourced by R/reference.R; also a small command-line entry
+# for the simulated-data tests in tests/estimators/test_corrections_r.py:
+#   Rscript R/corrections.R finegray <competing.parquet> <out.json>
+#   Rscript R/corrections.R clusterse <psi.parquet> <out.json>
 # - fine_gray(): Fine-Gray subdistribution hazard (survival::finegray + coxph, Efron ties, case
 #   weights, SEs clustered by lost occupation) of one cause of re-employment; the other causes
 #   compete (section 11: "competing risks re-employed in same vs different occupation").
 # - cluster_se(): SE clustered by lost occupation (section 6) from an influence function on DRDID's
 #   scale (se = sqrt(sum psi^2) / n): sqrt(G / (G - 1) * sum_g (sum_{i in g} psi_i)^2) / n.
-# - t_ci(): interval with t(G - 1), as the Python side (p3_dws.tidy).
+# - t_ci(): interval with t(G - 1), as the Python side (dws.tidy).
 suppressPackageStartupMessages({ library(survival) })
 
 t_ci <- function(b, se, G, level) b + c(-1, 1) * qt(1 - (1 - level) / 2, G - 1) * se

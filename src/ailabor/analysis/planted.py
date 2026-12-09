@@ -1,9 +1,9 @@
-"""Paper 3: planted effects in the real data (rule 10.1 of docs/econometrics_standards.md).
+"""Planted effects in the real data (rule 10.1 of docs/econometrics_standards.md).
 
 POST-FREEZE AND SUPPLEMENTARY. Author decisions D1-D5 of 2026-10-31 (docs/decisions.md); design
-fixed before any run in METHODS.md section 21 and papers/p3_worker_race/analysis/rule10_proposal.md.
+fixed before any run in METHODS.md section 21 and worker_race/analysis/rule10_proposal.md.
 Nothing here changes a frozen estimate, interval or label (rule 8.6). The frozen estimation code
-(p3_dws.prepare, fit, tidy, decide; p3_run.real_sample) is called, never changed.
+(dws.prepare, fit, tidy, decide; run.real_sample) is called, never changed.
 
 In draw b (rng = default_rng([20261031, 101, b])): exposure is permuted across lost occupations
 (true change 0 by construction), one sign s is drawn, then one uniform per row for each outcome.
@@ -11,9 +11,9 @@ For each theta in {0, 1/2, 1, 3/2, 2} x Delta the target shift tau_i = s theta E
 into each binary outcome by Bernoulli flips calibrated to the outcome's weighted post-period mean,
 and equation (1) is fitted to the three outcomes together (CR3, t(G - 1), raw p, frozen labels).
 
-    python -m ailabor.analysis.p3_planted probe                     # draws 9000, 9001; discarded
-    python -m ailabor.analysis.p3_planted run --worker K --workers N   # draws b = K mod N
-    python -m ailabor.analysis.p3_planted summarize
+    python -m ailabor.analysis.planted probe                     # draws 9000, 9001; discarded
+    python -m ailabor.analysis.planted run --worker K --workers N   # draws b = K mod N
+    python -m ailabor.analysis.planted summarize
 """
 from __future__ import annotations
 
@@ -35,9 +35,9 @@ GRID_MULT = (0.0, 0.5, 1.0, 1.5, 2.0)
 ORDER = ("employed", "rho", "long_spell")       # also the order of the uniforms in each draw
 PROBE = (9000, 9001)
 MIN_MEM_GB = 40
-OUT = Path(os.environ.get("P3_PLANTED_DIR", io.paths()["interim"] / "p3" / "planted"))
+OUT = Path(os.environ.get("RACE_PLANTED_DIR", io.paths()["interim"] / "planted"))
 ROOT = Path(__file__).resolve().parents[3]
-REPORT = ROOT / "papers" / "p3_worker_race" / "analysis" / "power"
+REPORT = ROOT / "worker_race" / "analysis" / "power"
 
 FitFn = Callable[[pd.DataFrame, list[str]], list[dict]]
 
@@ -122,13 +122,13 @@ def draw(d: pd.DataFrame, b: int, delta: dict, fit_fn: FitFn, decide: Callable,
 # ---------------------------------------------------------------- the real-data run
 
 def frozen_fit(df: pd.DataFrame, ys: list[str]) -> list[dict]:
-    from ailabor.analysis import p3_dws as a
+    from ailabor.analysis import dws as a
     return [a.tidy(m) for m in a.models_list(a.fit(df, ys))]
 
 
 def real_primary() -> tuple[pd.DataFrame, dict]:
-    from ailabor.analysis import p3_dws as a
-    from ailabor.analysis import p3_run as run
+    from ailabor.analysis import dws as a
+    from ailabor.analysis import run as run
     full, c = run.real_sample()
     return a.prepare(full, c, "primary"), c
 
@@ -141,7 +141,7 @@ def mem_available_gb() -> float:
 
 
 def run_draws(draws: list[int], out: Path = OUT, keep: bool = True) -> None:
-    from ailabor.analysis import p3_dws as a
+    from ailabor.analysis import dws as a
     d, c = real_primary()
     delta = c["outcomes"]["delta"]
     out.mkdir(parents=True, exist_ok=True)
@@ -210,7 +210,7 @@ def summarize(out: Path = OUT) -> dict:
     rows = [{"outcome": y, "theta_pp": 100 * v["theta"], "detect": v["detect"]["rate"],
              "mc_se": v["detect"]["mc_se"], "draws": v["draws"]}
             for y, by in res["by_outcome"].items() for v in by.values()]
-    pd.DataFrame(rows).round(6).to_csv(ROOT / "papers" / "p3_worker_race" / "figures" / "data"
+    pd.DataFrame(rows).round(6).to_csv(ROOT / "worker_race" / "figures" / "data"
                                        / "power_planted.csv", index=False)
     return res
 

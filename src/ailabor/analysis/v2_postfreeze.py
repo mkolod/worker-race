@@ -1,6 +1,6 @@
-"""Paper 3, POST-FREEZE analyses C1-C9 for manuscript v2 (author approval 2026-11-16).
+"""POST-FREEZE analyses C1-C9 for manuscript v2 (author approval 2026-11-16).
 
-Logged in docs/decisions.md (2026-11-16, "Paper 3 v2: code check ... and post-freeze analyses
+Logged in docs/decisions.md (2026-11-16, "the paper v2: code check ... and post-freeze analyses
 C1-C9") before any of them ran. None is preregistered, none replaces a preregistered estimate and
 none carries a verdict. The frozen record (findings.yaml, findings_deviation1.yaml) and the
 corrections run (findings_corrected.yaml) are read, never written.
@@ -19,13 +19,13 @@ corrections run (findings_corrected.yaml) are read, never written.
 - C6 nothing to compute: the between-group estimates are in findings_corrected.yaml.
 - C7 exploratory exposure x labor-market tightness (state LAUS unemployment rate).
 - C8 one-subsequent-job sensitivity (DWJOBSINCE = 1 among the re-employed) for the same-occupation
-  outcomes and the Fine-Gray model (R/p3_v2_postfreeze.R).
+  outcomes and the Fine-Gray model (R/v2_postfreeze.R).
 - C9 DRDID effective sample sizes and heavy-weight removal with clustered SEs (R).
 
-Data root: the panel, interim and raw directories are read from $P3_DATA_ROOT (default: this
+Data root: the panel, interim and raw directories are read from $RACE_DATA_ROOT (default: this
 checkout), so a worktree without data can run against the main checkout's data; code and R scripts
 always come from this checkout. Pin to two cores:
-    P3_DATA_ROOT=~/ai-labor-program taskset -c 5,6 python -m ailabor.analysis.p3_v2_postfreeze
+    RACE_DATA_ROOT=. taskset -c 5,6 python -m ailabor.analysis.v2_postfreeze
 """
 from __future__ import annotations
 
@@ -46,14 +46,14 @@ import pandas as pd
 import yaml
 from scipy import stats
 
-from ailabor.analysis import p3_dws as a
+from ailabor.analysis import dws as a
 from ailabor.utils import io
 
-DATA_ROOT = Path(os.environ.get("P3_DATA_ROOT", str(io.ROOT))).expanduser().resolve()
-OUT = io.ROOT / "papers" / "p3_worker_race" / "analysis"
+DATA_ROOT = Path(os.environ.get("RACE_DATA_ROOT", str(io.ROOT))).expanduser().resolve()
+OUT = io.ROOT / "worker_race" / "analysis"
 FINDINGS = OUT / "postfreeze_v2.yaml"
 META = OUT / "postfreeze_v2_meta.json"
-RSCRIPT = "R/p3_v2_postfreeze.R"
+RSCRIPT = "R/v2_postfreeze.R"
 HORIZONS = (13, 26, 39)  # 52 is the lowest weeks top code (52 = 52 or more in 2018, 2020)
 SEED = 20261116
 NSIM = 200_000
@@ -63,7 +63,7 @@ def use_data_root() -> None:
     """Point the data paths (not the code) at DATA_ROOT."""
     cfg = yaml.safe_load((io.ROOT / "config" / "paths.yaml").read_text())
     io.paths = lambda: {k: DATA_ROOT / v for k, v in cfg.items()}
-    a.PANEL = str(DATA_ROOT / "data" / "processed" / "p3" / "dws_person.parquet")
+    a.PANEL = str(DATA_ROOT / "data" / "processed" / "dws_person.parquet")
 
 
 def git(*args: str) -> str:
@@ -418,7 +418,7 @@ def run_r(workdir: Path, s: pd.DataFrame) -> dict:
     workdir.mkdir(parents=True, exist_ok=True)
     a.competing_risks_data(s).to_parquet(workdir / "competing_all.parquet")
     a.competing_risks_data(one_job_subsample(s)).to_parquet(workdir / "competing_onejob.parquet")
-    sample = DATA_ROOT / "data" / "interim" / "p3" / "corrected" / "r" / "sample.parquet"
+    sample = DATA_ROOT / "data" / "interim" / "corrected" / "r" / "sample.parquet"
     r = subprocess.run(["Rscript", RSCRIPT, str(workdir / "competing_all.parquet"),
                         str(workdir / "competing_onejob.parquet"), str(sample),
                         str(workdir / "r_out.json")],
@@ -453,7 +453,7 @@ def main() -> None:
                          "same_occ": a.tidy(a.fit(one, ["same_occ"])),
                          "same_occ_full_sample": a.tidy(a.fit(s, ["same_occ"])),
                          "incidence": c2_incidence(one, "one job since the loss, or none")}
-    rr = run_r(DATA_ROOT / "data" / "interim" / "p3" / "postfreeze_v2", s)
+    rr = run_r(DATA_ROOT / "data" / "interim" / "postfreeze_v2", s)
     res["C8_one_job"]["fine_gray"] = rr["fine_gray"]
     res["C9_drdid"] = rr["drdid"]
     res["seconds"] = round(time.time() - t0, 1)

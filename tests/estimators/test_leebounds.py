@@ -1,4 +1,4 @@
-"""Lee-type bounds wrapper (R/p3_leebounds.R) on simulated data with a known effect.
+"""Lee-type bounds wrapper (R/leebounds.R) on simulated data with a known effect.
 
 With selection independent of treatment, Lee bounds collapse to the true effect on the selected;
 with treatment raising selection, they widen around it. Needs R and the downloaded Semenova code.
@@ -16,13 +16,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 pytestmark = pytest.mark.skipif(
     os.environ.get("CI") == "true" or shutil.which("Rscript") is None
-    or not list((ROOT / "data/interim/p3/leebounds").glob("leebounds-*")),
+    or not list((ROOT / "data/interim/leebounds").glob("leebounds-*")),
     reason="needs R and the downloaded leebounds code (make data-p3)")
 
 
 def _run(df, tmp_path):
     df.to_parquet(tmp_path / "lee.parquet")
-    subprocess.run(["Rscript", "R/p3_leebounds.R", str(tmp_path / "lee.parquet"),
+    subprocess.run(["Rscript", "R/leebounds.R", str(tmp_path / "lee.parquet"),
                     str(tmp_path / "out.json"), "49"], cwd=ROOT, check=True, capture_output=True)
     return json.loads((tmp_path / "out.json").read_text())
 

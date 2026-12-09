@@ -1,5 +1,5 @@
-# Paper 3 R reference (preregistration/p3_worker_race.md): run from Python by
-# ailabor.analysis.p3_dws.r_reference(). Reads the analysis sample (Parquet) and the Python event
+# The paper R reference (preregistration/worker_race.md): run from Python by
+# ailabor.analysis.dws.r_reference(). Reads the analysis sample (Parquet) and the Python event
 # study (JSON); writes JSON with
 #   - fixest re-estimates of equation (1) for each confirmatory outcome (beta, CR1 SE), the
 #     cross-check of pyfixest (econometrics_standards.md rule R6);
@@ -14,12 +14,12 @@
 #     finegray + coxph, weights DWSUPPWT, SEs clustered by lost occupation), with the not
 #     re-employed censored at the lower end of the time since the loss and, as the sensitivity
 #     check, at the upper end (section 11; post-run correction 2026-10-28, not in the frozen script).
-# Usage: Rscript R/p3_reference.R <sample.parquet> <event_study.json> <out.json>
+# Usage: Rscript R/reference.R <sample.parquet> <event_study.json> <out.json>
 suppressPackageStartupMessages({
   library(arrow); library(fixest); library(jsonlite); library(HonestDiD); library(DRDID)
   library(lme4); library(survival)
 })
-source("R/p3_corrections.R")  # fine_gray(), cluster_se(), t_ci()
+source("R/corrections.R")  # fine_gray(), cluster_se(), t_ci()
 args <- commandArgs(trailingOnly = TRUE)
 d <- as.data.frame(read_parquet(args[1]))
 es <- fromJSON(args[2])
@@ -73,7 +73,7 @@ out$duration_frailty <- list(coef_EP = unname(fixef(fr)["EP"]),
                              frailty_sd = as.data.frame(VarCorr(fr))$sdcor[1])
 
 # Fine-Gray subdistribution hazards of re-employment in the same or a different occupation
-# (R/p3_corrections.R); occupation not recorded is a further competing event.
+# (R/corrections.R); occupation not recorded is a further competing event.
 for (censor in c("lower", "upper")) {
   cr <- as.data.frame(read_parquet(file.path(dirname(args[1]),
                                              paste0("competing_", censor, ".parquet"))))

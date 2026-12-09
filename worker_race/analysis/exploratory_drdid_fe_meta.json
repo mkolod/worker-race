@@ -1,6 +1,6 @@
 {
  "code_commit": "2509204013c67902d6d3a124298014f4931cc384",
- "sample": "/home/marek/ai-labor-wt-p3paper/data/interim/p3/corrected/r/sample.parquet",
+ "sample": "data/interim/p3/corrected/r/sample.parquet",
  "sample_sha256": "0ecc268c8f3317dd0626897b04eff1ef4adddb8785db847de012245a00f818f5",
  "threads": "1",
  "packages": {

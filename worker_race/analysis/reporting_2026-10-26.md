@@ -1,16 +1,16 @@
-# Paper 3: reporting under the 2026-10-26 standard
+# Reporting under the 2026-10-26 standard
 
 A logged **reporting change, not an analysis change** (author decision 2026-10-26, "size before
 significance"; docs/econometrics_standards.md rules 8 and 3a; docs/decisions.md). The frozen
 record is unchanged: `findings.yaml`, `findings_meta.json` and `findings_deviation1.yaml` (tag
-`prereg-p3-v1`, run 2026-10-25), RESULTS.md, the preregistration, the config and the code. Every
+`prereg-v1`, run 2026-10-25), RESULTS.md, the preregistration, the config and the code. Every
 number and label below is read from `findings.yaml` as stored, except where a row says
 "computed": those are mechanical transformations of stored estimates, SEs and p-values (no new
 estimation, no data read). Numbers are in percentage points (pp) per standard deviation of exposure
 and are rounded.
 
 **Margins.** Δ = 3 pp for H1–H3 and Δ = 3 pp per loss year for κ, both preregistered
-(preregistration/p3_worker_race.md, section 2, lines 52–54, decision A2, kept by D1; section 11,
+(preregistration/worker_race.md, section 2, lines 52–54, decision A2, kept by D1; section 11,
 "±Δ per year"). The text gives no external source for 3 pp. No margin is added now.
 
 ## 1. Confirmatory results (H1–H3), size first
@@ -67,7 +67,7 @@ causal or as descriptive; it does not change the estimator.
 
 M̄ = 1 is the preregistration's primary value (section 9, line 234); RESULTS.md quoted only
 M̄ = 0.5. HonestDiD's default level is 95%; its target is the equal-weight average of the
-post-period event-study coefficients (R/p3_reference.R), not β itself.
+post-period event-study coefficients (R/reference.R), not β itself.
 
 **Does the pretest matter?** (rule 3a(4), applied after the run with the preregistered Δ = 3 pp;
 logged as the review of this flagged finding.)

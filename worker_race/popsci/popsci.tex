@@ -1,10 +1,10 @@
-% Paper 3, plain-language version, draft v3.6 (22 November 2026): version bump with the v3.6 paper (no text change). v3.4: revised after the combined critique of v3.3.
+% Plain-language version, draft v3.6 (22 November 2026): version bump with the v3.6 paper (no text change). v3.4: revised after the combined critique of v3.3.
 % Every number comes from the manuscript (../paper/paper.tex) and its tables (../paper/make_tables.py,
-% from the stored findings files); nothing here is a new analysis. Figures: ../figures/p3_popsci_*.pdf
+% from the stored findings files); nothing here is a new analysis. Figures: ../figures/popsci_*.pdf
 % (../analysis/figures/make_popsci_figures.R, drawing stored numbers only).
 % Render (from this directory):
 %   B=<scratch build dir>; ~/.local/bin/tectonic -X compile popsci.tex --outdir $B
-% then copy $B/popsci.pdf to ~/ai-labor-papers/p3_worker_race_v2_popsci.pdf. PDFs are never committed.
+% then copy $B/popsci.pdf to ~/ai-labor-worker_race_v2_popsci.pdf. PDFs are never committed.
 \documentclass[11pt]{article}
 \usepackage[letterpaper,margin=0.9in]{geometry}
 \usepackage{fontspec}
@@ -106,7 +106,7 @@ occupations.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.76\textwidth]{../figures/p3_popsci_headline.pdf}
+\includegraphics[width=0.76\textwidth]{../figures/popsci_headline.pdf}
 \caption{How the recovery gap changed from 2015--19 to 2023--25 job losses, per 100 workers, for a
 one-standard-deviation difference in the lost jobs' AI exposure, with 95\% uncertainty ranges. The pay row covers
 only those with old pay recorded. All three are shown so that left of zero means worse recovery; the third row is the
@@ -150,7 +150,7 @@ can miss even a setback it usually spots. So ``no clear change'' is not ``no cha
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=0.58\textwidth]{../figures/p3_popsci_power.pdf}
+\includegraphics[width=0.58\textwidth]{../figures/popsci_power.pdf}
 \caption{How often the study would spot a true setback of 3 or of 6 workers per 100, for a large step up in
 AI exposure, using a separate test for each outcome.}
 \end{figure}
@@ -170,8 +170,8 @@ headwinds, surveying more people in those jobs may add less information than pro
 Webb's patent-based exposure scores are used with the author's permission, 16 November 2026; raw scores
 not redistributed (they can be downloaded from Webb's data page). The author used an AI assistant (Claude, Anthropic) for coding and drafting; all content
 was reviewed by the author, who is responsible for it. Full paper and supplement:
-\href{https://github.com/mkolod/ai-labor-program/tree/main/papers/p3_worker_race/paper}{github.com/mkolod/ai-labor-program,
-papers/p3\_worker\_race/paper}. Zenodo archive pending. Version history: earlier versions reported that exposed workers
+\href{https://github.com/mkolod/worker-race/tree/main/worker_race/paper}{github.com/mkolod/worker-race,
+worker\_race/paper}. Zenodo archive pending. Version history: earlier versions reported that exposed workers
 seemed to return more often to their old occupation, from a model implemented after the main results were
 seen; with a full year of follow-up for everyone, that pattern no longer shows.\par}
 

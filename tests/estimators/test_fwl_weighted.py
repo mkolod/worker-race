@@ -1,10 +1,10 @@
-"""Weighted FWL transform reproduces the WLS coefficient with fixed effects (Paper 3 Romano-Wolf)."""
+"""Weighted FWL transform reproduces the WLS coefficient with fixed effects (the paper Romano-Wolf)."""
 import numpy as np
 import pandas as pd
 import pyfixest as pf
 import pytest
 
-from ailabor.analysis import p3_dws as a
+from ailabor.analysis import dws as a
 
 
 def test_fwl_weighted_matches_wls_with_fe():

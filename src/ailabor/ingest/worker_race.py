@@ -1,13 +1,13 @@
-"""Paper 3 raw inputs other than the IPUMS extract: exposure measures, employment weights and
+"""The paper raw inputs other than the IPUMS extract: exposure measures, employment weights and
 occupation crosswalks, every source in config/sources.yaml tagged p3 with a `urls` map.
 
-Run: python -m ailabor.ingest.p3 [source ...]
+Run: python -m ailabor.ingest.worker_race [source ...]
 """
 from __future__ import annotations
 
 import sys
 
-from ailabor.ingest.p1 import fetch_urls
+from ailabor.ingest.taskcost import fetch_urls
 from ailabor.utils import io
 
 

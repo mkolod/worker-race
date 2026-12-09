@@ -1,4 +1,4 @@
-"""Paper 3 v2 post-freeze analyses (C1, C4; docs/decisions.md 2026-11-16) on simulated data.
+"""v2 post-freeze analyses (C1, C4; docs/decisions.md 2026-11-16) on simulated data.
 
 - C1: the sign-of-weight fills bound the equation (1) coefficient over every fill of the unknown
   binary outcomes, uniform fills do not in general, and pyfixest on a filled outcome equals
@@ -9,8 +9,8 @@ import numpy as np
 import pyfixest as pf
 import pytest
 
-from ailabor.analysis import p3_dws as a
-from ailabor.analysis import p3_v2_postfreeze as v2
+from ailabor.analysis import dws as a
+from ailabor.analysis import v2_postfreeze as v2
 
 
 def _binary_with_missing(design, seed):

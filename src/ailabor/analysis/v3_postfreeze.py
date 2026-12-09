@@ -1,12 +1,12 @@
-"""Paper 3, POST-FREEZE analyses C11-C18 for manuscript v3 (author approval 2026-11-16).
+"""POST-FREEZE analyses C11-C18 for manuscript v3 (author approval 2026-11-16).
 
-Logged in docs/decisions.md (2026-11-16, "Paper 3 v3: ...") before any of them ran. No verdicts.
+Logged in docs/decisions.md (2026-11-16, "the paper v3: ...") before any of them ran. No verdicts.
 
 - C11 corrected Romano-Wolf: one Rademacher vector per draw over the union of lost occupations,
   subset per outcome; WCR (null imposed), fixed effects re-estimated in every draw (re-demeaning),
   CRV1 studentization; step-down max-|t|. Holm benchmark. Joint-null simulation (`rwsim`).
 - C12 duration on the s >= 2 sample with a common 52-week window (cloglog, PH check; Fine-Gray and
-  cumulative incidence on the same sample, in R/p3_v3_postfreeze.R).
+  cumulative incidence on the same sample, in R/v3_postfreeze.R).
 - C13 jackknife inference for the sign-of-weight missing-outcome bounds (optimization redone in each
   leave-one-occupation-out sample).
 - C14 reduced adjustment set, composition standardization, decomposition by reason, identifying
@@ -15,9 +15,9 @@ Logged in docs/decisions.md (2026-11-16, "Paper 3 v3: ...") before any of them r
 - C17 between-group differences with Post x group and E x group.
 - C18 top-code prevalence by tercile x period.
 
-Run (data from $P3_DATA_ROOT; R needs RENV_PATHS_LIBRARY in a worktree, METHODS.md 23.1):
-    taskset -c 6 python -m ailabor.analysis.p3_v3_postfreeze run
-    taskset -c 6 python -m ailabor.analysis.p3_v3_postfreeze rwsim
+Run (data from $RACE_DATA_ROOT; R needs RENV_PATHS_LIBRARY in a worktree, METHODS.md 23.1):
+    taskset -c 6 python -m ailabor.analysis.v3_postfreeze run
+    taskset -c 6 python -m ailabor.analysis.v3_postfreeze rwsim
 """
 from __future__ import annotations
 
@@ -37,14 +37,14 @@ import pyfixest as pf
 import yaml
 from scipy import stats
 
-from ailabor.analysis import p3_dws as a
-from ailabor.analysis import p3_v2_postfreeze as v2
+from ailabor.analysis import dws as a
+from ailabor.analysis import v2_postfreeze as v2
 from ailabor.utils import io
 
 OUT = v2.OUT
 FINDINGS = OUT / "postfreeze_v3.yaml"
 SIMOUT = OUT / "postfreeze_v3_rwsim.yaml"
-RSCRIPT = "R/p3_v3_postfreeze.R"
+RSCRIPT = "R/v3_postfreeze.R"
 YS = list(a.CONFIRMATORY)
 SEED = 20261116
 
@@ -432,11 +432,11 @@ def c19_topcode(s: pd.DataFrame) -> dict:
 # --- R: C12 Fine-Gray + PH, C15 HonestDiD -------------------------------------------------------
 
 def run_r(t: pd.DataFrame) -> dict:
-    wd = v2.DATA_ROOT / "data" / "interim" / "p3" / "postfreeze_v3"
+    wd = v2.DATA_ROOT / "data" / "interim" / "postfreeze_v3"
     wd.mkdir(parents=True, exist_ok=True)
     t[["time", "status", "EP", "E", "sector", "loss_year", "years_since", "lost_occ2010",
        "DWSUPPWT"]].to_parquet(wd / "competing_s2.parquet")
-    es = v2.DATA_ROOT / "data" / "interim" / "p3" / "corrected" / "r" / "event_study.json"
+    es = v2.DATA_ROOT / "data" / "interim" / "corrected" / "r" / "event_study.json"
     r = subprocess.run(["Rscript", RSCRIPT, str(wd / "competing_s2.parquet"), str(es),
                         str(wd / "r_out.json")], cwd=io.ROOT, capture_output=True, text=True,
                        check=False)
@@ -467,7 +467,7 @@ def main(cmd: str) -> None:
         SIMOUT.write_text(yaml.safe_dump(v2.plain(res), sort_keys=False, width=100))
         print(f"wrote {SIMOUT}")
         return
-    cache_f = v2.DATA_ROOT / "data" / "interim" / "p3" / "postfreeze_v3" / f"cache_{meta['code_commit'][:12]}.json"
+    cache_f = v2.DATA_ROOT / "data" / "interim" / "postfreeze_v3" / f"cache_{meta['code_commit'][:12]}.json"
     cache_f.parent.mkdir(parents=True, exist_ok=True)
     cache = json.loads(cache_f.read_text()) if cache_f.exists() else {}
 

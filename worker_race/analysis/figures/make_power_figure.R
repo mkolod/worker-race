@@ -1,15 +1,15 @@
-# Paper 3 power figure (docs/figure_style.md). POST-FREEZE AND SUPPLEMENTARY: rules 9 and 10.2 of
-# docs/econometrics_standards.md, added after the freeze (docs/decisions.md, "Paper 3 power
+# The paper power figure (docs/figure_style.md). POST-FREEZE AND SUPPLEMENTARY: rules 9 and 10.2 of
+# docs/econometrics_standards.md, added after the freeze (docs/decisions.md, "the paper power
 # discussion"). Presentation only: draws the tidy CSVs written by `python -m
-# ailabor.analysis.p3_power` (power curves from the real SEs of findings_corrected.yaml, never
+# ailabor.analysis.power` (power curves from the real SEs of findings_corrected.yaml, never
 # from the estimates; detection rates of the stored dry-run replications). No estimation here.
 # Usage (repo root):
-#   Rscript papers/p3_worker_race/analysis/figures/make_power_figure.R [data_dir] [out_dir]
-source("R/figures/theme_ailabor.R")
+#   Rscript worker_race/analysis/figures/make_power_figure.R [data_dir] [out_dir]
+source("R/figures/theme_paper.R")
 
 args <- commandArgs(trailingOnly = TRUE)
-data_dir <- if (length(args) >= 1) args[1] else "papers/p3_worker_race/figures/data"
-out <- if (length(args) >= 2) args[2] else "papers/p3_worker_race/figures"
+data_dir <- if (length(args) >= 1) args[1] else "worker_race/figures/data"
+out <- if (length(args) >= 2) args[2] else "worker_race/figures"
 DELTA <- 3
 blue <- AIL_OKABE_ITO[["blue"]]
 verm <- AIL_OKABE_ITO[["vermillion"]]
@@ -80,7 +80,7 @@ power_fig <- function(mode) {
     scale_x_continuous(breaks = seq(0, 9, 3)) +
     scale_y_continuous(breaks = c(0, 0.2, 0.4, 0.6, 0.8, 1),
                        labels = function(x) paste0(round(100 * x), "%")) +
-    labs(title = "Paper 3: what size of change the study could detect",
+    labs(title = "the paper: what size of change the study could detect",
          subtitle = "Probability of detecting a true post-2022 change, from each estimate's real standard error",
          x = "True change, pp per sd of exposure (either sign)", y = "Probability of detection",
          caption = cap(
@@ -89,9 +89,9 @@ power_fig <- function(mode) {
            "Circles: detection (raw p < 0.05) in the stored dry-run replications, ± pooled, 95% Monte Carlo intervals; their SEs were simulated.",
            "Diamonds (shifted right): effects planted in the real outcomes, exposure permuted, 500 draws, raw p < 0.05, 95% MC intervals.",
            "Grey: changes smaller than Δ = 3 pp (prereg. §2). N 5,902 / 4,623 / 2,933 in 340 / 318 / 280 lost occupations.")) +
-    theme_ailabor(mode) + theme(panel.spacing = unit(10, "pt"))
+    theme_paper(mode) + theme(panel.spacing = unit(10, "pt"))
 }
 
-s <- ail_save(power_fig, "p3_power", out, height = 4.15)
-cat(sprintf("%-22s %-6s pdf %5.0f KB  max marks %d\n", "p3_power", s$path, s$final_pdf_bytes / 1024,
+s <- ail_save(power_fig, "power", out, height = 4.15)
+cat(sprintf("%-22s %-6s pdf %5.0f KB  max marks %d\n", "power", s$path, s$final_pdf_bytes / 1024,
             max(unlist(s$marks_per_layer))))

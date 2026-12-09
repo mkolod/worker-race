@@ -1,14 +1,14 @@
-"""Paper 3: the pre-registered analysis on the REAL outcomes (preregistration/p3_worker_race.md).
+"""The pre-registered analysis on the REAL outcomes (preregistration/worker_race.md).
 
-Refuses to run until the pre-registration is frozen (git tag prereg-p3-v1) and the working tree's
-analysis code matches the tagged commit. Writes papers/p3_worker_race/analysis/findings.yaml (every
+Refuses to run until the pre-registration is frozen (git tag prereg-v1) and the working tree's
+analysis code matches the tagged commit. Writes worker_race/analysis/findings.yaml (every
 pre-specified estimate, whatever its sign; section 14) and findings_meta.json (tag, commits, time).
 
-Run (in tmux, logs in logs/): python -m ailabor.analysis.p3_run
-The post-run corrections of 2026-10-28 have their own entry point, ailabor.analysis.p3_corrections,
+Run (in tmux, logs in logs/): python -m ailabor.analysis.run
+The post-run corrections of 2026-10-28 have their own entry point, ailabor.analysis.corrections,
 which leaves findings.yaml as it was.
 Logged deviations run on their own and write findings_deviation<k>.yaml, leaving the frozen run's
-findings.yaml as it was: python -m ailabor.analysis.p3_run --deviation 1
+findings.yaml as it was: python -m ailabor.analysis.run --deviation 1
 """
 from __future__ import annotations
 
@@ -20,14 +20,14 @@ import time
 import pandas as pd
 import yaml
 
-from ailabor.analysis import p3_dws as a
+from ailabor.analysis import dws as a
 from ailabor.utils import io
 
-OUT = io.ROOT / "papers" / "p3_worker_race" / "analysis"
+OUT = io.ROOT / "worker_race" / "analysis"
 # Guarded paths: the frozen list plus the build side (post-run correction 2026-10-28, METHODS.md
 # section 17 item 16): the panel builder, the ingest code and the DWS coding config.
-FROZEN_PATHS = ["src/ailabor/analysis", "R/p3_reference.R", "R/p3_leebounds.R",
-                "R/p3_corrections.R", "config/p3_prereg.yaml", "preregistration/p3_worker_race.md",
+FROZEN_PATHS = ["src/ailabor/analysis", "R/reference.R", "R/leebounds.R",
+                "R/corrections.R", "config/worker_race_prereg.yaml", "preregistration/worker_race.md",
                 "src/ailabor/build", "src/ailabor/ingest", "config/dws_coding.yaml"]
 
 
@@ -74,7 +74,7 @@ def main() -> None:
         raise SystemExit(f"analysis code differs from {a.TAG}; log a deviation first:\n{changed}")
     full, c = real_sample()
     t0 = time.time()
-    res = a.run_all(full, c, io.paths()["interim"] / "p3" / "real" / "r")
+    res = a.run_all(full, c, io.paths()["interim"] / "real" / "r")
     res["seconds"] = round(time.time() - t0, 1)
     plain = json.loads(json.dumps(res, default=str))  # numpy scalars -> plain types
     (OUT / "findings.yaml").write_text(yaml.safe_dump(plain, sort_keys=False, width=100))

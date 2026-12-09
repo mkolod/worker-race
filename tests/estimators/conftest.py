@@ -1,11 +1,11 @@
-"""Shared simulated design for the Paper 3 estimator tests: every column equation (1) needs."""
+"""Shared simulated design for the estimator tests: every column equation (1) needs."""
 import numpy as np
 import pandas as pd
 import pytest
 
 
-def p3_design(rng: np.random.Generator, n: int = 4000, G: int = 150) -> pd.DataFrame:
-    """People in G lost occupations with the fixed-effect columns of p3_dws.FE, weights, loss years
+def sim_design(rng: np.random.Generator, n: int = 4000, G: int = 150) -> pd.DataFrame:
+    """People in G lost occupations with the fixed-effect columns of dws.FE, weights, loss years
     in both periods and a standardized occupation exposure E (EP = E x Post)."""
     occ = rng.integers(0, G, n)
     E_occ = rng.normal(size=G)
@@ -25,4 +25,4 @@ def p3_design(rng: np.random.Generator, n: int = 4000, G: int = 150) -> pd.DataF
 
 @pytest.fixture
 def design():
-    return p3_design
+    return sim_design

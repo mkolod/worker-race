@@ -33,6 +33,6 @@ Monte Carlo SE √(p(1 − p)/n); run time per chunk and wall time. Outputs:
 
 **Compute.** Cores 2, 3, 4, 10, 11, 12 only, one worker per core (`taskset`); before taking each
 core the driver checks that at least 3 cores are idle machine-wide; it stops if MemAvailable falls
-below 40 GB; single-threaded BLAS and numba; in tmux; logs in `~/ai-labor-program/logs/`. Runtime is
+below 40 GB; single-threaded BLAS and numba; in tmux; logs in `logs/`. Runtime is
 estimated first from the 2-replication probe; if the projection exceeds 2 hours, the run is not
 started.

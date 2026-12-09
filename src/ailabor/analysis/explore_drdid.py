@@ -1,6 +1,6 @@
-"""Paper 3, EXPLORATORY: why do the DRDID and fixed-effects tercile contrasts differ in sign?
+"""EXPLORATORY: why do the DRDID and fixed-effects tercile contrasts differ in sign?
 
-Author decision 2026-10-28 (docs/decisions.md, "Paper 3, author decisions on PR #67"): report the
+Author decision 2026-10-28 (docs/decisions.md, "the paper, author decisions on PR #67"): report the
 preregistered DRDID contrasts and the equation (1) level effects as they are, and run one disclosed
 exploratory check of whether the difference comes from the lost-occupation and industry-by-loss-year
 adjustment that only the fixed-effects version has. Not preregistered; labelled exploratory
@@ -8,12 +8,12 @@ everywhere; it never replaces either preregistered estimate.
 
 Design, fixed before this code was run on real outcomes:
 
-- Sample: exactly DRDID's (R/p3_reference.R): the corrections run's R exchange file
-  `data/interim/p3/corrected/r/sample.parquet`; for k in {2, 3}, terciles 1 and k; rows with the
+- Sample: exactly DRDID's (R/reference.R): the corrections run's R exchange file
+  `data/interim/corrected/r/sample.parquet`; for k in {2, 3}, terciles 1 and k; rows with the
   outcome observed; treat = 1[tercile = k]; post = 1[loss year >= 2023].
 - One weighted (DWSUPPWT) regression DiD per specification, coefficient on treat x post, CR3
   clustered by lost occupation, intervals and p from t(G - 1) with G after pyfixest's singleton drop
-  (as every Paper 3 estimate). Specifications, adding adjustment step by step:
+  (as every estimate). Specifications, adding adjustment step by step:
 
   S0  no covariates            y ~ TP + treat + post
   S1  DRDID covariates         S0 + age + female + college + married (linear, as DRDID's xformla)
@@ -26,11 +26,11 @@ Design, fixed before this code was run on real outcomes:
   (the regression analogue of DRDID's adjustment) and the step from S1 to S4 with the step from S4
   to S5. The shifts are described in pp against the preregistered Δ = 3 pp as a yardstick only.
 
-Output: papers/p3_worker_race/analysis/exploratory_drdid_fe.yaml and _meta.json (code commit,
+Output: worker_race/analysis/exploratory_drdid_fe.yaml and _meta.json (code commit,
 sha256 of the input sample, package versions, run time, thread count).
 
 Run (in tmux, logs in logs/), single-threaded on the cores you are given, e.g.:
-    taskset -c 13 python -m ailabor.analysis.p3_explore_drdid
+    taskset -c 13 python -m ailabor.analysis.explore_drdid
 """
 from __future__ import annotations
 
@@ -47,7 +47,7 @@ import pandas as pd
 import pyfixest as pf
 import yaml
 
-from ailabor.analysis import p3_dws as a
+from ailabor.analysis import dws as a
 from ailabor.utils import io
 
 OUTCOMES = ("employed", "rho", "long_spell")
@@ -62,7 +62,7 @@ SPECS = {
     "S5 equation (1) FE": ("TP", a.FE),
 }
 SAMPLE = "p3/corrected/r/sample.parquet"
-OUT = io.ROOT / "papers" / "p3_worker_race" / "analysis"
+OUT = io.ROOT / "worker_race" / "analysis"
 FINDINGS = OUT / "exploratory_drdid_fe.yaml"
 META = OUT / "exploratory_drdid_fe_meta.json"
 
@@ -103,10 +103,10 @@ def stored_drdid() -> dict:
 
 
 def main() -> None:
-    from ailabor.analysis import p3_run as runner
-    dirty = runner.git("status", "--porcelain", "--", "src/ailabor/analysis/p3_explore_drdid.py")
+    from ailabor.analysis import run as runner
+    dirty = runner.git("status", "--porcelain", "--", "src/ailabor/analysis/explore_drdid.py")
     if dirty:
-        raise SystemExit("commit p3_explore_drdid.py first so the run records the code it ran")
+        raise SystemExit("commit explore_drdid.py first so the run records the code it ran")
     if not a.frozen():
         raise SystemExit(f"not frozen: the {a.TAG} tag is missing")
     path = io.paths()["interim"] / SAMPLE

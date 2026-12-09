@@ -1,4 +1,4 @@
-"""Paper 3 v3 (C11): corrected Romano-Wolf bootstrap checked against reference implementations.
+"""v3 (C11): corrected Romano-Wolf bootstrap checked against reference implementations.
 
 - Each bootstrap draw equals a brute-force pyfixest re-estimation with the fixed effects on the WCR
   outcome (weighted): same beta, t in a fixed ratio (small-sample factor only).
@@ -9,8 +9,8 @@ import numpy as np
 import pyfixest as pf
 import pytest
 
-from ailabor.analysis import p3_dws as a
-from ailabor.analysis import p3_v3_postfreeze as v3
+from ailabor.analysis import dws as a
+from ailabor.analysis import v3_postfreeze as v3
 
 
 def _data(design, seed, weighted=True):

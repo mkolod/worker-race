@@ -1,11 +1,11 @@
-"""Paper 3 planted effects (rule 10.1; post-freeze, supplementary): the planting procedure of
-`ailabor.analysis.p3_planted` on simulated data with known parameters."""
+"""The paper planted effects (rule 10.1; post-freeze, supplementary): the planting procedure of
+`ailabor.analysis.planted` on simulated data with known parameters."""
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
 from scipy import stats
 
-from ailabor.analysis import p3_planted as PL
+from ailabor.analysis import planted as PL
 
 DELTA = {"employed": 0.03, "rho": 0.03, "long_spell": 0.03}
 

@@ -1,4 +1,4 @@
-# Paper 3: proposal for the rule 10 items that need the author's decisions
+# Proposal for the rule 10 items that need the author's decisions
 
 **Decided 2026-10-31: the author chose every recommendation (D1a–D1d (a), D2 (a), D3 (a), D4 (a),
 D5 (a); docs/decisions.md).** The design as fixed before the run is at the end of this file. The
@@ -6,9 +6,9 @@ text below is the proposal as written. **Run 2026-10-31** (METHODS.md section 21
 RESULTS.md and the paper's Appendix M.10). Nothing remains for the author to decide here.
 
 **Status when written: proposal only, nothing here had been run.** Written 2026-10-31 with the post-freeze power
-report (docs/decisions.md, "Paper 3 power discussion"). Paper 3 was frozen (tag `prereg-p3-v1`,
+report (docs/decisions.md, "the paper power discussion"). The paper was frozen (tag `prereg-v1`,
 2026-10-25) before rule 10 of docs/econometrics_standards.md existed (2026-10-29). Rule 10 says its
-items are "preregistered before the freeze and run as part of the frozen run". For Paper 3 that is
+items are "preregistered before the freeze and run as part of the frozen run". For the paper that is
 no longer possible: every item below would be designed after the real results were seen. So each
 one, if run, is **post-freeze and supplementary**. It cannot change a frozen estimate, interval or
 label (rule 8.6), it is logged in docs/decisions.md before it is run, and all of its results are
@@ -145,9 +145,9 @@ something new.
 **Design of the planted-effect run (fixed before any real-data run; post-freeze, supplementary).**
 
 - **Sample and estimator.** The frozen primary sample and equation (1) exactly as the corrections
-  run uses them: `p3_run.real_sample()`, `p3_dws.prepare(·, "primary")`, `p3_dws.fit` with the three
+  run uses them: `run.real_sample()`, `dws.prepare(·, "primary")`, `dws.fit` with the three
   confirmatory outcomes together (CR3 by lost occupation, `DWSUPPWT`, the frozen fixed effects),
-  `p3_dws.tidy` (t(G − 1)) and `p3_dws.decide` with Δ = 3 pp and **raw p** (no Romano–Wolf per
+  `dws.tidy` (t(G − 1)) and `dws.decide` with Δ = 3 pp and **raw p** (no Romano–Wolf per
   draw). No frozen code is changed; the new module only calls it.
 - **Draws and seeds.** 500 draws, b = 0, …, 499; draw b uses `numpy.random.default_rng([20261031,
   101, b])`, consumed in a fixed order: (1) the permutation, (2) the sign, (3) one uniform per row
@@ -181,7 +181,7 @@ something new.
   90% and 95% intervals, raw p, the label, N, G, the capped share, and the realized planted slope
   (weighted least squares of Y<sub>planted</sub> − Y<sub>real</sub> on E × Post with an intercept, no
   fixed effects), plus run time. Checkpoint: one parquet file per draw in
-  `data/interim/p3/planted/`, skipped on resume; a run JSON with the commit, seeds, cores and times.
+  `data/interim/planted/`, skipped on resume; a run JSON with the commit, seeds, cores and times.
 - **Reported, whatever it shows:** by outcome and θ, the detection rate (raw p < 0.05) and each
   label's share with Monte Carlo SEs; the θ = 0 detection rate as the false-alarm rate (rule 10.3,
   D2); among detections, the wrong-sign share and the median and mean of |β̂| / θ; the mean of

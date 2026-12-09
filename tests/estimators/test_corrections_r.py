@@ -1,4 +1,4 @@
-"""Paper 3 R estimators added by the post-run corrections (R/p3_corrections.R) on simulated data
+"""The paper R estimators added by the post-run corrections (R/corrections.R) on simulated data
 with known parameters: the Fine-Gray subdistribution hazard and the SE clustered by lost occupation
 that DRDID's influence function feeds."""
 import json
@@ -12,14 +12,23 @@ import pandas as pd
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
+def _r_packages_ok() -> bool:
+    """True when Rscript, run from the repository (so renv activates), can load every package used here."""
+    if shutil.which("Rscript") is None:
+        return False
+    r = subprocess.run(["Rscript", "-e", 'quit(status = as.integer(!all(sapply(c("arrow", "jsonlite", "survival"), requireNamespace, quietly = TRUE))))'],
+                       cwd=ROOT, capture_output=True)
+    return r.returncode == 0
+
+
 pytestmark = pytest.mark.skipif(
-    os.environ.get("CI") == "true" or shutil.which("Rscript") is None,
-    reason="needs the build machine's R and renv library")
+    os.environ.get("CI") == "true" or not _r_packages_ok(),
+    reason="needs R with arrow, jsonlite and survival (run renv::restore() first; it downloads from CRAN)")
 
 
 def _run(cmd, df, tmp_path):
     df.to_parquet(tmp_path / "in.parquet")
-    subprocess.run(["Rscript", "R/p3_corrections.R", cmd, str(tmp_path / "in.parquet"),
+    subprocess.run(["Rscript", "R/corrections.R", cmd, str(tmp_path / "in.parquet"),
                     str(tmp_path / "out.json")], cwd=ROOT, check=True, capture_output=True)
     return json.loads((tmp_path / "out.json").read_text())
 

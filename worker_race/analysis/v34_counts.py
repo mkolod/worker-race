@@ -1,13 +1,13 @@
-"""Paper 3 v3.4: eligible and usable counts per Table S28 cell (no estimation).
+"""v3.4 eligible and usable counts per Table S28 cell (no estimation).
 
-Run from the repo root: P3_DATA_ROOT=<checkout with data/> python papers/p3_worker_race/analysis/v34_counts.py
-Writes papers/p3_worker_race/analysis/v34_counts.yaml.
+Run from the repo root: RACE_DATA_ROOT=<checkout with data/> python worker_race/analysis/v34_counts.py
+Writes worker_race/analysis/v34_counts.yaml.
 """
 from pathlib import Path
 
 import yaml
 
-from ailabor.analysis import p3_v2_postfreeze as v
+from ailabor.analysis import v2_postfreeze as v
 
 v.use_data_root()
 _, s, _ = v.real_sample()
