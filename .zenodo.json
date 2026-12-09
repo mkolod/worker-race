@@ -9,5 +9,13 @@
   ],
   "license": "MIT",
   "version": "3.6",
-  "description": "Replication package for Kolodziej (2026), 'The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind after ChatGPT?', version 3.6, including the pre-registration (tag prereg-v1). Code under MIT; paper text, figures and documentation under CC BY 4.0 (see LICENSE). See README for data sources and withheld files."
+  "description": "Replication package for Kolodziej (2026), 'The Worker Race: Did Workers Displaced from AI-Exposed Occupations Fall Behind after ChatGPT?', version 3.6, including the pre-registration (tag prereg-v1). Code under MIT; paper text, figures and documentation under CC BY 4.0 (see LICENSE). See README for data sources and withheld files.",
+  "related_identifiers": [
+    {
+      "identifier": "10.2139/ssrn.7805218",
+      "relation": "isSupplementTo",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ]
 }
